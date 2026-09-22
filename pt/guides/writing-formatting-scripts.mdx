@@ -6,7 +6,7 @@ description: "Escreva em páginas US Letter reais com formatação Fountain ao v
 
 Este guia pressupõe [O básico](/pt/guides/introduction). A importação ganhou sua própria tela de revisão e seu próprio guia: [Importar roteiros](/pt/guides/importing-scripts). Bloqueio e revisões vivem em [Bloqueio e revisões](/pt/guides/script-lock-and-revisions).
 
-O Editor de Roteiro escreve em páginas reais. O que você vê é uma pilha de cartões de página US Letter, em Courier 12 pt, com o número da página no canto superior direito e as quebras de página caindo exatamente onde vão cair na impressão. Não existe mais um modo de pré-visualização separado, porque as páginas do editor e o PDF exportado saem do mesmo layout. A página que você está olhando é a página.
+O Editor de Roteiro escreve em páginas reais. O que você vê é uma pilha de cartões de página US Letter, em Courier 12 pt, com o número da página no canto superior direito e as quebras de página caindo exatamente onde vão cair na impressão. As páginas do editor e o PDF exportado saem do mesmo layout. A página que você está olhando é a página.
 
 Também não existe botão Salvar. Cada alteração é salva no seu dispositivo em cerca de meio segundo e sincronizada com a nuvem em segundo plano.
 
@@ -60,7 +60,7 @@ Quando a detecção erra, defina o tipo do elemento você mesmo:
 
 ## Como as páginas quebram
 
-Uma página comporta 54 linhas, a mesma contagem que o Final Draft pagina. Quando um parágrafo não cabe, ele se divide na última frase que cabe e o resto continua na página seguinte, em vez de o parágrafo inteiro pular para a próxima página. Uma fala que continua depois da quebra imprime **(MORE)** no rodapé e repete o nome do personagem com **(CONT'D)** no topo, e o CineLog mantém pelo menos duas linhas de cada lado de uma divisão, para você nunca ficar com uma linha solta.
+Uma página comporta 54 linhas, a contagem padrão da indústria. Quando um parágrafo não cabe, ele se divide na última frase que cabe e o resto continua na página seguinte, em vez de o parágrafo inteiro pular para a próxima página. Uma fala que continua depois da quebra imprime **(MORE)** no rodapé e repete o nome do personagem com **(CONT'D)** no topo, e o CineLog mantém pelo menos duas linhas de cada lado de uma divisão, para você nunca ficar com uma linha solta.
 
 O editor, o contador de páginas e o PDF exportado rodam todos sobre esse mesmo layout, então eles não têm como discordar.
 
@@ -82,7 +82,7 @@ Clique em **Export**, o primeiro botão da barra de menu superior. Escolha um fo
 
 - **PDF Document (.pdf)** — paginado e com formatação da indústria, quebrando exatamente onde o editor quebra.
 - **Fountain Script (.fountain)** — markup em texto simples para máxima compatibilidade.
-- **Final Draft (.fdx)** — para levar o roteiro para o Final Draft ou outros softwares de produção.
+- **FDX (.fdx)** — para levar o roteiro a outros softwares de produção.
 - **Plain Text (.txt)** — uma cópia simples para leitura.
 - **JSON Data (.json)** — dados estruturados para integrações e ferramentas personalizadas.
 - **Scene Report (.csv)** — uma listagem tabular de cenas para planilhas.
@@ -91,10 +91,8 @@ Em um roteiro bloqueado com uma rodada de revisão aberta, o PDF ganha duas opç
 
 ## Se isso não estiver funcionando
 
-*Para onde foi a Pré-visualização?* Foi aposentada. O editor agora mostra as páginas finais o tempo todo, então não há nada separado para pré-visualizar. **Export** abre direto o seletor de formatos.
-
 *O Return não me tira do diálogo.* Pressione duas vezes: uma para abrir uma linha de continuação vazia, outra para transformar essa linha em ação.
 
-*A contagem de páginas parece diferente do meu draft antigo.* O CineLog pagina 54 linhas por página com divisão real de parágrafos, igual ao Final Draft. Estimativas anteriores à v1.5.0 usavam um cálculo mais frouxo.
+*A contagem de páginas parece diferente do meu draft antigo.* O CineLog pagina 54 linhas por página, a contagem padrão da indústria, com divisão real de parágrafos. Estimativas anteriores à v1.5.0 usavam um cálculo mais frouxo.
 
 *Não consigo digitar em uma cena marcada como OMITIDA.* É uma cena omitida em um roteiro bloqueado. Restaure-a primeiro. Veja [Bloqueio e revisões](/pt/guides/script-lock-and-revisions).

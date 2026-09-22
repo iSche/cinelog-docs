@@ -6,7 +6,7 @@ description: "Scrivi su vere pagine US Letter con formattazione Fountain live: l
 
 Questa guida assume [Le basi](/it/guides/introduction). L'importazione ha ormai una sua schermata di revisione e una sua guida: [Importare sceneggiature](/it/guides/importing-scripts). Blocco e revisioni si trovano in [Blocco e revisioni](/it/guides/script-lock-and-revisions).
 
-L'Editor di Sceneggiatura scrive su pagine vere. Quello che vedi è una pila di schede di pagina US Letter, Courier 12 pt, con il numero di pagina nell'angolo in alto a destra e le interruzioni di pagina che cadono esattamente dove cadranno in stampa. Non esiste più una modalità anteprima separata, perché le pagine dell'editor e il PDF esportato vengono dallo stesso layout. La pagina che stai guardando è la pagina.
+L'Editor di Sceneggiatura scrive su pagine vere. Quello che vedi è una pila di schede di pagina US Letter, Courier 12 pt, con il numero di pagina nell'angolo in alto a destra e le interruzioni di pagina che cadono esattamente dove cadranno in stampa. Le pagine dell'editor e il PDF esportato vengono dallo stesso layout. La pagina che stai guardando è la pagina.
 
 Non c'è nemmeno un pulsante Salva. Ogni modifica viene salvata sul tuo dispositivo entro circa mezzo secondo e sincronizzata in cloud in background.
 
@@ -60,7 +60,7 @@ Quando il rilevamento sbaglia, imposta tu stesso il tipo di elemento:
 
 ## Come si spezzano le pagine
 
-Una pagina contiene 54 righe, lo stesso conteggio con cui impagina Final Draft. Quando un paragrafo non ci sta, si spezza all'ultima frase che ci sta e il resto prosegue sul retro, invece di far saltare l'intero paragrafo alla pagina successiva. Una battuta che continua oltre l'interruzione stampa **(MORE)** in fondo e ripete il nome del personaggio con **(CONT'D)** in cima, e CineLog tiene almeno due righe su ciascun lato di una divisione così non ti ritrovi mai con una riga isolata.
+Una pagina contiene 54 righe, il conteggio standard del settore. Quando un paragrafo non ci sta, si spezza all'ultima frase che ci sta e il resto prosegue sul retro, invece di far saltare l'intero paragrafo alla pagina successiva. Una battuta che continua oltre l'interruzione stampa **(MORE)** in fondo e ripete il nome del personaggio con **(CONT'D)** in cima, e CineLog tiene almeno due righe su ciascun lato di una divisione così non ti ritrovi mai con una riga isolata.
 
 L'editor, il contatore di pagine e il PDF esportato girano tutti su questo unico layout, quindi non possono contraddirsi.
 
@@ -82,7 +82,7 @@ Clicca **Export**, il primo pulsante nella barra del menu in alto. Scegli un for
 
 - **PDF Document (.pdf)** — impaginato e formattato secondo gli standard del settore, con interruzioni esattamente dove le fa l'editor.
 - **Fountain Script (.fountain)** — markup in testo semplice per la massima compatibilità.
-- **Final Draft (.fdx)** — per portare la sceneggiatura in Final Draft o in altri software di produzione.
+- **FDX (.fdx)** — per portare la sceneggiatura in altri software di produzione.
 - **Plain Text (.txt)** — una semplice copia di lettura.
 - **JSON Data (.json)** — dati strutturati per integrazioni e tooling personalizzato.
 - **Scene Report (.csv)** — un elenco tabellare delle scene per i fogli di calcolo.
@@ -91,10 +91,8 @@ Su una sceneggiatura bloccata con un round di revisione aperto, il PDF guadagna 
 
 ## Se non funziona
 
-*Dov'è finita l'Anteprima?* È stata ritirata. L'editor mostra ormai sempre le pagine finali, quindi non c'è più nulla di separato da visualizzare in anteprima. **Export** apre direttamente il selettore di formato.
-
 *Invio non mi porta fuori dal dialogo.* Premilo due volte: una per aprire una riga di continuazione vuota, un'altra per trasformare quella riga in azione.
 
-*Il conteggio pagine è diverso da quello della mia vecchia bozza.* CineLog impagina 54 righe per pagina con divisione reale dei paragrafi, in linea con Final Draft. Le stime precedenti alla v1.5.0 usavano un calcolo più approssimativo.
+*Il conteggio pagine è diverso da quello della mia vecchia bozza.* CineLog impagina 54 righe per pagina, il conteggio standard del settore, con divisione reale dei paragrafi. Le stime precedenti alla v1.5.0 usavano un calcolo più approssimativo.
 
 *Non riesco a scrivere in una scena segnata OMITTED.* È una scena omessa su una sceneggiatura bloccata. Ripristinala prima. Vedi [Blocco e revisioni](/it/guides/script-lock-and-revisions).

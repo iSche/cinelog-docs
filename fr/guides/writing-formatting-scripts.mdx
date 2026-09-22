@@ -6,7 +6,7 @@ description: "Écris sur de vraies pages US Letter avec un formatage Fountain en
 
 Ce guide suppose que tu connais [Les bases](/fr/guides/introduction). L'import a désormais son propre écran de vérification et son propre guide : [Importer des scénarios](/fr/guides/importing-scripts). Le verrouillage et les révisions sont traités dans [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
 
-Le Logiciel de Scénario écrit sur de vraies pages. Ce que tu vois, c'est une pile de cartes au format US Letter, en Courier 12 points, avec le numéro de page dans le coin supérieur droit et des sauts de page qui tombent exactement là où ils tomberont à l'impression. Il n'y a plus de mode aperçu séparé, parce que les pages de l'éditeur et le PDF exporté proviennent de la même mise en page. La page que tu regardes est la page.
+Le Logiciel de Scénario écrit sur de vraies pages. Ce que tu vois, c'est une pile de cartes au format US Letter, en Courier 12 points, avec le numéro de page dans le coin supérieur droit et des sauts de page qui tombent exactement là où ils tomberont à l'impression. Les pages de l'éditeur et le PDF exporté proviennent de la même mise en page. La page que tu regardes est la page.
 
 Il n'y a pas non plus de bouton Sauvegarder. Chaque changement est enregistré sur ton appareil en environ une demi-seconde, puis synchronisé vers le cloud en arrière-plan.
 
@@ -60,7 +60,7 @@ Quand la détection se trompe, définis toi-même le type d'élément :
 
 ## Comment les pages se coupent
 
-Une page contient 54 lignes, le même nombre que la pagination de Final Draft. Quand un paragraphe ne tient pas, il se coupe à la dernière phrase qui rentre et le reste continue au verso, au lieu que le paragraphe entier saute à la page suivante. Une réplique qui se poursuit après la coupure imprime **(MORE)** en bas et répète le nom du personnage avec **(CONT'D)** en haut, et CineLog conserve au moins deux lignes de chaque côté d'une coupure pour que tu n'aies jamais de ligne isolée.
+Une page contient 54 lignes, le nombre standard de l'industrie. Quand un paragraphe ne tient pas, il se coupe à la dernière phrase qui rentre et le reste continue au verso, au lieu que le paragraphe entier saute à la page suivante. Une réplique qui se poursuit après la coupure imprime **(MORE)** en bas et répète le nom du personnage avec **(CONT'D)** en haut, et CineLog conserve au moins deux lignes de chaque côté d'une coupure pour que tu n'aies jamais de ligne isolée.
 
 L'éditeur, le compteur de pages et le PDF exporté tournent tous sur cette même mise en page : ils ne peuvent donc pas se contredire.
 
@@ -82,7 +82,7 @@ Clique sur **Export**, le premier bouton de la barre de menu supérieure. Choisi
 
 - **PDF Document (.pdf)** — paginé et formaté aux normes de l'industrie, avec des coupures exactement là où l'éditeur les place.
 - **Fountain Script (.fountain)** — balisage en texte brut pour une compatibilité maximale.
-- **Final Draft (.fdx)** — pour transférer le scénario vers Final Draft ou un autre logiciel de production.
+- **FDX (.fdx)** — pour transférer le scénario vers un autre logiciel de production.
 - **Plain Text (.txt)** — une simple copie de lecture.
 - **JSON Data (.json)** — données structurées pour les intégrations et l'outillage personnalisé.
 - **Scene Report (.csv)** — une liste de scènes en tableau pour les feuilles de calcul.
@@ -91,10 +91,8 @@ Sur un scénario verrouillé avec une série de révisions ouverte, le PDF gagne
 
 ## Si ça ne marche pas
 
-*Où est passé l'Aperçu ?* Il a été retiré. L'éditeur affiche désormais les pages finales en permanence, il n'y a donc plus rien de séparé à prévisualiser. **Export** ouvre directement le sélecteur de format.
-
 *Entrée ne me fait pas sortir du dialogue.* Appuie deux fois : une fois pour ouvrir une ligne de continuation vide, une fois de plus pour transformer cette ligne en action.
 
-*Le nombre de pages diffère de celui de mon ancienne version.* CineLog pagine à 54 lignes par page avec une vraie coupure des paragraphes, comme Final Draft. Les estimations d'avant la v1.5.0 utilisaient un calcul plus approximatif.
+*Le nombre de pages diffère de celui de mon ancienne version.* CineLog pagine à 54 lignes par page, le nombre standard de l'industrie, avec une vraie coupure des paragraphes. Les estimations d'avant la v1.5.0 utilisaient un calcul plus approximatif.
 
 *Je ne peux pas taper dans une scène marquée OMITTED.* C'est une scène omise sur un scénario verrouillé. Restaure-la d'abord. Voir [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).

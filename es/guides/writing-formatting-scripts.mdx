@@ -6,7 +6,7 @@ description: "Escribe sobre páginas reales de tamaño US Letter con formato Fou
 
 Esta guía da por supuesto [Lo básico](/es/guides/introduction). La importación tiene ya su propia pantalla de revisión y su propia guía: [Importar guiones](/es/guides/importing-scripts). El bloqueo y las revisiones viven en [Bloqueo y revisiones](/es/guides/script-lock-and-revisions).
 
-El Editor de Guion escribe sobre páginas reales. Lo que ves es una pila de tarjetas de página US Letter, Courier de 12 pt, con el número de página en la esquina superior derecha y los saltos de página cayendo exactamente donde caerán al imprimir. Ya no hay un modo de vista previa aparte, porque las páginas del editor y el PDF exportado salen del mismo diseño. La página que estás mirando es la página.
+El Editor de Guion escribe sobre páginas reales. Lo que ves es una pila de tarjetas de página US Letter, Courier de 12 pt, con el número de página en la esquina superior derecha y los saltos de página cayendo exactamente donde caerán al imprimir. Las páginas del editor y el PDF exportado salen del mismo diseño. La página que estás mirando es la página.
 
 Tampoco hay botón Guardar. Cada cambio se guarda en tu dispositivo en aproximadamente medio segundo y se sincroniza con la nube en segundo plano.
 
@@ -60,7 +60,7 @@ Cuando la detección se equivoca, fija tú mismo el tipo de elemento:
 
 ## Cómo se cortan las páginas
 
-Una página contiene 54 líneas, el mismo recuento con el que pagina Final Draft. Cuando un párrafo no cabe, se parte en la última frase que entra y el resto continúa a la vuelta, en lugar de saltar el párrafo entero a la página siguiente. Una intervención que continúa al otro lado del corte imprime **(MORE)** abajo y repite el nombre del personaje con **(CONT'D)** arriba, y CineLog mantiene al menos dos líneas a cada lado de una partición para que nunca te quede una línea suelta.
+Una página contiene 54 líneas, el recuento estándar de la industria. Cuando un párrafo no cabe, se parte en la última frase que entra y el resto continúa a la vuelta, en lugar de saltar el párrafo entero a la página siguiente. Una intervención que continúa al otro lado del corte imprime **(MORE)** abajo y repite el nombre del personaje con **(CONT'D)** arriba, y CineLog mantiene al menos dos líneas a cada lado de una partición para que nunca te quede una línea suelta.
 
 El editor, el contador de páginas y el PDF exportado funcionan todos sobre este mismo diseño, así que no pueden discrepar.
 
@@ -82,7 +82,7 @@ Haz clic en **Export**, el primer botón de la barra de menú superior. Elige un
 
 - **PDF Document (.pdf)** — paginado y con formato de industria, cortando exactamente donde corta el editor.
 - **Fountain Script (.fountain)** — marcado en texto plano para máxima compatibilidad.
-- **Final Draft (.fdx)** — para llevar el guion a Final Draft u otro software de producción.
+- **FDX (.fdx)** — para llevar el guion a otro software de producción.
 - **Plain Text (.txt)** — una copia de lectura sencilla.
 - **JSON Data (.json)** — datos estructurados para integraciones y herramientas propias.
 - **Scene Report (.csv)** — un listado tabular de escenas para hojas de cálculo.
@@ -91,10 +91,8 @@ En un guion bloqueado con una ronda de revisión abierta, el PDF gana dos opcion
 
 ## Si esto no funciona
 
-*¿Dónde se ha ido la vista previa?* Se ha retirado. El editor muestra ahora las páginas finales en todo momento, así que no hay nada aparte que previsualizar. **Export** abre directamente el selector de formato.
-
 *Return no me saca del diálogo.* Púlsalo dos veces: una para abrir una línea de continuación vacía y otra más para convertir esa línea en acción.
 
-*El número de páginas se ve distinto al de mi borrador antiguo.* CineLog pagina 54 líneas por página con partición real de párrafos, igual que Final Draft. Las estimaciones anteriores a la v1.5.0 usaban un cálculo más laxo.
+*El número de páginas se ve distinto al de mi borrador antiguo.* CineLog pagina 54 líneas por página, el recuento estándar de la industria, con partición real de párrafos. Las estimaciones anteriores a la v1.5.0 usaban un cálculo más laxo.
 
 *No puedo escribir en una escena marcada como OMITTED.* Es una escena omitida en un guion bloqueado. Restáurala primero. Ver [Bloqueo y revisiones](/es/guides/script-lock-and-revisions).

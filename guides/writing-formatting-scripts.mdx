@@ -6,7 +6,7 @@ description: "Write on real US Letter pages with live Fountain formatting: the t
 
 This guide assumes [The basics](/guides/introduction). Importing has grown its own review screen and its own guide: [Importing scripts](/guides/importing-scripts). Locking and revisions live in [Script lock & revisions](/guides/script-lock-and-revisions).
 
-The Script Editor writes on real pages. What you see is a stack of US Letter page cards, 12 pt Courier, with the page number in the top-right corner and page breaks falling exactly where they'll fall in print. There is no separate preview mode anymore, because the editor's pages and the exported PDF come from the same layout. The page you're looking at is the page.
+The Script Editor writes on real pages. What you see is a stack of US Letter page cards, 12 pt Courier, with the page number in the top-right corner and page breaks falling exactly where they'll fall in print. The editor's pages and the exported PDF come from the same layout. The page you're looking at is the page.
 
 There's no Save button either. Every change is saved to your device within about half a second and synced to the cloud in the background.
 
@@ -60,7 +60,7 @@ When the detection guesses wrong, set the element type yourself:
 
 ## How pages break
 
-A page holds 54 lines, the same count Final Draft paginates. When a paragraph doesn't fit, it splits at the last sentence that fits and the rest continues overleaf, instead of the whole paragraph jumping to the next page. A speech that continues across the break prints **(MORE)** at the bottom and repeats the character name with **(CONT'D)** at the top, and CineLog keeps at least two lines on each side of a split so you never get a stranded line.
+A page holds 54 lines, the industry-standard count. When a paragraph doesn't fit, it splits at the last sentence that fits and the rest continues overleaf, instead of the whole paragraph jumping to the next page. A speech that continues across the break prints **(MORE)** at the bottom and repeats the character name with **(CONT'D)** at the top, and CineLog keeps at least two lines on each side of a split so you never get a stranded line.
 
 The editor, the page counter, and the exported PDF all run on this one layout, so they can't disagree.
 
@@ -82,7 +82,7 @@ Click **Export**, the first button in the top menu bar. Pick a format:
 
 - **PDF Document (.pdf)** — paginated and industry-formatted, breaking exactly where the editor breaks.
 - **Fountain Script (.fountain)** — plain-text markup for maximum compatibility.
-- **Final Draft (.fdx)** — for moving the script into Final Draft or other production software.
+- **FDX (.fdx)** — for moving the script into other production software.
 - **Plain Text (.txt)** — a simple reading copy.
 - **JSON Data (.json)** — structured data for integrations and custom tooling.
 - **Scene Report (.csv)** — a tabular scene listing for spreadsheets.
@@ -91,10 +91,8 @@ On a locked script with a revision round open, the PDF gains two options: **Revi
 
 ## If this isn't working
 
-*Where did Preview go?* It's retired. The editor now shows final pages all the time, so there's nothing separate to preview. **Export** opens the format picker directly.
-
 *Return won't take me out of dialogue.* Press it twice: once to open an empty continuation line, once more to turn that line into action.
 
-*The page count looks different from my old draft.* CineLog paginates 54 lines per page with true paragraph splitting, matching Final Draft. Estimates from before v1.5.0 used a looser calculation.
+*The page count looks different from my old draft.* CineLog paginates 54 lines per page, the industry-standard count, with true paragraph splitting. Estimates from before v1.5.0 used a looser calculation.
 
 *I can't type into a scene marked OMITTED.* That's an omitted scene on a locked script. Restore it first. See [Script lock & revisions](/guides/script-lock-and-revisions).

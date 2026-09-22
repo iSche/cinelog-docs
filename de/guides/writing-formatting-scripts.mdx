@@ -6,7 +6,7 @@ description: "Schreibe auf echten US-Letter-Seiten mit Live-Fountain-Formatierun
 
 Dieser Guide setzt [Die Grundlagen](/de/guides/introduction) voraus. Der Import hat inzwischen einen eigenen Review-Screen und einen eigenen Guide bekommen: [Drehbücher importieren](/de/guides/importing-scripts). Sperren und Revisionen leben in [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
 
-Der Drehbuch-Editor schreibt auf echten Seiten. Was du siehst, ist ein Stapel US-Letter-Seitenkarten, 12 pt Courier, mit der Seitenzahl in der oberen rechten Ecke und Seitenumbrüchen genau dort, wo sie im Druck fallen werden. Es gibt keinen separaten Vorschaumodus mehr, denn die Seiten des Editors und die exportierte PDF kommen aus demselben Layout. Die Seite, die du ansiehst, ist die Seite.
+Der Drehbuch-Editor schreibt auf echten Seiten. Was du siehst, ist ein Stapel US-Letter-Seitenkarten, 12 pt Courier, mit der Seitenzahl in der oberen rechten Ecke und Seitenumbrüchen genau dort, wo sie im Druck fallen werden. Die Seiten des Editors und die exportierte PDF kommen aus demselben Layout. Die Seite, die du ansiehst, ist die Seite.
 
 Einen Speichern-Button gibt es ebenfalls nicht. Jede Änderung wird innerhalb von etwa einer halben Sekunde auf deinem Gerät gespeichert und im Hintergrund in die Cloud synchronisiert.
 
@@ -60,7 +60,7 @@ Wenn die Erkennung falsch rät, setze den Elementtyp selbst:
 
 ## Wie Seiten umbrechen
 
-Eine Seite fasst 54 Zeilen – dieselbe Zahl, mit der Final Draft paginiert. Wenn ein Absatz nicht passt, wird er am letzten Satz getrennt, der noch passt, und der Rest läuft auf der nächsten Seite weiter, statt dass der ganze Absatz auf die nächste Seite springt. Eine Rede, die über den Umbruch weitergeht, druckt unten **(MORE)** und wiederholt oben den Figurennamen mit **(CONT'D)**, und CineLog hält auf jeder Seite einer Trennung mindestens zwei Zeilen, sodass nie eine Zeile allein stehen bleibt.
+Eine Seite fasst 54 Zeilen – die branchenübliche Zeilenzahl. Wenn ein Absatz nicht passt, wird er am letzten Satz getrennt, der noch passt, und der Rest läuft auf der nächsten Seite weiter, statt dass der ganze Absatz auf die nächste Seite springt. Eine Rede, die über den Umbruch weitergeht, druckt unten **(MORE)** und wiederholt oben den Figurennamen mit **(CONT'D)**, und CineLog hält auf jeder Seite einer Trennung mindestens zwei Zeilen, sodass nie eine Zeile allein stehen bleibt.
 
 Der Editor, der Seitenzähler und die exportierte PDF laufen alle auf diesem einen Layout, sie können sich also nicht widersprechen.
 
@@ -82,7 +82,7 @@ Klicke auf **Export**, den ersten Button in der oberen Menüleiste. Wähle ein F
 
 - **PDF Document (.pdf)** — paginiert und branchenformatiert, mit Umbrüchen genau dort, wo der Editor umbricht.
 - **Fountain Script (.fountain)** — Plaintext-Markup für maximale Kompatibilität.
-- **Final Draft (.fdx)** — um das Drehbuch nach Final Draft oder in andere Produktionssoftware zu übernehmen.
+- **FDX (.fdx)** — um das Drehbuch in andere Produktionssoftware zu übernehmen.
 - **Plain Text (.txt)** — eine einfache Lesekopie.
 - **JSON Data (.json)** — strukturierte Daten für Integrationen und eigenes Tooling.
 - **Scene Report (.csv)** — eine tabellarische Szenenliste für Spreadsheets.
@@ -91,10 +91,8 @@ Bei einem gesperrten Drehbuch mit offener Revisionsrunde bekommt die PDF zwei zu
 
 ## Falls das nicht funktioniert
 
-*Wo ist die Vorschau hin?* Sie ist in Rente. Der Editor zeigt jetzt permanent finale Seiten, es gibt also nichts Separates zum Vorschauen. **Export** öffnet direkt die Formatauswahl.
-
 *Return bringt mich nicht aus dem Dialog heraus.* Drücke es zweimal: einmal, um eine leere Fortsetzungszeile zu öffnen, und noch einmal, um diese Zeile in Action zu verwandeln.
 
-*Die Seitenzahl sieht anders aus als in meinem alten Entwurf.* CineLog paginiert mit 54 Zeilen pro Seite und echter Absatztrennung, passend zu Final Draft. Schätzungen vor v1.5.0 nutzten eine grobere Berechnung.
+*Die Seitenzahl sieht anders aus als in meinem alten Entwurf.* CineLog paginiert mit 54 Zeilen pro Seite und echter Absatztrennung – auf der branchenüblichen Drehbuchseite. Schätzungen vor v1.5.0 nutzten eine grobere Berechnung.
 
 *Ich kann nicht in eine Szene tippen, die als OMITTED markiert ist.* Das ist eine omittierte Szene in einem gesperrten Drehbuch. Stelle sie erst wieder her. Siehe [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
