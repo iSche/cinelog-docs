@@ -25,7 +25,7 @@ Apri **Schedule** nella barra laterale sinistra, tra Storyboard e Ordini del Gio
 
 Ogni striscia mostra il numero di scena, la location, INT o EXT, il momento della giornata, i numeri di cast presenti nella scena, la lunghezza della scena in ottavi di pagina, il suo orario di inizio e la durata stimata. Le strisce prendono anche automaticamente i classici colori del tabellone da INT/EXT e Giorno/Notte, così un colpo d'occhio lungo una giornata ti dice che tipo di giornata hai costruito prima ancora che tu abbia letto una parola.
 
-Gli ottavi sono il numero da tenere d'occhio. Una pagina di sceneggiatura è circa un minuto di durata sullo schermo, e la maggior parte delle produzioni calcola circa venti minuti di ripresa per ottavo, quindi una giornata le cui strisce sommano sei pagine è una giornata di cui dovresti diffidare. L'intestazione del giorno tiene la stima progressiva al posto tuo.
+Gli ottavi sono il numero da tenere d'occhio. Una pagina di sceneggiatura è circa un minuto di durata sullo schermo, e la maggior parte delle produzioni calcola circa venti minuti di ripresa per ottavo, quindi una giornata le cui strisce sommano sei pagine è una giornata di cui dovresti diffidare. L'intestazione del giorno tiene la stima progressiva al posto tuo. La durata stimata funziona allo stesso modo: un'ora di default finché le inquadrature della scena non portano tempi propri, e poi quanto sommano.
 
 ## Costruisci una giornata
 
@@ -49,7 +49,7 @@ Tocca la cella **cast** di una striscia e ottieni un interruttore per ogni membr
 
 Tocca la cella **location** e ottieni il pannello location: nome del set, indirizzo con autocompletamento, nota, parcheggio e ospedale più vicino. Sotto i campi, **Use an existing location** elenca i set che hai già nominato. Usalo, perché dieci scene nella stessa casa dovrebbero condividere una sola voce, e allora una correzione al suo indirizzo raggiunge tutte e dieci. Gli stessi campi alimentano il blocco Location dell'ordine del giorno.
 
-Tocca **START** o **EST** per modificare l'orario di inizio o la durata stimata di una scena. Entrambi normalmente mostrano **Auto**, perché gli orari scendono a cascata dall'orario di call della giornata, e un valore che fissi tu riceve un pulsante **Reset to auto** per quando vuoi indietro la cascata.
+Tocca **START** o **EST** per modificare l'orario di inizio o la durata stimata di una scena. Entrambi normalmente mostrano **Auto**, perché gli orari scendono a cascata dall'orario di call della giornata, e un valore che fissi tu riceve un pulsante **Reset to auto** per quando vuoi indietro la cascata. Una stima in **Auto** è di un'ora, oppure quanto sommano le inquadrature della scena in quella giornata non appena hai dato loro dei tempi nella colonna **Estimated Time** (tempo stimato) della Lista delle Inquadrature, disattivata di default e attivabile da **Display**. Se un orario di inizio che fissi sotto la scena lascia meno spazio di quanto serve a quelle inquadrature, la stima diventa rossa e mostra a quanto ammontano le inquadrature, mentre le esportazioni stampano la durata che ci sta. Anche un orario di inizio che fissi e che cade prima della fine della striscia sopra diventa rosso, proprio come sull'ordine del giorno. L'editor ti dice a quanto ammontano le inquadrature.
 
 ## Segna gli eventi che non sono scene
 

@@ -25,7 +25,7 @@ Ouvre **Schedule** dans la colonne de gauche, entre Storyboards et Feuilles de S
 
 Chaque bande affiche le numéro de scène, le lieu, INT ou EXT, le moment de la journée, les numéros de casting présents dans la scène, la longueur de la scène en huitièmes de page, ainsi que son heure de début et sa durée estimée. Les bandes prennent aussi automatiquement les couleurs classiques du panneau selon INT/EXT et jour/nuit : un coup d'œil sur une journée te dit quel genre de journée tu as construite avant même que tu aies lu un seul mot.
 
-Les huitièmes sont le chiffre à surveiller. Une page de scénario, c'est environ une minute à l'écran, et la plupart des productions comptent une vingtaine de minutes de tournage par huitième : une journée dont les bandes totalisent six pages est une journée dont il faut se méfier. L'en-tête du jour tient le total à jour pour toi.
+Les huitièmes sont le chiffre à surveiller. Une page de scénario, c'est environ une minute à l'écran, et la plupart des productions comptent une vingtaine de minutes de tournage par huitième : une journée dont les bandes totalisent six pages est une journée dont il faut se méfier. L'en-tête du jour tient le total à jour pour toi. La durée estimée fonctionne pareil : une heure par défaut jusqu'à ce que les plans de la scène portent leurs propres durées, et ensuite leur total.
 
 ## Construis un jour de tournage
 
@@ -49,7 +49,7 @@ Tape la cellule **cast** d'une bande et tu obtiens un interrupteur par comédien
 
 Tape la cellule **location** et tu obtiens le panneau de lieu : nom du décor, adresse avec autocomplétion, note, stationnement et hôpital le plus proche. Sous les champs, **Use an existing location** liste les décors que tu as déjà nommés. Sers-t'en : dix scènes tournées dans la même maison devraient partager une seule entrée, et une correction de son adresse touche alors les dix d'un coup. Les mêmes champs alimentent le bloc Lieux de la feuille de service.
 
-Tape **START** ou **EST** pour modifier l'heure de début ou la durée estimée d'une scène. Les deux affichent normalement **Auto**, parce que les horaires se propagent en cascade depuis l'heure d'appel du jour, et une valeur que tu fixes reçoit un bouton **Reset to auto** pour quand tu veux récupérer la cascade.
+Tape **START** ou **EST** pour modifier l'heure de début ou la durée estimée d'une scène. Les deux affichent normalement **Auto**, parce que les horaires se propagent en cascade depuis l'heure d'appel du jour, et une valeur que tu fixes reçoit un bouton **Reset to auto** pour quand tu veux récupérer la cascade. Une estimation en **Auto** vaut une heure, ou le total des plans de la scène ce jour-là dès que tu leur as donné des durées dans la colonne **Estimated Time** (durée estimée) du Découpage Technique, désactivée par défaut et activée depuis **Display**. Si une heure de début que tu fixes sous la scène laisse moins de place qu'il n'en faut à ces plans, l'estimation passe au rouge et affiche le total des plans, tandis que les exports impriment la durée qui tient. Une heure de début que tu fixes et qui tombe avant la fin de la bande du dessus passe elle aussi au rouge, tout comme sur la feuille de service. L'éditeur te dit le total des plans.
 
 ## Marque les événements hors scène
 

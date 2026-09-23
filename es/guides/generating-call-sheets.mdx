@@ -80,7 +80,9 @@ Los banners añadidos desde el horario aterrizan entre escenas completas, así q
 
 No introduces una hora de inicio para cada fila. El horario tiene un motor en cascada: lee la hora general de convocatoria, luego baja por la lista sumando la duración estimada de cada fila para calcular la hora de inicio de la siguiente.
 
-Si la hora de inicio explícita de una fila cae antes de lo que el reloj acumulado la situaría (un solapamiento), la hora se resalta en **rojo**. Un resaltado **amarillo** señala una fila con una estimación de duración cero. La propia duración estimada de la fila es lo que controla la hora de inicio de la siguiente fila.
+Una escena a la que no le has dado una duración se estima por ti: el hueco hasta la siguiente hora de inicio fijada, si la hay; si no, lo que suman los planos de la escena en cuanto llevan tiempos en la columna **Estimated Time** de la Lista de Planos (desactivada por defecto, se activa desde **Display**); si no, una hora.
+
+Si la hora de inicio explícita de una fila cae antes de lo que el reloj acumulado la situaría (un solapamiento), la hora se resalta en **rojo**. Un resaltado **amarillo** señala una fila con una estimación de duración cero. La propia estimación se resalta en **rojo** y muestra lo que suman los planos de la escena cuando eso es más de lo que les deja el hueco hasta la siguiente hora de inicio fijada; el PDF imprime la duración que cabe. La propia duración estimada de la fila es lo que controla la hora de inicio de la siguiente fila.
 
 ### Reordenar el horario
 
@@ -239,7 +241,7 @@ La edición de órdenes de rodaje funciona sin conexión: los cambios se guardan
 
 *"¿Cómo cambio la foto de perfil de un miembro del equipo?"* No puedes: las fotos de perfil están controladas por cada usuario desde su propia pantalla de Cuenta. Como propietario del proyecto no puedes subir una en su nombre. Las personas que aún no se han unido a CineLog muestran el avatar de iniciales; una vez que inicien sesión y suban una, su foto aparece en cada orden de rodaje en la que estén.
 
-*"La hora del horario está resaltada en rojo / amarillo."* El rojo significa que la hora de inicio de la fila cae antes de que termine la fila anterior (un solapamiento). El amarillo señala una fila con una estimación de duración cero. Ajusta las duraciones o la hora de inicio para reconciliar.
+*"La hora del horario está resaltada en rojo / amarillo."* El rojo en una hora de inicio significa que la hora de inicio de la fila cae antes de que termine la fila anterior (un solapamiento). El amarillo señala una fila con una estimación de duración cero. Ajusta las duraciones o la hora de inicio para reconciliar. El rojo en una estimación es otra cosa: muestra lo que suman los planos de la escena, y eso es más tiempo del que el horario deja antes de la siguiente hora de inicio fijada. Mueve la siguiente hora de inicio más tarde, recorta los tiempos de los planos o fija la estimación que realmente le puedes dar a la escena.
 
 *"El clima no se cargó."* La obtención automática necesita una localización con coordenadas. Establece una localización mediante el autocompletado de Google Places (para que se capturen lat/lng) y luego recarga la orden de rodaje. También puedes introducir el clima manualmente.
 

@@ -80,7 +80,9 @@ Les bannières ajoutées depuis le planning se placent entre des scènes entièr
 
 Tu n'entres pas une heure de début pour chaque ligne. Le planning a un moteur temporel en cascade : il lit l'heure d'appel générale, puis descend la liste en ajoutant la durée estimée de chaque ligne pour calculer l'heure de début de la ligne suivante.
 
-Si l'heure de début explicite d'une ligne tombe plus tôt que ce que l'horloge en cours indiquerait (un chevauchement), l'heure de début est mise en surbrillance **rouge**. Une surbrillance **jaune** signale une ligne avec une estimation de durée nulle. C'est la propre durée estimée de la ligne qui contrôle l'heure de début de la ligne suivante.
+Une scène à laquelle tu n'as pas donné de durée est estimée pour toi : l'écart jusqu'à la prochaine heure de début fixée, s'il y en a une ; sinon le total des plans de la scène dès qu'ils portent des durées dans la colonne **Estimated Time** (durée estimée) du Découpage Technique (désactivée par défaut, activée depuis **Display**) ; sinon une heure.
+
+Si l'heure de début explicite d'une ligne tombe plus tôt que ce que l'horloge en cours indiquerait (un chevauchement), l'heure de début est mise en surbrillance **rouge**. Une surbrillance **jaune** signale une ligne avec une estimation de durée nulle. L'estimation elle-même est mise en surbrillance **rouge** et affiche le total des plans de la scène quand ce total dépasse ce que leur laisse l'écart jusqu'à la prochaine heure de début fixée ; le PDF imprime la durée qui tient. C'est la propre durée estimée de la ligne qui contrôle l'heure de début de la ligne suivante.
 
 ### Réorganiser le planning
 
@@ -239,7 +241,7 @@ L'édition des feuilles de service fonctionne hors-ligne — les modifications s
 
 *« Comment changer la photo de profil d'un membre d'équipe ? »* Tu ne peux pas — les photos de profil sont contrôlées par chaque utilisateur depuis son propre écran Compte. En tant que propriétaire de projet, tu ne peux pas en téléverser une en son nom. Les personnes qui n'ont pas encore rejoint CineLog affichent l'avatar d'initiales ; une fois qu'elles se connectent et téléversent, leur photo apparaît sur chaque feuille de service sur laquelle elles figurent.
 
-*« L'heure du planning est mise en surbrillance rouge / jaune. »* Rouge signifie que l'heure de début de la ligne tombe avant la fin de la ligne précédente (un chevauchement). Jaune signale une ligne avec une estimation de durée nulle. Ajuste les durées ou l'heure de début pour réconcilier.
+*« L'heure du planning est mise en surbrillance rouge / jaune. »* Rouge sur une heure de début signifie que l'heure de début de la ligne tombe avant la fin de la ligne précédente (un chevauchement). Jaune signale une ligne avec une estimation de durée nulle. Ajuste les durées ou l'heure de début pour réconcilier. Rouge sur une estimation, c'est autre chose : elle affiche le total des plans de la scène, et ce total dépasse le temps que le planning laisse avant la prochaine heure de début fixée. Décale la prochaine heure de début, réduis les durées des plans, ou fixe l'estimation que tu peux réellement donner à la scène.
 
 *« La météo ne s'est pas chargée. »* L'auto-récupération a besoin d'un lieu avec coordonnées. Définis un lieu via l'autocomplétion Google Places (pour que la lat/lng soit capturée), puis recharge la feuille de service. Tu peux aussi saisir la météo manuellement.
 

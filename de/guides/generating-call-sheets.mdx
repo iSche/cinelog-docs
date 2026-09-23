@@ -80,7 +80,9 @@ Aus dem Plan hinzugefügte Banner landen zwischen ganzen Szenen, können hier al
 
 Du gibst nicht für jede Zeile eine Startzeit ein. Der Plan hat eine kaskadierende Zeit-Engine: Sie liest die allgemeine Call-Time, dann läuft sie durch die Liste und addiert die geschätzte Dauer jeder Zeile, um die Startzeit der nächsten Zeile zu berechnen.
 
-Wenn die explizite Startzeit einer Zeile früher liegt, als die laufende Uhr sie ansetzen würde (eine Überlappung), wird die Startzeit **rot** hervorgehoben. Eine **gelbe** Hervorhebung markiert eine Zeile mit einer Schätzung der Länge null. Die geschätzte Dauer der Zeile selbst steuert die Startzeit der nächsten Zeile.
+Eine Szene, der du keine Dauer gegeben hast, wird für dich geschätzt: die Lücke bis zur nächsten festgepinnten Startzeit, wenn es eine gibt, sonst das, worauf sich die Einstellungen der Szene summieren, sobald sie Zeiten in der Spalte **Estimated Time** der Einstellungsliste tragen (standardmäßig aus, einzuschalten über **Display**), sonst eine Stunde.
+
+Wenn die explizite Startzeit einer Zeile früher liegt, als die laufende Uhr sie ansetzen würde (eine Überlappung), wird die Startzeit **rot** hervorgehoben. Eine **gelbe** Hervorhebung markiert eine Zeile mit einer Schätzung der Länge null. Die Schätzung selbst wird **rot** hervorgehoben und zeigt dann, worauf sich die Einstellungen der Szene summieren, wenn das mehr ist, als die Lücke bis zur nächsten festgepinnten Startzeit ihnen lässt; das PDF druckt die Dauer, die passt. Die geschätzte Dauer der Zeile selbst steuert die Startzeit der nächsten Zeile.
 
 ### Plan umordnen
 
@@ -239,7 +241,7 @@ Das Bearbeiten von Dispositionen funktioniert offline – Änderungen werden in 
 
 *"Wie ändere ich das Profilfoto eines Crew-Mitglieds?"* Kannst du nicht – Profilbilder werden von jedem Nutzer über seinen eigenen Konto-Screen gesteuert. Als Projekteigentümer kannst du keines in seinem Namen hochladen. Personen, die CineLog noch nicht beigetreten sind, zeigen den Initialen-Avatar; sobald sie sich einloggen und hochladen, erscheint ihr Bild in jeder Disposition, in der sie sind.
 
-*"Die Planzeit ist rot / gelb hervorgehoben."* Rot heißt, die Startzeit der Zeile liegt, bevor die vorherige Zeile fertig ist (eine Überlappung). Gelb markiert eine Zeile mit einer Schätzung der Länge null. Passe die Dauern oder die Startzeit an, um sie aufzulösen.
+*"Die Planzeit ist rot / gelb hervorgehoben."* Rot an einer Startzeit heißt, die Startzeit der Zeile liegt, bevor die vorherige Zeile fertig ist (eine Überlappung). Gelb markiert eine Zeile mit einer Schätzung der Länge null. Passe die Dauern oder die Startzeit an, um sie aufzulösen. Rot an einer Schätzung ist etwas anderes: Sie zeigt, worauf sich die Einstellungen der Szene summieren, und das ist mehr Zeit, als der Plan bis zur nächsten festgepinnten Startzeit lässt. Verschiebe die nächste Startzeit nach hinten, kürze die Zeiten der Einstellungen oder pinne die Schätzung fest, die du der Szene wirklich geben kannst.
 
 *"Wetter wurde nicht geladen."* Das Auto-Fetch braucht einen Drehort mit Koordinaten. Setze einen Drehort über Google Places Autocomplete (damit Lat/Lng erfasst wird), dann lade die Disposition neu. Du kannst Wetter auch manuell eingeben.
 

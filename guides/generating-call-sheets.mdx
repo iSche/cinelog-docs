@@ -82,7 +82,9 @@ Banners added from the schedule land between whole scenes, so they can't split a
 
 You don't enter a start time for every row. The schedule has a cascading time engine: it reads the general call time, then walks down the list adding each row's estimated duration to compute the next row's start time.
 
-If a row's explicit start time lands earlier than the running clock would put it (an overlap), the start time is highlighted **red**. A **yellow** highlight flags a row with a zero-length estimate. The row's own estimated duration is what controls the next row's start time.
+A scene you haven't given a duration to is estimated for you: the gap to the next pinned start time when there is one, otherwise what the scene's shots add up to once they carry times in the Shot List's **Estimated Time** column (off by default, turned on from **Display**), otherwise one hour.
+
+If a row's explicit start time lands earlier than the running clock would put it (an overlap), the start time is highlighted **red**. A **yellow** highlight flags a row with a zero-length estimate. The estimate itself is highlighted **red**, showing what the scene's shots add up to, when that is more than the gap to the next pinned start leaves them; the PDF prints the duration that fits. The row's own estimated duration is what controls the next row's start time.
 
 ### Reordering the schedule
 
@@ -250,7 +252,7 @@ Editing call sheets works offline — changes save to the local database and syn
 
 *"How do I change a crew member's profile photo?"* You can't — profile pictures are controlled by each user from their own Account screen. As a project owner you can't upload one on their behalf. People who haven't joined CineLog yet show the initials avatar; once they sign in and upload, their picture appears across every call sheet they're on.
 
-*"The schedule time is highlighted red / yellow."* Red means the row's start time lands before the previous row finishes (an overlap). Yellow flags a row with a zero-length estimate. Adjust the durations or the start time to reconcile.
+*"The schedule time is highlighted red / yellow."* Red on a start time means the row's start time lands before the previous row finishes (an overlap). Yellow flags a row with a zero-length estimate. Adjust the durations or the start time to reconcile. Red on an estimate is a different thing: it shows what the scene's shots add up to, and that is more time than the schedule leaves before the next pinned start. Move the next start time later, trim the times on the shots, or pin the estimate you can actually give the scene.
 
 *"Weather didn't load."* The auto-fetch needs coordinates, so set the location through the address autocomplete rather than typing it in free-hand, because only the picked result carries a lat/lng. Then reopen the call sheet. If it's still blank, tap the weather block and press **Refresh Weather**. A date more than about ten days out has no forecast yet, and the card says so rather than leaving you guessing.
 

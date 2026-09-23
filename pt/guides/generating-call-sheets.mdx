@@ -80,7 +80,9 @@ Banners adicionados pelo cronograma ficam entre cenas inteiras, então não pode
 
 Você não insere uma hora de início para cada linha. O cronograma tem um motor de tempos em cascata: ele lê a hora de apresentação geral, depois percorre a lista somando a duração estimada de cada linha para calcular a hora de início da próxima.
 
-Se a hora de início explícita de uma linha cai antes do que o relógio acumulado a colocaria (uma sobreposição), o horário é destacado em **vermelho**. Um destaque **amarelo** sinaliza uma linha com estimativa de duração zero. É a duração estimada da própria linha que controla a hora de início da próxima.
+Uma cena à qual você não deu uma duração é estimada para você: o intervalo até o próximo horário de início fixado, quando existe; senão o que os planos da cena somam assim que tiverem tempos na coluna **Estimated Time** da Decupagem (desligada por padrão, ligada a partir de **Display**); senão uma hora.
+
+Se a hora de início explícita de uma linha cai antes do que o relógio acumulado a colocaria (uma sobreposição), o horário é destacado em **vermelho**. Um destaque **amarelo** sinaliza uma linha com estimativa de duração zero. A própria estimativa é destacada em **vermelho** e mostra quanto os planos da cena somam quando isso é mais do que o intervalo até o próximo horário de início fixado deixa para eles; o PDF imprime a duração que cabe. É a duração estimada da própria linha que controla a hora de início da próxima.
 
 ### Reordenando o cronograma
 
@@ -239,7 +241,7 @@ Editar ordens do dia funciona offline — as alterações são salvas no banco l
 
 *"Como mudo a foto de perfil de um membro da equipe?"* Você não pode — as fotos de perfil são controladas por cada usuário na própria tela de Conta. Como proprietário do projeto você não pode subir uma em nome dele. Pessoas que ainda não entraram no CineLog aparecem com o avatar de iniciais; quando entrarem e subirem, a foto delas aparece em todas as ordens do dia em que estão.
 
-*"A hora do cronograma está destacada em vermelho / amarelo."* Vermelho significa que a hora de início daquela linha cai antes de a linha anterior terminar (uma sobreposição). Amarelo sinaliza uma linha com estimativa de duração zero. Ajuste as durações ou a hora de início para reconciliar.
+*"A hora do cronograma está destacada em vermelho / amarelo."* Vermelho em um horário de início significa que a hora de início daquela linha cai antes de a linha anterior terminar (uma sobreposição). Amarelo sinaliza uma linha com estimativa de duração zero. Ajuste as durações ou a hora de início para reconciliar. Vermelho em uma estimativa é outra coisa: ela mostra quanto os planos da cena somam, e isso é mais tempo do que o cronograma deixa antes do próximo horário de início fixado. Mova o próximo horário de início para mais tarde, reduza os tempos dos planos ou fixe a estimativa que você realmente consegue dar à cena.
 
 *"O clima não carregou."* O auto-fetch precisa de uma locação com coordenadas. Defina uma locação via autocompletar do Google Places (para que o lat/lng seja capturado), depois recarregue a ordem do dia. Você também pode inserir o clima manualmente.
 

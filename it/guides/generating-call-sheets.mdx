@@ -80,7 +80,9 @@ I banner aggiunti dalla programmazione si collocano tra scene intere, quindi qui
 
 Non inserisci un orario di inizio per ogni riga. La programmazione ha un motore di tempo a cascata: legge l'orario di call generale, poi scorre la lista sommando la durata stimata di ogni riga per calcolare l'orario di inizio della riga successiva.
 
-Se l'orario di inizio esplicito di una riga cade prima di dove lo collocherebbe l'orologio progressivo (una sovrapposizione), l'orario viene evidenziato in **rosso**. Un'evidenziazione **gialla** segnala invece una riga con una stima di durata pari a zero. È la durata stimata della riga stessa a controllare l'orario di inizio della riga successiva.
+Una scena a cui non hai dato una durata viene stimata per te: lo spazio fino al successivo orario di inizio fissato, se c'è; altrimenti quanto sommano le inquadrature della scena non appena portano dei tempi nella colonna **Estimated Time** (tempo stimato) della Lista delle Inquadrature (disattivata di default, si attiva da **Display**); altrimenti un'ora.
+
+Se l'orario di inizio esplicito di una riga cade prima di dove lo collocherebbe l'orologio progressivo (una sovrapposizione), l'orario viene evidenziato in **rosso**. Un'evidenziazione **gialla** segnala invece una riga con una stima di durata pari a zero. La stima stessa viene evidenziata in **rosso** e mostra a quanto ammontano le inquadrature della scena quando è più di quanto gliene lasci lo spazio fino al successivo orario di inizio fissato; il PDF stampa la durata che ci sta. È la durata stimata della riga stessa a controllare l'orario di inizio della riga successiva.
 
 ### Riordinare la programmazione
 
@@ -239,7 +241,7 @@ Modificare gli ordini del giorno funziona offline — le modifiche si salvano su
 
 *"Come cambio la foto profilo di un membro della troupe?"* Non puoi — le foto profilo sono controllate da ogni utente dalla propria schermata Account. Come proprietario del progetto non puoi caricarne una per conto suo. Le persone che non si sono ancora iscritte a CineLog mostrano l'avatar di iniziali; una volta che si loggano e caricano, la loro foto appare su ogni ordine del giorno a cui sono presenti.
 
-*"L'orario della programmazione è evidenziato in rosso / giallo."* Rosso significa che l'orario di inizio esplicito della riga cade prima che la riga precedente finisca (una sovrapposizione). Giallo segnala una riga con una stima di durata pari a zero. Aggiusta le durate o l'orario di inizio per riconciliare.
+*"L'orario della programmazione è evidenziato in rosso / giallo."* Rosso su un orario di inizio significa che l'orario di inizio esplicito della riga cade prima che la riga precedente finisca (una sovrapposizione). Giallo segnala una riga con una stima di durata pari a zero. Aggiusta le durate o l'orario di inizio per riconciliare. Rosso su una stima è un'altra cosa: mostra a quanto ammontano le inquadrature della scena, ed è più tempo di quanto la programmazione ne lasci prima del successivo orario di inizio fissato. Sposta più avanti l'orario di inizio successivo, riduci i tempi delle inquadrature, oppure fissa la stima che alla scena puoi davvero dare.
 
 *"Il meteo non si è caricato."* L'auto-fetch ha bisogno di una location con coordinate. Imposta una location tramite l'autocompletamento Google Places (in modo che lat/lng venga catturata), poi ricarica l'ordine del giorno. Puoi anche inserire il meteo manualmente.
 
