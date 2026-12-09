@@ -1,102 +1,117 @@
 ---
 title: Lista delle Inquadrature
-lastUpdated: 2026-09-04
-description: "Pianifica e organizza le tue inquadrature con informazioni dettagliate tra cui angoli di ripresa, scelte di obiettivo e requisiti di scena."
+lastUpdated: 2026-12-08
+description: "Pianifica e organizza le tue inquadrature con informazioni dettagliate come angoli di ripresa, scelta degli obiettivi ed esigenze di scena. Aggiungi le inquadrature a mano, importa un foglio di calcolo o popola la lista dalla sceneggiatura."
 ---
-import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Il sistema della Lista delle Inquadrature è la funzionalità più completa di CineLog, con due modalità di visualizzazione distinte e una sofisticata gestione dei dati per i flussi di lavoro della produzione cinematografica. Organizza le inquadrature in sequenza o pianificale per giorni di produzione.
+La lista delle inquadrature è il posto in cui vive la maggior parte della tua pre-produzione. Ti dà due viste delle stesse inquadrature: una nell'ordine della sceneggiatura, per costruire la lista, e una nell'ordine dei giorni di riprese, per pianificare le giornate. Sotto sono le stesse inquadrature, quindi una modifica in una vista è una modifica in entrambe, e non devi mai tenere allineati a mano due documenti.
 
-## Due visualizzazioni principali
+## Due viste principali
 
 ### Lista delle Inquadrature Lineare
 
-La visualizzazione principale per costruire la tua lista delle inquadrature. Le inquadrature sono organizzate in ordine sequenziale con una struttura gerarchica scena → inquadratura, identificate come `1A`, `1B`, `2A`. Perfetta per la pianificazione iniziale delle inquadrature e lo spoglio del copione. **La numerazione di scene e inquadrature si aggiorna automaticamente** mentre apporti modifiche.
+La vista principale per costruire la tua lista delle inquadrature. Le inquadrature sono organizzate nell'ordine della sceneggiatura con una struttura scena → inquadratura, identificate come `1A`, `1B`, `2A`. Usala per la prima pianificazione delle inquadrature e per lo spoglio della sceneggiatura. **La numerazione di scene e inquadrature si aggiorna automaticamente** mentre fai modifiche.
 
 ### Giorni di Produzione
 
-Organizza le tue inquadrature per piano di ripresa anziché per ordine narrativo. Ogni giorno di produzione mostra solo le inquadrature che devi catturare quel giorno, con una sidebar dedicata per una navigazione rapida tra i giorni. Il sistema gestisce in modo intelligente scenari di pianificazione complessi mantenendo **relazioni tra scene e organizzazione delle inquadrature in automatico**.
+Organizza le inquadrature secondo il calendario delle riprese anziché l'ordine della storia. Ogni giorno di produzione mostra solo le inquadrature da girare quel giorno. La vista mantiene **le relazioni tra le scene e l'organizzazione delle inquadrature** mentre riordini la giornata.
+
+## Riempire la lista
+
+Un nuovo progetto parte con una lista vuota. Puoi riempirla in tre modi, anche combinandoli:
+
+- **New Shot** (nuova inquadratura) aggiunge le inquadrature a mano. Apre **Add New Shot**, dove scegli il numero di scena. Un numero che non esiste ancora avvia una nuova scena.
+- **Import** (importa) legge una lista delle inquadrature che hai già, da un file Excel, CSV, TSV o JSON. Vedi [Importare una lista delle inquadrature](/it/guides/shot-list/importing).
+- **Populate Shot List** (popola la lista delle inquadrature), nella pagina dello Spoglio, costruisce una prima stesura dalla tua sceneggiatura: le scene, un master per ciascuna, le inquadrature che la sceneggiatura richiede e la copertura per i personaggi che parlano. Vedi [Popolamento automatico](/it/guides/shot-list/populate).
+
+Nel piano gratuito un progetto contiene fino a 50 inquadrature e 25 scene. Vedi [Cosa include il piano gratuito](/it/guides/free-plan).
+
+## La barra
+
+Su desktop e tablet, la barra della vista Lineare inizia con **Undo** (annulla) e **Redo** (ripeti), i due pulsanti a freccia, poi **Script**, **Export** e **Import**. **New Shot** e **Display** stanno all'estremità destra. La barra di un giorno di produzione ha **Undo**, **Redo**, **Export** e **Call Sheet Day** con il numero del giorno, che apre l'ordine del giorno di quella giornata, e **New Banner** e **Display** all'estremità destra. In una finestra stretta alcuni pulsanti mantengono solo l'icona.
+
+Sul telefono, le stesse azioni sono icone nella barra dell'app: Undo, Redo, Export, Import, `+` per una nuova inquadratura (un nuovo banner in un giorno di produzione) e Display Settings. Una barra flottante in fondo alla lista passa da **Linear** a **Production**.
+
+Undo, Redo, Import, New Shot, New Banner e Display compaiono solo per chi può modificare la lista delle inquadrature. Chiunque possa aprirla può esportarla. Vedi [Ruoli e accesso](/it/guides/roles-and-access).
 
 ## Come usare la Lista delle Inquadrature Lineare
 
-La vista Lineare è il tuo punto di partenza per costruire la lista delle inquadrature. Usala per aggiungere scene e inquadrature, modificare i dettagli delle inquadrature e stabilire la struttura di base della tua produzione.
+La vista Lineare è il tuo punto di partenza per costruire la lista delle inquadrature. Usala per aggiungere scene e inquadrature, modificare i dettagli delle inquadrature e impostare la struttura di base della tua produzione.
 
-Aggiungi scene e inquadrature
+### Aggiungi scene e inquadrature
 
-Crea nuove scene e inquadrature in ordine sequenziale. Ogni inquadratura riceve automaticamente un numero (1A, 1B, 2A) in base alla scena e alla posizione.
+Crea nuove scene e inquadrature in ordine sequenziale. Ogni inquadratura riceve automaticamente un numero (1A, 1B, 2A) in base alla scena e alla posizione. Lo stile di numerazione, US, EU o UK, si sceglie nelle [Impostazioni di visualizzazione](/it/guides/shot-list/display-settings).
 
-Modifica i dettagli dell'inquadratura
+### Modifica i dettagli dell'inquadratura
 
-Su Desktop e Tablet, la lista delle inquadrature si comporta come un foglio di calcolo professionale—basta un **tap singolo** su qualsiasi cella per modificarla direttamente sul posto. Su telefoni cellulari, tocca un'inquadratura per espandere i suoi dettagli e poi fai un **tap** su una specifica proprietà.
+Su desktop e tablet, la lista delle inquadrature si comporta come un foglio di calcolo: fai **clic** su una cella e il suo editor si apre accanto. I campi a elenco come Shot Type (tipo di inquadratura) e Lens (obiettivo) aprono un elenco in cui puoi cercare, o a cui puoi aggiungere un valore digitandolo. Status, Sound e VFX si attivano e disattivano con un clic.
 
-Riordina con drag-and-drop
+Sul telefono, tocca un'inquadratura per espanderne i dettagli, poi fai un **doppio tocco** su un valore per modificarlo in uno sheet. La scelta da un elenco viene salvata subito. Uno sheet in cui digiti termina con **Cancel** e **Save**, e solo Save scrive. Scorri un'inquadratura verso sinistra e tocca la matita per aprire **Edit Shot** (modifica inquadratura), con tutti i campi in una pagina.
 
-Trascina le inquadrature per riordinarle all'interno o tra scene. Il sistema gestisce automaticamente l'aggiornamento di numerazione delle scene e lettere delle inquadrature.
+I dettagli di ogni editor sono in [Fondamenti della lista delle inquadrature](/it/guides/shot-list/essentials#modificare-i-campi-delle-inquadrature).
 
-Assegna giorni di produzione
+### Riordina con il trascinamento
 
-Tocca il campo del giorno di produzione di qualsiasi inquadratura per pianificarla. Usa "Applica a tutte le inquadrature della scena" per pianificare rapidamente intere scene insieme.
+Trascina le inquadrature per riordinarle dentro una scena o tra scene. CineLog aggiorna per te i numeri di scena e le lettere delle inquadrature.
+
+### Assegna i giorni di produzione
+
+Apri il campo Day (giorno) di un'inquadratura per metterla in calendario. Quando la scena ha più di un'inquadratura, **Apply to All Shots in Scene** (applica a tutte le inquadrature della scena) dà a tutte lo stesso giorno.
+
+### Leggi la sceneggiatura accanto alla lista
+
+**Script** nella barra, oppure `Shift + S`, apre la sceneggiatura in un riquadro accanto alla lista Lineare, su desktop e tablet. Mentre scorri la lista, la sceneggiatura segue fino alla scena che stai guardando. Nelle Impostazioni di visualizzazione, **Script Width** imposta la larghezza del riquadro e **Script Auto-scroll** attiva o disattiva l'inseguimento.
 
 ## Come usare i Giorni di Produzione
 
-La vista Giorni di Produzione trasforma la tua lista sequenziale di inquadrature in un piano di ripresa, con strumenti sofisticati per gestire la complessità dei vincoli reali della produzione.
+La vista Giorni di Produzione trasforma la tua lista sequenziale di inquadrature in un calendario delle riprese, con strumenti per i vincoli di una vera giornata di set.
 
-Naviga tra i giorni
+### Spostati tra i giorni
 
-Usa la sidebar per passare tra diversi giorni di produzione. Ogni giorno mostra solo le inquadrature pianificate per quel giorno specifico.
+Su desktop e tablet, ogni giorno è elencato sotto **Linear Shot List** nella sidebar come **Production day** con il suo numero. Sul telefono, tocca **Production** nella barra flottante, poi il pulsante del giorno accanto per scegliere un altro giorno da **Select Day** (seleziona giorno). Ogni giorno mostra solo le inquadrature pianificate per quel giorno.
 
-Riordina all'interno del giorno
+### Riordina all'interno del giorno
 
-Trascina le inquadrature all'interno dello stesso giorno di produzione per impostare l'ordine di ripresa. Sposta inquadrature tra scene o suddividi le scene in diversi orari della giornata come necessario.
+Trascina le inquadrature all'interno dello stesso giorno di produzione per impostare l'ordine di ripresa. Seleziona un'intestazione di scena per spostare insieme tutte le inquadrature di quella scena. I numeri di scena e di inquadratura restano come sono.
 
-Selezione multipla per operazioni in blocco
+### Seleziona più righe
 
-Premi a lungo qualsiasi inquadratura per entrare in modalità selezione, poi tocca altre inquadrature per selezionarne diverse. Premi a lungo le intestazioni di scena per selezionare intere scene.
+Su desktop e tablet, `Cmd / Ctrl` + clic aggiunge una riga alla selezione e `Shift` + clic seleziona un intervallo. Su ogni dispositivo, una pressione prolungata su una riga la seleziona, e mentre ci sono righe selezionate un tocco ne aggiunge o ne toglie una. In un giorno di produzione, selezionare un'intestazione di scena seleziona tutto il suo blocco, e una selezione resta dentro un solo blocco di scena. I banner possono unirsi a qualsiasi selezione. **Select All** (seleziona tutto) prende l'intera giornata, che puoi eliminare ma non trascinare. Vedi [Lineare vs Produzione](/it/guides/shot-list/linear-vs-production).
 
-Suddivisione intelligente delle scene
+### Suddivisione intelligente delle scene
 
-Quando sposti alcune inquadrature da una scena a posizioni diverse all'interno dello stesso giorno di produzione, il sistema crea automaticamente sezioni di scena separate. Questo ti permette di pianificare parti della stessa scena in diversi orari della giornata, mantenendo un'organizzazione chiara.
+Quando sposti alcune inquadrature di una scena in un altro punto dello stesso giorno di produzione, CineLog divide la scena in sezioni separate. Così puoi girare parti di una stessa scena in momenti diversi della giornata e vedere comunque a quale scena appartiene ogni parte.
 
-### Operazioni nei giorni di produzione
+### Banner dei giorni di produzione
 
-#### Operazioni all'interno della scena
+Aggiungi pause e note di pianificazione a qualsiasi giorno di produzione con i banner: pause pranzo, cambi di attrezzatura, spostamenti di location o qualunque altra cosa aiuti a organizzare il giorno di riprese. Usa **New Banner** nella barra oppure `Cmd / Ctrl + N`. Sul telefono, tocca `+`.
 
-Trascina le inquadrature all'interno di una scena per riordinarle—**i numeri di scena e inquadratura vengono preservati**.
+## Annulla e ripeti
 
-#### Operazioni parziali sulla scena
-
-Quando sposti alcune inquadrature da una scena a posizioni diverse all'interno dello stesso giorno di produzione, il sistema crea automaticamente sezioni di scena separate. Questo ti permette di pianificare parti della stessa scena in diversi orari della giornata, mantenendo un'organizzazione chiara.
-
-#### Operazioni sull'intera scena
-
-Seleziona un'intestazione di scena per spostare tutte le inquadrature di quella scena insieme in una posizione diversa all'interno dello stesso giorno di produzione.
-
-#### Banner dei giorni di produzione
-
-Aggiungi pause e informazioni di pianificazione a qualsiasi giorno di produzione con banner personalizzati. Includi pause pranzo, cambi di attrezzatura, spostamenti di location o qualsiasi nota di pianificazione che aiuti a organizzare la timeline della tua giornata di ripresa.
+Le modifiche che fai alla lista, importazione compresa, si possono annullare con **Undo** nella barra o `Cmd / Ctrl + Z`, e ripetere con **Redo** o `Cmd / Ctrl + Shift + Z`. La vista Lineare e la vista Produzione tengono passi separati. Vedi [Annulla e Aggiornamenti](/it/undo).
 
 ## Funzionalità aggiuntive
 
 ### Visualizzazione e personalizzazione della lista delle inquadrature
 
-Personalizza la vista della tua lista delle inquadrature con **modalità di visualizzazione compatta/espansa** per il controllo della densità delle informazioni. Scegli tra **layout fit** (tutte le colonne visibili) o **layout scroll** (scorrimento orizzontale per più colonne). **Attiva/disattiva la visibilità delle colonne** per i campi integrati opzionali (Stato, Inquadratura e Giorno restano bloccati) e aggiungi le tue **colonne personalizzate** per tracciare informazioni specifiche della tua produzione. Una delle colonne opzionali è **Estimated Time** (tempo stimato), minuti per inquadratura e disattivata di default; il Piano di Lavorazione e gli Ordini del Giorno sommano quei minuti per scena ogni volta che la stima di una scena resta su **Auto**.
+Imposta la **dimensione delle righe**, scegli tra **Fit** (tutte le colonne nella finestra) e **Scroll** (scorrimento orizzontale per più colonne), e **mostra o nascondi** le colonne integrate opzionali (Status, Shot e Day restano sempre). Aggiungi le tue **colonne personalizzate** per tenere traccia delle informazioni specifiche della tua produzione. Una delle colonne opzionali è **Estimated Time** (tempo stimato), minuti per inquadratura e disattivata per impostazione predefinita. Il Piano di Lavorazione e gli ordini del giorno sommano quei minuti per scena ogni volta che la stima di una scena resta su **Auto**. Vedi [Impostazioni di visualizzazione](/it/guides/shot-list/display-settings).
 
-### Condividi & Esporta
+### Condividi ed esporta
 
-Genera documenti professionali pronti per la produzione direttamente dalla tua lista delle inquadrature. Crea **PDF Piani d'Azione** paginati per tutta la troupe con copertura organizzata per ordine del copione o piano di produzione. Personalizza le esportazioni filtrando le colonne e selezionando layout distinti per le immagini.
+Genera PDF pronti per la produzione direttamente dalla tua lista delle inquadrature. **Export** nella barra, oppure `Cmd / Ctrl + P`, apre **Export Shot List**, dove scegli la lista Lineare o un giorno di produzione, le colonne e la disposizione delle immagini PreVis.
 
-### Sincronizzazione Local-First
+### Sincronizzazione local-first
 
-CineLog funziona **offline-first** con sincronizzazione automatica in tempo reale tra tutti i tuoi dispositivi e membri del team quando sei connesso. Apporta modifiche ovunque, in qualsiasi momento—tutto rimane sincronizzato senza perdere un colpo. Perfetto per modifiche sul set e pianificazione collaborativa dove la connettività internet può essere inaffidabile.
+CineLog funziona **offline-first** e si sincronizza tra tutti i tuoi dispositivi e i membri del team quando c'è connessione. Fai modifiche ovunque, in qualsiasi momento, e tutto resta allineato. È utile sul set e ovunque la connessione internet vada e venga.
 
 ### Valori di produzione personalizzati
 
-Definisci le tue opzioni per **Tipi di Inquadratura**, **Angoli di Ripresa**, **Attrezzatura**, **Movimento**, **Frame Rate** e **Rapporto d'Aspetto**. Crea menu a tendina standardizzati che si adattano alle esigenze e al flusso di lavoro specifici della tua produzione, garantendo coerenza in tutto il tuo team.
+Aggiungi le tue opzioni per **Shot Type**, **Camera Angle**, **Equipment**, **Movement**, **Lens**, **Frame Rate** e **Aspect Ratio**. Digita un nuovo valore in **Search or add** (cerca o aggiungi) nell'editor del campo e il valore entra nell'elenco sotto **Custom**, così tutto il team sceglie tra gli stessi valori.
 
 ### Scorciatoie da tastiera
 
-Lavora più velocemente con scorciatoie da tastiera complete per navigazione, creazione di inquadrature, cambio vista e operazioni in blocco. **[Vedi il riferimento completo delle scorciatoie](/it/keyboardshortcuts)** per l'elenco completo dei comandi salva-tempo. Ottimizza il tuo flusso di lavoro con accesso rapido a tutte le funzioni principali senza dover usare il mouse.
+I tasti della lista delle inquadrature includono `Cmd / Ctrl + N` per una nuova inquadratura, `Shift + S` per il riquadro della sceneggiatura, `Shift + D` per le Impostazioni di visualizzazione e `Cmd / Ctrl + P` per esportare. Premi `Cmd / Ctrl + K` per vederli tutti nell'app. **[Vedi il riferimento completo delle scorciatoie](/it/keyboardshortcuts)**, oppure [cambia qualsiasi tasto](/it/guides/keyboard-shortcuts).
 
 ### Organizzazione visiva
 
-Organizza visivamente con **colori assegnabili a scene**, singole **celle delle inquadrature** e **sfondi dei banner**. Crea sistemi di codifica visiva per location, esigenze di attrezzatura, livelli di complessità o qualsiasi categorizzazione che aiuti il team di produzione a identificare e organizzare rapidamente le inquadrature. Costruisci schemi di colori personalizzati che si adattano al tuo flusso di lavoro produttivo.
+Organizza visivamente con **colori assegnabili alle scene**, alle singole **celle delle inquadrature** e agli **sfondi dei banner**. Imposta codici colore per location, esigenze di attrezzatura, complessità o qualsiasi categoria aiuti il tuo team a individuare e organizzare rapidamente le inquadrature.

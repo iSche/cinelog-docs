@@ -1,36 +1,49 @@
 ---
 title: Glossaire
-lastUpdated: 2026-09-04
-description: "Brèves définitions des termes spécifiques à CineLog utilisés dans la documentation et l'application."
+lastUpdated: 2026-12-08
+description: "Brèves définitions des termes propres à CineLog utilisés dans la documentation et dans l'application."
 ---
 
 Définitions d'une ligne uniquement. Pour le comportement, suis le lien.
 
-- **Plan** — une prise de vue planifiée. Vit à l'intérieur d'une scène.
-- **Scène** — un groupe de plans qui partagent un contexte narratif. Numérotée.
-- **Bloc de scène** — le regroupement visuel des plans d'une scène dans la liste, avec l'en-tête de scène comme première ligne.
-- **Bannière** — une ligne non-plan marquant un événement du planning — appel équipe, repas, déplacement d'équipe, fin de journée estimée et autres événements liés aux horaires — ou une étiquette personnalisée. Apparaît en vue Production et sur le planning de la feuille de service ; les modifications dans l'un ou l'autre endroit restent synchronisées. Voir [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production).
-- **Vue Linéaire** — vue du découpage technique dans l'ordre du scénario.
-- **Vue Production** — vue du découpage technique dans l'ordre des jours de tournage. Possède des règles de sélection à portée de scène ; voir [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production).
-- **Jour de production** — une journée de tournage planifiée. La vue Production regroupe les plans par Jour de production.
-- **Mode sélection** — le mode persistant qu'une liste adopte lorsqu'une ou plusieurs lignes sont sélectionnées. Les gestes sont acheminés différemment ; voir [Les bases](/fr/guides/introduction#3-selecting-rows).
-- **Prévisualisation** — une image de référence attachée à un plan. Images uniquement — la vidéo ne peut pas être attachée comme prévisualisation.
-- **Script AV** — le script Audio / Visuel à deux colonnes des spots chronométrés, synchronisé avec le découpage technique linéaire. Un par projet ; voir [Script AV](/fr/avscript).
-- **Tour de validation** — une passe numérotée de validation client du Script AV. Chaque envoi au client lance un nouveau tour et remet les lignes en Review ; voir [Validation client](/fr/guides/av-script/client-review).
-- **Lien de validation** — le lien envoyé par e-mail au client pour laisser des retours sur le Script AV.
+- **Plan** (Shot) — une prise de vue planifiée. Vit à l'intérieur d'une scène.
+- **Scène** (Scene) — un groupe de plans qui partagent un contexte narratif. Numérotée.
+- **Bloc de scène** (Scene block) — le regroupement visuel des plans d'une scène dans la liste, avec l'en-tête de scène comme première ligne.
+- **Bannière** (Banner) — une ligne qui n'est pas un plan et qui marque un événement du planning — convocation de l'équipe, repas, déplacement d'équipe, fin de journée estimée et autres événements liés aux horaires — ou une étiquette personnalisée. Apparaît en vue Production et sur le planning de la feuille de service. Les modifications faites à l'un ou l'autre endroit restent synchronisées. Voir [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production).
+- **Vue Linéaire** (Linear view) — vue du découpage technique dans l'ordre du scénario.
+- **Vue Production** (Production view) — vue du découpage technique dans l'ordre des jours de tournage. Possède des règles de sélection à l'échelle de la scène. Voir [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production).
+- **Jour de production** (Production Day) — une journée de tournage planifiée. La vue Production regroupe les plans par Jour de production.
+- **Mode sélection** (Selection mode) — le mode persistant dans lequel une liste entre lorsqu'une ou plusieurs lignes sont sélectionnées. Les gestes y sont interprétés différemment. Voir [Les bases](/fr/guides/introduction#3-sélectionner-des-lignes).
+- **PreVis** — une image de référence attachée à un plan. Images uniquement : une vidéo ne peut pas être attachée comme PreVis.
+- **Script AV** (AV Script) — le script Audio / Visuel à deux colonnes des spots chronométrés, synchronisé avec le découpage technique linéaire. Un par projet. Voir [Script AV](/fr/avscript).
+- **Tour de validation** (Review round) — une passe numérotée de validation client du Script AV. Chaque envoi au client lance un nouveau tour et remet les lignes en Review. Voir [Validation client](/fr/guides/av-script/client-review).
+- **Lien de validation** (Review link) — le lien envoyé par e-mail au client pour qu'il laisse ses retours sur le Script AV.
 - **GFX** — une entrée d'habillage graphique attachée à un plan, affichée dans le Script AV.
-- **Vue Storyboard** — l'un des modes d'affichage du storyboard : Linéaire (par défaut, une bande dans l'ordre du scénario) ou Grille. La vue s'applique au storyboard de tout le projet.
-- **Vue Casting et Équipe** — une sous-section de Casting et Équipe dans la navigation (par ex. Contacts).
-- **CineSync** — le moteur de synchronisation qui persiste les modifications sur l'appareil et les propage vers le serveur et les autres appareils.
-- **Dépouillement** — la passe d'étiquetage qui recense chaque élément de production exigé par le scénario, catégorie par catégorie. Voir [Dépouillement du Scénario](/fr/breakdown).
-- **Élément** — un poste du dépouillement (un accessoire, un costume, un personnage). Étiqueté dans une ou plusieurs scènes ; voir [Dépouillement du Scénario](/fr/breakdown).
-- **Étiquette** — une occurrence d'un élément dans le scénario : les mots soulignés dans une scène.
-- **Numéro de casting** — le numéro que porte un emplacement Talent, imprimé à côté du comédien sur les feuilles de service. Voir [Gérer casting et équipe](/fr/guides/managing-cast-crew).
-- **Emplacement Talent** — un emplacement de rôle du groupe casting dans Casting et Équipe, vacant ou pourvu, éventuellement relié à un personnage issu du dépouillement.
-- **Rôle personnalisé** — un rôle d'équipe défini au niveau de l'espace de travail, logé dans le département Personnalisé. Voir [Gérer casting et équipe](/fr/guides/managing-cast-crew).
-- **Verrouillage des scènes** — fige les numéros de scène ; les nouvelles scènes reçoivent un numéro lettré (78A) et les scènes retirées deviennent OMITTED. Voir [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
-- **Verrouillage des pages** — fige la pagination et publie la version ; le matériel ajouté ensuite s'écoule sur des pages A. Voir [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
-- **Révision** — une série de modifications d'une couleur donnée après le verrouillage des pages (Bleu, Rose, Jaune…), signalée par des astérisques et une mention dans le coin de la page.
-- **Scène omise** — une scène verrouillée dont le contenu est retiré mais dont le numéro subsiste, affichée sous forme de marqueur OMITTED. Restaurable.
-- **Page de titre** — la première page du scénario, non numérotée, modifiée sur place via huit champs fixes. Voir [Écrire et formater](/fr/guides/writing-formatting-scripts).
-- **Vérification d'import** — l'écran par lequel passe chaque import de scénario, présentant chaque modification à accepter ou refuser avant application. Voir [Importer des scénarios](/fr/guides/importing-scripts).
+- **Vue Storyboard** (Storyboard View) — l'un des modes d'affichage du storyboard : Linear (le mode par défaut, une bande dans l'ordre du scénario) ou Grid, qui est aussi la sous-entrée **Grid View** sous Storyboard dans la barre latérale. La vue s'applique au storyboard de tout le projet.
+- **Vue Casting et Équipe** (Cast & Crew View) — une sous-section de Casting et Équipe dans la navigation (par exemple Contacts).
+- **Indicateur de synchronisation** (Sync indicator) — le statut dans la barre de titre : la connexion (Online, Connecting, Offline) et les modifications de cet appareil qui attendent encore d'atteindre le serveur. Voir [Les bases](/fr/guides/introduction#1-tour-de-lapplication--où-tout-se-trouve).
+- **Dépouillement** (Breakdown) — la passe d'étiquetage qui recense chaque élément de production exigé par le scénario, catégorie par catégorie. Voir [Dépouillement du Scénario](/fr/breakdown).
+- **Élément** (Element) — un poste du dépouillement (un accessoire, un costume, un personnage). Étiqueté dans une ou plusieurs scènes. Voir [Dépouillement du Scénario](/fr/breakdown).
+- **Étiquette** (Tag) — une occurrence d'un élément dans le scénario : les mots soulignés dans une scène.
+- **Numéro de casting** (Cast number) — le numéro que porte un emplacement Talent, imprimé à côté du comédien sur les feuilles de service. Voir [Gérer casting et équipe](/fr/guides/managing-cast-crew).
+- **Emplacement Talent** (Talent slot) — un emplacement de rôle du groupe casting dans Casting et Équipe, vacant ou pourvu, éventuellement relié à un personnage issu du dépouillement.
+- **Rôle personnalisé** (Custom role) — un rôle d'équipe défini au niveau de l'espace de travail, rangé dans le département Custom. Voir [Gérer casting et équipe](/fr/guides/managing-cast-crew).
+- **Verrouillage des scènes** (Scene lock) — fige les numéros de scène. Les nouvelles scènes reçoivent des numéros à lettre (78A) et les scènes retirées deviennent OMITTED. Voir [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
+- **Verrouillage des pages** (Page lock) — fige la pagination et publie la version. Le matériel ajouté ensuite s'écoule sur des pages A. Voir [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
+- **Révision** (Revision) — une série de modifications d'une couleur donnée après le verrouillage des pages (Blue, Pink, Yellow…), signalée par des astérisques et une mention dans le coin de la page.
+- **Scène omise** (Omitted scene) — une scène verrouillée dont le contenu est retiré mais dont le numéro reste, affichée sous forme de marqueur OMITTED. Restaurable.
+- **Page de titre** (Title page) — la première page du scénario, non numérotée, modifiée sur place avec huit champs fixes. Voir [Écriture et formatage](/fr/guides/writing-formatting-scripts).
+- **Vérification d'import** (Import review) — l'écran par lequel passe chaque import de scénario, qui montre chaque modification à accepter ou à refuser avant qu'elle ne soit appliquée. Voir [Importer des scénarios](/fr/guides/importing-scripts).
+- **Pitch Deck** — des diapositives pour présenter le projet, construites sur un canevas, présentées en plein écran, partagées par lien ou exportées en PDF. Un projet peut contenir plusieurs decks. Le [forfait gratuit](/fr/guides/free-plan) en autorise un par projet. Voir [Pitch Deck](/fr/pitchdeck).
+- **Modèle de deck** (Deck template) — un point de départ tout prêt pour un nouveau deck. **New Deck** (nouveau deck) propose **CineLog Templates** (modèles CineLog), tes **Workspace Templates** (modèles de l'espace de travail) et **Blank Canvas** (canevas vierge). **Save Template** (enregistrer le modèle), sous Export, ajoute un deck aux modèles de ton espace de travail avec un forfait payant, et **Import Template** (importer un modèle) en fait entrer un depuis un fichier. Voir [Créer un Pitch Deck](/fr/guides/pitch-deck/building-a-deck).
+- **Hide Slide** (masquer la diapositive) — un interrupteur dans **Slide Settings** (réglages de la diapositive), le bouton rond au-dessus du coin supérieur droit d'une diapositive, et une entrée du menu du clic droit de la liste des diapositives. Une diapositive masquée reste dans l'éditeur et est laissée hors du lien partagé, de **Present** (présenter) et de l'export PDF. Voir [Présenter et partager](/fr/guides/pitch-deck/presenting-and-sharing).
+- **Share Deck** (partager le deck) — la boîte de dialogue qui crée un lien pour consulter un deck dans un navigateur, indique combien de fois il a été ouvert et peut le révoquer. Voir [Présenter et partager](/fr/guides/pitch-deck/presenting-and-sharing).
+- **Images de référence (/refs)** — des images de films de [/refs](https://therefs.org), une bibliothèque partenaire dans laquelle tu cherches avec **Find on /refs** (trouver sur /refs) dans l'Explorateur de Médias, les PreVis d'un plan et le Pitch Deck. Les forfaits payants cherchent sans limite. Les comptes gratuits reçoivent 20 recherches, une seule fois. Voir [Images de Référence](/fr/referenceframes).
+- **Bibliothèque de l'espace de travail** (Workspace library) — tous les fichiers téléversés dans ton espace de travail, tous projets confondus. L'interrupteur **Project** / **Workspace** de l'Explorateur de Médias passe des fichiers utilisés par un projet à la bibliothèque entière. Voir [La médiathèque](/fr/guides/media-library).
+- **Updates** (mises à jour) — l'historique des modifications du projet, dans la barre latérale. Voir [Annuler et Mises à jour](/fr/undo).
+- **Revert** (revenir en arrière) — l'action du menu d'une ligne d'Updates qui revient sur cette seule modification plus ancienne, sans toucher aux autres. Les parties modifiées de nouveau depuis sont conservées. Voir [Annuler et Mises à jour](/fr/undo).
+- **Restore** (restaurer) — Revert sur une ligne qui est elle-même un revert : il ramène la modification sur laquelle on était revenu. Voir [Annuler et Mises à jour](/fr/undo).
+- **Shot Density** (densité de plans) — le nombre de plans que **Populate Shot List** (remplir le découpage technique) estime pour chaque scène : Light, Standard ou Detailed. Voir [Remplissage automatique](/fr/guides/shot-list/populate).
+- **Project Settings** (paramètres du projet) — le nom et la description d'un projet, plus une section **Advanced** (avancé) avec la logline, le genre, l'équipe, les personnages et d'autres informations que le Pitch Deck peut afficher. Voir [Les bases](/fr/guides/introduction#1-tour-de-lapplication--où-tout-se-trouve).
+- **Workspace Access** (accès à l'espace de travail) — la page du propriétaire de l'espace de travail, dans le menu More, qui montre qui a accès à l'application dans quels projets. Une personne occupe une seule licence quel que soit le nombre de projets où elle se trouve. Le propriétaire n'en occupe aucune. Voir [Rôles et accès](/fr/guides/roles-and-access).
+- **Liste Keyboard Shortcuts** (raccourcis clavier) — chaque commande et sa touche, ouverte depuis le menu More ou avec `Cmd / Ctrl + K`. **This Page** (cette page) liste la page où tu te trouves, **All Shortcuts** (tous les raccourcis) liste tout. N'importe quelle touche peut y être changée. Voir [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts).

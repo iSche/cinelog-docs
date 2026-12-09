@@ -1,117 +1,120 @@
 ---
 title: Revisión del cliente
-lastUpdated: 2026-07-11
-description: "Envía un Guion AV a un cliente para revisión — enlaces compartidos y códigos de acceso, rondas de revisión, estados de fila, lo que ve el cliente, comentarios entre rondas, el correo de feedback y qué pasa tras la aprobación."
+lastUpdated: 2026-12-08
+description: "Envía un Guion AV a un cliente para revisión: enlaces para compartir y códigos de acceso, rondas de revisión, estados de fila, lo que ve el cliente, comentarios entre rondas, el correo de comentarios y qué pasa tras la aprobación."
 ---
 
-El [Guion AV](/es/avscript) tiene un flujo de revisión con el cliente incorporado: envías un enlace, el cliente aprueba o pide reescrituras fila por fila, y sus respuestas vuelven a la app como estados de fila y comentarios. Esta guía cubre el ciclo completo — el enlace, las rondas, los estados y lo que tu cliente ve realmente.
+El [Guion AV](/es/avscript) tiene un flujo de revisión con el cliente incorporado. Envías un enlace, el cliente aprueba filas o pide reescrituras fila por fila, y sus respuestas vuelven a la app como estados de fila y comentarios. Esta guía cubre el ciclo completo: el enlace, las rondas, los estados y lo que ve realmente tu cliente.
 
 Esta guía da por supuesto [Fundamentos del Guion AV](/es/guides/av-script/essentials).
 
 ## El enlace de revisión
 
-Cada proyecto tiene un Guion AV y un enlace de revisión. Abre **Share** en la barra superior del Guion AV, cambia a la pestaña **Share link** y verás el flujo del enlace.
+Cada proyecto tiene un Guion AV y un enlace de revisión. Pulsa **Share** (compartir) en la barra del Guion AV (en un teléfono, el icono **Export** de la barra superior), y cambia el diálogo de **Export** a **Share Link** (enlace para compartir). El título del diálogo pasa a ser **Share AV Script**.
 
 Antes de crear el enlace, elige sus opciones:
 
-- **Nivel de acceso** — **View only** (el cliente puede leer el guion pero no responder) o **Comment & Approve** (el flujo de revisión completo: aprobar/reescribir por fila, comentarios y aprobación del documento).
-- **Require access code** (requerir código de acceso) — una barrera opcional; ver la siguiente sección.
+- **Link Access** (acceso del enlace): **View Only** (el cliente puede leer el guion pero no responder) o **Comment & Approve** (la revisión completa: aprobar o reescribir cada fila, comentarios y aprobación del documento entero).
+- **Require Access Code** (exigir código de acceso): una barrera opcional. Consulta la sección siguiente.
 
-Luego pulsa **Create link**. El enlace es una URL estable en `share.cinelog.com/av/…` — cambiar más tarde el nivel de acceso o el interruptor del código actualiza esa misma URL, así que un enlace que ya enviaste por correo sigue funcionando con los nuevos ajustes. Tu cliente no necesita una cuenta de CineLog; el propio enlace es la credencial.
+Después pulsa **Create Link** (crear enlace). El enlace es una dirección estable en `share.cinelog.com/av/`. Cambiar más tarde **Link Access** o el interruptor del código actualiza el mismo enlace, y la app dice "Link settings updated.", así que un enlace que ya enviaste por correo sigue funcionando con los nuevos ajustes. Tu cliente no necesita una cuenta de CineLog. El propio enlace es la llave.
 
-**Revoke link** mata la URL — cualquiera que la abra después verá "This review link is invalid or has expired." (este enlace de revisión no es válido o ha expirado). Después puedes crear un enlace nuevo (nueva URL).
+Una vez que el enlace existe, el diálogo lo muestra como **Review Link** (o **View-Only Link**) con un botón de copiar, el código de acceso si activaste uno, el campo **Recipient Email** (correo del destinatario) y **Revoke Link** (revocar enlace) en la parte inferior.
+
+**Revoke Link** desactiva el enlace de inmediato, sin preguntar. Quien lo abra después ve "This review link is invalid or has expired." **Create Link** crea entonces un enlace nuevo con una dirección nueva.
 
 ## El código de acceso
 
-Activa **Require access code** y el enlace se abre a una barrera en lugar del guion: el cliente introduce un código corto para entrar.
+Activa **Require Access Code** y el enlace se abre en una barrera en lugar del guion: el cliente escribe un código corto para entrar.
 
-- El código tiene **6 caracteres** y no distingue mayúsculas de minúsculas.
-- Cuando envías el enlace por correo desde el diálogo Share, el código va incluido **en el mismo correo**, en su propio bloque bajo el enlace — el cliente recibe todo en un solo mensaje.
-- El código es válido durante **24 horas desde el primer uso**. Después expira, y el cliente ve un mensaje de código expirado en la barrera.
-- El cliente no puede renovar el código por sí mismo. Cuando expire, reabre el diálogo Share — un código expirado se reemplaza automáticamente por uno nuevo, que puedes copiar para tu cliente junto con el enlace. Reenviar el correo también entrega el código nuevo, pero en un enlace **Comment & Approve** esa pulsación de **Send for review** inicia una nueva ronda y cuenta contra las rondas del plan gratuito (ver más abajo) — copiar es la solución que no consume ronda.
+- El código tiene **6 caracteres**, y valen tanto mayúsculas como minúsculas.
+- Cuando envías el enlace por correo desde el diálogo, el código va en **el mismo correo**, en su propio bloque debajo del enlace, así que el cliente lo recibe todo en un solo mensaje.
+- El código funciona durante **24 horas desde su primer uso**. Después la barrera lo rechaza por caducado.
+- El navegador del cliente recuerda un código que ha aceptado durante aproximadamente una hora, así que recargar la página no lo vuelve a pedir.
+- El cliente no puede conseguir un código nuevo por su cuenta. Cuando ha caducado, abre otra vez el diálogo Share: el código caducado se sustituye por uno nuevo, que aparece bajo **Access Code** listo para copiar. Enviar otra vez el enlace por correo también entrega el código nuevo, pero en un enlace **Comment & Approve** esa pulsación de **Send for Review** inicia una nueva ronda y cuenta para el límite del plan gratuito (ver más abajo). Copiar el código no cuenta.
 
-Si copias el enlace y lo envías tú mismo (chat, tu propio correo), el código no va adjunto — envíalo por un segundo canal, separado del enlace.
+Si copias el enlace y lo envías tú (en un chat, o desde tu propio correo), el código no va adjunto. Envíalo por separado, como sugiere el diálogo.
 
 ## Iniciar una ronda de revisión
 
-Con un enlace **Comment & Approve**, introduce el correo del cliente en el diálogo Share y pulsa **Send for review**. Esto hace dos cosas a la vez:
+Con un enlace **Comment & Approve**, escribe la dirección del cliente en **Recipient Email** y pulsa **Send for Review** (enviar a revisión). La línea sobre el botón lo dice: "Sending begins a fresh review round." Esto hace dos cosas a la vez:
 
-1. **Envía el enlace por correo** (y el código de acceso, si está activado) al destinatario.
-2. **Inicia una nueva ronda de revisión** — el estado de todas las filas se restablece a **Review** y el contador de rondas avanza. La página del cliente y el correo de feedback al equipo muestran este número de ronda.
+1. **Inicia una nueva ronda de revisión.** El estado de todas las filas vuelve a REVIEW, y el número de ronda sube. La página del cliente y el correo de comentarios del equipo muestran este número de ronda.
+2. **Envía el enlace por correo** (y el código de acceso, si está activado) a esa dirección.
 
-Con un enlace **View only** el botón dice **Send link** y solo lo envía por correo — no se inicia ninguna ronda, no cambia ningún estado.
+La app lo confirma con "New round started — review link sent to" y la dirección.
 
-En el plan gratuito, cada proyecto dispone de **3 rondas de Send for review**; los planes de pago son ilimitados. **Cada pulsación de Send for review consume una ronda** — incluido reenviar el enlace por correo. Copiar el enlace o cambiar las opciones del enlace nunca consume. Si alcanzas el límite, la app te ofrece una mejora de plan.
+Con un enlace **View Only** el botón dice **Send Link** y solo envía el enlace por correo. No empieza ninguna ronda y no cambia ningún estado.
+
+En el plan gratuito, cada proyecto puede enviar su Guion AV a revisión 3 veces. Los planes de pago no tienen límite. Cada pulsación de **Send for Review** cuenta, incluido enviar de nuevo el mismo enlace. **Send Link**, copiar el enlace y cambiar sus opciones no cuentan nunca. Al llegar al límite la app lo dice y ofrece **Upgrade**. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
 
 ## Estados de fila
 
-Cada fila lleva uno de cuatro estados, mostrados en la columna **Status**:
+Cada fila lleva uno de cuatro estados, que se muestra como una etiqueta en la columna **Status**:
 
-- **Draft** — aún no enviada a revisión.
-- **Review** — enviada al cliente, a la espera de su respuesta. Es a lo que se restablece cada fila cuando empieza una ronda.
-- **Approved** — el cliente (o tu equipo) dio el visto bueno a la fila.
-- **Rewrite** — cambios solicitados.
+- **DRAFT**: todavía no se ha enviado a revisión.
+- **REVIEW**: enviada al cliente y a la espera de respuesta. Todas las filas vuelven a este estado cuando empieza una ronda.
+- **APPROVED**: el cliente (o tu equipo) dio el visto bueno a la fila.
+- **REWRITE**: se han pedido cambios.
 
-Qué mueve una fila entre ellos:
+Qué mueve una fila de uno a otro:
 
-- Los botones **Approve** y **Rewrite** del cliente en el sitio de revisión fijan Approved y Rewrite directamente.
-- **Cualquier comentario o respuesta nuevos — del cliente o de tu equipo — pasa la fila a Rewrite.** Eso incluye filas previamente aprobadas: un comentario se trata como feedback pendiente de atender, así que la aprobación se retira.
-- **Editar el contenido de una fila aprobada** — su duración, audio, GFX o descripción — también retira la aprobación y la pasa a Rewrite. El cliente aprobó lo que vio; cambiarlo lo invalida.
-- Tu equipo puede **sobrescribir manualmente** el estado de cualquier fila desde la celda de estado. Un diálogo de confirmación pregunta antes de que la sobrescritura surta efecto.
+- Los botones **Approve** y **Rewrite** del cliente en la página de revisión fijan APPROVED y REWRITE.
+- **Un comentario o una respuesta nuevos, del cliente o de tu equipo, ponen la fila en REWRITE.** Eso incluye las filas que estaban en APPROVED: un comentario cuenta como algo que hay que atender, así que la aprobación se retira.
+- **Editar la duración, el audio, los GFX o el texto Visual de una fila aprobada** también retira la aprobación y fija REWRITE. El cliente aprobó lo que vio, y cambiarlo lo deshace.
+- Tu equipo puede fijar a mano el estado de cualquier fila desde su celda de estado. **Set Status?** pregunta antes, porque normalmente el estado se fija por ti.
 
-La barra superior de la app muestra una insignia a nivel de documento derivada de las filas: cualquier Rewrite hace que el documento sea Rewrite; si no, cualquier Review lo hace Review; si no, cualquier Draft lo hace Draft; solo dice Approved cuando todas las filas están aprobadas. Si todas las filas están aprobadas pero el cliente nunca aprobó el documento completo, un icono de advertencia ámbar aparece junto a la insignia — el cliente firmó fila por fila sin una aprobación final del documento en sí.
+La barra muestra un estado para todo el guion, calculado a partir de las filas: cualquier fila en REWRITE lo pone en REWRITE, si no, cualquier fila en REVIEW lo pone en REVIEW, y si no, cualquier fila en DRAFT lo pone en DRAFT. Dice APPROVED solo cuando todas las filas están aprobadas. Si todas las filas están aprobadas pero el cliente nunca aprobó el documento en su conjunto, aparece al lado **Sign-Off Pending** (aprobación final pendiente): el cliente dio el visto bueno fila por fila sin una aprobación final del guion entero.
 
 ## Lo que ve tu cliente
 
-El sitio de revisión es una sola página. El encabezado muestra el **nombre del proyecto**, el **número de ronda** con la **duración total** del guion, y una píldora de estado para el documento (por ejemplo "IN REVIEW"). Debajo, las filas — las mismas filas que tu Lista de Planos Lineal, con los mismos números de plano, duraciones, audio, visuales, GFX e imágenes PreVis (GFX y PreVis comparten una columna que solo aparece mientras **Show PreVis** está activado en tus ajustes de visualización).
+La página de revisión es una sola página. La cabecera muestra el **nombre del proyecto**, el **número de ronda** con la **duración total** del guion ("Round 2 · Total 0:30") y el estado del documento ("IN REVIEW", por ejemplo). Debajo están las filas, las mismas filas de tu Lista de Planos Lineal, con los mismos números de plano, duraciones, audio y visuales. Un visual empieza con una línea corta para INT/EXT, el tipo de plano y el movimiento de cámara. Los GFX y las imágenes de PreVis comparten una columna que aparece solo mientras **Show PreVis** está activado en el menú **Display** del Guion AV.
 
 En un enlace **Comment & Approve**, cada fila tiene:
 
-- Conmutadores **Approve** y **Rewrite**. Uno o el otro; tocar el activo lo deshace y devuelve la fila a Review.
-- Un **hilo de comentarios**, plegado por defecto tras un desplegable "N comments". Las filas sin comentarios muestran un enlace **Add comment**. Las respuestas llegan a un nivel de profundidad.
+- Los botones **Approve** y **Rewrite**. Uno u otro. Pulsar otra vez el activo ("Approved", "Rewrite requested") devuelve la fila a REVIEW.
+- **Comentarios**, plegados tras "N comments" hasta que el cliente los abre. Una fila sin comentarios muestra **Add comment**. Las respuestas tienen un solo nivel. Una vez aprobada una fila, sus comentarios se pliegan y no admite más.
 
-El cliente solo ve **los comentarios de la ronda actual**. Los comentarios de rondas anteriores — incluidos los suyos propios — desaparecen del sitio cuando inicias una nueva ronda; tu equipo conserva el historial completo en la app (ver la siguiente sección).
+El cliente solo ve **los comentarios de la ronda actual**, los suyos y los de tu equipo. Los comentarios de tu equipo llevan el nombre del miembro. Los del propio cliente muestran solo cuándo se escribieron. Los comentarios de rondas anteriores desaparecen de la página cuando inicias una nueva ronda, mientras tu equipo conserva el historial completo en la app (consulta la sección siguiente).
 
-Una fila cuenta como *atendida* una vez que el cliente la ha aprobado, ha pedido una reescritura o la ha comentado. Cuando todas las filas están atendidas, aparece un aviso **All rows reviewed** (todas las filas revisadas) que ofrece enviar. Dos acciones cierran la revisión:
+Una fila cuenta como respondida cuando el cliente la ha aprobado, ha pedido una reescritura o la ha comentado. Siempre que todas las filas están respondidas, un aviso **All rows reviewed** ofrece enviar (o **Keep reviewing**). Dos botones al final de la página terminan la revisión:
 
-- **Send responses** — envía el feedback del cliente a tu equipo. Está bloqueado hasta que todas las filas estén atendidas; el diálogo lista las filas que aún faltan.
-- **Approve entire document** — disponible en cualquier momento, sin importar el estado de cada fila. Aprueba todas las filas y el documento completo en un solo paso, y bloquea el enlace de revisión en solo lectura.
+- **Send responses** (enviar respuestas) envía los comentarios del cliente a tu equipo. Solo se envía cuando todas las filas están respondidas. Hasta entonces el diálogo lista las filas que siguen pendientes ("Rows 3, 5 are not approved or commented.").
+- **Approve entire document** (aprobar el documento entero) funciona en cualquier momento, digan lo que digan las filas. Tras **Approve this AV Script?** y **Approve document**, aprueba todas las filas y el documento entero en un solo paso y deja la página en solo lectura. Cuando todas las filas ya están aprobadas, es el único botón que queda.
 
-En un enlace **View only** la página muestra un banner "This link is view-only" (este enlace es de solo lectura) y ninguno de los controles — sin conmutadores, sin campos de escritura, sin pie.
+En un enlace **View Only** la página muestra "This link is view-only." y ninguno de los controles: ni botones, ni cuadros de comentario.
 
 ## Comentarios y rondas
 
-Cada comentario queda etiquetado con la ronda en la que se escribió. El sitio de revisión muestra al cliente solo la ronda actual; la app muestra a tu equipo **todos los comentarios de todas las rondas**, así que nada de lo que el cliente escribió se pierde — una nueva ronda solo hace avanzar la conversación del lado del cliente.
+Cada comentario pertenece a la ronda en la que se escribió. La página de revisión muestra al cliente solo la ronda actual. La app muestra a tu equipo **todos los comentarios de todas las rondas**, así que nada de lo que el cliente haya escrito se pierde. Una nueva ronda solo hace avanzar la conversación del lado del cliente.
 
-La atribución funciona así:
+Nombres en la app:
 
-- Los comentarios del cliente muestran la dirección de correo a la que se envió el enlace (o "Client" si el enlace solo se copió y nunca se envió por correo).
-- Los comentarios del equipo muestran el nombre del miembro; los tuyos aparecen como "You".
+- Los comentarios del cliente muestran la dirección a la que se envió el enlace, o "Client" si el enlace solo se copió y nunca se envió por correo.
+- Los comentarios del equipo muestran el nombre del miembro. Los tuyos aparecen como "You".
 
-**Resolve** es una acción exclusiva del equipo en la app — el sitio de revisión no tiene control de resolución, así que úsala para llevar el registro interno del feedback que ya atendiste. Solo el autor de un comentario puede eliminarlo, lo que significa que los comentarios del cliente no pueden eliminarse desde la app en absoluto.
+**Mark as resolved** (marcar como resuelto) es solo para tu equipo, en la app. La página de revisión no tiene ese control, así que úsalo para llevar la cuenta de los comentarios que ya has atendido. Solo el autor de un comentario puede eliminarlo, así que los comentarios del cliente no se pueden eliminar desde la app de ninguna manera.
 
-## El correo de feedback
+## El correo de comentarios
 
-Cuando el cliente pulsa **Send responses** o **Approve entire document**, CineLog envía un correo a tu equipo: *"The client finished an AV Script review."* (el cliente terminó una revisión del Guion AV). Va al propietario del proyecto más todas las personas cuyo rol concede acceso al Guion AV, e incluye el número de ronda y los recuentos de filas aprobadas y en reescritura.
+Cuando el cliente pulsa **Send responses** o aprueba el documento entero, CineLog envía un correo a tu equipo: "The client finished an AV Script review". Llega al propietario del proyecto y a todos aquellos cuyo rol puede editar el Guion AV, e indica el número de ronda, cuántas filas se aprobaron y cuántas necesitan cambios, con un enlace a la revisión.
 
-El correo se dispara **una vez por ronda**. Si el cliente sigue haciendo cambios después de enviar, el sitio le indica que el equipo ya fue notificado y que sus últimos cambios son visibles — sin correos duplicados. El siguiente **Send for review** lo rearma para la nueva ronda.
+El correo se envía **una vez por ronda**. Si el cliente sigue haciendo cambios después de enviar, la página le dice "The team was already notified for this round — your latest changes are visible to them." El siguiente **Send for Review** inicia una nueva ronda, y con ella un nuevo correo.
 
 ## Después de la aprobación
 
-Una vez que el cliente aprueba el documento completo:
+Una vez que el cliente aprueba el documento entero:
 
-- El **enlace de revisión pasa a solo lectura**. El cliente aún puede abrirlo y leerlo todo — filas y comentarios — pero ya no puede aprobar, pedir reescrituras ni comentar.
-- **Tu equipo puede seguir editando** en la app con normalidad; la aprobación no bloquea nada de tu lado.
-- El siguiente **Send for review** reabre la revisión: empieza una nueva ronda, las filas se restablecen a Review y el enlace vuelve a ser editable.
+- La **página de revisión pasa a solo lectura**, con "This AV Script has been approved and is now read-only." El cliente todavía puede abrirla y leerlo todo, filas y comentarios, pero ya no puede aprobar, pedir reescrituras ni comentar.
+- **Tu equipo puede seguir editando** en la app como siempre. La aprobación no bloquea nada de tu lado.
+- El siguiente **Send for Review** reabre la revisión: empieza una nueva ronda, las filas vuelven a REVIEW y la página admite respuestas otra vez.
 
-## Permisos
+## Quién puede enviar
 
-Compartir está protegido por el mismo permiso que edita el guion. Crear, actualizar, enviar y revocar el enlace de revisión — e iniciar rondas — requieren el permiso de **edición de la Lista de Planos** en el proyecto. Ver el Guion AV requiere el permiso de vista de la Lista de Planos, o una concesión independiente de vista del Guion AV, útil para un rol que deba seguir las revisiones del cliente sin ver el resto de la lista de planos. Los roles y permisos viven en [Elenco y Equipo](/es/castandcrew).
+Crear, cambiar, revocar y enviar el enlace de revisión, y por tanto iniciar rondas, requiere **Edit** en la Lista de Planos, que es el mismo Edit que el del Guion AV. Leer el Guion AV requiere View en la Lista de Planos, o View solo en el Guion AV, lo que conviene a alguien que deba seguir las revisiones del cliente sin ver el resto de la lista de planos. Consulta [Roles y acceso](/es/guides/roles-and-access).
 
 ## Comportamiento sin conexión
 
-De tu lado, editar filas y escribir comentarios funciona completamente sin conexión — los cambios se guardan localmente y se sincronizan al reconectar, como todo lo demás en CineLog. La gestión del enlace no: crear, actualizar, revocar y enviar el enlace requieren conexión.
+De tu lado, editar filas y escribir comentarios funcionan sin conexión. Los cambios se guardan en el dispositivo y se sincronizan cuando vuelves a conectarte, como todo lo demás en CineLog. La gestión del enlace no: crear, cambiar, revocar y enviar el enlace necesitan conexión.
 
-**El lado de tu cliente no funciona sin conexión en absoluto.** El sitio web de revisión es una página web corriente: tu cliente necesita conexión a internet para abrir el enlace, leer el guion, comentar y aprobar. Nada de lo que hace se pone en cola ni se guarda sin conexión — si la conexión se corta a mitad de la revisión, su siguiente acción simplemente falla hasta que vuelva a estar en línea.
-
-Una sutileza: un comentario que escribes sin conexión queda etiquetado con la ronda que sea **actual cuando se sincroniza**. Si alguien de tu equipo envía una nueva ronda mientras estás sin conexión, tu comentario aterriza en esa nueva ronda.
+**El lado de tu cliente no funciona sin conexión en absoluto.** La página de revisión es una página web normal: tu cliente necesita conexión a internet para abrir el enlace, leer el guion, comentar y aprobar. Nada de lo que hace se guarda para más tarde. Si la conexión se cae en plena revisión, su siguiente acción falla hasta que vuelve a estar en línea.

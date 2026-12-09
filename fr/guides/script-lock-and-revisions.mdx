@@ -1,79 +1,83 @@
 ---
 title: Verrouillage et révisions
-lastUpdated: 2026-08-08
-description: "Verrouille les numéros de scène, publie des versions et suis les séries de révisions colorées — astérisques sur les lignes modifiées, historique des révisions sur la page de titre, scènes omises et export des pages révisées uniquement."
+lastUpdated: 2026-12-08
+description: "Verrouille les numéros de scène, publie des versions et suis des séries de révisions couleur : astérisques sur les lignes modifiées, historique des révisions sur la page de titre, scènes omises et export des pages révisées uniquement."
 ---
 
-Ce guide suppose que tu as lu [Les bases](/fr/guides/introduction) et le guide [Écrire et formater](/fr/guides/writing-formatting-scripts).
+Ce guide suppose [Les bases](/fr/guides/introduction) et le guide [Écriture et formatage](/fr/guides/writing-formatting-scripts).
 
-Dès qu'un scénario part à l'équipe, il cesse d'être une version privée pour devenir un document de référence. On construit le plan de travail sur ses numéros de scène, on annote ses pages. À partir de ce moment, les numéros ne doivent plus bouger et chaque changement doit se voir. C'est ce que gère le bouton **Lock & Revisions** (verrouillage et révisions) de la barre de menu supérieure de l'éditeur. Il fonctionne en deux étapes, et tu n'es pas obligé de les franchir toutes les deux d'un coup.
+Dès qu'un scénario part vers l'équipe, il cesse d'être un brouillon privé et devient un document de référence. Les gens planifient d'après ses numéros de scène et annotent ses pages. À partir de ce moment, les numéros doivent rester en place, et chaque modification doit être visible. C'est ce que gère le bouton **Lock & Revisions** (verrouillage et révisions) dans la barre de menu supérieure de l'éditeur (sur un téléphone, l'icône de cadenas dans la barre supérieure). Il fonctionne en deux étapes, et tu n'es pas obligé de franchir les deux en même temps.
 
-## Étape 1 — Verrouiller les numéros de scène
+Le haut du menu indique ce qui est déjà figé, par exemple "Scene numbers locked 7/24/26" et "Pages locked 7/24/26 · White Draft". Les actions se trouvent en dessous.
 
-Ouvre le menu Lock & Revisions et choisis **Lock scene numbers…** (verrouiller les numéros de scène). La boîte de dialogue est explicite : les numéros de toutes tes scènes se figent pour le dépouillement et le plan de travail. À partir de là :
+## Étape 1 : verrouiller les numéros de scène
 
-- Une nouvelle scène insérée entre 78 et 79 devient **78A**, pour que rien ne soit renuméroté en aval.
-- Supprimer le contenu d'une scène la marque **OMITTED** au lieu de refermer le trou. Le numéro reste.
-- Les pages continuent de s'écouler librement. Tu peux continuer à écrire, et la pagination se comporte exactement comme avant.
+Ouvre le menu Lock & Revisions et choisis **Lock Scene Numbers** (verrouiller les numéros de scène). La boîte de dialogue **Lock Scene Numbers?** énonce le contrat : les numéros de toutes tes scènes sont figés pour le dépouillement et le plan de travail. Appuie sur **Lock Scene Numbers** pour confirmer. À partir de là :
 
-C'est le verrouillage que le [Dépouillement du Scénario](/fr/breakdown) réclame à l'entrée, et c'est tout ce dont la plupart des projets ont besoin jusqu'à la diffusion des pages.
+- Une nouvelle scène entre la 78 et la 79 devient **78A**, donc rien ne se renumérote en aval.
+- Supprimer le contenu d'une scène la marque **OMITTED** (omise) au lieu de combler le trou. Le numéro reste.
+- Les pages continuent de couler librement. Tu peux continuer d'écrire, et la pagination se comporte exactement comme avant.
 
-Il n'existe pas de déverrouillage. C'est délibéré : en production, renuméroter après diffusion est une réparation, pas un geste courant. Si tu as vraiment besoin d'autres numéros, l'import d'un fichier portant sa propre numérotation de production te permet de l'adopter, avec une confirmation qui en détaille les conséquences. Voir [Importer des scénarios](/fr/guides/importing-scripts).
+C'est le verrouillage que le [Dépouillement](/fr/breakdown) demande à l'entrée, et c'est tout ce dont la plupart des projets ont besoin jusqu'à ce que les pages partent.
 
-## Étape 2 — Verrouiller les pages
+Il n'y a pas d'Unlock. C'est voulu, parce qu'en production, renuméroter après diffusion est un travail de réparation, pas un geste de tous les jours. Si tu as vraiment besoin d'autres numéros, importer un fichier qui porte sa propre numérotation de production te permet de les adopter, avec une confirmation qui en énonce les conséquences. Voir [Importer des scénarios](/fr/guides/importing-scripts).
 
-Quand le scénario est sur le point d'être diffusé, choisis **Lock pages…** (verrouiller les pages). Cela fige la pagination sur les pages actuelles et publie la version. Si tu as sauté l'étape 1, cette action verrouille aussi les numéros de scène.
+## Étape 2 : verrouiller les pages
 
-La boîte de dialogue comporte une ligne **Issue as** (publier en) avec neuf pastilles de couleur. Laisse-la sur **White** sauf si cette production a déjà diffusé des révisions colorées faites ailleurs. Dans ce cas, reprends à la première couleur non utilisée.
+Quand le scénario est sur le point d'être diffusé, choisis **Lock Pages** (verrouiller les pages). Cela fige la pagination sur les pages actuelles et publie la version. Si tu as sauté l'étape 1, cela verrouille aussi les numéros de scène.
+
+La boîte de dialogue **Lock Pages?** a une liste **Issue As** (publier en) avec les neuf couleurs de révision. Laisse-la sur White (blanc) sauf si cette production a déjà diffusé des révisions couleur faites ailleurs. Dans ce cas, reprends à la prochaine couleur inutilisée. Appuie sur **Lock Pages** pour publier.
 
 Après le verrouillage des pages :
 
-- Les sauts de page restent là où ils ont été publiés. Le nouveau matériel déborde sur des **pages lettrées** au lieu de tout faire recouler, parce que la page 40 de l'équipe doit rester la page 40.
-- Ta première modification déclenche une invite : **Edit the White Draft?** (modifier la version Blanche ?) La version a été diffusée, donc la prochaine série de changements ouvre normalement une nouvelle couleur. Choisis **Start Blue Revisions** (démarrer les révisions Bleu) pour faire les choses dans les règles, ou **Edit anyway** (modifier quand même) si tu corriges une coquille avant que personne ne l'ait vue. Une bizarrerie à connaître : la frappe qui a déclenché l'invite ne s'inscrit pas, retape donc ce caractère après ton choix.
+- Les coupures de page restent là où elles ont été publiées. Le nouveau matériel déborde sur des **pages A** lettrées au lieu de tout recomposer, parce que la page 40 de l'équipe doit rester la page 40.
+- La première modification que tu fais déclenche une question : **Edit the White Draft?** (modifier la version blanche ?) La version a été publiée, donc normalement la prochaine série de modifications ouvre une nouvelle couleur. La boîte de dialogue offre deux choix. **Start Blue Revisions** (commencer les révisions bleues), déjà sélectionné pour toi, fait les choses dans les règles. **Edit the White Draft Anyway** (modifier quand même la version blanche) sert à corriger une coquille avant que quiconque l'ait remarquée. Le bouton du bas exécute le choix que tu as fait, et **Cancel** (annuler) ne change rien. Une particularité à connaître : la frappe qui a déclenché la question n'est pas prise en compte, donc retape ce caractère après avoir choisi.
 
 ## Séries de révisions
 
-**New revision…** (nouvelle révision), dans le menu Lock & Revisions, démarre la série suivante. Les couleurs suivent l'ordre de l'industrie :
+**New Revision** (nouvelle révision) dans le menu Lock & Revisions lance la série suivante. Les couleurs suivent l'ordre du métier :
 
-**White, Blue, Pink, Yellow, Green, Goldenrod, Buff, Salmon, Cherry**. Après Cherry, le cycle recommence en Double Blue, Double Pink, et ainsi de suite. Tu peux sauter en avant si cette production a déjà brûlé des couleurs ailleurs, et tu peux joindre une note à la série.
+**White, Blue, Pink, Yellow, Green, Goldenrod, Buff, Salmon, Cherry** (blanc, bleu, rose, jaune, vert, jaune d'or, chamois, saumon, cerise). Après Cherry, le cycle reprend avec Double White, Double Blue, Double Pink, et ainsi de suite. La boîte de dialogue **Start a New Revision** (commencer une nouvelle révision) propose la couleur suivante sous **Revision Color** (couleur de révision). Tu peux sauter plus loin si cette production a déjà utilisé des couleurs ailleurs, et **Note (Optional)** attache une note à la série. Le bouton nomme la série qu'il lance, par exemple **Start Blue Revisions**.
 
-Pendant qu'une série est ouverte, voici ce que tu vois :
+Tant qu'une série est ouverte, voici ce que tu vois :
 
-- **Des astérisques dans la marge de droite**, un par ligne modifiée, exactement là où un lecteur de production les attend.
-- **Une mention dans le coin supérieur droit** de chaque page révisée — la couleur, la date et le numéro de page, comme `BLUE 1/29/26 - 21.`
-- **Un lavis de la couleur de révision** sur les cartes de page touchées par la série. Démarrer une nouvelle série ramène les pages de la série précédente au papier blanc à l'écran, car ce lavis signifie « modifié dans la série en cours ».
-- **Le bouton de verrouillage lui-même** prend la couleur et le nom court de la série, comme « Blue » ou « Blue 2 ».
-- **La page de titre se dote d'un historique des révisions**, une ligne par série publiée, comme « Blue: revised 7/24/26 ».
+- **Des astérisques dans la marge droite**, un par ligne modifiée, exactement là où un lecteur de production les attend.
+- **Une mention dans le coin supérieur droit** de chaque page révisée : la couleur, la date et le numéro de page, par exemple `BLUE 1/29/26 - 21.`
+- **Un voile de la couleur de révision** sur les pages que cette série a touchées. Lancer une nouvelle série rend aux pages de la série précédente leur papier neutre à l'écran, parce que le voile veut dire « modifié dans la série en cours ».
+- **Le bouton Lock lui-même** prend la couleur et le nom court de la série, par exemple "Blue" ou "Blue 2".
+- **La page de titre gagne un historique des révisions**, une ligne par série publiée, par exemple "Blue: revised 7/24/26".
 
-Les dates suivent ta préférence de format de date, réglée dans le menu **Display** (affichage) de l'éditeur.
+Les dates suivent le réglage **Date Format** (format de date) du menu **Display** (affichage) de l'éditeur.
 
 ### Les scènes qui méritent un second regard
 
-Quand le contenu d'une scène déjà diffusée change, CineLog la signale et place une marque à côté de son numéro de scène. Le signalement ne s'efface jamais tout seul, parce que tout l'intérêt est qu'une personne confirme le changement. Une fois que tu as regardé, fais un clic droit sur la scène et choisis **Mark scene reviewed** (marquer la scène comme relue).
+Quand le contenu d'une scène publiée change, CineLog la signale et place une marque près de son numéro de scène. Le signalement ne s'efface jamais tout seul, parce que le but est qu'une personne confirme la modification. Quand tu as regardé, fais un clic droit sur la scène (un appui long sur un écran tactile) et choisis **Mark scene 12 reviewed** (marquer la scène 12 comme vérifiée), avec le numéro de cette scène.
 
 ## Scènes omises
 
-Avec les numéros de scène verrouillés, on retire une scène en l'omettant. Fais un clic droit à l'intérieur de la scène et choisis **Omit scene** (omettre la scène), ou utilise la même entrée dans le menu Lock & Revisions. Le contenu de la scène se réduit à une seule ligne grisée portant la mention **OMITTED**, et le numéro reste dans la marge. Toutes les scènes suivantes gardent leur numéro, et c'est précisément le but.
+Quand les numéros de scène sont verrouillés, tu retires une scène en l'omettant. Fais un clic droit dans la scène (un appui long sur un écran tactile) et choisis **Omit scene 12** (omettre la scène 12), ou place le curseur dans la scène et choisis **Omit Scene 12** dans le menu Lock & Revisions. La boîte de dialogue **Omit Scene 12?** demande d'abord confirmation. Le contenu de la scène se réduit à une seule ligne grisée qui indique **OMITTED**, et le numéro reste dans la marge. Chaque scène suivante garde son numéro, et c'est tout l'intérêt.
 
-Rien n'est supprimé. **Restore scene** (restaurer la scène) ramène le contenu exactement tel qu'il était.
+Rien n'est supprimé. **Restore scene 12** (restaurer la scène 12) dans le menu du clic droit, ou **Restore Scene 12** dans le menu Lock & Revisions, ramène le contenu exactement comme il était.
 
 Deux gestes voisins :
 
-- Pour ajouter une scène juste après une scène omise, appuie sur Return sur la ligne OMITTED (ou au tout début de l'en-tête suivant). CineLog propose d'ajouter une scène lettrée entre les deux, avec un en-tête provisoire que tu remplaces en tapant.
-- Sur un scénario aux pages verrouillées, une page dont tout le contenu a disparu s'affiche en **PAGE 7 OMITTED**, conservant sa place dans le compte.
+- Pour ajouter une scène juste après une scène omise, appuie sur Return sur la ligne omise (ou au début de l'en-tête suivant). CineLog demande **Add Scene 12A Here?** (ajouter la scène 12A ici ?) et ajoute une scène lettrée entre les deux, qui commence par un en-tête provisoire sur lequel tu tapes. Un clic droit sur la scène omise puis **New scene after 12** (nouvelle scène après la 12) fait la même chose sans demander.
+- Sur un scénario aux pages verrouillées, une page dont le contenu a entièrement disparu s'affiche comme **PAGE 7 OMITTED** et garde sa place dans le compte.
 
-Une scène omise ne peut pas être éditée tant que tu ne l'as pas restaurée, et l'en-tête d'une scène verrouillée ne peut pas être supprimé. L'éditeur te renvoie vers Omit Scene. Les scènes que tu ajoutes après le verrouillage restent librement supprimables tant qu'elles n'ont pas été diffusées dans une révision.
+Une scène omise ne peut pas être modifiée tant que tu ne l'as pas restaurée, et l'en-tête d'une scène verrouillée ne peut pas être supprimé. L'éditeur te dit d'utiliser Omit Scene à la place. Les scènes que tu ajoutes après le verrouillage restent librement supprimables tant qu'elles n'ont pas été publiées dans une révision.
 
 ## Diffuser les pages révisées
 
-Quand une série est terminée et que les pages sont verrouillées, la [boîte de dialogue d'export](/fr/guides/writing-formatting-scripts#exporter) gagne deux options PDF : **Revised pages only** (pages révisées uniquement) exporte la page de titre plus les pages touchées par la série, c'est-à-dire l'ensemble qu'une production diffuse réellement. **Revision paper color** (couleur du papier de révision) remplit chaque page révisée avec sa couleur. Laisse cette option désactivée quand tu imprimes sur du vrai papier de couleur.
+Quand une série est ouverte et que les pages sont verrouillées, la [boîte de dialogue Export](/fr/guides/writing-formatting-scripts#exporter) gagne deux options tant que **Format** est réglé sur PDF. **Revised Pages Only** (pages révisées uniquement) exporte la page de titre plus les pages que cette série a touchées, c'est-à-dire le jeu qu'une production diffuse réellement. **Revision Paper Color** (couleur du papier de révision) remplit chaque page révisée de sa couleur. Laisse l'option désactivée quand tu imprimes sur du vrai papier de couleur.
 
 ## Si ça ne marche pas
 
 *Je veux déverrouiller le scénario.* Il n'y a pas de déverrouillage, c'est voulu. Omets ce qui ne doit pas être tourné, révise ce qui a changé, ou adopte de nouveaux numéros via un import.
 
-*Le menu m'avertit que des numéros de scène ont perdu leur en-tête.* Tu as supprimé un en-tête que le registre suit toujours. Annule la suppression, ou omets la scène proprement.
+*Le menu avertit que des numéros de scène ont perdu leur en-tête.* Tu as supprimé un en-tête que le registre suit encore. Si tu viens de le faire, **Undo** (`Cmd / Ctrl + Z`) ramène l'en-tête. Undo n'atteint que les modifications faites depuis que tu as ouvert le scénario et depuis son dernier verrouillage ou sa dernière révision, donc pour une suppression plus ancienne, omets la scène dans les règles.
 
-*J'ai choisi « Start Blue Revisions » dans l'invite de modification et mon premier caractère manque.* L'invite consomme la frappe qui l'a déclenchée. Retape le caractère.
+*J'ai choisi "Start Blue Revisions" dans la question de modification et mon premier caractère manque.* La question consomme la frappe qui l'a déclenchée. Retape le caractère.
 
-*J'ai verrouillé les pages par erreur.* Rien n'est cassé. L'écriture continue normalement et le nouveau matériel s'écoule sur des pages lettrées. Mais il n'y a pas de retour à une pagination libre : traite donc Lock pages comme le moment de la diffusion.
+*J'ai verrouillé les pages par erreur.* Rien ne casse. L'écriture continue normalement et le nouveau matériel s'écoule sur des pages A. Mais il n'y a pas de retour à une pagination libre, donc considère Lock Pages comme le moment de la diffusion.
+
+*Omit Scene est grisé dans le menu.* Il indique "Place the cursor inside a scene" (place le curseur dans une scène). Clique d'abord dans le texte de la scène.

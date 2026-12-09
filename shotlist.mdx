@@ -1,9 +1,8 @@
 ---
 title: Shot List
-lastUpdated: 2026-09-04
-description: "Plan and organize your shots with detailed information including camera angles, lens choices, and scene requirements."
+lastUpdated: 2026-12-08
+description: "Plan and organize your shots with detailed information including camera angles, lens choices, and scene requirements. Add shots by hand, import a spreadsheet or populate from the script."
 ---
-import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
 The shot list is where most of your pre-production lives. It gives you two views of the same shots: one in script order for building the list, one in shoot-day order for planning the days. They're the same shots underneath, so a change in either view is a change in both, and you're never keeping two documents in step by hand.
 
@@ -11,92 +10,108 @@ The shot list is where most of your pre-production lives. It gives you two views
 
 ### Linear Shot List
 
-The primary view for building your shot list. Shots are organized in sequential order with a hierarchical scene → shot structure, identified as `1A`, `1B`, `2A`. Perfect for initial shot planning and script breakdown. **Scene and shot numbering updates automatically** as you make changes.
+The primary view for building your shot list. Shots are organized in script order with a scene → shot structure, identified as `1A`, `1B`, `2A`. Use it for initial shot planning and script breakdown. **Scene and shot numbering updates automatically** as you make changes.
 
 ### Production Days
 
-Organize your shots by filming schedule rather than story order. Each production day shows only the shots you need to capture that day, with a dedicated sidebar for quick navigation between days. The system intelligently handles complex scheduling scenarios while maintaining **scene relationships and shot organization automatically**.
+Organize your shots by filming schedule rather than story order. Each production day shows only the shots you need to capture that day. The view keeps **scene relationships and shot organization** in place while you rearrange the day.
+
+## Filling the List
+
+A new project starts with an empty list. You can fill it three ways, and mix them:
+
+- **New Shot** adds shots by hand. It opens **Add New Shot**, where you choose the scene number; a number that doesn't exist yet starts a new scene.
+- **Import** reads a shot list you already have, from an Excel, CSV, TSV or JSON file. See [Importing a shot list](/guides/shot-list/importing).
+- **Populate Shot List**, on the Breakdown page, builds a first pass from your script: the scenes, a master for each, the shots the script calls for and coverage for the characters who speak. See [Populate Shot List](/guides/shot-list/populate).
+
+On the free plan a project holds up to 50 shots and 25 scenes; see [What the free plan includes](/guides/free-plan).
+
+## The Bar
+
+On desktop and tablet, the Linear view's bar starts with **Undo** and **Redo**, the two arrow buttons, then **Script**, **Export** and **Import**. **New Shot** and **Display** sit at the right end. A production day's bar has **Undo**, **Redo**, **Export** and **Call Sheet Day** with the day's number, which opens that day's call sheet, and **New Banner** and **Display** at the right end. In a narrow window some buttons keep only their icon.
+
+On the phone, the same actions are icons in the app bar: Undo, Redo, Export, Import, `+` for a new shot (a new banner on a production day) and Display Settings. A floating bar at the bottom of the list switches between **Linear** and **Production**.
+
+Undo, Redo, Import, New Shot, New Banner and Display show only for people who can edit the shot list. Anyone who can open it can export it. See [Roles and access](/guides/roles-and-access).
 
 ## How to Use Linear Shot List
 
-Linear view is your starting point for building the shot list. Use it to add scenes and shots, edit shot details, and establish the basic structure of your production.
+Linear view is your starting point for building the shot list. Use it to add scenes and shots, edit shot details, and set up the basic structure of your production.
 
-Add Scenes and Shots
+### Add Scenes and Shots
 
-Create new scenes and shots in sequential order. Each shot automatically gets numbered (1A, 1B, 2A) based on its scene and position.
+Create new scenes and shots in sequential order. Each shot automatically gets numbered (1A, 1B, 2A) based on its scene and position. The numbering style, US, EU or UK, is a choice in [Display Settings](/guides/shot-list/display-settings).
 
-Edit Shot Details
+### Edit Shot Details
 
-On Desktop and Tablet devices, the shot list behaves like a professional spreadsheet—simply **single-tap** any cell to edit it directly in place. On Mobile phones, tap a shot to expand its details, and then **tap** any specific property.
+On desktop and tablet, the shot list behaves like a spreadsheet: **click** any cell and its editor opens beside it. List fields such as Shot Type and Lens open a list you can search, or add to by typing a new value. Status, Sound and VFX switch on and off with a click.
 
-Reorder with Drag-and-Drop
+On the phone, tap a shot to expand its details, then **double-tap** a value to edit it in a sheet. Picking from a list saves at once; a sheet you type in ends in **Cancel** and **Save**, and only Save writes. Swipe a shot to the left and tap the pencil to open **Edit Shot**, with every field on one page.
 
-Drag shots to reorder them within or between scenes. The system automatically handles scene numbering and shot lettering updates.
+The details for each editor are in [Shot list essentials](/guides/shot-list/essentials#editing-shot-fields).
 
-Assign Production Days
+### Reorder with Drag-and-Drop
 
-Tap any shot's production day field to schedule it. Use "Apply to all shots in scene" to quickly schedule entire scenes together.
+Drag shots to reorder them within or between scenes. CineLog updates the scene numbers and shot letters for you.
+
+### Assign Production Days
+
+Open any shot's Day field to schedule it. When the scene has more than one shot, **Apply to All Shots in Scene** gives them all the same day.
+
+### Read the Script Beside the List
+
+**Script** on the bar, or `Shift + S`, opens the script in a pane beside the Linear list, on desktop and tablet. As you scroll the list, the script follows to the scene you're looking at. In Display Settings, **Script Width** sets how wide the pane is, and **Script Auto-scroll** turns the following on or off.
 
 ## How to Use Production Days
 
-Production Days view transforms your sequential shot list into a filming schedule, with sophisticated tools for handling the complexity of real-world production constraints.
+Production Days view turns your sequential shot list into a filming schedule, with tools for the constraints of a real shooting day.
 
-Navigate Between Days
+### Navigate Between Days
 
-Use the sidebar to switch between different production days. Each day shows only the shots scheduled for that specific day.
+On desktop and tablet, each day is listed under **Linear Shot List** in the sidebar as **Production day** with its number. On the phone, tap **Production** on the floating bar, then the day button beside it to pick another day from **Select Day**. Each day shows only the shots scheduled for it.
 
-Reorder Within Day
+### Reorder Within Day
 
-Drag shots within the same production day to set your filming order. Move shots between scenes or split scenes across different times of day as needed.
+Drag shots within the same production day to set your filming order. Select a scene header to move all the shots in that scene together. Scene and shot numbers stay as they are.
 
-Multi-Select for Bulk Operations
+### Select Several Rows
 
-Long press any shot to enter selection mode, then tap additional shots to select multiple shots. Long press scene headers to select entire scenes.
+On desktop and tablet, `Cmd / Ctrl` + click adds a row to the selection and `Shift` + click selects a range. On every device, a long press on a row selects it, and while rows are selected a tap adds or removes one. On a production day, selecting a scene header selects its whole block, and a selection stays within one scene block; banners can join any selection. **Select All** takes the whole day, which you can delete but not drag. See [Linear vs Production](/guides/shot-list/linear-vs-production).
 
-Smart Scene Splitting
+### Smart Scene Splitting
 
-When you move some shots from a scene to different positions within the same production day, the system automatically creates separate scene sections. This allows you to schedule parts of the same scene at different times of day while maintaining clear organization.
+When you move some shots of a scene to a different place in the same production day, CineLog splits the scene into separate sections. That lets you shoot parts of one scene at different times of day and still see which scene each part belongs to.
 
-### Production Day Operations
+### Production Days Banner
 
-#### Within Scene Operations
+Add breaks and scheduling notes to any production day with banners: lunch breaks, equipment changes, location moves, or anything else that helps organize the shooting day. Use **New Banner** on the bar or `Cmd / Ctrl + N`; on the phone, tap `+`.
 
-Drag shots within a scene to reorder them—**scene and shot numbers persist**.
+## Undo and Redo
 
-#### Partial Scene Operations
-
-When you move some shots from a scene to different positions within the same production day, the system automatically creates separate scene sections. This allows you to schedule parts of the same scene at different times of day while maintaining clear organization.
-
-#### Whole Scene Operations
-
-Select a scene header to move all shots in that scene together to a different position within the same production day.
-
-#### Production Days Banner
-
-Add breaks and scheduling information to any production day with custom banners. Include lunch breaks, equipment changes, location moves, or any scheduling notes that help organize your shooting day timeline.
+Changes you make to the list, an import included, can be undone with **Undo** on the bar or `Cmd / Ctrl + Z`, and brought back with **Redo** or `Cmd / Ctrl + Shift + Z`. The Linear view and the Production view keep separate steps. See [Undo, Redo and Updates](/undo).
 
 ## Additional Features
 
 ### Shot List Display & Customization
 
-Customize your shot list view with **compact/expanded display modes** for information density control. Choose between **fit layout** (all columns visible) or **scroll layout** (horizontal scrolling for more columns). **Toggle column visibility** for optional built-in fields (Status, Shot, and Day stay locked), and add your own **custom columns** to track your production-specific information. One of the optional columns is **Estimated Time**, minutes per shot and off by default; the Schedule and the call sheets add those minutes up per scene whenever a scene's estimate is left on **Auto**.
+Set the **row size**, choose between **Fit** (all columns in the window) or **Scroll** (horizontal scrolling for more columns), and **show or hide** the optional built-in columns (Status, Shot and Day always stay). Add your own **custom columns** to track your production-specific information. One of the optional columns is **Estimated Time**, minutes per shot and off by default; the Schedule and the call sheets add those minutes up per scene whenever a scene's estimate is left on **Auto**. See [Display Settings](/guides/shot-list/display-settings).
 
 ### Share & Export
 
-Generate professional, production-ready documents directly from your shot list. Create paginated **PDF Action Plans** for the whole crew with coverage organized by script order or production schedule. Customize exports by filtering columns and selecting distinct image layouts.
+Generate production-ready PDFs directly from your shot list. **Export** on the bar, or `Cmd / Ctrl + P`, opens **Export Shot List**, where you choose the Linear list or one production day, the columns, and how PreVis images are laid out.
 
 ### Local-First Sync
 
-CineLog works **offline-first** with automatic real-time synchronization across all your devices and team members when connected. Make changes anywhere, anytime—everything stays in sync without missing a beat. Perfect for on-set adjustments and collaborative planning where internet connectivity may be unreliable.
+CineLog works **offline-first** and syncs across all your devices and team members when connected. Make changes anywhere, anytime, and everything stays in step. That helps on set and wherever the internet connection comes and goes.
 
 ### Custom Production Values
 
-Define your own options for **Shot Types**, **Camera Angles**, **Equipment**, **Movement**, **Frame Rate**, and **Aspect Ratio**. Create standardized dropdown menus that match your production's specific needs and workflow, ensuring consistency across your entire team.
+Add your own options for **Shot Type**, **Camera Angle**, **Equipment**, **Movement**, **Lens**, **Frame Rate**, and **Aspect Ratio**. Type a new value in **Search or add** in the field's editor and it joins the list under **Custom**, so the whole team picks from the same values.
 
 ### Keyboard Shortcuts
 
-Work faster with comprehensive keyboard shortcuts for navigation, shot creation, view switching, and bulk operations. **[See complete shortcuts reference](/keyboardshortcuts)** for the full list of time-saving commands. Streamline your workflow with quick access to all major functions without reaching for the mouse.
+The shot list's keys include `Cmd / Ctrl + N` for a new shot, `Shift + S` for the script pane, `Shift + D` for Display Settings, and `Cmd / Ctrl + P` to export. Press `Cmd / Ctrl + K` to see them all in the app. **[See the complete shortcuts reference](/keyboardshortcuts)**, or [change any key](/guides/keyboard-shortcuts).
 
 ### Visual Organization
 
-Organize visually with **assignable colors for scenes**, individual **shot cells**, and **banner backgrounds**. Create visual coding systems for locations, equipment needs, complexity levels, or any categorization that helps your production team quickly identify and organize shots. Build custom color schemes that match your production workflow.
+Organize visually with **assignable colors for scenes**, individual **shot cells**, and **banner backgrounds**. Set up color codes for locations, equipment needs, complexity, or any category that helps your team spot and organize shots quickly.

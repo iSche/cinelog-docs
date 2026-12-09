@@ -1,84 +1,98 @@
 ---
-title: Vista Lineal vs Vista Producción
-lastUpdated: 2026-07-11
-description: "Dos vistas sobre los mismos planos: orden de guion vs orden de día de rodaje. Cubre la regla de división de escena parcial, los banners, la selección con alcance de escena, la selección del encabezado de escena, la sincronización entre vistas, y cómo difiere eliminar entre las dos vistas."
+title: Vista Lineal vs vista Producción
+lastUpdated: 2026-12-08
+description: "Dos vistas sobre los mismos planos: orden de guion y orden de día de rodaje. Cubre el cambio de vista, la regla de división de escena parcial, la selección limitada a una escena, los banners, cómo se actualizan las dos vistas entre sí, cómo difiere eliminar en cada una y la exportación a PDF."
 ---
 
-Lineal y Producción son dos vistas de los mismos planos. Lineal está en orden de guion: la forma en que lo leen el director y el supervisor de guion. Producción está en orden de día de rodaje: la forma en que el 1er AD planifica el horario. Todo lo demás en esta guía es sobre las diferencias.
+Lineal y Producción son dos vistas de los mismos planos. Lineal está en orden de guion, como lo leen el director y el supervisor de guion. Producción está en orden de día de rodaje, como el 1er AD planifica el calendario. Todo lo demás en esta guía trata de las diferencias.
 
-Esta guía da por supuesto [Lo básico](/es/guides/introduction) y [Lo esencial de la lista de planos](/es/guides/shot-list/essentials).
+Esta guía da por sabidos los [Conceptos básicos](/es/guides/introduction) y los [Fundamentos de la lista de planos](/es/guides/shot-list/essentials).
 
-## Cambiar entre vistas
+## Cambiar de vista
 
-Usa el raíl de navegación izquierdo: haz clic en **Linear Shot List** para la vista lineal, o en una de las entradas **Production day N** debajo para un día de producción. En teléfono, usa la navegación inferior en su lugar. `Shift + L` no cambia de vista — alterna el diseño de columna (ajustado ↔ desplazamiento) dentro de cualquiera de las vistas, útil cuando quieres ver más columnas a la vez.
+En escritorio y tablet, usa la barra lateral: haz clic en **Linear Shot List** para la vista lineal, o en una de las entradas **Production day** que hay debajo, una por cada día, para un día de producción.
 
-Lineal muestra cada plano del proyecto; Producción muestra solo los planos asignados a un día de rodaje. Para los planos programados, ambas vistas muestran el mismo plano — las ediciones hechas en una aparecen en la otra inmediatamente.
+En el teléfono, la barra flotante al pie de la lista tiene **Linear** y **Production**. En Production, un segundo botón al lado muestra el día en el que estás. Tócalo para elegir otro día en **Select Day** (seleccionar día), que lista cada día con su número de planos, y con su fecha cuando la orden de rodaje del día tiene una.
+
+`Shift + L` no cambia de vista. Cambia las columnas entre ajustarse a la ventana y desplazarse en horizontal, en cualquiera de las dos vistas, lo que ayuda cuando quieres ver más columnas a la vez.
+
+Lineal muestra todos los planos del proyecto. Producción muestra solo los planos asignados a un día de rodaje. Para los planos programados, las dos vistas muestran el mismo plano, y las ediciones hechas en una aparecen en la otra de inmediato.
 
 ## La regla de división de escena parcial (solo Producción)
 
-En la vista Producción reorganizarás planos por día de rodaje. La mayor parte del tiempo moverás bloques de escena enteros. Pero si mueves *parte* de una escena a un día diferente, CineLog divide la escena en el origen: los planos movidos se convierten en un segmento separado en el destino, y los planos no movidos se quedan donde estaban bajo un encabezado separado. Ambos segmentos siguen perteneciendo a la misma escena narrativamente, pero se programan independientemente.
+En la vista Producción reorganizarás los planos por día de rodaje. La mayor parte del tiempo moverás bloques de escena enteros. Pero si arrastras *parte* de una escena a otro lugar del día, antes del encabezado de otra escena o después de otra escena, CineLog divide la escena: los planos movidos reciben un encabezado propio allí donde los soltaste, y los planos no movidos se quedan donde estaban bajo el encabezado original. Las dos partes siguen perteneciendo a la misma escena, pero se programan de forma independiente. Un banner soltado entre dos planos de una escena la divide del mismo modo. Consulta [Banners](#banners).
 
-Esta es la única forma en que el horario puede representar "rodamos la mitad de la escena 14 el martes y la otra mitad el viernes". Puede parecer un bug la primera vez que pasa; no lo es.
+Así es como el calendario muestra "rodamos la primera mitad de la escena 14 por la mañana y el resto después de comer". Puede parecer un error la primera vez que ocurre, pero no lo es.
+
+Para rodar parte de una escena otro día, dales a esos planos el otro día en su campo Day. La escena aparece entonces en los dos días, con los planos que tiene cada día.
 
 ## Seleccionar en la vista Producción
 
-La vista Producción impone una regla de alcance de escena en la multi-selección para proteger la agrupación por día de rodaje:
+La vista Producción mantiene una selección múltiple dentro de un solo bloque de escena, para proteger la agrupación por día de rodaje:
 
-- Puedes seleccionar cualquier subconjunto de planos **dentro de una sola escena**.
-- Puedes seleccionar uno o más **bloques de escena enteros** (con sus encabezados).
-- **No** puedes mezclar selecciones parciales de diferentes escenas.
+- Puedes seleccionar cualquier conjunto de planos **dentro de un solo bloque de escena**.
+- Seleccionar un encabezado de escena selecciona todo su bloque, encabezado y planos. Seleccionar todos los planos de un bloque selecciona también su encabezado.
+- En cuanto hay algo seleccionado, las filas de los demás bloques de escena se atenúan y no pueden unirse. Los **banners** son la excepción: un banner puede unirse a cualquier selección.
+- **Select All** (seleccionar todo), en la barra de selección, toma el día entero. Puedes eliminar esa selección, pero no arrastrarla.
 
-Mientras arrastras, el hueco de drop salta a la ranura válida más cercana — nunca se ofrece una posición inválida, así que no hay vuelta de golpe al soltar.
+Las dos partes de una escena dividida cuentan como dos bloques. En escritorio y tablet, `Shift` + clic puede seleccionar un rango que abarque las dos partes de una escena dividida. Igual que con Select All, esa selección se puede eliminar pero no arrastrar.
 
-**La vista Lineal no tiene tal restricción.** Mezcla libremente.
+Mientras arrastras, solo se abre un hueco allí donde la selección puede caer. Nunca se ofrece una posición no válida, así que no hay rebote al soltar.
+
+**La vista Lineal no tiene esa restricción.** Mezcla con libertad. Allí lo único que no se puede seleccionar son los encabezados de escena.
 
 ### Seleccionar una escena entera
 
-En la vista Producción, selecciona el encabezado de escena — eso selecciona su escena entera. En la vista Lineal, los encabezados de escena no se pueden seleccionar; selecciona los planos directamente en su lugar. Arrastra cualquier fila seleccionada y el bloque de escena entero se mueve junto.
+En la vista Producción, selecciona el encabezado de escena: eso selecciona todo su bloque de escena. En la vista Lineal, los encabezados de escena no se pueden seleccionar. Selecciona los planos en su lugar. Arrastra cualquier fila seleccionada y el bloque entero se mueve junto.
 
 ## Banners
 
-Los banners son filas que no son planos y que marcan pausas para comer, traslados de compañía, cierres u otros marcadores de horario. Existen solo en la vista Producción.
+Los banners son filas que no son planos y que marcan pausas para comer, traslados de compañía, finales de jornada u otros hitos del horario. Cada banner tiene un tipo (Lunch, Crew Call, Company Move y otros), un título y un color. Solo existen en la vista Producción.
 
-- **Añadir un banner.** En Producción, `Cmd / Ctrl + N` añade un banner en lugar de un plano (los atajos de teclado funcionan en los diseños de escritorio y tablet, no en teléfonos). O usa la acción **+ Add banner** del horario de la orden de rodaje — se añade al mismo día de producción, entre escenas completas.
-- **Mover un banner.** El mismo mecanismo de arrastre que los planos.
-- **Eliminar un banner.** Clic derecho → Eliminar.
+- **Añadir un banner.** En escritorio y tablet, haz clic en **New Banner** (nuevo banner) en la barra: el banner cae en medio de las filas que hay en pantalla. `Cmd / Ctrl + N` añade uno al final del día. En el teléfono, toca `+` en la barra de la app para abrir **New Banner**, fija su tipo, título y color, y toca **Add Banner** (añadir banner). Va al principio del día. También puedes usar **Add Banner** (`+`) en el horario de la orden de rodaje, que añade un banner al principio del mismo día de producción.
+- **Editar un banner.** En escritorio y tablet, haz clic en él para cambiar su tipo, título y color. En el teléfono, tócalo dos veces, o deslízalo hacia la izquierda y toca el lápiz. El panel **Banner** termina en **Cancel** (cancelar) y **Save** (guardar).
+- **Mover un banner.** El mismo mecanismo de arrastre que con los planos.
+- **Eliminar un banner.** En escritorio, haz clic en él y usa el botón **Delete Banner** (eliminar banner) de su editor. En escritorio y tablet también puedes seleccionarlo y pulsar `Delete` / `Backspace`. En el teléfono, deslízalo hacia la izquierda y toca la papelera, o usa el icono de papelera de la parte superior de su panel **Banner**.
 
-Insertar un banner en mitad de una escena divide la escena circundante en el banner: los planos de arriba se quedan bajo el encabezado original, los planos de abajo reciben un nuevo encabezado insertado encima. Eliminar un banner que está entre dos segmentos de la misma escena los fusiona de vuelta en uno solo.
+Insertar un banner en mitad de una escena divide la escena en el banner: los planos de arriba se quedan bajo el encabezado original, y los de abajo reciben un encabezado nuevo insertado encima. Eliminar un banner que está entre dos partes de la misma escena las vuelve a unir en una.
 
 ## Sincronización entre vistas
 
-Las ediciones y reordenamientos son inmediatos y bidireccionales dentro de la misma vista, pero las dos vistas se actualizan entre sí de forma un poco diferente:
+Las ediciones aparecen al instante en las dos vistas, pero las dos vistas se actualizan entre sí de forma algo distinta:
 
-- Editar la descripción de un plano en Lineal → la misma edición es visible en Producción.
-- Añadir un plano en Lineal → aparece en Producción una vez que lo asignes a un día.
-- Reordenar en Lineal → **no** cambia el horario de Producción; el horario tiene su propio orden.
-- Reordenar en Producción → cambia solo el horario, no el orden de guion en Lineal.
+- Editar la descripción de un plano en Lineal → la misma edición se ve en Producción.
+- Añadir un plano en Lineal → aparece en Producción en cuanto lo asignas a un día.
+- Reordenar en Lineal → **no** cambia el calendario de Producción. El calendario tiene su propio orden.
+- Reordenar en Producción → cambia solo el calendario, no el orden de guion en Lineal.
 
 ## Eliminar difiere entre vistas
 
 Esto despista a los usuarios nuevos:
 
-- **Eliminar en Lineal** elimina el plano del proyecto por completo. Desaparece de todos los días de Producción también.
-- **Eliminar en Producción** elimina el plano del horario solo para ese día. El plano sigue existiendo en Lineal y se puede reprogramar más tarde.
+- **Eliminar en Lineal** quita el plano del proyecto por completo. Desaparece también de todos los días de Producción. La confirmación lo dice: "Delete this shot from every list and production day?" (¿eliminar este plano de todas las listas y días de producción?).
+- **Eliminar en Producción** quita el plano solo del calendario de ese día. El plano sigue existiendo en Lineal y se puede volver a programar más tarde.
 
-Así que "eliminar en Lineal" significa *eliminar*; "eliminar en Producción" significa *desprogramar*.
+Así que "eliminar en Lineal" significa *quitar*, y "eliminar en Producción" significa *desprogramar*.
 
 ## La exportación a PDF se adapta a la vista
 
-`Cmd / Ctrl + P` exporta la vista activa a PDF. El renderizado es local — sin subida, sin renderizado del lado del servidor.
+**Export** (exportar) en la barra, o `Cmd / Ctrl + P`, abre **Export Shot List** (exportar lista de planos). Empieza en la vista en la que estás, y **Shot List Type** (tipo de lista de planos) cambia entre **Linear** y **Production**. El PDF se genera en tu dispositivo, no se sube nada.
 
-- **Desde Lineal** — un PDF de toda la lista, agrupado por escena en orden de guion. Útil para el supervisor de guion.
-- **Desde Producción** — un PDF de un solo día: introduce el número de día en el diálogo de exportación y el PDF contiene solo los planos de ese día. Para exportar varios días, ejecuta la exportación una vez por día. Útil para el 1er AD.
+- **Linear:** un PDF de toda la lista, agrupado por escena en orden de guion. Útil para el supervisor de guion.
+- **Production:** un PDF de un solo día. Introduce el número del día en **Day** (**Production Day** en el teléfono) y el PDF contiene solo los planos de ese día. Para exportar varios días, ejecuta la exportación una vez por día. Útil para el 1er AD.
 
-Los medios grandes en los planos se reducen de calidad antes de exportar.
+Las imágenes de PreVis grandes se reducen antes de exportar.
+
+Cada PDF de lista de planos, storyboard, Guion AV y plan de rodaje imprime en su encabezado cuándo se generó, como `Exported 8/8/26 02:45 PM`, en los mismos formatos de fecha y hora que tiene configurados el resto de la app. En un rodaje donde circulan tres versiones del mismo documento, esa línea es la que le dice al equipo cuál es la vigente.
 
 ## Si esto no funciona
 
 *"Mi escena se dividió cuando reprogramé parte de ella."* Es la regla de división de escena parcial. Mueve el bloque de escena entero para evitar la división.
 
-*"No puedo arrastrar mi multi-selección en la vista Producción."* Tu selección probablemente cruza escenas. Redúcela a una sola escena, o selecciona bloques de escena enteros (con sus encabezados).
+*"No puedo arrastrar mi selección múltiple en la vista Producción."* Probablemente tu selección abarca más de un bloque de escena, o es el día entero tomado con **Select All**. Redúcela a un solo bloque de escena, o selecciona un encabezado de escena para tomar todo su bloque.
 
-*"Eliminé un plano en Producción pero volvió."* Lo estás viendo en Lineal, donde sigue existiendo. Eliminar en Producción significa desprogramar, no eliminar.
+*"No puedo seleccionar un plano de otra escena."* La vista Producción mantiene la selección dentro de un solo bloque de escena. Vacía la selección con `Esc` (o con **Unselect All**) y empieza de nuevo en la otra escena.
 
-*"Mi banner eliminó un encabezado de escena cuando lo quité."* Cuando un banner está entre dos segmentos de la misma escena y eliminas el banner, los segmentos se fusionan de vuelta. El encabezado que veías era el del segundo segmento; eso es esperado.
+*"Eliminé un plano en Producción pero volvió."* Lo estás viendo en Lineal, donde sigue existiendo. Eliminar en Producción significa desprogramar, no quitar.
+
+*"Mi banner eliminó un encabezado de escena cuando lo quité."* Cuando un banner está entre dos partes de la misma escena y eliminas el banner, las partes se vuelven a unir. El encabezado que veías era el de la segunda parte. Es lo esperado.

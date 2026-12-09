@@ -1,0 +1,97 @@
+---
+title: Populate Shot List
+lastUpdated: 2026-12-08
+description: "Build a first pass of the shot list from your script: scenes from the headings, and for each scene a master, the shots the script calls for, coverage for the characters who speak, and close-ups where someone looks. Choose how many with Shot Density, then merge or replace."
+---
+
+This guide assumes [The basics](/guides/introduction) and [Shot list essentials](/guides/shot-list/essentials).
+
+Populate Shot List reads your script and writes a first pass of the shot list for you. Every scene heading becomes a scene, and each scene gets a set of shots with a shot type, a description taken from the script, and the cast in them. It's a starting point. You'll move, cut and add shots afterwards, the way you would with any first draft.
+
+## Where to find it
+
+Populate Shot List lives on the Breakdown page, because it reads the same script the Breakdown does.
+
+- **Desktop and tablet:** in the Script Editor, click **Breakdown** on the top bar. On the Breakdown's bar, click **Populate Shot List**, next to Export.
+- **Phone:** open Breakdown from the **More** sheet, or from the Breakdown icon in the Script Editor's app bar. **Populate Shot List** is an icon in the Breakdown's app bar.
+
+The first time you open the Breakdown, CineLog asks to lock your scene numbers. Locking keeps a scene's number from moving when scenes are added or cut, which is what lets the shot list, the Breakdown and the call sheets agree about "scene 12". The [Breakdown](/breakdown) page and [Script lock and revisions](/guides/script-lock-and-revisions) explain it.
+
+There's also a keyboard shortcut. In the Script Editor, `Cmd / Ctrl + Shift + P` opens the same dialog, even while you're typing. It does nothing until the script has at least one scene heading.
+
+Only members who can edit the Shot List see the button or can use the key.
+
+## The dialog
+
+The dialog first reads the script and counts as it goes ("Found: 12 scenes • 64 estimated shots"). Then it says what it found, like "Based on the script analysis we found 12 scenes and 64 shots.", and asks three things.
+
+**Create** is what to build:
+
+- **Scenes + Shots** creates the scenes and the shots for each one.
+- **Scenes Only** creates the scenes with one empty shot each, for when you'd rather plan every shot yourself.
+
+**Shot Density** appears with Scenes + Shots and sets how many shots each scene gets:
+
+- **Light** writes about six shots for every ten Standard would: the master, the main speakers' coverage and the strongest action beats.
+- **Standard** is selected to begin with. It aims at the number of shots real shot lists tend to have for a scene like it.
+- **Detailed** writes about sixteen shots for every ten Standard would, and adds tighter sizes of the shots already chosen (see below).
+
+The counts in the dialog follow the density as you switch, so you can compare before you commit.
+
+**Shot List** is what happens to the shots you already have:
+
+- On an empty shot list there's nothing to choose. One line says what Populate will add, like "The shot list is empty. Populate adds 12 scenes and 64 shots."
+- Otherwise you pick **Merge With Existing** or **Replace Existing**. Each one says what it will do, with numbers: "Add 3 scenes and 18 shots to the current shot list", or "Delete 9 scenes and 41 shots, then add 12 scenes and 64 shots".
+
+Click **Populate** to build. When Replace would delete something, the button says so instead: **Replace Shot List**. A progress bar shows the scenes and shots as they're created, and when it's done CineLog opens the Linear Shot List.
+
+## Merge or replace
+
+**Merge With Existing** adds only the script's scenes that your shot list doesn't have yet, matched by scene number. Scenes you already have keep their shots. If one of them still has a blank location, or a default time of day or INT/EXT, the script's heading fills that in; anything you've set yourself stays. When every scene of the script is already in your list, Merge is greyed out: "Nothing to merge, the shot list already has 12 scenes".
+
+**Replace Existing** deletes every scene and shot in the shot list, including the ones you added by hand, and builds the list again from the script. If your shot list has scenes the script doesn't, a warning names them before you start, for example "Scene 14 is in the shot list but not in the script. Replace deletes it and its shots."
+
+## What it builds for each scene
+
+**The scene.** Its number comes from the script. Its location, INT or EXT, and time of day come from the heading. DAWN and DUSK become Sunrise and Sunset, CONTINUOUS and LATER carry over the time of the scene before, and a heading with no time is Day.
+
+**The shots.** Each scene has a number of shots to fill, larger the more characters speak and the more action there is. Populate fills it in this order of priority, and stops when the scene is full or the script gives it nothing more to shoot:
+
+1. A **Wide Shot** described as "Master".
+2. **The shots the script calls for.** An action line such as `CLOSE ON the letter` or `INSERT - THE PHONE`, or a shot line, becomes a shot at the size it names, described by that line.
+3. **Coverage for each character who speaks more than once,** most lines first: a **Medium Close-Up** described as "ANNA coverage".
+4. **A two-shot** when exactly two characters speak in the scene: a **Medium Shot** described as "ANNA and LEO".
+5. **Action beats,** best first. Where the script says someone looks at something, a **Close-Up**; then entrances and exits as **Medium Shots**. Each is described by its sentence from the script.
+6. Characters who speak only once.
+
+Detailed adds, before it takes more action beats: a tighter **Close-Up** for a character with many lines, a **Point of View** after each look's Close-Up, and a second shot in a long action paragraph.
+
+The finished shots are put in script order. Parentheticals and writer's notes never make a shot.
+
+**The cast.** When the scene's characters are linked to Cast & Crew through the Breakdown, each shot gets its own cast. A coverage shot or a two-shot carries the characters in it, another shot carries the characters its line names, and the master, like any shot that names nobody, carries the whole scene's cast. The Cast & Crew column is hidden by default; turn it on in [Display Settings](/guides/shot-list/display-settings) to see it.
+
+## Scenes with letter numbers
+
+On a script with locked scene numbers, a scene added later gets a letter number like 12A. The shot list numbers scenes with whole numbers only, so Populate skips those scenes and says so before you start: "Scene 12A has a letter number and will not be added." When it's done, a message names them again. Add their shots by hand with **New Shot**.
+
+## Undo
+
+A populate is one step in the Undo history of the page you started it from: the Breakdown, or the Script Editor if you used the key. Undo there takes the whole populate back, and asks you to confirm first because it's a large change. See [Undo, Redo and Updates](/undo).
+
+## On the free plan
+
+The free plan includes up to 25 scenes and 50 shots per project (see [What the free plan includes](/guides/free-plan)). The dialog says so in a note, and the numbers on **Merge With Existing** and **Replace Existing** already show what Populate will add within that limit, not what the script holds. Populate takes the script's scenes in order and stops before the first one that doesn't fit, so your list never skips a scene. When there's no room left at all, Merge says "Nothing can be added within your plan's limit".
+
+## If this isn't working
+
+*"I can't find Populate Shot List."* It's on the Breakdown page, not on the Script Editor's bar. It's also missing if your role can't edit the Shot List.
+
+*"The shortcut does nothing."* `Cmd / Ctrl + Shift + P` works in the Script Editor only, and only once the script has a scene heading.
+
+*"Populate gave me a mess of scenes."* The scenes come from your scene headings. Clean those up in the Script Editor (`INT. KITCHEN - DAY`) and run Populate again with Replace.
+
+*"Merge is greyed out."* Either every scene of the script is already in your shot list, or the free plan's limit leaves no room.
+
+*"My shots have no cast."* Cast comes from the Breakdown's characters that are linked to Cast & Crew. Check the scene's cast in the Breakdown, then run Populate again. And make sure the Cast & Crew column is visible.
+
+*"Undo on the Shot List doesn't take the populate back."* It's in the Undo history of the page you ran it from. Go back to the Breakdown, or to the Script Editor if you used the key, and Undo there.

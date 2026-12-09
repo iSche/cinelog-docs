@@ -1,44 +1,48 @@
 ---
 title: Storyboards
-lastUpdated: 2026-07-11
-description: "Visuelle Planung für dein ganzes Projekt, gruppiert nach Szene – Previsualisierungs-Frames pro Einstellung, lineares oder Rasterlayout, Export als PDF. Das Umordnen eines Storyboards ordnet die darunterliegenden Einstellungen um."
+lastUpdated: 2026-12-08
+description: "Visuelle Planung für dein ganzes Projekt, nach Szene gruppiert: PreVis-Frames pro Einstellung, lineares oder Raster-Layout, Export als PDF. Wer ein Storyboard umordnet, ordnet die zugrunde liegenden Einstellungen um."
 ---
 
-Ein Storyboard in CineLog ist eine visuelle Ansicht der Einstellungen deines ganzen Projekts, gruppiert nach Szene, mit angehängten Previsualisierungs-Frames. Es ist keine separate Kopie der Daten – es sitzt auf der Einstellungsliste, sodass das Umordnen eines Storyboards die darunterliegenden Einstellungen umordnet.
+Ein Storyboard in CineLog ist eine visuelle Ansicht der Einstellungen deines ganzen Projekts, nach Szene gruppiert, mit angehängten PreVis-Frames. Es ist keine getrennte Kopie der Daten. Es sitzt auf der Einstellungsliste, wer ein Storyboard umordnet, ordnet also die zugrunde liegenden Einstellungen um.
 
 Dieser Guide setzt [Die Grundlagen](/de/guides/introduction) voraus.
 
 ## Was ein Storyboard ist
 
-Eine Ansicht der Einstellungen deines ganzen Projekts, gruppiert nach Szene, die Previsualisierungs-Frames und die wichtigsten Einstellungs-Felder zeigt. Beide Layouts scrollen in einer durchgehenden Ansicht durch alle Szenen, mit Szenen-Markern zwischen den Szenen – der Szenen-Picker in der Werkzeugleiste springt zu einer Szene, statt auf sie zu filtern. Es dupliziert keine Einstellungen; es ist eine Schicht über der Einstellungsliste.
+Eine Ansicht der Einstellungen deines ganzen Projekts, nach Szene gruppiert, mit PreVis-Frames und den wichtigsten Feldern der Einstellung. Beide Layouts scrollen in einer durchgehenden Ansicht durch alle Szenen, mit Szenenmarkierungen dazwischen. Die Szenenauswahl in der Werkzeugleiste springt zu einer Szene, statt auf sie zu filtern. Das Storyboard dupliziert keine Einstellungen, es ist eine Ebene über der Einstellungsliste.
 
 ## Layouts
 
 Zwei Anzeigemodi:
 
-- **Linear** — ein horizontaler Streifen aus Einstellungs-Panels nebeneinander auf Desktop und Tablet; auf dem Smartphone ein Vollbild-Karussell, das eine Einstellung nach der anderen zeigt. Gut für Review-Präsentationen.
-- **Raster** — mehrere Einstellungen nebeneinander in einem größenveränderbaren Raster. Gut als Übersichtsreferenz auf einen Blick.
+- **Linear**: auf Desktop und Tablet ein horizontaler Streifen von Einstellungs-Panels nebeneinander, auf dem Smartphone ein Vollbild-Karussell, das eine Einstellung nach der anderen zeigt. Gut für Präsentationen zur Durchsicht.
+- **Grid**: mehrere Einstellungen nebeneinander in einem Raster mit veränderbarer Größe. Gut als Referenz auf einen Blick.
 
-Wechsle über den Storyboard-Eintrag in der Seitenleiste auf dem Desktop (Linear ist die Voreinstellung; wähle "Grid View", um zu wechseln). Auf dem Smartphone nutze die Linear/Raster-Pille am unteren Bildschirmrand.
+Auf dem Desktop wechselst du über den Storyboard-Eintrag in der Seitenleiste (Linear ist der Standard, wähle "Grid View", um zu wechseln). Auf dem Smartphone nutzt du die Pille Linear/Grid am unteren Bildschirmrand.
 
-## Previsualisierungs-Frames hinzufügen
+## PreVis-Frames hinzufügen
 
-Tippe auf eine leere Previs-Zelle einer Einstellung. Der Bild-Picker deines Geräts öffnet sich – die Fotogalerie auf dem Smartphone, der Datei-Browser auf dem Desktop. Die Bilder, die du auswählst, werden direkt auf diese Einstellung hochgeladen und erscheinen darunter in der Medienbibliothek des Projekts.
+Tippe auf eine leere PreVis-Zelle einer Einstellung. CineLog fragt, woher das Bild kommt:
 
-Frames gehören zu ihrer Einstellung – ein Frame wird nie über mehrere Einstellungen geteilt, das Ändern der Frames einer Einstellung wirkt sich also nie auf eine andere aus. Um Frames auf einer Einstellung hinzuzufügen, zu ersetzen oder zu entfernen, die bereits Previs hat, nutze den Dialog "Manage PreVis Files" aus dem Previs-Overlay der Einstellungsliste.
+- **Choose from Media Library** (Aus der Medienbibliothek wählen) öffnet den PreVis-Dialog der Einstellung auf dem Tab **Library**, der deine ganze Workspace-Bibliothek zeigt. Wähle Bilder aus beliebigen Projekten oder Ordnern und drücke **Choose**.
+- **Upload from Computer** (Vom Computer hochladen, dort steht Phone, Tablet oder Device, passend zu deinem Gerät) öffnet die Dateiauswahl deines Geräts. Die Bilder werden zu dieser Einstellung hochgeladen und erscheinen im [Medien-Explorer](/de/mediaexplorer) des Projekts.
+- **Find on /refs** (Auf /refs finden) durchsucht die Bibliothek von Filmbildern auf [/refs](https://therefs.org), und die Frames, die du hinzufügst, werden zum PreVis der Einstellung. Siehe [Referenzbilder](/de/referenceframes).
+
+Ein Frame ist eine Datei in deiner Bibliothek, angehängt an die Einstellungen, die ihn nutzen. Dasselbe Bild kann auf zwei Einstellungen oder in zwei Projekten liegen, ohne zweiten Upload, und wenn du es von einer Einstellung nimmst, bleibt es auf den anderen. Um bei einer Einstellung, die schon PreVis hat, Frames hinzuzufügen, umzuordnen oder abzunehmen, öffne ihren PreVis-Dialog: **Manage PreVis Files** im PreVis-Overlay der Einstellungsliste oder **Manage PreVis** in der erweiterten Ansicht des Storyboards. Dort nimmt **Unassign Selected (N)** Frames von der Einstellung und behält sie in der Bibliothek. **Delete Selected (N)** fragt, ob die Dateien aus dem Projekt entfernt oder überall gelöscht werden sollen.
 
 ## Frames umordnen
 
-Im Raster-Layout ziehe Einstellungen, um sie umzuordnen – Linear und das Smartphone-Karussell unterstützen kein Umordnen per Drag. Das Umordnen wendet sich auf die zugrundeliegenden Einstellungen an – es gibt keine separate "Storyboard-Reihenfolge", die von der Einstellungs-Reihenfolge abweicht. Die Einstellungs-Buchstaben aktualisieren sich entsprechend.
+Im Grid-Layout ziehst du Einstellungen, um sie umzuordnen. Linear und das Smartphone-Karussell unterstützen kein Umordnen per Ziehen. Das Umordnen gilt für die zugrunde liegenden Einstellungen. Es gibt keine eigene "Storyboard-Reihenfolge", die von der Reihenfolge der Einstellungen abweicht. Die Einstellungsbuchstaben passen sich entsprechend an.
 
-## Anzeige-Einstellungen (pro Storyboard)
+## Anzeigeeinstellungen (pro Storyboard)
 
-Raster-Spalten, Abstand, Seitenverhältnis (standardmäßig Flexible – die nativen Proportionen jedes Frames – oder ein festes Verhältnis wie 16:9, 4:3 oder 2.35:1). Über die Werkzeugleiste anpassen.
+Rasterspalten, Abstände, Seitenverhältnis (standardmäßig Flexible, also die eigenen Proportionen jedes Frames, oder ein festes Verhältnis wie 16:9, 4:3 oder 2.35:1). Du stellst sie über die Werkzeugleiste ein.
 
 ## Export
 
-`Cmd / Ctrl + P` exportiert das Storyboard als PDF, lokal gerendert.
+**Export** in der Leiste öffnet **Export Storyboard**, das das Storyboard als PDF speichert, das auf deinem Gerät erzeugt wird. `Cmd / Ctrl + P` öffnet es ebenfalls.
 
-## Falls das nicht funktioniert
+## Wenn das nicht funktioniert
 
-*"Ich habe mein Storyboard umgeordnet und jetzt haben sich meine Einstellungs-Buchstaben geändert."* Erwartet. Das Umordnen eines Storyboards ordnet die zugrundeliegenden Einstellungen um; es gibt keine separate Storyboard-Reihenfolge.
+*"Ich habe mein Storyboard umgeordnet, und jetzt haben sich meine Einstellungsbuchstaben geändert."* Das ist so gewollt. Wer ein Storyboard umordnet, ordnet die zugrunde liegenden Einstellungen um. Eine eigene Storyboard-Reihenfolge gibt es nicht.

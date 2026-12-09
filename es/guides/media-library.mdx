@@ -1,0 +1,93 @@
+---
+title: La biblioteca de medios
+lastUpdated: 2026-12-08
+description: "Sube un archivo una vez y úsalo en un segundo proyecto, mantén la biblioteca en carpetas, haz limpieza sin romper un plano ni una diapositiva, y comparte una carpeta con tu equipo."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Tus archivos pertenecen a tu espacio de trabajo, y cada proyecto usa los que necesita. Una foto de localización que hiciste para una película puede ir a la siguiente sin subirla otra vez, y la misma imagen puede estar a la vez en un plano, en un pitch deck y en un segundo proyecto. Esta guía recorre cuatro tareas: reutilizar un archivo en otro proyecto, organizar la biblioteca con carpetas, hacer limpieza con seguridad y compartir una carpeta. Todos los controles están descritos en la página [Explorador de Medios](/es/mediaexplorer).
+
+## Sube una vez
+
+Abre el proyecto para el que es el archivo, y después abre **Media Explorer** (Explorador de Medios) desde el menú **More** (en un teléfono, desde el panel **More**). El explorador se abre en su vista **Project** (proyecto), los archivos que usa este proyecto.
+
+Pulsa **Upload** (subir) y elige **Upload Files** (subir archivos), o **Upload Folder** (subir carpeta) para traer una carpeta entera de tu ordenador. En un teléfono el botón de subida ofrece **Files** (archivos) y **Photo Library** (fototeca). Los dos menús también pueden terminar en **Find on /refs** (buscar en /refs), que añade fotogramas de películas de la biblioteca [/refs](https://therefs.org). Se muestra cuando tu rol incluye /refs (consulta [Fotogramas de Referencia](/es/referenceframes)). Los archivos llegan a la carpeta que tienes abierta y se suben en segundo plano mientras sigues trabajando.
+
+Esa es la única subida. A partir de aquí, el archivo está en la biblioteca del espacio de trabajo, listo para cualquier proyecto.
+
+## Usa el archivo en un segundo proyecto
+
+Cambia al segundo proyecto. Puedes traer el archivo desde el sitio donde lo necesitas, o desde el Explorador de Medios.
+
+**Desde el sitio donde lo necesitas.** Pongamos que la foto debe ser el PreVis de un plano.
+
+<Steps>
+
+1. Toca el hueco de PreVis vacío del plano en la Lista de Planos, el Storyboard o el Guion AV, y elige **Choose from Media Library** (elegir de la biblioteca de medios).
+
+2. El diálogo de PreVis del plano se abre en su pestaña **Library** (biblioteca), que muestra toda la biblioteca empezando por la carpeta de este proyecto. En las carpetas de la izquierda (en un teléfono, toca la ruta de arriba), abre **Projects** y después la carpeta del primer proyecto.
+
+3. Selecciona la foto y pulsa **Choose** (elegir).
+
+</Steps>
+
+La foto está ahora en el plano, y el segundo proyecto la lista entre sus archivos. Sigue siendo un solo archivo, usado en dos proyectos.
+
+Un pitch deck funciona igual: **Choose from Media Library** abre un selector de archivos con un interruptor **Project** / **Workspace** (proyecto / espacio de trabajo) sobre sus carpetas. Cambia a **Workspace**, busca el archivo y pulsa **Choose**.
+
+**Desde el Explorador de Medios.** En el Explorador de Medios del segundo proyecto, cambia a **Workspace**, busca el archivo y arrástralo sobre la carpeta del segundo proyecto, bajo **Projects**. El archivo se añade a ese proyecto y se queda en el primero. El propietario del espacio de trabajo puede soltar archivos sobre la carpeta de cualquier proyecto. Los demás miembros pueden soltarlos sobre el proyecto que tienen abierto.
+
+## Organiza con carpetas
+
+Las carpetas funcionan igual en las dos vistas, con una regla sobre dónde viven.
+
+- Una carpeta que creas dentro de la carpeta de un proyecto pertenece a ese proyecto. Es el sitio para las localizaciones visitadas, las pruebas de vestuario o las imágenes del lookbook de esa película.
+- Una carpeta que creas en lo alto de la vista **Workspace** está fuera de todos los proyectos. Es el sitio para lo que reutilizas de una película a otra: logotipos, retratos del equipo, una biblioteca de texturas.
+
+Para crear una, abre la carpeta en la que debe ir y pulsa **New Folder** (nueva carpeta). Para mover archivos, arrástralos sobre una carpeta con un ratón o un trackpad, o selecciónalos y pulsa **Move to folder** (mover a carpeta) en la barra de selección. Una selección se mueve junta. Las carpetas se quedan en su lado: la carpeta de un proyecto se queda dentro de su proyecto, y una carpeta del espacio de trabajo se queda fuera de los proyectos.
+
+Eliminar una carpeta nunca elimina sus archivos. Suben al nivel superior del proyecto, o del espacio de trabajo, y se quedan en la biblioteca.
+
+## Haz limpieza con seguridad
+
+Un archivo puede estar en un plano de un proyecto y en una diapositiva de otro, así que mira antes de eliminar.
+
+<Steps>
+
+1. Abre **Display** (visualización) y usa el filtro **Used In** (usado en). **Unattached** (sin asignar) muestra los archivos que no están en ningún plano, diapositiva u otro elemento, ni en este proyecto ni en ningún otro. **This project only** (solo este proyecto) y **Also elsewhere** (también en otros sitios) reparten el resto.
+
+2. Comprueba un archivo del que no estés seguro. Los archivos usados en dos o más proyectos llevan una etiqueta como **Used in 3 projects**. Abre un archivo y pulsa **Info** para ver cada proyecto que lo usa y qué lo usa ahí.
+
+3. Selecciona lo que debe irse y pulsa **Delete Selected (N)** (eliminar lo seleccionado).
+
+4. Elige a qué te refieres. **Remove from this project** (quitar de este proyecto) saca los archivos solo de este proyecto. Se quedan en la biblioteca y en cualquier otro sitio donde se usen. **Delete files everywhere** (eliminar los archivos en todas partes) los elimina de todos los proyectos, objetos y diapositivas. El propietario del espacio de trabajo también ve, bajo **Used In**, dónde se usa cada archivo, antes de pulsar el botón.
+
+</Steps>
+
+Si eliminaste el archivo equivocado desde dentro de un proyecto y solo lo usaba ese proyecto, tienes 30 días para recuperarlo desde la página **Updates** (actualizaciones) del proyecto, donde puedes revertir la eliminación. Undo no recupera archivos. Consulta [Deshacer y Actualizaciones](/es/undo).
+
+<Aside type="tip">
+En caso de duda, quita en lugar de eliminar. Un archivo quitado sigue en la biblioteca, así que puedes añadirlo de nuevo al proyecto en cualquier momento.
+</Aside>
+
+## Comparte una carpeta
+
+Tu equipo ve los archivos de un proyecto a través de sus roles en ese proyecto. Para dar a alguien archivos de fuera de sus proyectos, el propietario del espacio de trabajo comparte con esa persona una carpeta del espacio de trabajo.
+
+<Steps>
+
+1. En el Explorador de Medios, cambia a **Workspace** y abre la carpeta que quieres compartir. Tiene que estar en el nivel del espacio de trabajo, fuera de **Projects**. En lo más alto de la vista Workspace, los mismos pasos comparten toda la biblioteca.
+
+2. Pulsa **Share** (compartir) en la barra de herramientas, o haz clic derecho en la carpeta y elige **Share**.
+
+3. Elige **View** (ver) o **Edit** (editar). View les deja ver los archivos. Edit les deja además cambiarlos y eliminarlos.
+
+4. Bajo **Add People or Roles** (añadir personas o roles), escribe un nombre, un correo o un rol, y elige el resultado.
+
+</Steps>
+
+Compartir con un rol llega a todos los que tienen ese rol en cualquiera de tus proyectos, mientras lo tengan, así que una carpeta compartida con un rol llega también a quien reciba ese rol más adelante. Los cambios se guardan en el momento en que los haces. Para retirar el acceso, abre el panel de nuevo y pulsa **Remove Access** (quitar acceso) junto a la persona o el rol. Más sobre los roles: [Roles y acceso](/es/guides/roles-and-access).
+
+## Tu almacenamiento
+
+Cada archivo cuenta una sola vez para el almacenamiento de tu espacio de trabajo, sin importar cuántos proyectos lo usen. En el plan gratuito son 50 MB. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan). El botón **Storage** (almacenamiento) del Explorador de Medios muestra cuánto se ha usado.

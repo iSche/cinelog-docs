@@ -1,52 +1,69 @@
 ---
 title: Display Settings
-lastUpdated: 2026-09-04
-description: "Column visibility and order, custom columns, shot numbering format, script sidebar width, date format, row height — everything that controls how the shot list looks on screen."
+lastUpdated: 2026-12-08
+description: "Row size, columns layout, column visibility and order, custom columns, shot numbering format, PreVis aspect ratio, script pane width, date format and scene row colors: everything that controls how the shot list looks on screen."
 ---
 
-Display Settings controls how the shot list looks — which columns are visible, in what order, what the shots are numbered as. Settings are project-level and propagate via CineSync, so adjustments made on the desktop appear on the mobile app within seconds.
+Display Settings controls how the shot list looks: which columns are visible and in what order, how big the rows are, what the shots are numbered as. Settings are saved with the project, so adjustments made on the desktop appear on your phone within seconds.
 
-`Shift + D` toggles the Display Settings overlay.
+## Opening Display Settings
+
+On desktop and tablet, click **Display** at the right end of the shot list's bar, or press `Shift + D`. It opens a panel with three groups side by side: the general settings, **PreVis Aspect Ratio** and **Column Visibility**. Click outside it, press `Esc` or press `Shift + D` again to close it.
+
+On the phone, tap the Display Settings icon (the sliders) in the app bar. A **Display** sheet opens with the settings that make sense on a phone; see [On the phone](#on-the-phone) below.
+
+Display Settings is there for people who can edit the shot list. See [Roles and access](/guides/roles-and-access).
+
+## Row size and columns layout
+
+- **Size** sets the row height, from 30 to 200 px.
+- **Columns Layout** chooses between **Fit**, which fits the columns into the window, and **Scroll**, which keeps each column at its width and lets you scroll sideways for more. `Shift + L` switches between the two without opening Display Settings.
+
+`Shift + M` switches the rows between compact and expanded. It has no button in the panel.
 
 ## Column visibility
 
-Toggle any column on or off from the Display Settings overlay. For quick changes without opening Display Settings, the number keys `1` through `9` toggle the first nine columns after the pinned Status, Shot, and Day, directly from the list view.
+**Column Visibility** has a switch for every column except Status, Shot and Day, which always stay. The first nine rows show a number from 1 to 9: that's the column's place in the Keyboard Shortcuts list, as **Column 1** to **Column 9**. Those commands ship with no key, and you can give each one a key to show or hide its column straight from the list. See [Changing keyboard shortcuts](/guides/keyboard-shortcuts).
 
 ## Reordering columns
 
-Reorder columns by dragging a column header on the main shot list left or right. The three pinned system columns — Status, Shot, and Day — stay locked to the leftmost positions and can't be moved.
+Reorder columns by dragging a column header on the main shot list left or right. The three system columns, Status, Shot and Day, stay at the left and can't be moved.
 
-The Display Settings overlay controls column visibility, row height, numbering format, and custom columns — not column order.
+The Display Settings panel controls column visibility, row size, numbering format and custom columns, not column order.
 
 ## Custom columns
 
-Add your own columns from Display Settings by giving each a name. Custom columns hold free text. Once added, the column appears in the desktop list and in the mobile expanded view automatically — no per-platform setup. Custom columns participate in PDF export.
+Type a name in the **Custom Column** field at the bottom of Column Visibility, then click **Add Column** (`+`) or press `Return`. The new column is switched on and added after the others. A name that's empty or already used shows an error under the field.
+
+Custom columns hold free text. Once added, the column appears in the desktop list and in the phone's expanded shot automatically, with no per-device setup. Custom columns are included in PDF export.
+
+To delete a custom column, long-press its row in Column Visibility and confirm **Delete Column?**.
 
 ## Shot numbering format
 
-Three formats are supported, shown in the overlay with live samples:
+Three formats are supported under **Shot Numbers**, each shown with a sample:
 
-- **US** — `1A`, `1B`, `1C`. Scene + letter.
-- **EU** — `1.1`, `1.2`, `2.1`.
-- **UK** — `1`, `2`, `3`. Continuous through the project.
+- **US**: `1A, 1B, 1C`. Scene + letter.
+- **EU**: `1.1, 1.2, 2.1`.
+- **UK**: `1, 2, 3`. Continuous through the project.
 
-These are the same three formats the AV Script and Storyboard display settings offer, under the same names. The format is a display preference — it changes how numbers are shown without altering the underlying shots, so you can switch between formats freely and switch back at any time.
+These are the same three formats the AV Script and Storyboard display settings offer, under the same names. The format is a display preference: it changes how numbers are shown without altering the underlying shots, so you can switch between formats freely and switch back at any time.
 
-## Script sidebar, auto-scroll, and dates
+## PreVis aspect ratio
 
-Three more rows live in the overlay:
+**PreVis Aspect Ratio** sets the frame shape for the PreVis column: **Flexible**, or one of the fixed ratios such as `16:9`. The Storyboard and the AV Script use the same setting.
 
-- **Script Width** — how much of the window the script sidebar takes when it's open, from 30% to 50%.
-- **Script Auto-scroll** — whether the script sidebar follows along as you move through the list.
-- **Date Format** — `M/D/Y`, `D/M/Y`, or `Y-M-D`. This one is app-wide: the same setting appears in the Display menus across CineLog, and changing it anywhere changes it everywhere, including exported PDFs that print dates.
+## Script pane, auto-scroll, and dates
 
-## Row height and display mode
+Three more rows live in the panel:
 
-`Shift + M` toggles between compact and expanded row heights. Display Settings has a finer control if you want an in-between size.
+- **Script Width**: how much of the window the script pane takes when it's open, from 30% to 50%. The pane opens with **Script** on the Linear view's bar or `Shift + S`.
+- **Script Auto-scroll**: whether the script pane follows along as you move through the list.
+- **Date Format**: `M/D/Y`, `D/M/Y`, or `Y-M-D`. This one is app-wide: the same setting appears in the Display menus across CineLog, and changing it anywhere changes it everywhere, including exported PDFs that print dates.
 
 ## Row colors
 
-**Scene rows** in the overlay sets the color the shot list paints scene headers with, and a scene that carries its own color from the list keeps that one instead.
+**Scene Rows**, under **Row Colors**, sets the color the shot list paints scene headers with, and a scene that carries its own color from the list keeps that one instead.
 
 ### Color strengths
 
@@ -54,14 +71,22 @@ Every color in the picker comes in three strengths, stacked in a column: a vivid
 
 There are twelve columns, one per hue. The Charcoal neutral you see on the Schedule isn't offered here, because it's the Schedule's day-break color rather than a shot list row color.
 
+## On the phone
+
+The phone's **Display** sheet has **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format**, **Row Colors** and **Column Visibility**. Each custom column's row reads "Custom Column - Long press to delete", and a long press deletes it after you confirm. Row size, columns layout and the script pane are desktop and tablet settings, and new custom columns are added from the desktop or tablet panel.
+
 ## Sync across devices
 
-All Display Settings are project-level and propagate via CineSync. A producer adjusting columns on their desktop will see the same column set on their iPad within seconds.
+All Display Settings are saved with the project. A producer adjusting columns on their desktop will see the same column set on their iPad within seconds.
 
 ## If this isn't working
 
-*"How do I reorder columns?"* Drag a column header on the main list. The pinned Status, Shot, and Day columns can't be moved.
+*"How do I reorder columns?"* Drag a column header on the main list. The Status, Shot, and Day columns can't be moved.
 
-*"I changed the shot number format and the numbers look different."* That's expected — it's a display-only setting. Switch back to the previous format and the original numbering reappears.
+*"The number keys don't show or hide columns any more."* The digit keys were taken off the columns. Give **Column 1** to **Column 9** keys of your own in Keyboard Shortcuts; see [Changing keyboard shortcuts](/guides/keyboard-shortcuts).
 
-*"My custom column is on desktop but not on mobile."* It should appear automatically. Try force-quitting and reopening the mobile app. If the sync indicator shows pending changes, the new column hasn't propagated yet.
+*"I changed the shot number format and the numbers look different."* That's expected: it's a display-only setting. Switch back to the previous format and the original numbering reappears.
+
+*"I can't find Display."* It shows only for people who can edit the shot list: your role needs **Edit** on the Shot List row. See [Roles and access](/guides/roles-and-access).
+
+*"My custom column is on desktop but not on my phone."* It should appear automatically. Try force-quitting and reopening the app on the phone; if you were offline when you added the column, it shows up once the desktop is back online.

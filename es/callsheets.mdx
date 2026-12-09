@@ -1,40 +1,46 @@
 ---
 title: Órdenes de Rodaje
-lastUpdated: 2026-08-10
-description: "Genera y gestiona órdenes de rodaje para elenco y equipo con programación, talento autorrellenado y detalles de localización."
+lastUpdated: 2026-12-08
+description: "Genera y gestiona órdenes de rodaje para el elenco y el equipo, con horario, elenco rellenado automáticamente, datos de localización, envío por correo y confirmaciones."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Transforma CineLog de una herramienta de planificación de planos en una oficina de producción completa. Agrega automáticamente detalles de Elenco, Equipo, Horario y Localización en PDFs estándar de la industria listos para distribución inmediata, ahorrándote horas de transcripción.
+Las Órdenes de Rodaje convierten tu plan en la hoja que el equipo recibe cada día. CineLog reúne Elenco y Equipo, el horario del día y los datos de localización en un PDF con el formato estándar del sector, listo para enviar, para que nadie tenga que volver a teclearlo todo.
 
-## Funcionalidades principales
+Para el recorrido completo, consulta la [guía de Órdenes de Rodaje](/es/guides/generating-call-sheets).
+
+## Funciones principales
 
 <CardGrid>
-<Card title="Motor de horario en vivo">
-  Genera horarios precisos automáticamente basados en los tiempos estimados de tus escenas, o en los tiempos de sus planos. Introducir una "Hora de Convocatoria del Equipo" propaga las horas para toda tu jornada, avisándote inteligentemente de los cuellos de botella.
+<Card title="Horario en vivo">
+  Las horas se calculan a partir de los tiempos estimados de tus escenas, o de los tiempos de sus planos. Introduce la hora general de convocatoria y las horas de inicio bajan por todo el día, con un aviso allí donde las filas se solapan o una escena necesita más tiempo del que tiene.
 </Card>
 
-<Card title="PDFs multilingües globales">
-  Exportación con precisión absoluta de órdenes de rodaje de nivel-1 de la industria, con fuentes alternativas automáticas para **árabe, chino, japonés, hebreo, hindi, ucraniano** y muchos más.
+<Card title="PDF en cualquier idioma">
+  Exporta un PDF de orden de rodaje estándar, con fuentes de reserva para **árabe, chino, japonés, hebreo, hindi, ucraniano** y más. Fija los márgenes de página antes de exportar.
 </Card>
 
-<Card title="Logística automatizada">
-  Captura las localizaciones de rodaje con el autocompletado de Google Places e inyecta automáticamente una previsión meteorológica precisa para tu día de rodaje.
+<Card title="Localizaciones y clima">
+  Elige la dirección del set entre las sugerencias mientras escribes, añade el aparcamiento y el hospital más cercano, y la previsión del día se rellena sola. Oculta el bloque Nearest Hospital (hospital más cercano) en **Display** cuando no lo necesites. Se queda fuera de la hoja y del PDF.
 </Card>
 
-<Card title="Confirmaciones con un toque">
-  Envía órdenes de rodaje masivamente a toda tu plantilla por correo electrónico con tecnología anti-hilos integrada. El equipo confirma la recepción con un solo toque, actualizando tu panel en vivo.
+<Card title="Enviar y confirmar">
+  Envía la orden de rodaje por correo a las personas que figuran en ella. Antes de enviar, el diálogo muestra a quién se le puede escribir y quién no tiene dirección todavía. Cada persona confirma abriendo su enlace, y **Confirmations** (confirmaciones) muestra quién lo ha hecho.
 </Card>
 
-<Card title="Controles para móvil">
-  Las superposiciones conscientes del teclado garantizan que puedas hacer cambios rápidos en set desde tu smartphone sin ocultar nunca el texto real del documento.
+<Card title="Deshacer y rehacer">
+  **Undo** (deshacer) y **Redo** (rehacer) son los primeros botones de la barra de la orden de rodaje, para los cambios en horas, personas, localizaciones, banners y el horario. Consulta [Deshacer y Actualizaciones](/es/undo).
+</Card>
+
+<Card title="En tu teléfono">
+  Las acciones del día están en la barra superior: Undo, Redo, Export y Display Settings, con Send y Confirmations en el menú ⋯. Toca dos veces un bloque para editarlo en un panel que termina en **Cancel** (cancelar) y **Save** (guardar), y usa el botón flotante del día para saltar a otro día.
 </Card>
 </CardGrid>
 
 ## Uso detallado y flujos de trabajo
 
 <Aside type="tip">
-Las Órdenes de Rodaje extraen automáticamente datos de tu Lista de Planos y de tu plantilla de Elenco y Equipo, lo que significa que pasarás menos tiempo configurando manualmente el documento y más tiempo preparándote para encuadrar tus planos.
+Las Órdenes de Rodaje toman los datos de tu Lista de Planos y de Elenco y Equipo, así que dedicas menos tiempo a preparar el documento y más a prepararte para rodar.
 </Aside>
 
 <Steps>
@@ -42,37 +48,39 @@ Las Órdenes de Rodaje extraen automáticamente datos de tu Lista de Planos y de
 
 <li>
 
-**Generando un horario diario**
+**Generar un horario diario**
 
-En lugar de escribir cada hora de plano manualmente, el motor de horario de CineLog hace los cálculos por ti. Añade una hora de convocatoria del equipo y el motor propaga inmediatamente esta hora hacia abajo, trazando automáticamente las horas exactas de inicio para todas las escenas y descansos siguientes según sus tiempos estimados.
-
-</li>
-<li>
-
-**Gestionando horas de talento y equipo**
-
-Entra en las secciones de Talento o Equipo para reducir la lista a exactamente quién es necesario ese día. Establece Horas de Convocatoria, Maquillaje y Peluquería, y Vestuario individualizadas por persona, y luego arrastra y suelta para reordenarlos por hora de llegada prevista.
+En lugar de teclear a mano cada hora de inicio, deja que CineLog haga las cuentas. Fija la hora general de convocatoria y la hora baja por la lista, dando a cada escena y a cada pausa su hora de inicio a partir de los tiempos estimados que tiene encima. Todos los selectores de hora siguen el ajuste de 12 o 24 horas de **Display**.
 
 </li>
 <li>
 
-**Exportación a PDF y envíos por correo**
+**Gestionar las horas del elenco y del equipo**
 
-Asegúrate de que todos sepan exactamente qué está pasando. Haz clic en **Export** (exportar) para formatear un PDF estándar de la industria con el logo de tu empresa, o pulsa **Send** (enviar) para lanzar envíos de correo con seguimiento directamente al bolsillo de tu equipo.
+Abre las secciones Talent o Crew para reducir la lista a exactamente quién hace falta ese día. Fija una hora de convocatoria, un estado y notas para cada persona, y luego arrastra para reordenarlas por hora de llegada prevista.
+
+</li>
+<li>
+
+**Exportación a PDF y envío por correo**
+
+Haz clic en **Export** (exportar) para obtener un PDF con el logo de tu empresa, o en **Send** (enviar) para mandar la hoja por correo. El diálogo Send marca a todos los que tienen una hora de convocatoria y un correo, señala a quien no tiene correo y te deja añadir un mensaje antes de **Send to N**.
 
 </li>
 
 </ol>
 </Steps>
 
+En el plan gratuito, un proyecto puede enviar órdenes de rodaje tres veces y tener órdenes de rodaje para un máximo de cinco días. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
+
 ## Ecosistema de datos integrado
 
 <Aside type="tip">
-El horario de las Órdenes de Rodaje se mantiene sincronizado con tu vista Producción. Reordenar una escena o un banner, o editar una estimación, en la Orden de Rodaje es la _misma edición_ que hacerlo en Producción — las dos siempre muestran las mismas escenas y banners en el mismo orden.
+El horario de las Órdenes de Rodaje se mantiene sincronizado con tu vista Producción. Reordenar una escena o un banner, o editar una estimación, en la orden de rodaje es _la misma edición_ que hacerlo en Producción: las dos muestran siempre las mismas escenas y banners en el mismo orden.
 </Aside>
 
-<Aside type="tip" title="Beneficios del enrutamiento de datos">
--   **Flujo de Elenco y Equipo**: Los nombres del talento, los roles del equipo y los detalles de contacto fluyen estrictamente desde tu hub central de Elenco y Equipo. Una orden de rodaje nueva siembra su sección de Talento con el elenco de las escenas planificadas de ese día, en orden de número de elenco — la cadena que empieza etiquetando el elenco en el [Desglose del Guion](/es/breakdown). El equipo recurrente se arrastra desde el día anterior con sus horas de convocatoria.
--   **Garantías de manejo de errores**: Cualquier cuello de botella inválido en el horario muestra avisos visuales nítidos en amarillo/rojo previniendo conflictos en la línea temporal. Una estimación en rojo muestra lo que suman los planos de la escena cuando eso es más tiempo del que el horario deja antes de la siguiente hora de inicio fijada.
--   **Portal de confirmación**: Cualquier persona que reciba un correo de Orden de Rodaje obtiene un enlace protegido por token que abre un portal con la marca de CineLog — abrirlo registra su confirmación automáticamente, sin necesidad de cuenta y sin nada que tocar.
+<Aside type="tip" title="De dónde vienen los datos">
+-   **Elenco y Equipo**: Los nombres del elenco, los roles del equipo y los datos de contacto vienen de Elenco y Equipo de tu proyecto. Una hoja nueva rellena su sección Talent con el elenco de las escenas programadas ese día, en orden de número de elenco, el extremo final del recorrido que empieza al etiquetar el elenco en el [Desglose del Guion](/es/breakdown). El equipo habitual se arrastra del día anterior con sus horas de convocatoria.
+-   **Avisos del horario**: Una hora de inicio que se solapa con la fila anterior se pone en rojo, y una estimación de duración cero se pone en amarillo. Una estimación en rojo muestra lo que suman los planos de la escena cuando eso es más tiempo del que el horario deja antes de la siguiente hora de inicio fijada.
+-   **Confirmaciones**: Quien recibe un correo de orden de rodaje obtiene su propio enlace de confirmación. Abrirlo registra su confirmación, sin necesidad de cuenta y sin tener que tocar nada.
 </Aside>

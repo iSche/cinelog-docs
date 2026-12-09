@@ -1,0 +1,141 @@
+---
+title: Apresentar e compartilhar um deck
+lastUpdated: 2026-12-08
+description: "Mostre um pitch deck em tela cheia com Present, exporte-o como PDF com links que funcionam, envie um link que abre em qualquer navegador com comentários e um código de acesso, responda a comentários e oculte slides dos três."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Um deck pronto sai do CineLog de três formas: você mesmo o apresenta, você envia um PDF, ou você envia um link que abre o deck em qualquer navegador. Este guia cobre as três, os comentários que voltam, e como manter um slide fora delas com Hide Slide.
+
+Ele pressupõe um deck que você já montou; veja [Criar um Pitch Deck](/pt/guides/pitch-deck/building-a-deck). Qualquer pessoa com acesso ao Pitch Deck pode apresentar e comentar. Exportar o PDF, compartilhar o link e ocultar slides exigem acesso Edit, que o proprietário do projeto define ([Funções e acesso](/pt/guides/roles-and-access)).
+
+## Apresentar
+
+**Present** (apresentar) é o botão de play na barra, depois de Share. Ele mostra o deck em tela cheia sobre preto, começando do slide em que você está. Para começar do primeiro slide, clique nele com Option (com Alt no Windows). No celular, é **Present** no menu **⋯**. O atalho de teclado é `Cmd + Option + P` (`Ctrl + Alt + P` no Windows), com Shift a mais para começar do primeiro slide.
+
+Para percorrer o deck:
+
+- **Próximo slide:** a seta para a direita, a seta para baixo, `Space`, `Enter`, `Page Down`, um clique do mouse, ou um toque nos dois terços direitos da tela.
+- **Slide anterior:** a seta para a esquerda, a seta para cima, `Backspace` (`Delete` no Mac), `Page Up`, ou um toque no terço esquerdo.
+- **Primeiro e último slide:** `Home` e `End`.
+- **Um slide pelo número:** digite o número, depois `Enter`.
+- **Uma tela vazia:** `B` para preta, `W` para branca. Qualquer tecla ou clique traz o slide de volta.
+- **A lista de teclas:** `?` ou `/`.
+- **Sair:** `Esc`, ou o botão de fechar.
+
+No celular ou no tablet você também pode deslizar. Os controles na parte de baixo (anterior, a contagem de slides, próximo, fechar) somem depois de alguns segundos e voltam quando você move o ponteiro ou toca perto da parte de baixo.
+
+Os links funcionam enquanto você apresenta. Um clique em palavras com link ou em uma imagem com link abre o link no seu navegador e deixa o slide onde está. Um clique em um vídeo o toca dentro da própria caixa no navegador, em app.cinelog.com, e no iPhone, iPad e Android; no Mac e no Windows, e no Firefox, ele abre o vídeo no seu navegador.
+
+Como fica em cada dispositivo:
+
+- **Mac e Windows:** a janela vai para tela cheia, e volta como estava quando você sai.
+- **O navegador:** a página vai para tela cheia e mantém a tela ligada. Sair da tela cheia do navegador (o `Esc` dele) também sai de Present.
+- **Celular e tablet:** vire o dispositivo na horizontal para um slide maior.
+
+Não há transições de slide. Os slides ocultos são pulados (veja [Ocultar um slide](#ocultar-um-slide)), e se todos os slides estão ocultos, Present diz "Every slide in this deck is hidden." e não começa.
+
+## Exportar um PDF
+
+<Steps>
+1. **Pressione Export, depois PDF.** No celular, abra **⋯**, depois **Export** (exportar), depois **PDF**. O diálogo **Export PDF** abre.
+2. **Escolha a qualidade das imagens.** **4K** (melhor qualidade, arquivo maior) ou **HD** (arquivo menor). Texto, formas e tabelas ficam nítidos nos dois casos; só as imagens mudam. O CineLog lembra a sua escolha.
+3. **Escolha os slides.** Deixe **Slides** vazio para todos, ou digite números de slides e intervalos como a lista de slides os numera, como `1, 2, 5-8`.
+4. **Slides ocultos.** Se o deck tem slides ocultos, eles ficam de fora, a menos que você marque **Include hidden slides** (incluir slides ocultos). A caixa começa desmarcada toda vez.
+5. **Pressione Export.** Uma barra mostra "Exporting slide 3 of 12", com **Cancel** (cancelar).
+6. **Salve o arquivo.** Ele leva o nome do deck. No computador você escolhe onde salvar, no celular a folha de compartilhamento abre, e no navegador ele é baixado.
+</Steps>
+
+O que há no PDF:
+
+- Uma página por slide, no formato do próprio deck. O texto continua sendo texto de verdade, que pode ser selecionado e copiado.
+- **Os links funcionam.** Palavras com link e imagens com link abrem seus links em um leitor de PDF, e um vídeo é o seu pôster com um botão de play que abre o vídeo.
+- As fontes saem como no slide, com algumas exceções sobre as quais o diálogo avisa antes de você exportar: fontes coloridas perdem as cores, e escritas como o árabe, o hebraico, as escritas índicas e o tailandês não são compostas corretamente em um PDF.
+
+Se uma imagem não pôde ser carregada, ela fica como uma caixa cinza e uma mensagem depois da exportação diz quantas foram.
+
+## Compartilhar um link
+
+Um link compartilhado abre o deck em qualquer navegador. As pessoas para quem você o envia não precisam de uma conta do CineLog.
+
+<Steps>
+1. **Pressione Share.** É o ícone de compartilhar na barra, depois de Export (no celular, **⋯**, depois **Share**). O diálogo **Share Deck** abre.
+2. **Pressione Create Link.** O link aparece com **Copy Link** (copiar link) ao lado. No iPhone, iPad e Android há também um botão de compartilhar para os seus apps de mensagem.
+3. **Decida sobre os comentários.** **Allow Comments** (permitir comentários) começa ligado. Com ele ligado, as pessoas com o link podem ler os comentários do deck, incluindo os da sua equipe, e adicionar os delas. Desligue para um link que só mostra os slides.
+4. **Decida sobre um código.** Ligue **Require a Code** (exigir um código) e o link pede um código curto antes de abrir o deck. **Copy Code** (copiar código) o copia.
+5. **Envie o link.** Envie o código separadamente, em outra mensagem ou em outro app, para que o link sozinho não baste.
+6. **Pressione Done.** Cada alteração é salva na hora em que você a faz.
+</Steps>
+
+Mudar Allow Comments ou Require a Code depois mantém o mesmo link, então um link que você já enviou continua funcionando com as novas configurações. O diálogo também mostra quantas vezes o link foi aberto ("Opened 4 times", com a última data), ou "Not opened yet".
+
+**O código** muda 24 horas depois de ser usado pela primeira vez. Um navegador lembra um código que aceitou por cerca de uma hora, então recarregar a página não pede de novo. Quando alguém precisar do novo código, abra **Share Deck** de novo: o diálogo mostra o código atual, pronto para copiar.
+
+**Revogar.** **Revoke Link** (revogar link) pergunta antes, depois faz o link parar de funcionar para todos que o têm, na hora. Isso não pode ser desfeito: **Create Link** depois cria um novo link com outro endereço, que você precisaria enviar de novo.
+
+**Edições depois de compartilhar.** O link sempre abre o deck como ele está agora. As alterações que você faz depois de enviá-lo aparecem na próxima vez que a página é aberta ou recarregada.
+
+Criar e alterar o link exige conexão. Offline, o diálogo diz "Sharing needs a connection." com **Try Again** (tentar de novo).
+
+### O que as pessoas com o link veem
+
+A página mostra o nome do projeto e o título do deck no topo, com a contagem de slides, **Present**, e **Comments** (comentários) quando o link permite comentários. Abaixo ficam o slide com os botões de anterior e próximo, e uma faixa de miniaturas.
+
+- **Passar os slides:** os botões, as miniaturas, ou as teclas de seta, `Page Up`, `Page Down`, `Home` e `End`. Adicionar `#3` ao final do link o abre no slide 3.
+- **Apresentar:** **Present**, ou `F`, mostra o deck em tela cheia com as mesmas teclas do app. Em um celular na vertical, ele sugere virar o celular na horizontal.
+- **Os vídeos** tocam direto na página quando clicados. **Os links** abrem em uma nova aba.
+- **Comentários,** quando permitidos: as pessoas com o link leem os comentários de cada slide e do deck como um todo, escrevem um novo comentário no slide que estão vendo e respondem a qualquer comentário. Elas não podem resolver nem excluir comentários, e não podem começar um comentário sobre o deck inteiro. Os membros da sua equipe aparecem pelo nome.
+
+As pessoas com o link não podem mudar nada, e não há download: se precisarem de um arquivo, envie o PDF.
+
+Se o link exige um código, elas primeiro veem "Enter the access code you were given to view this deck." Um código errado mostra "That code was not accepted. Check it and try again." Um código expirado mostra "This code has expired. Ask the sender for a new one." Um link revogado mostra "This link is not available."
+
+## Ler e responder a comentários
+
+Os comentários vêm de dois lugares: da sua equipe, dentro do app, e das pessoas com o link compartilhado.
+
+<Steps>
+1. **Pressione Comments.** É o ícone de balão de fala à direita da barra, com o número de comentários abertos no canto (no celular, **⋯**, depois **Comments**). Os comentários abrem em uma coluna na borda direita.
+2. **Escolha o que ler.** **This Slide** (este slide) mostra os comentários do slide em que você está, depois os do deck inteiro. **All Slides** (todos os slides) lista tudo, slide a slide. A miniatura de cada slide na lista de slides também mostra a contagem.
+3. **Escreva um comentário.** A caixa na parte de baixo comenta no slide em que você está. `Cmd / Ctrl + Enter` envia; `Enter` sozinho começa uma nova linha.
+4. **Responda.** Pressione **Reply** (responder) abaixo de um comentário. As respostas têm um só nível.
+5. **Resolva.** Pressione **Resolve** (resolver) quando um comentário tiver sido tratado. Ele sai de vista até você ligar **Show Resolved** (mostrar resolvidos), e **Reopen** (reabrir) o traz de volta.
+</Steps>
+
+Os comentários do link compartilhado são marcados como "Viewer · via link". Os seus aparecem como "You", e os dos seus colegas pelo nome. Você pode excluir seus próprios comentários, e o proprietário do projeto pode excluir os de qualquer pessoa, incluindo os de quem vê pelo link. Um comentário excluído não pode ser recuperado.
+
+<Aside type="note">
+O CineLog não envia e-mail nem notificação quando alguém comenta. Fique de olho no número do botão Comments.
+</Aside>
+
+## Ocultar um slide
+
+Hide Slide mantém um slide no deck enquanto o deixa fora de tudo o que você mostra. Serve para um slide reserva, uma página de orçamento pensada para um único público, ou um slide que ainda não está pronto.
+
+**Para ocultar um slide**, use qualquer uma destas formas:
+
+- Pressione **Slide Settings** (o botão redondo acima do canto superior direito do slide) e ligue **Hide Slide** (ocultar slide). A linha abaixo dele diz "Left out of the shared link, Present and PDF export".
+- Clique com o botão direito no slide na lista de slides (pressione **Slides** para abri-la) e escolha **Hide Slide**. Com vários slides selecionados, ele oculta todos.
+- No celular, abra **All Slides** pela faixa de slides, depois o **⋯** do slide, depois **Hide Slide**.
+
+**De onde um slide oculto fica de fora:**
+
+- **O link compartilhado.** O slide não está na página de forma alguma, nem os comentários dele. A página numera só os slides que mostra, então o slide 3 de quem vê pode ser o seu slide 4.
+- **Present.** Ele pula o slide.
+- **O PDF.** Ele fica de fora, a menos que você marque **Include hidden slides** no diálogo Export PDF.
+
+**O que continua igual:** o slide ainda está no editor e na lista de slides, com seu próprio número. A miniatura dele fica esmaecida com um olho riscado, e enquanto ele está na tela um pequeno marcador de olho fica ao lado do botão Slide Settings ("Hidden on shared link"). A contagem de slides do deck ainda o inclui, e sua equipe ainda pode comentar nele no app. Uma duplicata de um slide oculto também é oculta.
+
+**Para mostrá-lo de novo**, use os mesmos lugares: a chave, ou **Show Slide** (mostrar slide) nos menus. Ocultar e mostrar são um passo de Undo cada.
+
+## Se isso não estiver funcionando
+
+*"Não há botão Share nem Export."* Sua função tem acesso View ao Pitch Deck. Compartilhar e exportar exigem Edit, que o proprietário do projeto define.
+
+*"Quem vê pelo link não consegue comentar."* **Allow Comments** está desligado para o link, ou o comentário estava em um slide que você ocultou depois.
+
+*"O código não funciona mais."* Ele muda 24 horas depois do primeiro uso. Abra Share Deck e copie o atual.
+
+*"Falta um slide no meu PDF."* Ele está oculto. Marque **Include hidden slides**, ou mostre o slide de novo.
+
+*"Present não abre nada."* Todos os slides do deck estão ocultos.

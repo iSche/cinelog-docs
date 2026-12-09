@@ -1,23 +1,23 @@
 ---
 title: Dépouillement du Scénario
-lastUpdated: 2026-08-08
-description: "Étiquette les comédiens, les accessoires, les costumes et tous les autres éléments de production directement dans le scénario. Les éléments se regroupent par catégorie, alimentent Casting et Équipe ainsi que les feuilles de service, et s'exportent en fiches de dépouillement."
+lastUpdated: 2026-12-08
+description: "Étiquette le casting, les accessoires, les costumes et tous les autres éléments de production directement dans le scénario. Les éléments se regroupent par catégorie, alimentent Casting et Équipe ainsi que les feuilles de service, et s'exportent en fiches de dépouillement."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
 
-Un dépouillement, c'est au fond la liste de tout ce que le scénario te demande d'amener sur le plateau. Tu lis le scénario ligne par ligne et, chaque fois qu'il mentionne un accessoire, un costume, un véhicule ou une personne, tu le marques. Le Dépouillement de CineLog te laisse faire ce marquage directement sur la page du scénario : les mots étiquetés restent soulignés là où ils vivent, et les éléments se regroupent en une seule liste à l'échelle du projet que tu peux remettre à chaque département.
+Un dépouillement est la liste de tout ce que le scénario te demande d'amener sur le plateau. Tu lis le scénario ligne par ligne et, chaque fois qu'il mentionne un accessoire, un costume, un véhicule ou une personne, tu le marques. Le Dépouillement de CineLog te laisse faire ce marquage directement sur la page du scénario : les mots étiquetés restent marqués là où ils vivent, et les éléments se regroupent en une seule liste à l'échelle du projet que tu peux remettre à chaque département.
 
 <CardGrid>
 <Card title="Étiqueter sur la page">
-  Sélectionne des mots dans le scénario et classe-les dans l'une des douze catégories de production. Le texte reste souligné dans la couleur de la catégorie : à la relecture, tu vois immédiatement ce qui est couvert.
+  Sélectionne des mots dans le scénario et classe-les dans l'une des douze catégories de production. Les mots restent marqués dans le style de la catégorie, donc une deuxième lecture te montre d'un coup d'œil ce qui est couvert.
 </Card>
 
 <Card title="Une seule liste par projet">
-  Chaque étiquette crée un élément ou réutilise un élément existant. Le panneau les groupe par catégorie, compte les scènes où chacun apparaît et t'emmène sur n'importe quelle occurrence.
+  Chaque étiquette crée un élément ou en réutilise un. Le panneau les regroupe par catégorie, compte les scènes où chacun apparaît et t'emmène sur n'importe quelle occurrence.
 </Card>
 
 <Card title="Le casting se trouve tout seul">
-  CineLog étiquette automatiquement la première réplique de chaque personnage dans chaque scène et lui crée un emplacement Talent numéroté dans Casting et Équipe. Ces numéros de casting se retrouvent ensuite sur les feuilles de service.
+  CineLog étiquette automatiquement chaque nom de personnage placé au-dessus d'une réplique, dans chaque scène, et crée un emplacement Talent numéroté pour chaque personnage dans Casting et Équipe. Ces numéros de casting se retrouvent ensuite sur les feuilles de service.
 </Card>
 
 <Card title="Fiches de dépouillement en PDF">
@@ -27,22 +27,24 @@ Un dépouillement, c'est au fond la liste de tout ce que le scénario te demande
 
 ## Ouvrir le dépouillement
 
-Le Dépouillement vit à l'intérieur du Logiciel de Scénario. Sur bureau, clique sur **Breakdown** dans la barre de menu supérieure de l'éditeur. Il apparaît aussi dans le rail de gauche, en sous-entrée du Logiciel de Scénario tant que tu es dans l'éditeur. Sur téléphone, il est dans le panneau **More** (plus), juste sous Logiciel de Scénario.
+Le Dépouillement vit à l'intérieur du Logiciel de Scénario. Sur un ordinateur, clique sur **Breakdown** (dépouillement) dans la barre de menu supérieure de l'éditeur. Il apparaît aussi dans la barre latérale, en sous-entrée de **Script Editor** (le Logiciel de Scénario), tant que tu es dans l'éditeur. Sur le téléphone, touche l'icône Breakdown dans la barre supérieure du Logiciel de Scénario, ou ouvre le panneau **More** (plus), où **Breakdown** se trouve juste sous **Script Editor**. Pour revenir au scénario, appuie sur **Editor** (éditeur) dans la barre du dépouillement.
 
-La première fois que tu l'ouvres, CineLog te demande de verrouiller tes numéros de scène. Ce n'est pas une formalité. Un dépouillement épingle les éléments à des numéros de scène, donc ces numéros doivent cesser de bouger : un dépouillement qui dit « le revolver est dans la scène 12 » ne vaut plus rien le jour où la scène 12 devient la scène 13. À partir du verrouillage, les nouvelles scènes reçoivent des numéros à lettre comme 78A et les scènes retirées deviennent OMITTED au lieu de disparaître. Les pages, elles, continuent de couler librement, et tu peux continuer d'écrire. Toute l'histoire est dans [Verrouillage et révisions du scénario](/fr/guides/script-lock-and-revisions).
+La première fois que tu l'ouvres, CineLog te demande de verrouiller tes numéros de scène. Ce n'est pas une formalité. Un dépouillement épingle les éléments à des numéros de scène, donc ces numéros doivent cesser de bouger, parce qu'un dépouillement qui dit « le revolver est dans la scène 12 » ne vaut plus rien le jour où la scène 12 devient la scène 13. À partir du verrouillage, les nouvelles scènes reçoivent des numéros à lettre comme 78A et les scènes retirées deviennent OMITTED au lieu de disparaître. Les pages continuent de couler librement, et tu peux continuer d'écrire. Toute l'histoire est dans [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
 
-Si le scénario n'a pas encore d'en-têtes de scène, CineLog te demande d'en ajouter au moins un avant de commencer un dépouillement.
+Le dépouillement a besoin d'un vrai scénario pour travailler. Si le scénario n'a pas encore d'en-têtes de scène, CineLog te demande d'en ajouter au moins un. Si le projet ne contient encore que le scénario d'exemple avec lequel un nouveau projet démarre, il indique "Write or import your script before starting a breakdown." (écris ou importe ton scénario avant de commencer un dépouillement).
 
 ## Étiqueter les éléments
 
-Ce que tu fais, c'est sélectionner les mots et choisir une catégorie :
+Sélectionne les mots et choisis une catégorie :
 
-- À la souris, fais glisser sur les mots. L'éditeur d'étiquette s'ouvre tout seul une fois la sélection stabilisée. Un double-clic sur un mot unique l'étiquette également.
-- Sur les appareils tactiles, sélectionne le texte : une petite barre d'outils apparaît au-dessus avec **Tag** (étiqueter) et **Copy**. Appuie sur **Tag**.
+- À la souris, fais glisser sur les mots. L'éditeur d'étiquette s'ouvre tout seul une fois la sélection stabilisée. Un double-clic sur un seul mot l'étiquette aussi.
+- Sur les appareils tactiles, sélectionne le texte et une petite barre d'outils apparaît au-dessus avec **Tag** (étiqueter) et **Copy** (copier). Appuie sur **Tag**.
 
-L'éditeur d'étiquette affiche une grille des douze catégories, un champ **Element** pré-rempli avec le texte sélectionné et un champ **Qty** (quantité). Choisis la catégorie, ajuste le nom si tu veux, et appuie sur **Tag**. Si un élément portant ce nom existe déjà dans la catégorie, CineLog te prévient qu'il utilisera l'existant : étiqueter « revolver » dans la scène 4 puis dans la scène 19 te donne un seul revolver avec deux scènes, pas deux revolvers.
+L'éditeur d'étiquette affiche une grille des douze catégories, un champ **Element** (élément) rempli avec le texte sélectionné et un champ **Qty** (quantité). Choisis la catégorie, ajuste le nom si tu veux, et appuie sur **Tag**. **Tag** reste grisé tant que tu n'as pas choisi de catégorie, parce qu'une catégorie est une décision, pas une valeur par défaut. Si un élément portant ce nom existe déjà dans la catégorie, le champ indique qu'il utilisera l'existant, donc étiqueter "revolver" dans la scène 4 et dans la scène 19 te donne un seul revolver avec deux scènes, pas deux revolvers. Si les mêmes mots sont déjà étiquetés comme cet élément, l'éditeur indique "Already tagged as" (déjà étiqueté comme) avec le nom, et ne les étiquette pas deux fois.
 
-Au clavier, ça va vite : les touches `1` à `9` choisissent les neuf premières catégories, `Tab` saute au champ Element avec le texte sélectionné, et `Enter` enregistre.
+Pour un personnage, l'éditeur a aussi un champ **Description**. Ce que tu y tapes est la description du personnage, la même que celle qui apparaît sous **Characters** (personnages) dans Project Settings (les paramètres du projet), dans la section **Advanced** (avancé).
+
+Au clavier, ça va vite : les touches `1` à `9` choisissent les neuf premières catégories, `Tab` saute au champ **Element**, et `Enter` enregistre.
 
 Les sélections doivent tenir sur une seule ligne et tomber à l'intérieur d'une scène verrouillée. La page de titre, par exemple, ne peut pas être étiquetée.
 
@@ -58,66 +60,82 @@ Les sélections doivent tenir sur une seule ligne et tomber à l'intérieur d'un
 | Props (accessoires) | Soulignement violet |
 | Vehicles & Animals (véhicules et animaux) | Soulignement rose |
 | Sound & Music (son et musique) | Soulignement brun |
-| Wardrobe (costumes) | Cercle dans la marge |
-| Makeup & Hair (maquillage et coiffure) | Astérisques autour des mots |
-| Special Equipment (matériel spécial) | Encadré |
+| Wardrobe (costumes) | Une boucle tracée autour des mots |
+| Makeup & Hair (maquillage et coiffure) | Un astérisque de chaque côté des mots |
+| Special Equipment (matériel spécial) | Un cadre tracé autour des mots |
 | Production Notes (notes de production) | Soulignement gris chaud |
 
-Les marques Wardrobe, Makeup & Hair et Special Equipment suivent les conventions classiques du dépouillement papier : un membre de l'équipe qui a appris à dépouiller à la main lit la page sans légende.
+Les marques Wardrobe, Makeup & Hair et Special Equipment suivent les conventions classiques du dépouillement papier et sont tracées en noir (en blanc en mode sombre), donc un membre de l'équipe qui a appris à dépouiller à la main lit la page sans légende.
 
 ### Modifier et retirer des étiquettes
 
-Clique sur n'importe quel texte étiqueté pour rouvrir l'éditeur sur cette étiquette. De là, tu peux renommer l'élément, changer sa catégorie ou sa quantité, pointer l'étiquette vers un autre élément, ou appuyer sur **Untag** (retirer l'étiquette). Quand plusieurs étiquettes se chevauchent sur les mêmes mots, un petit menu les liste d'abord pour que tu choisisses la bonne.
+Clique sur n'importe quel texte étiqueté pour rouvrir l'éditeur sur cette étiquette. De là, tu peux renommer l'élément, changer sa catégorie ou sa quantité, pointer l'étiquette vers un autre élément, ou retirer l'étiquette : **Untag** (retirer l'étiquette) sur la petite carte qui s'ouvre sur un ordinateur, **Remove Tag** dans la boîte de dialogue ou le panneau. Quand plusieurs étiquettes se chevauchent sur les mêmes mots, un petit menu les liste d'abord pour que tu choisisses la bonne.
 
 ### Retrouver le même élément ailleurs
 
-Après un étiquetage, CineLog cherche les mêmes mots dans les autres scènes et te les propose dans une seule boîte de dialogue : chaque résultat affiche la scène et un extrait, les correspondances exactes arrivent cochées, et tu appuies sur **Tag N** pour tout prendre d'un coup. Tu peux relancer ça à tout moment depuis le menu d'un élément avec **Find similar…** (trouver les similaires). Si tu refuses une suggestion, CineLog retient le « non » et ne te reproposera plus cet endroit.
+Après un étiquetage, CineLog cherche les mêmes mots dans le reste du scénario et te les propose dans une seule boîte de dialogue. Chaque résultat affiche sa scène et un extrait. Les correspondances exactes arrivent cochées. Une correspondance approchante porte la mention "Close match" et arrive décochée, tout comme un endroit que tu as déjà refusé, marqué "dismissed before". Appuie sur **Tag** avec le compte pour prendre d'un coup tous ceux qui sont cochés. Tu peux relancer cela à tout moment depuis le menu d'un élément avec **Find Similar** (trouver les similaires).
+
+## Rechercher du texte
+
+Appuie sur `Cmd / Ctrl + F` pour ouvrir la même barre de recherche que celle du Logiciel de Scénario, et passe d'une occurrence à l'autre avec `Enter` et `Shift + Enter`, ou `Cmd / Ctrl + G` et `Cmd / Ctrl + Shift + G`. Les détails sont dans [Rechercher du texte](/fr/scripteditor#rechercher-du-texte). Il n'y a pas de barre de recherche sur le téléphone.
+
+## Undo et Redo
+
+**Undo** (annuler) et **Redo** (rétablir) sont les deux premiers boutons de la barre du dépouillement, ou les deux premières icônes de sa barre supérieure sur le téléphone. `Cmd / Ctrl + Z` et `Cmd / Ctrl + Shift + Z` font la même chose. L'étiquetage, le retrait d'une étiquette et les actions sur les éléments décrites plus bas s'annulent chacun en une étape. Les exceptions sont les étapes qui modifient aussi Casting et Équipe : étiqueter un nouveau personnage, fusionner ou supprimer un personnage, et en relier un à un emplacement de casting. Undo ne peut pas les annuler, ni remonter au-delà. Voir [Annuler et Mises à jour](/fr/undo).
 
 ## Le panneau des éléments
 
-Le panneau de droite (la page **Tags** sur téléphone) est la liste des éléments du projet, groupée par catégorie. Chaque ligne affiche l'élément, sa quantité quand elle dépasse 1, le nombre de scènes où il apparaît, et des flèches pour parcourir ses occurrences. Toucher une ligne emmène le scénario sur l'occurrence suivante. Survoler une ligne met en évidence son texte dans le scénario, et survoler un texte étiqueté met en évidence sa ligne.
+Le panneau de droite (la page **Tags** sur les téléphones) est la liste des éléments du projet, regroupés par catégorie. Quand la fenêtre est étroite, le panneau se masque et **Elements** dans la barre le ramène. Chaque ligne affiche l'élément, sa quantité quand elle dépasse 1, le nombre de scènes où il apparaît et, sur un ordinateur, des flèches pour parcourir ses occurrences. Un clic sur une ligne fait sauter le scénario à l'occurrence suivante. Survoler une ligne surligne son texte dans le scénario, et survoler un texte étiqueté surligne sa ligne.
 
-Les lignes peuvent porter trois avertissements, chacun expliqué dans son infobulle : les étiquettes en attente de vérification (casting détecté automatiquement, voir plus bas), les étiquettes posées dans une scène qui n'existe plus, et le texte étiqueté devenu introuvable après des modifications.
+Les lignes peuvent porter trois avertissements, chacun expliqué dans son infobulle : des étiquettes en attente de vérification (casting trouvé automatiquement, voir plus bas), des étiquettes placées dans une scène qui n'existe plus, et du texte étiqueté qui n'a plus pu être retrouvé après des modifications.
 
-Chaque section de catégorie se termine par **Add new…** (ajouter un élément), qui étiquette une scène entière sans souligner le moindre texte. C'est pour ce que le scénario sous-entend sans jamais l'écrire, comme la rampe de pluie qu'exige une scène EXT. STREET - NIGHT.
+Chaque section de catégorie se termine par une ligne **Add** (ajouter) qui porte le nom de la catégorie, par exemple **Add Props**. Elle étiquette une scène entière sans marquer aucun texte. C'est pour les choses que le scénario sous-entend sans jamais les écrire, comme la rampe à pluie dont une scène EXT. STREET - NIGHT a besoin. Choisis la scène et tape l'élément, ou choisis l'un des éléments existants listés sous le champ.
 
-Le menu `⋯` de chaque élément propose **Edit…**, **Find similar…**, **Merge into…** (fusionner avec), **Archive** et **Delete…**. Fusionner déplace toutes les étiquettes sur l'élément que tu choisis et supprime celui qui est fusionné. Archiver sort un élément de toutes les scènes mais le conserve, ce qui est le choix le plus sûr quand tu hésites. Les éléments de casting ajoutent **Link to cast slot…** (associer à un emplacement Talent) pour relier un personnage à un emplacement Talent à la main.
+Le menu `⋯` de chaque élément propose **Edit**, **Find Similar**, **Merge Into**, **Archive** et **Delete** (modifier, trouver les similaires, fusionner dans, archiver et supprimer). La fusion déplace chaque étiquette sur l'élément que tu choisis et supprime celui qui a été fusionné. L'archivage retire un élément de toutes les scènes mais le conserve, ce qui est le choix le plus sûr quand tu n'es pas certain. Les éléments Cast ajoutent **Link to Cast Slot** (relier à un emplacement de casting), qui devient **Change Cast Slot** une fois le lien fait, pour que tu puisses relier à la main un personnage à un emplacement Talent.
+
+Les éléments archivés quittent le panneau. Appuie sur **Archived** (archivés) dans la barre pour les voir, et sur **Elements** pour revenir à la liste active. Le menu d'un élément archivé propose **Unarchive** (désarchiver), qui le ramène, inutilisé tant que tu ne l'étiquettes pas de nouveau.
 
 ## Casting
 
-Cast est la catégorie sur laquelle CineLog travaille le plus pour toi.
+Le casting est la catégorie sur laquelle CineLog travaille le plus pour toi.
 
-Chaque fois que tu verrouilles les scènes, verrouilles les pages, démarres une révision ou importes, CineLog étiquette la première réplique de chaque personnage dans chaque scène. Ces étiquettes arrivent confirmées, parce qu'une réplique n'est pas une supposition. Quand le nom d'un personnage apparaît dans l'action ou dans la prose d'un dialogue, CineLog l'étiquette aussi, mais le marque en attente de vérification avec un soulignement pointillé : « JOHN » dans une didascalie peut être un autre John. Si une suggestion est fausse, retire l'étiquette et elle ne revient pas. Tu peux aussi relancer la passe toi-même avec le bouton de synchronisation de l'en-tête CAST.
+Chaque fois que tu verrouilles les scènes, verrouilles les pages, lances une révision ou importes, CineLog étiquette chaque nom de personnage placé au-dessus d'une réplique, dans chaque scène. Ces étiquettes arrivent confirmées, parce qu'un nom au-dessus d'une réplique n'est pas une supposition. Quand le nom d'un personnage apparaît dans le texte d'une action ou d'un dialogue, CineLog l'étiquette aussi, mais le marque comme en attente de vérification avec un soulignement pointillé, parce que "JOHN" dans une didascalie peut être un autre John. Si une suggestion est fausse, retire l'étiquette et elle ne revient pas. Tu peux aussi lancer la passe toi-même avec le bouton de synchronisation de l'en-tête Cast, **Re-Run Cast Auto-Tag** (relancer l'étiquetage automatique du casting).
 
-CineLog ne fusionne jamais de lui-même des noms qui se ressemblent. MARIA et MARIE restent séparés tant que tu ne les fusionnes pas, parce que toi seul sais s'il s'agit d'une faute de frappe ou de deux personnes. Une fois la fusion faite, elle tient à travers toutes les passes suivantes.
+CineLog ne fusionne jamais de lui-même des noms qui se ressemblent. MARIA et MARIE restent séparées tant que tu ne les fusionnes pas, parce que toi seul sais s'il s'agit d'une coquille ou de deux personnes. Une fois que tu les as fusionnées, la fusion tient à travers toutes les passes suivantes.
 
-Chaque personnage détecté reçoit aussi un **emplacement Talent** vacant dans [Casting et Équipe](/fr/castandcrew), portant le nom du personnage et un numéro de casting. CineLog devine le type de rôle d'après la charge de travail du personnage : un personnage présent dans un tiers ou plus de tes scènes arrive en Principal, trois scènes ou plus en Supporting (second rôle), et le reste en Day Player (rôle à la journée). Tu peux changer tout ça ensuite. Si tu gères déjà ta liste de comédiens à la main, CineLog s'en aperçoit et laisse ton casting tranquille.
+Chaque personnage détecté reçoit aussi un **emplacement Talent** vacant dans [Casting et Équipe](/fr/castandcrew), avec le nom du personnage et un numéro de casting. CineLog devine le rôle d'après la quantité de travail du personnage : un personnage présent dans un tiers de tes scènes ou plus arrive en Principal, dans trois scènes ou plus en Supporting, et les autres en Day Player. Tu peux changer tout cela ensuite. Si tu gères déjà ta liste de casting à la main, CineLog le remarque et ne touche pas à ta liste.
 
 ## Où va le casting ensuite
 
-Le casting étiqueté dans le dépouillement se pose sur la scène elle-même, et tout ce qui vient après lit depuis la scène. **Populate Shot List** (remplir le découpage technique), dans la barre d'outils du dépouillement, alimente les scènes et les plans avec leur casting. Quand une feuille de service est générée pour un jour de tournage, sa section Talent se remplit avec le casting du jour, dans l'ordre des numéros de casting. Étiquette une fois, et ça ressort partout. Voir [Feuilles de service](/fr/callsheets) pour le bout de la chaîne.
+Le casting étiqueté dans le dépouillement arrive sur la scène elle-même, et tout ce qui se trouve en aval lit la scène. **Populate Shot List** (remplir le découpage technique) dans la barre du dépouillement crée les scènes et les plans avec leur casting. Quand une feuille de service est générée pour un jour de tournage, sa section Talent se remplit avec le casting de ce jour, dans l'ordre des numéros de casting. Étiquette une fois, et cela apparaît partout. Voir [Feuilles de Service](/fr/callsheets) pour l'autre bout de cette chaîne.
 
 ## Exporter les fiches de dépouillement
 
-Appuie sur **Export** dans la barre d'outils du dépouillement. La boîte de dialogue propose deux fiches, et tu peux prendre l'une ou les deux :
+Appuie sur **Export** dans la barre du dépouillement. La boîte de dialogue **Export Breakdown** (exporter le dépouillement) propose deux fiches, et tu peux prendre l'une, l'autre ou les deux :
 
-- **Breakdown Summary** (synthèse du dépouillement) — un bloc par scène, avec ses éléments par catégorie. Notes de scène et huitièmes de page inclus.
-- **Element List** (liste des éléments) — chaque élément par catégorie, avec les scènes où il apparaît.
+- **Breakdown Summary** (synthèse du dépouillement) : un bloc par scène, avec ses éléments par catégorie. Notes de scène et huitièmes de page inclus.
+- **Element List** (liste des éléments) : chaque élément par catégorie, avec les scènes où il apparaît.
 
-Il y a aussi une option **Burn in a recipient** (incruster un destinataire) qui imprime le nom de la personne choisie et un horodatage UTC sur chaque page en faible opacité, pour quand une copie doit être traçable. La liste des destinataires vient des personnes affectées dans Casting et Équipe.
+Sous **Watermark** (filigrane), active **Burn in a Recipient** (incruster un destinataire) pour imprimer un nom en diagonale au milieu de chaque page, pour les cas où une copie doit être traçable. Tape le nom dans **Watermark Text** (texte du filigrane), ou choisis une personne avec **Fill From Cast & Crew** (remplir depuis Casting et Équipe). **Watermark Date** (date du filigrane) ajoute la date d'export sur une deuxième ligne sous le nom.
 
-Les scènes omises n'impriment aucun bloc, les éléments archivés sortent des blocs de scène mais restent sur la liste des éléments, et les suggestions écartées n'apparaissent jamais.
+Les scènes omises n'impriment aucun bloc, les éléments archivés sortent des cadres de scène mais restent dans la liste des éléments, et les suggestions refusées n'apparaissent jamais.
 
-## Sur téléphone
+Les membres de l'équipe qui peuvent seulement consulter le scénario peuvent quand même ouvrir le dépouillement et l'exporter.
 
-Le dépouillement sur téléphone tient en deux pages qu'on fait défiler latéralement, **Script** et **Tags**, avec une pastille pour basculer. Dès que tu touches un élément qui a plus d'une occurrence, la pastille se dote de ▲ et ▼ pour parcourir ses occurrences sans quitter le scénario. Le scénario se réajuste à l'écran en taille de lecture pleine, avec des séparateurs marquant les sauts de page à l'impression.
+## Sur le téléphone
+
+Le dépouillement sur téléphone tient en deux pages que tu fais défiler d'un glissement, **Script** et **Tags**, avec une pastille pour passer de l'une à l'autre. Dès que tu touches un élément qui a plus d'une occurrence, la pastille gagne ▲ et ▼ pour que tu puisses parcourir ses occurrences sans quitter le scénario. Le même parcours se trouve en haut du menu `⋯` d'un élément, sous **Previous Occurrence** (occurrence précédente) et **Next Occurrence** (occurrence suivante). Le scénario se recompose à la taille de l'écran, à pleine taille de lecture, avec des séparateurs qui indiquent où les pages imprimées se coupent.
+
+La barre supérieure contient **Undo** et **Redo**, puis **Export**, **Populate Shot List**, **Archived** et **Editor**, tous sous forme d'icônes.
 
 ## Si ça ne marche pas
 
-*Le bouton Breakdown me renvoie à l'éditeur.* Tu as refusé le verrouillage des numéros de scène. Le dépouillement ne peut pas épingler des éléments à des numéros mouvants : le verrouillage est la porte d'entrée.
+*Le bouton Breakdown me renvoie à l'éditeur.* Soit tu as refusé le verrouillage des numéros de scène, soit le scénario n'a pas encore d'en-tête de scène, soit c'est encore le scénario d'exemple. Le message en bas de l'écran dit lequel.
 
-*Je n'arrive pas à étiqueter une sélection.* Les sélections doivent tenir sur une seule ligne, à l'intérieur d'une scène verrouillée. Les sélections à cheval sur plusieurs lignes et le texte de la page de titre affichent un message expliquant quelle règle a été touchée.
+*Je ne peux pas étiqueter une sélection.* Les sélections doivent tenir sur une seule ligne, à l'intérieur d'une scène verrouillée. Les sélections sur plusieurs lignes et le texte de la page de titre affichent un message qui explique quelle règle a été enfreinte.
+
+*Tag reste grisé.* Choisis d'abord une catégorie, et donne un nom à l'élément. Si les mots sont déjà étiquetés comme cet élément, l'éditeur le dit.
 
 *Je veux ma propre catégorie.* Pas dans cette version. Les douze catégories sont fixes, et Production Notes sert de fourre-tout en attendant.
 
-*Une suggestion de casting est fausse, mais il n'y a pas de bouton « confirmer » sur les bonnes.* Les bonnes ne demandent aucune action, elles comptent déjà. Les marques de vérification, c'est juste CineLog qui est honnête sur les étiquettes qui étaient des suppositions. Retire les mauvaises et laisse le reste.
+*Une suggestion de casting est fausse mais il n'y a pas de bouton « confirmer » sur les bonnes.* Les bonnes ne demandent aucune action, elles comptent déjà. Les marques de vérification sont simplement la façon qu'a CineLog d'être honnête sur les étiquettes qui étaient des suppositions. Retire l'étiquette des mauvaises et laisse le reste.

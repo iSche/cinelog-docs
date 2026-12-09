@@ -1,25 +1,37 @@
 ---
 title: Editor di Sceneggiatura
-lastUpdated: 2026-08-08
-description: "Editing professionale di sceneggiature su vere pagine US Letter con formattazione Fountain in tempo reale, importazioni con revisione, blocco della sceneggiatura e revisioni a colori, spoglio sulla pagina, analytics live e integrazione con la Lista delle Inquadrature."
+lastUpdated: 2026-12-08
+description: "Scrittura di sceneggiature su vere pagine US Letter con formattazione Fountain in tempo reale, grassetto, corsivo e sottolineato che restano nell'esportazione, ricerca nella sceneggiatura, Undo e Redo, importazioni con revisione, blocco della sceneggiatura e revisioni a colori, tag di spoglio, statistiche in tempo reale e popolamento della lista delle inquadrature."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-L'Editor di Sceneggiatura di CineLog è un sistema professionale di editing per sceneggiature, pensato per i moderni flussi di lavoro nella produzione cinematografica. Scrivi su vere pagine US Letter che si spezzano esattamente dove si spezza il copione stampato, importi attraverso una revisione modifica per modifica, blocchi i numeri di scena e tieni traccia dei round di revisione a colori, tagghi lo [spoglio](/it/breakdown) direttamente sulla pagina e popoli la lista delle inquadrature dalla sceneggiatura.
+L'Editor di Sceneggiatura di CineLog è il posto in cui si scrive la sceneggiatura, e tutto il resto del progetto legge da lì. Scrivi su vere pagine US Letter che si spezzano esattamente dove si spezza il copione stampato, importi attraverso una revisione modifica per modifica, blocchi i numeri di scena e tieni traccia dei round di revisione a colori, tagghi lo [spoglio](/it/breakdown) direttamente sulla pagina e popoli la lista delle inquadrature dalla sceneggiatura.
 
 ## Funzionalità principali
 
 <CardGrid>
-<Card title="Salvataggio Continuo e Persistente">
-  Dimentica il pulsante "Salva". L'Editor di Sceneggiatura salva silenziosamente ogni modifica sul tuo dispositivo locale entro circa mezzo secondo, poi sincronizza in cloud in background—garantendo che non perda mai una parola di ispirazione.
+<Card title="Salvataggio continuo">
+  Non c'è un pulsante Salva. L'Editor di Sceneggiatura salva ogni modifica sul tuo dispositivo entro circa mezzo secondo, poi la sincronizza con il cloud in background.
 </Card>
 
 <Card title="Formattazione Fountain in tempo reale">
-  Formattazione live mentre scrivi. Classificazione automatica degli elementi per intestazioni di scena, nomi dei personaggi, dialoghi e azioni, con scorciatoie per override manuale per un controllo preciso.
+  Le righe si formattano mentre scrivi. Intestazioni di scena, nomi dei personaggi, dialoghi e azioni vengono riconosciuti automaticamente, e un tasto o un pulsante accanto alla pagina ti permette di impostare tu l'elemento quando il riconoscimento sbaglia.
 </Card>
 
 <Card title="Layout a pagine reali">
-  L'editor renderizza vere pagine US Letter, 54 righe ciascuna, con i paragrafi che si dividono a cavallo dell'interruzione sotto **(MORE)** e **(CONT'D)**. Le pagine a schermo, il contatore di pagine e il PDF esportato sono le stesse pagine. Vedi [Scrittura e formattazione](/it/guides/writing-formatting-scripts).
+  L'editor mostra vere pagine US Letter, 54 righe ciascuna, con i paragrafi che si dividono a cavallo del cambio pagina sotto **(MORE)** e **(CONT'D)**. Le pagine a schermo, il contatore di pagine e il PDF esportato sono le stesse pagine. Vedi [Scrittura e formattazione](/it/guides/writing-formatting-scripts).
+</Card>
+
+<Card title="Grassetto, corsivo, sottolineato">
+  La formattazione che aggiungi con i pulsanti o con `Cmd / Ctrl + B`, `I` e `U` viene salvata con la sceneggiatura e compare nelle esportazioni PDF e Fountain. Premi di nuovo lo stesso tasto per toglierla.
+</Card>
+
+<Card title="Ricerca nella sceneggiatura">
+  `Cmd / Ctrl + F` apre una barra di ricerca sopra la pagina. Scrivi una parola e passa da una corrispondenza all'altra. Funziona allo stesso modo nello [Spoglio](/it/breakdown).
+</Card>
+
+<Card title="Undo e Redo">
+  **Undo** (annulla) e **Redo** (ripeti) sono i primi due pulsanti della barra del menu in alto, e `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fanno la stessa cosa. Vedi [Annulla e Aggiornamenti](/it/undo).
 </Card>
 
 <Card title="Importazione con revisione">
@@ -27,77 +39,85 @@ L'Editor di Sceneggiatura di CineLog è un sistema professionale di editing per 
 </Card>
 
 <Card title="Blocco e revisioni">
-  Blocca i numeri di scena, distribuisci le bozze e tieni traccia dei round di revisione a colori con righe asteriscate, pagine velate ed esportazione delle sole pagine revisionate. Vedi [Blocco e revisioni](/it/guides/script-lock-and-revisions).
+  Blocca i numeri di scena, distribuisci le bozze e tieni traccia dei round di revisione a colori con righe asteriscate, pagine colorate ed esportazione delle sole pagine revisionate. Vedi [Blocco e revisioni](/it/guides/script-lock-and-revisions).
 </Card>
 
 <Card title="Spoglio della Sceneggiatura">
   Tagga cast, attrezzeria, costumi e altre nove categorie direttamente sulla pagina della sceneggiatura. Il cast confluisce in Cast & Troupe e negli ordini del giorno. Vedi [Spoglio della Sceneggiatura](/it/breakdown).
 </Card>
 
-<Card title="Analytics Live">
-  Una sidebar di statistiche tiene traccia del conteggio pagine in ottavi di sceneggiatura, più scene, righe, parole e caratteri — e della dimensione di qualunque cosa tu abbia selezionato.
+<Card title="Statistiche in tempo reale">
+  Una barra laterale di statistiche tiene traccia del conteggio pagine in ottavi di sceneggiatura, più scene, righe, parole e caratteri, e della dimensione di ciò che hai selezionato.
 </Card>
 
 <Card title="Integrazione con la Lista delle Inquadrature">
-  **Popola la Lista delle Inquadrature direttamente dal contenuto della sceneggiatura** con stima intelligente della copertura, descrizioni context-aware e posizionamento smart delle inquadrature vicino al materiale di origine.
+  **Populate Shot List** (popola la lista delle inquadrature) crea scene e inquadrature a partire dalla sceneggiatura, con una densità di inquadrature scelta da te e descrizioni prese dalle righe della sceneggiatura.
 </Card>
 
 </CardGrid>
 
-## Esperienza di editing professionale
-
-<Aside type="tip">
-L'Editor di Sceneggiatura offre un ambiente professionale per la scrittura di copioni con formattazione standard del settore e potenti automazioni che semplificano il tuo flusso di lavoro.
-</Aside>
+## Scrivere nell'editor
 
 <Steps>
 <ol>
 
 <li>
 
-**Rilevamento intelligente degli elementi**
+**Rilevamento automatico degli elementi**
 
-Classificazione automatica di intestazioni di scena (INT./EXT.), nomi dei personaggi, dialoghi, azioni e transizioni con styling visivo in tempo reale. Scrivi naturalmente e guarda la tua sceneggiatura formattarsi in modo professionale.
+Intestazioni di scena (INT./EXT.), nomi dei personaggi, dialoghi, azioni e transizioni vengono riconosciuti mentre scrivi e formattati subito. Scrivi come faresti su carta e la pagina si formatta da sola.
 
 </li>
 <li>
 
-**Controlli di override manuale**
+**Impostare tu l'elemento**
 
-Controllo preciso con scorciatoie: **Cmd+1** per Intestazione di Scena, **Cmd+2** per Personaggio, **Cmd+3** per Dialogo, **Cmd+4** per Azione, **Cmd+5** per Parentetica, **Cmd+6** per Transizione, **Cmd+7** per Versi, **Cmd+E** per Elemento testo centrato.
+Su computer o tablet, a sinistra della pagina c'è una colonna di pulsanti: **Scene Heading** (intestazione di scena), **Action** (azione), **Character** (personaggio), **Parenthetical** (parentetica), **Dialogue** (dialogo), **Transition** (transizione) e **Lyrics** (versi), poi **Bold** (grassetto), **Italic** (corsivo), **Underline** (sottolineato) e **Centered** (centrato). Clicca un pulsante di elemento per impostare la riga su cui si trova il cursore, o un pulsante di formato per formattare le parole selezionate. Ogni elemento ha un tasto, nello stesso ordine della colonna: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics, e `Cmd / Ctrl + E` Centered. Tieni fermo il mouse su un pulsante per vedere il suo tasto.
+
+Questi tasti sono cambiati nella 2.0.0 per seguire l'ordine in cui scorre una sceneggiatura. Se preferisci quelli vecchi, puoi ripristinarli: vedi [Modificare le scorciatoie da tastiera](/it/guides/keyboard-shortcuts#rimettere-i-vecchi-tasti-della-sceneggiatura).
 
 </li>
 <li>
 
 **Supporto per Fountain**
 
-Supporto Fountain di base con elementi di sintassi forzata (@Personaggio, !Azione, .Scena) e formattazione del testo (\*corsivo\*, \*\*grassetto\*\*, \_sottolineato\_). Sezioni (#), sinossi (=), note inline ([[ ]]), interruzioni di pagina (===) e dialogo doppio affiancato non sono supportati.
+Supporto Fountain di base con elementi di sintassi forzata (@Character, !Action, .Scene) e formattazione del testo (\*corsivo\*, \*\*grassetto\*\*, \_sottolineato\_). Grassetto, corsivo e sottolineato sono memorizzati come questi segni Fountain, ed è per questo che sopravvivono al salvataggio e all'esportazione. Sinossi (=), note inline ([[ ]]), interruzioni di pagina (===) e dialogo doppio affiancato non sono supportati nell'editor. Nemmeno le sezioni (#), ma un'importazione Fountain trasforma una sezione che contiene un'intestazione di scena in quell'intestazione di scena, e ogni altra sezione in una riga di azione.
 
 </li>
 <li>
 
-**Tipografia da settore**
+**Tipografia standard del settore**
 
-Posizionamento preciso al carattere con font Courier Prime a 12 punti, margini corretti e indentazione specifica per elemento, seguendo gli standard professionali della sceneggiatura.
+Posizionamento preciso al carattere con Courier Prime a 12 punti, margini corretti e rientri specifici per elemento, secondo gli standard della sceneggiatura.
 
 </li>
 
 </ol>
 </Steps>
 
-## Importazione & Analytics
+## Cercare nel testo
+
+Premi `Cmd / Ctrl + F` e sopra la pagina si apre una barra di ricerca con la tastiera già nel suo campo. Se avevi alcune parole selezionate su una riga, la barra parte con quelle.
+
+Mentre scrivi, ogni corrispondenza viene evidenziata e la barra le conta, per esempio "3 of 17", oppure dice "No results" (nessun risultato). Passa da una corrispondenza all'altra con i pulsanti **Next** (successiva) e **Previous** (precedente) della barra, con `Enter` e `Shift + Enter`, con i tasti freccia, o con `Cmd / Ctrl + G` e `Cmd / Ctrl + Shift + G` da qualsiasi punto della pagina. La ricerca parte da dove si trovava il cursore e, arrivata alla fine, ricomincia dall'inizio. `Esc` o **Close** (chiudi) chiude la barra e ti riporta dove eri.
+
+La ricerca è tollerante sulle piccole cose: ignora maiuscole e minuscole, accenti, punteggiatura, spazi in più, virgolette curve e i segni Fountain di grassetto e corsivo, quindi "dont" trova "DON'T". Non prova a indovinare gli errori di battitura, una corrispondenza non passa mai da una riga alla successiva, e salta la pagina del titolo e le scene omesse. Legge soltanto la sceneggiatura, quindi funziona su una sceneggiatura bloccata e per i membri del team che possono solo visualizzarla.
+
+Sul telefono non c'è la barra di ricerca.
+
+## Importazione e statistiche
 
 ### Importazione multi-formato della sceneggiatura
 
-Devi importare un testo da un'altra app? Clicca il pulsante **Import** nella barra del menu in alto dell'Editor di Sceneggiatura. Il file viene analizzato e confrontato con la tua sceneggiatura attuale, e una schermata di revisione mostra ogni modifica affiancata prima che qualcosa venga applicato — le accetti o le rifiuti una per una. Su una sceneggiatura bloccata, le modifiche che toccano materiale già distribuito attendono una tua decisione esplicita. La procedura completa è in [Importare sceneggiature](/it/guides/importing-scripts).
+Devi portare dentro un testo scritto in un'altra app? Clicca il pulsante **Import** (importa) nella barra del menu in alto dell'Editor di Sceneggiatura, o premi `Cmd / Ctrl + Shift + I`, anche mentre stai scrivendo. Il file viene analizzato e confrontato con la tua sceneggiatura attuale, e una schermata di revisione mostra ogni modifica affiancata prima che qualcosa venga applicato. Le accetti o le rifiuti una per una. Su una sceneggiatura bloccata, le modifiche che toccano materiale già distribuito attendono una tua decisione esplicita. La procedura completa è in [Importare sceneggiature](/it/guides/importing-scripts).
 
 <CardGrid>
 <Card title="FDX (.fdx)">
-  Parsing XML professionale con preservazione completa dei metadati, formattazione dei personaggi e proprietà delle scene.
+  Lettura dell'XML che conserva la pagina del titolo, la formattazione dei personaggi e le proprietà delle scene.
 </Card>
 
 <Card title="Fountain (.fountain)">
-  Supporto nativo del formato con elementi forzati, parsing della pagina del titolo e rimozione dei commenti boneyard.
+  Elementi forzati, pagine del titolo e rimozione dei commenti boneyard. Le righe di sezione che contengono un'intestazione di scena diventano intestazioni di scena, e le pagine del titolo vengono lette in inglese, italiano, spagnolo, francese, tedesco e portoghese.
 </Card>
 
 <Card title="Sceneggiature PDF">
@@ -105,80 +125,70 @@ Devi importare un testo da un'altra app? Clicca il pulsante **Import** nella bar
 </Card>
 
 <Card title="Testo semplice (.txt)">
-  Rilevamento euristico intelligente usando pattern di scena, riconoscimento dei personaggi e indizi contestuali.
+  Rilevamento in base a pattern di scena, nomi dei personaggi e indizi di contesto.
 </Card>
 
 <Card title="Rich Text (.rtf)">
-  Parsing RTF con estrazione dello stile e conversione in testo pulito per la formattazione della sceneggiatura.
+  Lettura dell'RTF con estrazione dello stile e conversione in testo pulito per la formattazione della sceneggiatura.
 </Card>
 </CardGrid>
 
-### Analytics della sceneggiatura in tempo reale
+### Statistiche della sceneggiatura in tempo reale
 
-Una sidebar di statistiche nell'editor desktop si aggiorna live mentre scrivi. Mostra cinque metriche: Pagine, Scene, Righe, Parole e Caratteri.
+Una barra laterale di statistiche nell'editor desktop si aggiorna in tempo reale mentre scrivi. Mostra cinque metriche: Pages, Scenes, Lines, Words e Characters (pagine, scene, righe, parole e caratteri).
 
 <CardGrid>
 <Card title="Conteggio pagine in ottavi">
-  Il conteggio pagine si legge in ottavi di sceneggiatura, tipo 12 3/8 — l'unità in cui parlano i piani di lavorazione. Viene dalla stessa impaginazione che l'editor renderizza e che il PDF stampa, quindi è il conteggio reale, non una stima.
+  Il conteggio pagine si legge in ottavi di sceneggiatura, come 12 3/8, l'unità in cui parlano i piani di lavorazione. Viene dalla stessa impaginazione che l'editor mostra e che il PDF stampa, quindi è il conteggio reale, non una stima.
 </Card>
 
-<Card title="Scene & righe">
-  Conteggi live delle scene presenti nel documento e del numero totale di righe.
+<Card title="Scene e righe">
+  Conteggi in tempo reale delle scene presenti nel documento e del numero totale di righe.
 </Card>
 
-<Card title="Parole & caratteri">
-  Totali live di conteggio parole e conteggio caratteri mentre digiti.
+<Card title="Parole e caratteri">
+  Totali in tempo reale del conteggio parole e del conteggio caratteri mentre scrivi.
 </Card>
 
 <Card title="Statistiche della selezione">
-  Seleziona un tratto qualsiasi della sceneggiatura e la sidebar aggiunge il conteggio caratteri della selezione e la sua lunghezza in ottavi di pagina — la risposta rapida a "quanto è lunga questa scena".
+  Seleziona un tratto qualsiasi della sceneggiatura e la sidebar aggiunge il conteggio caratteri della selezione e la sua lunghezza in ottavi di pagina, la risposta rapida a "quanto è lunga questa scena".
 </Card>
 </CardGrid>
 
 ## Integrazione con la Lista delle Inquadrature
 
-<Aside type="tip">
-Colma il divario tra sceneggiatura e produzione con il popolamento intelligente della Lista delle Inquadrature, che analizza il contenuto del tuo copione e crea automaticamente una copertura completa.
-</Aside>
+**Populate Shot List** legge la sceneggiatura e ne ricava la lista delle inquadrature. Si trova nella barra del menu in alto della pagina [Spoglio](/it/breakdown), e sul telefono è un'icona nella barra dell'app dello Spoglio. Dall'Editor di Sceneggiatura, premi `Cmd / Ctrl + Shift + P`.
 
 <Steps>
 <ol>
 
 <li>
 
-**Analisi del contenuto**
+**Scegli cosa creare**
 
-Il sistema analizza il contenuto della tua sceneggiatura per comprendere scene, interazioni tra personaggi, sequenze d'azione e momenti di dialogo.
-
-</li>
-<li>
-
-**Stima intelligente delle inquadrature**
-
-Crea inquadrature di copertura in base al tipo di contenuto—copertura per le sequenze d'azione, copertura dei dialoghi per le conversazioni e inquadrature di reazione per i momenti dei personaggi.
+**Scenes + Shots** (scene e inquadrature) crea le scene e le inquadrature stimate per ciascuna. **Scenes Only** (solo scene) crea le scene con un'inquadratura vuota ciascuna.
 
 </li>
 <li>
 
-**Posizionamento intelligente**
+**Scegli una Shot Density**
 
-Le inquadrature vengono posizionate vicino al loro contenuto di origine con descrizioni che includono il testo effettivo della sceneggiatura, aiutando i registi a capire PERCHÉ ogni inquadratura è necessaria.
+**Light**, **Standard** o **Detailed** (leggera, standard o dettagliata) stabilisce quante inquadrature riceve ogni scena.
 
 </li>
 <li>
 
-**Popolamento flessibile**
+**Unisci o sostituisci**
 
-Scegli tra le modalità Sostituisci o Unisci per integrare con liste delle inquadrature esistenti, preservando le tue personalizzazioni manuali.
+Quando la lista delle inquadrature contiene già delle inquadrature, **Merge With Existing** (unisci a quelle esistenti) le aggiunge, e **Replace Existing** (sostituisci quelle esistenti) elimina prima la lista attuale. La finestra di dialogo dice quante scene e inquadrature ogni scelta aggiungerebbe o rimuoverebbe prima che tu scelga.
 
 </li>
 
 </ol>
 </Steps>
 
-<Aside type="tip" title="Vantaggi del popolamento">
--   **Descrizioni context-aware**: le descrizioni delle inquadrature includono il contenuto effettivo del copione invece di testo generico
--   **Copertura basata sul tipo di elemento**: tipi di inquadratura diversi a seconda che il contenuto sia azione, dialogo o reazione
--   **Posizionamento intelligente delle inquadrature**: inquadrature di copertura posizionate intelligentemente vicino al contenuto di origine, non scaricate alla fine della scena
--   **Indicazioni concrete**: aiuta i registi a comprendere lo scopo di ogni inquadratura grazie al contesto del contenuto
+Ogni inquadratura riceve il proprio cast e una descrizione presa dalla riga della sceneggiatura da cui proviene. La procedura completa è in [Popolamento automatico](/it/guides/shot-list/populate).
+
+<Aside type="note">
+Nel piano gratuito un progetto contiene fino a 25 scene e 50 inquadrature, e Populate smette di aggiungere scene quando la successiva non ci starebbe. Vedi [Cosa include il piano gratuito](/it/guides/free-plan).
 </Aside>

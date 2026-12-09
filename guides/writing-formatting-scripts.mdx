@@ -1,7 +1,7 @@
 ---
 title: Writing & Formatting Scripts
-lastUpdated: 2026-08-08
-description: "Write on real US Letter pages with live Fountain formatting: the title page, how the Return key moves you through elements, page breaks with (MORE) and (CONT'D), zoom, analytics, and export."
+lastUpdated: 2026-12-08
+description: "Write on real US Letter pages with live Fountain formatting: the title page, how the Return key moves you through elements, the element keys, bold, italic and underline, finding text, Undo, page breaks with (MORE) and (CONT'D), zoom, analytics, and export."
 ---
 
 This guide assumes [The basics](/guides/introduction). Importing has grown its own review screen and its own guide: [Importing scripts](/guides/importing-scripts). Locking and revisions live in [Script lock & revisions](/guides/script-lock-and-revisions).
@@ -43,20 +43,42 @@ You can also force any element with Fountain's syntax characters:
 - **Centered text**: `> Center this text <`.
 - **Emphasis**: `*italics*`, `**bold**`, `_underline_`.
 
-Not supported in the editor yet: dual dialogue (`^`), boneyards (`/* */`), sections (`#`) and synopses (`=`), and inline notes (`[[ ]]`).
+Not supported in the editor yet: dual dialogue (`^`), boneyards (`/* */`), sections (`#`) and synopses (`=`), and inline notes (`[[ ]]`). A Fountain file you import is a different story: there, a section line that holds a scene heading becomes that scene heading. See [Importing scripts](/guides/importing-scripts#what-a-fountain-file-brings-in).
 
-### Manual override hotkeys
+### Setting the element yourself
 
-When the detection guesses wrong, set the element type yourself:
+When the detection guesses wrong, set the element type yourself. On a computer or a tablet, a column of buttons sits to the left of the page. Put the caret on the line and click **Scene Heading**, **Action**, **Character**, **Parenthetical**, **Dialogue**, **Transition**, **Lyrics** or **Centered**. On a narrow window the buttons use shorter names.
+
+Each button has a key, with `Cmd / Ctrl` held, numbered in the order the buttons run down the column, which is the order a script runs in:
 
 - `Cmd / Ctrl + 1`: Scene Heading
-- `Cmd / Ctrl + 2`: Character
-- `Cmd / Ctrl + 3`: Dialogue
-- `Cmd / Ctrl + 4`: Action
-- `Cmd / Ctrl + 5`: Parenthetical
+- `Cmd / Ctrl + 2`: Action
+- `Cmd / Ctrl + 3`: Character
+- `Cmd / Ctrl + 4`: Parenthetical
+- `Cmd / Ctrl + 5`: Dialogue
 - `Cmd / Ctrl + 6`: Transition
 - `Cmd / Ctrl + 7`: Lyrics
 - `Cmd / Ctrl + E`: Centered
+
+Rest the mouse on a button and its key shows beside it. These keys changed in 2.0.0. If your hands know the old ones (`2` Character, `3` Dialogue, `4` Action, `5` Parenthetical), you can set them back in the Keyboard Shortcuts list: [Changing keyboard shortcuts](/guides/keyboard-shortcuts#setting-the-old-script-keys-back) walks through it.
+
+`Cmd / Ctrl + Alt + T` (Color Theming) tints each element type in its own color on the page, which makes a wrong element easy to spot. Press it again to turn the colors off.
+
+## Bold, italic and underline
+
+Select some words and click **Bold**, **Italic** or **Underline** in the button column, or press `Cmd / Ctrl + B`, `Cmd / Ctrl + I` or `Cmd / Ctrl + U`. With no selection, the caret's word is formatted. Press the same button or key again to take the formatting off, on all of the selection or just part of it.
+
+The formatting is saved with the script as Fountain marks, so it stays after you close the app, reaches your collaborators, and comes out in the PDF and Fountain exports. Character names, the title page and omitted scenes don't take formatting.
+
+## Finding text
+
+Press `Cmd / Ctrl + F` and a find bar opens over the page. Type a word or a phrase, and the bar highlights every match and counts them, like "3 of 17". Press `Enter` or `Cmd / Ctrl + G` for the next match, and `Shift + Enter` or `Cmd / Ctrl + Shift + G` for the previous one. `Esc` closes the bar and puts the caret back where it was.
+
+Find ignores case, accents, punctuation and the Fountain bold and italic marks, so you don't need to type a line exactly. It skips the title page and omitted scenes. More detail is on the [Script Editor](/scripteditor#finding-text) page.
+
+## Undo and Redo
+
+**Undo** and **Redo** are the first two buttons at the left end of the top menu bar, and `Cmd / Ctrl + Z` and `Cmd / Ctrl + Shift + Z` do the same. Hold the key and it keeps stepping. A change made in the Script Editor can also be taken back later from Updates. See [Undo, Redo and Updates](/undo).
 
 ## How pages break
 
@@ -66,7 +88,7 @@ The editor, the page counter, and the exported PDF all run on this one layout, s
 
 ## Zoom
 
-The zoom cluster sits in the middle of the top menu bar: minus, the current percentage, plus. Zoom runs from 50% to 200% in 25% steps, and clicking the percentage resets to fit the window width. `Cmd / Ctrl + =` and `Cmd / Ctrl + -` step in and out, `Cmd / Ctrl + 0` fits the width, and `Cmd / Ctrl + scroll` or a pinch does the same on the pointer. Zoom scales the whole page, so lines always wrap at the same characters no matter the level, and the page count never moves because you zoomed.
+The zoom cluster sits in the middle of the top menu bar: minus, the current percentage, plus. Zoom runs from 50% to 200% in 25% steps, and clicking the percentage resets to fit the window width. `Cmd / Ctrl + =` and `Cmd / Ctrl + -` step in and out, `Cmd / Ctrl + 0` shows the page at 100%, and `Cmd / Ctrl + Alt + 0` fits the width, like clicking the percentage. `Cmd / Ctrl + scroll` or a pinch zooms too. Zoom scales the whole page, so lines always wrap at the same characters no matter the level, and the page count never moves because you zoomed.
 
 ## Analytics
 
@@ -78,20 +100,30 @@ The phone editor is a full editor, not a viewer. The script reflows to the scree
 
 ## Exporting
 
-Click **Export**, the first button in the top menu bar. Pick a format:
+Click **Export** near the left end of the top menu bar, after Undo and Redo. The **Export Script** dialog opens. Pick a **Format**:
 
-- **PDF Document (.pdf)** — paginated and industry-formatted, breaking exactly where the editor breaks.
-- **Fountain Script (.fountain)** — plain-text markup for maximum compatibility.
-- **FDX (.fdx)** — for moving the script into other production software.
-- **Plain Text (.txt)** — a simple reading copy.
-- **JSON Data (.json)** — structured data for integrations and custom tooling.
-- **Scene Report (.csv)** — a tabular scene listing for spreadsheets.
+- **PDF Document (.pdf)**: paginated and industry-formatted, breaking exactly where the editor breaks.
+- **Fountain Script (.fountain)**: plain-text markup for maximum compatibility.
+- The `.fdx` format, for moving the script into other screenwriting and production software.
+- **Plain Text (.txt)**: a simple reading copy.
+- **JSON Data (.json)**: structured data for integrations and custom tooling.
+- **Scene Report (.csv)**: a tabular scene listing for spreadsheets.
 
-On a locked script with a revision round open, the PDF gains two options: **Revised pages only** exports the title page plus the pages the current round touched, which is the set a production actually distributes, and **Revision paper color** fills each revised page with its revision color. Leave the color off when printing on real colored stock. See [Script lock & revisions](/guides/script-lock-and-revisions).
+Bold, italic and underline come out in the PDF and in the Fountain file.
+
+A PDF can carry a watermark. Turn on **Burn in a Recipient** to print a name diagonally across the middle of every page, so a copy that leaks can be traced. **Fill From Cast & Crew** picks a name from the project's people, or type it in **Watermark Text**. **Watermark Date** adds the export date on a second line under the name.
+
+On a locked script with a revision round open, the PDF gains two more options: **Revised Pages Only** exports the title page plus the pages the current round touched, which is the set a production actually distributes, and **Revision Paper Color** fills each revised page with its revision color. Leave the color off when printing on real colored stock. See [Script lock & revisions](/guides/script-lock-and-revisions).
 
 ## If this isn't working
 
 *Return won't take me out of dialogue.* Press it twice: once to open an empty continuation line, once more to turn that line into action.
+
+*`Cmd / Ctrl + 2` makes action, not a character.* The element keys changed in 2.0.0 to follow the order of the page. You can set the old ones back: see [Changing keyboard shortcuts](/guides/keyboard-shortcuts#setting-the-old-script-keys-back).
+
+*`Cmd / Ctrl + I` doesn't import any more.* It's Italic. Import is `Cmd / Ctrl + Shift + I`, or the **Import** button.
+
+*Bold won't go on a character name.* Character names don't take bold, italic or underline. Format the dialogue or the action instead.
 
 *The page count looks different from my old draft.* CineLog paginates 54 lines per page, the industry-standard count, with true paragraph splitting. Estimates from before v1.5.0 used a looser calculation.
 

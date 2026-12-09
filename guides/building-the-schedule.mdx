@@ -1,6 +1,6 @@
 ---
 title: Building the schedule
-lastUpdated: 2026-08-10
+lastUpdated: 2026-12-08
 description: "A workflow guide to the Schedule stripboard: turn scenes into strips, build shooting days by dragging, split scenes into parts, put cast and locations on the strips, and flow each day into its call sheet."
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -19,7 +19,9 @@ The board is not a separate document you maintain. It's another view of the same
 
 That means the way to put your first scenes on the board is to give them shots and days. If you came here straight from the [Breakdown](/guides/breaking-down-the-script), press **Populate Shot List** on the breakdown toolbar first, because that seeds your scenes and shots with their cast, and the strips arrive already knowing who's in them.
 
-Open **Schedule** in the left rail, between Story Board and Call Sheets. On the phone it's in the **More** sheet. At the top of the board sits **Unscheduled**, holding every scene that isn't on a day yet. Below it come the shooting days. If you need somewhere to drag to, **Add Day** on the toolbar opens the next empty day.
+Open **Schedule** in the left rail, between Storyboard and Call Sheets. On the phone it's in the **More** sheet. At the top of the board sits **Unscheduled**, holding every scene that isn't on a day yet. Below it come the shooting days. If you need somewhere to drag to, **Add Day** on the toolbar opens the next empty day; on the phone it's in the + menu in the top bar, next to **Add Banner**.
+
+Building the board needs the Schedule's own edit right in your project role. With view access only, you can read and export the board but not move anything. See [Roles and access](/guides/roles-and-access).
 
 ## Read a strip before you move it
 
@@ -33,9 +35,11 @@ Press and hold a strip, then drag. Where you drop it is what it means:
 
 - Within a day, you've reordered the day.
 - Past a day header, the scene moves to that day, and it lands where you dropped it.
-- Into Unscheduled, the scene comes off the calendar. Nothing is deleted, so there's no confirmation to click through. Drag it back onto a day to undo.
+- Into Unscheduled, the scene comes off the calendar. Nothing is deleted, so there's no confirmation to click through. To put it back, drag it onto a day, or press **Undo** (`Cmd / Ctrl + Z`) to return it to where it was.
 
-An Unscheduled scene can also just be tapped: a sheet lists the existing days plus one new one, and you pick where it goes. A day with no strips left disappears, and later days close the gap.
+An Unscheduled scene can also just be tapped: a **Schedule on Day** sheet lists the existing days plus a new one, and you pick where it goes. A day with no strips left disappears, and later days close the gap.
+
+Trying versions is safe. **Undo** and **Redo** are the first two buttons on the board's bar: Undo steps back through your moves and strip changes one at a time, and Redo puts them back. See [Undo, Redo and Updates](/undo).
 
 So what makes a good day? The board doesn't decide that for you, but the craft has known the answer for decades. The most expensive thing a production does is a company move, packing every truck and driving to a new location, so you group scenes that share a location onto the same days even when they're forty scenes apart in the story. Then you look at the cast numbers on the strips and try to cluster each actor's scenes into a tight block, because actors are paid by the day whether they work or wait. And you keep an eye on the colors, because a day that mixes day-exterior strips with night work is a day fighting the sun. The drag is cheap. Test versions until the day reads clean.
 
@@ -49,11 +53,13 @@ Tap a strip's **cast** cell and you get a switch per numbered cast member. Every
 
 Tap the **location** cell and you get the location panel: set name, address with autocomplete, note, parking, and nearest hospital. Below the fields, **Use an existing location** lists the sets you've already named. Use it, because ten scenes at the same house should share one entry, and then a correction to its address reaches all ten. The same fields feed the call sheet's Locations block.
 
-Tap **START** or **EST** to edit a scene's start time or estimated duration. Both normally show **Auto**, because times cascade down from the day's call time, and a value you pin gets a **Reset to auto** button when you want the cascade back. An **Auto** estimate is one hour, or what the scene's shots for that day add up to once you've given them times in the Shot List's **Estimated Time** column, which is off by default and turned on from **Display**. If a start you pin below the scene leaves less room than those shots need, the estimate turns red and shows what the shots add up to, while exports print the duration that fits. A start you pin that lands before the row above it finishes turns red too, the same as on the call sheet. The editor tells you what the shots add up to.
+Tap **START** or **EST** to edit a scene's start time or estimated duration. Both normally show **Auto**, because times cascade down from the day's call time, and a value you pin gets a **Reset to Auto** link when you want the cascade back. An **Auto** estimate is one hour, or what the scene's shots for that day add up to once you've given them times in the Shot List's **Estimated Time** column, which is off by default and turned on from **Display**. If a start you pin below the scene leaves less room than those shots need, the estimate turns red and shows what the shots add up to, while exports print the duration that fits. A start you pin that lands before the row above it finishes turns red too, the same as on the call sheet. The editor tells you what the shots add up to.
+
+On the phone, these editors open as sheets named after the scene, like **Scene 3 · Start Time**, and the start time, estimate and location sheets wait for **Save**.
 
 ## Mark the non-scene events
 
-**Add Banner** puts a schedule event on a day, like lunch, a company move, or an equipment change. Banners are the same banners you know from the Production view and the call sheet, and tapping one opens the same editor. They live on shooting days, so they can't be dragged into Unscheduled.
+**Add Banner** puts a schedule event on a day, like lunch, a company move, or an equipment change. Banners are the same banners you know from the Production view and the call sheet, and tapping one opens the same editor. They live on shooting days, so they can't be dragged into Unscheduled. On the phone, **Add Banner** asks which day first, and a banner's sheet (type, title and color) ends in **Cancel** and **Save**.
 
 ## Flow a day into its call sheet
 

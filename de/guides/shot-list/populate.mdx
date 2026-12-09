@@ -1,0 +1,97 @@
+---
+title: Einstellungsliste automatisch befüllen
+lastUpdated: 2026-12-08
+description: "Baue einen ersten Entwurf der Einstellungsliste aus deinem Drehbuch: Szenen aus den Überschriften und für jede Szene einen Master, die Einstellungen, die das Drehbuch verlangt, Coverage für die Figuren, die sprechen, und Nahaufnahmen, wo jemand hinsieht. Wähle mit Shot Density, wie viele, und führe dann zusammen oder ersetze."
+---
+
+Diese Anleitung setzt [Die Grundlagen](/de/guides/introduction) und [Grundlagen der Einstellungsliste](/de/guides/shot-list/essentials) voraus.
+
+Populate Shot List liest dein Drehbuch und schreibt dir einen ersten Entwurf der Einstellungsliste. Jede Szenenüberschrift wird zu einer Szene, und jede Szene bekommt einen Satz Einstellungen mit einer Einstellungsgröße, einer Beschreibung aus dem Drehbuch und der Besetzung darin. Es ist ein Ausgangspunkt. Danach verschiebst, streichst und ergänzt du Einstellungen, wie bei jedem ersten Entwurf.
+
+## Wo du es findest
+
+Populate Shot List sitzt auf der Seite Drehbuchauszug, weil es dasselbe Drehbuch liest wie der Drehbuchauszug.
+
+- **Desktop und Tablet:** Klicke im Drehbuch-Editor auf **Breakdown** in der oberen Leiste. Klicke in der Leiste des Drehbuchauszugs auf **Populate Shot List** (Einstellungsliste befüllen), neben Export.
+- **Smartphone:** Öffne den Drehbuchauszug aus dem Sheet **More** oder über das Breakdown-Symbol in der App-Leiste des Drehbuch-Editors. **Populate Shot List** ist ein Symbol in der App-Leiste des Drehbuchauszugs.
+
+Wenn du den Drehbuchauszug zum ersten Mal öffnest, bittet CineLog darum, deine Szenennummern zu sperren. Die Sperre verhindert, dass sich die Nummer einer Szene verschiebt, wenn Szenen hinzukommen oder gestrichen werden. Erst dadurch meinen Einstellungsliste, Drehbuchauszug und Dispositionen dasselbe, wenn sie "Szene 12" sagen. Die Seite [Drehbuchauszug](/de/breakdown) und [Sperre & Revisionen](/de/guides/script-lock-and-revisions) erklären es.
+
+Es gibt auch ein Tastenkürzel. Im Drehbuch-Editor öffnet `Cmd / Ctrl + Shift + P` denselben Dialog, sogar während du tippst. Es tut nichts, bis das Drehbuch mindestens eine Szenenüberschrift hat.
+
+Nur Mitglieder, die die Einstellungsliste bearbeiten dürfen, sehen den Button oder können die Taste nutzen.
+
+## Der Dialog
+
+Der Dialog liest zuerst das Drehbuch und zählt dabei mit ("Found: 12 scenes • 64 estimated shots"). Dann sagt er, was er gefunden hat, wie "Based on the script analysis we found 12 scenes and 64 shots.", und fragt drei Dinge.
+
+**Create** ist, was gebaut wird:
+
+- **Scenes + Shots** erstellt die Szenen und die Einstellungen für jede.
+- **Scenes Only** erstellt die Szenen mit je einer leeren Einstellung, für den Fall, dass du jede Einstellung lieber selbst planst.
+
+**Shot Density** (Einstellungsdichte) erscheint mit Scenes + Shots und legt fest, wie viele Einstellungen jede Szene bekommt:
+
+- **Light** schreibt etwa sechs Einstellungen auf zehn von Standard: den Master, die Coverage der Hauptsprecher und die stärksten Aktionsmomente.
+- **Standard** ist zu Beginn ausgewählt. Es zielt auf die Zahl von Einstellungen, die echte Einstellungslisten für eine solche Szene meist haben.
+- **Detailed** schreibt etwa sechzehn Einstellungen auf zehn von Standard und fügt engere Größen der schon gewählten Einstellungen hinzu (siehe unten).
+
+Die Zahlen im Dialog folgen der Dichte, während du umschaltest. So kannst du vergleichen, bevor du dich festlegst.
+
+**Shot List** ist, was mit den Einstellungen passiert, die du schon hast:
+
+- Bei einer leeren Einstellungsliste gibt es nichts zu wählen. Eine Zeile sagt, was Populate hinzufügt, wie "The shot list is empty. Populate adds 12 scenes and 64 shots."
+- Sonst wählst du **Merge With Existing** (Mit Bestehendem zusammenführen) oder **Replace Existing** (Bestehendes ersetzen). Jede Option sagt mit Zahlen, was sie tun wird: "Add 3 scenes and 18 shots to the current shot list" oder "Delete 9 scenes and 41 shots, then add 12 scenes and 64 shots".
+
+Klicke auf **Populate**, um zu bauen. Würde Replace etwas löschen, sagt der Button das stattdessen: **Replace Shot List**. Ein Fortschrittsbalken zeigt die Szenen und Einstellungen, während sie entstehen, und wenn er fertig ist, öffnet CineLog die Linear Shot List.
+
+## Zusammenführen oder ersetzen
+
+**Merge With Existing** fügt nur die Szenen des Drehbuchs hinzu, die deine Einstellungsliste noch nicht hat, abgeglichen nach Szenennummer. Szenen, die du schon hast, behalten ihre Einstellungen. Hat eine davon noch einen leeren Drehort oder eine voreingestellte Tageszeit oder INT/EXT, füllt die Überschrift des Drehbuchs das aus. Alles, was du selbst gesetzt hast, bleibt. Wenn jede Szene des Drehbuchs schon in deiner Liste ist, ist Merge ausgegraut: "Nothing to merge, the shot list already has 12 scenes".
+
+**Replace Existing** löscht jede Szene und Einstellung in der Einstellungsliste, auch die von Hand hinzugefügten, und baut die Liste aus dem Drehbuch neu. Hat deine Einstellungsliste Szenen, die das Drehbuch nicht hat, nennt eine Warnung sie, bevor du beginnst, zum Beispiel "Scene 14 is in the shot list but not in the script. Replace deletes it and its shots."
+
+## Was es für jede Szene baut
+
+**Die Szene.** Ihre Nummer kommt aus dem Drehbuch. Ihr Drehort, INT oder EXT, und die Tageszeit kommen aus der Überschrift. DAWN und DUSK werden zu Sunrise und Sunset, CONTINUOUS und LATER übernehmen die Zeit der Szene davor, und eine Überschrift ohne Zeit ist Day.
+
+**Die Einstellungen.** Jede Szene hat eine Anzahl von Einstellungen zu füllen, größer, je mehr Figuren sprechen und je mehr Aktion es gibt. Populate füllt sie in dieser Rangfolge und hört auf, wenn die Szene voll ist oder das Drehbuch nichts mehr zum Drehen hergibt:
+
+1. Ein **Wide Shot** (Totale), beschrieben als "Master".
+2. **Die Einstellungen, die das Drehbuch verlangt.** Eine Aktionszeile wie `CLOSE ON the letter` oder `INSERT - THE PHONE` oder eine Shot-Zeile wird zu einer Einstellung in der Größe, die sie nennt, beschrieben durch diese Zeile.
+3. **Coverage für jede Figur, die mehr als einmal spricht,** die mit den meisten Zeilen zuerst: ein **Medium Close-Up** (Nahe), beschrieben als "ANNA coverage".
+4. **Ein Two-Shot,** wenn genau zwei Figuren in der Szene sprechen: ein **Medium Shot** (Halbnahe), beschrieben als "ANNA and LEO".
+5. **Aktionsmomente,** die besten zuerst. Wo das Drehbuch sagt, dass jemand etwas ansieht, ein **Close-Up** (Großaufnahme), dann Auftritte und Abgänge als **Medium Shots**. Jeder wird durch seinen Satz aus dem Drehbuch beschrieben.
+6. Figuren, die nur einmal sprechen.
+
+Detailed fügt hinzu, bevor es weitere Aktionsmomente nimmt: ein engeres **Close-Up** für eine Figur mit vielen Zeilen, einen **Point of View** nach dem Close-Up jedes Blicks und eine zweite Einstellung in einem langen Aktionsabsatz.
+
+Die fertigen Einstellungen werden in Drehbuchreihenfolge gebracht. Klammerzusätze und Notizen des Autors ergeben nie eine Einstellung.
+
+**Die Besetzung.** Sind die Figuren der Szene über den Drehbuchauszug mit Cast & Crew verknüpft, bekommt jede Einstellung ihre eigene Besetzung. Eine Coverage-Einstellung oder ein Two-Shot trägt die Figuren darin, eine andere Einstellung trägt die Figuren, die ihre Zeile nennt, und der Master trägt, wie jede Einstellung, die niemanden nennt, die Besetzung der ganzen Szene. Die Spalte Cast & Crew ist standardmäßig ausgeblendet. Schalte sie in den [Anzeigeeinstellungen](/de/guides/shot-list/display-settings) ein, um sie zu sehen.
+
+## Szenen mit Buchstabennummern
+
+In einem Drehbuch mit gesperrten Szenennummern bekommt eine später hinzugefügte Szene eine Buchstabennummer wie 12A. Die Einstellungsliste nummeriert Szenen nur mit ganzen Zahlen. Populate überspringt diese Szenen deshalb und sagt das, bevor du beginnst: "Scene 12A has a letter number and will not be added." Wenn es fertig ist, nennt eine Meldung sie noch einmal. Füge ihre Einstellungen von Hand mit **New Shot** hinzu.
+
+## Rückgängig
+
+Ein Befüllen ist ein Schritt im Undo-Verlauf der Seite, von der du es gestartet hast: des Drehbuchauszugs oder des Drehbuch-Editors, wenn du die Taste genutzt hast. Undo dort nimmt das ganze Befüllen zurück und bittet dich vorher um Bestätigung, weil es eine große Änderung ist. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
+
+## Im kostenlosen Tarif
+
+Der kostenlose Tarif umfasst bis zu 25 Szenen und 50 Einstellungen pro Projekt (siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan)). Der Dialog sagt das in einem Hinweis, und die Zahlen bei **Merge With Existing** und **Replace Existing** zeigen schon, was Populate innerhalb dieser Grenze hinzufügt, nicht was das Drehbuch enthält. Populate nimmt die Szenen des Drehbuchs der Reihe nach und hört vor der ersten auf, die nicht passt. Deine Liste überspringt also nie eine Szene. Ist gar kein Platz mehr, sagt Merge "Nothing can be added within your plan's limit".
+
+## Wenn das nicht funktioniert
+
+*"Ich finde Populate Shot List nicht."* Es ist auf der Seite Drehbuchauszug, nicht in der Leiste des Drehbuch-Editors. Es fehlt auch, wenn deine Rolle die Einstellungsliste nicht bearbeiten darf.
+
+*"Das Kürzel tut nichts."* `Cmd / Ctrl + Shift + P` funktioniert nur im Drehbuch-Editor und erst, wenn das Drehbuch eine Szenenüberschrift hat.
+
+*"Populate hat mir ein Durcheinander von Szenen geliefert."* Die Szenen kommen aus deinen Szenenüberschriften. Räume sie im Drehbuch-Editor auf (`INT. KITCHEN - DAY`) und führe Populate erneut mit Replace aus.
+
+*"Merge ist ausgegraut."* Entweder ist jede Szene des Drehbuchs schon in deiner Einstellungsliste, oder die Grenze des kostenlosen Tarifs lässt keinen Platz.
+
+*"Meine Einstellungen haben keine Besetzung."* Die Besetzung kommt aus den Figuren des Drehbuchauszugs, die mit Cast & Crew verknüpft sind. Prüfe die Besetzung der Szene im Drehbuchauszug und führe Populate dann erneut aus. Und achte darauf, dass die Spalte Cast & Crew sichtbar ist.
+
+*"Undo in der Einstellungsliste nimmt das Befüllen nicht zurück."* Es steht im Undo-Verlauf der Seite, von der du es ausgeführt hast. Geh zurück zum Drehbuchauszug oder zum Drehbuch-Editor, wenn du die Taste genutzt hast, und nutze Undo dort.

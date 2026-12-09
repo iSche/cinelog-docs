@@ -1,0 +1,97 @@
+---
+title: Preenchimento automático
+lastUpdated: 2026-12-08
+description: "Monte uma primeira versão da decupagem a partir do seu roteiro: cenas a partir dos cabeçalhos e, para cada cena, um master, os planos que o roteiro pede, a cobertura dos personagens que falam e primeiros planos onde alguém olha. Escolha a quantidade com Shot Density, depois mescle ou substitua."
+---
+
+Este guia assume [O básico](/pt/guides/introduction) e [O essencial da decupagem](/pt/guides/shot-list/essentials).
+
+Populate Shot List (preencher a decupagem) lê seu roteiro e escreve para você uma primeira versão da decupagem. Cada cabeçalho de cena vira uma cena, e cada cena recebe um conjunto de planos com um tipo de plano, uma descrição tirada do roteiro e o elenco que está neles. É um ponto de partida. Depois você move, corta e adiciona planos, como faria com qualquer primeiro tratamento.
+
+## Onde encontrar
+
+Populate Shot List fica na página de Análise Técnica do Roteiro (Breakdown), porque lê o mesmo roteiro que ela.
+
+- **Desktop e tablet:** no Editor de Roteiro, clique em **Breakdown** na barra superior. Na barra do Breakdown, clique em **Populate Shot List**, ao lado de Export.
+- **Celular:** abra o Breakdown pelo sheet **More** (mais), ou pelo ícone do Breakdown na barra do app do Editor de Roteiro. **Populate Shot List** é um ícone na barra do app do Breakdown.
+
+Na primeira vez que você abre o Breakdown, o CineLog pede para bloquear os números das cenas. Bloquear impede que o número de uma cena mude quando cenas são adicionadas ou cortadas, e é isso que faz a decupagem, o Breakdown e as ordens do dia concordarem sobre a "cena 12". A página [Análise Técnica do Roteiro](/pt/breakdown) e [Bloqueio e revisões](/pt/guides/script-lock-and-revisions) explicam isso.
+
+Há também um atalho de teclado. No Editor de Roteiro, `Cmd / Ctrl + Shift + P` abre o mesmo diálogo, mesmo enquanto você digita. Ele não faz nada até que o roteiro tenha pelo menos um cabeçalho de cena.
+
+Só os membros que podem editar a decupagem veem o botão ou podem usar a tecla.
+
+## O diálogo
+
+O diálogo primeiro lê o roteiro e vai contando ("Found: 12 scenes • 64 estimated shots"). Depois diz o que encontrou, como "Based on the script analysis we found 12 scenes and 64 shots.", e pergunta três coisas.
+
+**Create** (criar) é o que montar:
+
+- **Scenes + Shots** (cenas + planos) cria as cenas e os planos de cada uma.
+- **Scenes Only** (apenas cenas) cria as cenas com um plano vazio em cada, para quando você prefere planejar cada plano por conta própria.
+
+**Shot Density** (densidade de planos) aparece com Scenes + Shots e define quantos planos cada cena recebe:
+
+- **Light** (leve) escreve cerca de seis planos para cada dez que Standard escreveria: o master, a cobertura de quem mais fala e os momentos de ação mais fortes.
+- **Standard** (padrão) vem selecionado de início. Ele mira o número de planos que decupagens reais costumam ter para uma cena parecida.
+- **Detailed** (detalhada) escreve cerca de dezesseis planos para cada dez que Standard escreveria, e acrescenta tamanhos mais fechados dos planos já escolhidos (veja abaixo).
+
+As contagens do diálogo acompanham a densidade conforme você alterna, então dá para comparar antes de confirmar.
+
+**Shot List** é o que acontece com os planos que você já tem:
+
+- Em uma decupagem vazia não há o que escolher. Uma linha diz o que o Populate vai adicionar, como "The shot list is empty. Populate adds 12 scenes and 64 shots."
+- Caso contrário, você escolhe **Merge With Existing** (mesclar com a existente) ou **Replace Existing** (substituir a existente). Cada um diz o que vai fazer, com números: "Add 3 scenes and 18 shots to the current shot list", ou "Delete 9 scenes and 41 shots, then add 12 scenes and 64 shots".
+
+Clique em **Populate** para montar. Quando Replace excluiria alguma coisa, o botão diz isso: **Replace Shot List** (substituir a decupagem). Uma barra de progresso mostra as cenas e os planos conforme são criados e, quando termina, o CineLog abre a Decupagem Linear.
+
+## Mesclar ou substituir
+
+**Merge With Existing** adiciona apenas as cenas do roteiro que sua decupagem ainda não tem, comparadas pelo número de cena. As cenas que você já tem mantêm seus planos. Se uma delas ainda tem a locação em branco, ou um período do dia ou INT/EXT padrão, o cabeçalho do roteiro preenche isso. O que você mesmo definiu fica. Quando todas as cenas do roteiro já estão na sua lista, Merge fica acinzentado: "Nothing to merge, the shot list already has 12 scenes" (nada a mesclar, a decupagem já tem 12 cenas).
+
+**Replace Existing** exclui todas as cenas e todos os planos da decupagem, inclusive os que você adicionou à mão, e monta a lista de novo a partir do roteiro. Se sua decupagem tem cenas que o roteiro não tem, um aviso as nomeia antes de você começar, por exemplo "Scene 14 is in the shot list but not in the script. Replace deletes it and its shots." (a cena 14 está na decupagem mas não no roteiro, e Replace a exclui com seus planos).
+
+## O que ele monta para cada cena
+
+**A cena.** O número vem do roteiro. A locação, INT ou EXT, e o período do dia vêm do cabeçalho. DAWN e DUSK viram Sunrise e Sunset, CONTINUOUS e LATER levam adiante o período da cena anterior, e um cabeçalho sem período é Day.
+
+**Os planos.** Cada cena tem um número de planos a preencher, maior quanto mais personagens falam e quanto mais ação há. O Populate preenche nesta ordem de prioridade, e para quando a cena está cheia ou o roteiro não dá mais nada para filmar:
+
+1. Um **Wide Shot** (plano geral) descrito como "Master".
+2. **Os planos que o roteiro pede.** Uma linha de ação como `CLOSE ON the letter` ou `INSERT - THE PHONE`, ou uma linha de plano, vira um plano no tamanho que ela nomeia, descrito por essa linha.
+3. **Cobertura de cada personagem que fala mais de uma vez,** começando por quem tem mais falas: um **Medium Close-Up** (meio primeiro plano) descrito como "ANNA coverage".
+4. **Um plano de dois** quando exatamente dois personagens falam na cena: um **Medium Shot** (plano médio) descrito como "ANNA and LEO".
+5. **Momentos de ação,** os melhores primeiro. Onde o roteiro diz que alguém olha para alguma coisa, um **Close-Up** (primeiro plano). Depois, entradas e saídas como **Medium Shots**. Cada um é descrito pela sua frase do roteiro.
+6. Personagens que falam uma única vez.
+
+Detailed acrescenta, antes de pegar mais momentos de ação: um **Close-Up** mais fechado para um personagem com muitas falas, um **Point of View** (ponto de vista) depois do Close-Up de cada olhar, e um segundo plano em um parágrafo de ação longo.
+
+Os planos prontos são colocados na ordem do roteiro. Rubricas e notas do roteirista nunca geram um plano.
+
+**O elenco.** Quando os personagens da cena estão vinculados a Elenco e Equipe pelo Breakdown, cada plano recebe seu próprio elenco. Um plano de cobertura ou um plano de dois traz os personagens que estão nele, outro plano traz os personagens que a linha dele nomeia, e o master, como qualquer plano que não nomeia ninguém, traz o elenco da cena inteira. A coluna Cast & Crew fica oculta por padrão. Ligue-a em [Configurações de exibição](/pt/guides/shot-list/display-settings) para vê-la.
+
+## Cenas com números com letra
+
+Em um roteiro com números de cena bloqueados, uma cena adicionada depois recebe um número com letra, como 12A. A decupagem numera as cenas apenas com números inteiros, então o Populate pula essas cenas e avisa antes de você começar: "Scene 12A has a letter number and will not be added." (a cena 12A tem um número com letra e não será adicionada). Quando termina, uma mensagem as nomeia de novo. Adicione os planos delas à mão com **New Shot** (novo plano).
+
+## Desfazer
+
+Um preenchimento é um único passo no histórico de Undo (desfazer) da página de onde você o iniciou: o Breakdown, ou o Editor de Roteiro se você usou a tecla. Undo ali desfaz o preenchimento inteiro, e pede sua confirmação antes porque é uma alteração grande. Veja [Desfazer e Atualizações](/pt/undo).
+
+## No plano gratuito
+
+O plano gratuito inclui até 25 cenas e 50 planos por projeto (veja [O que o plano gratuito inclui](/pt/guides/free-plan)). O diálogo diz isso em uma nota, e os números em **Merge With Existing** e **Replace Existing** já mostram o que o Populate vai adicionar dentro desse limite, não o que o roteiro contém. O Populate pega as cenas do roteiro em ordem e para antes da primeira que não cabe, então sua lista nunca pula uma cena. Quando não sobra espaço nenhum, Merge diz "Nothing can be added within your plan's limit" (nada pode ser adicionado dentro do limite do seu plano).
+
+## Se isso não estiver funcionando
+
+*"Não encontro o Populate Shot List."* Ele fica na página do Breakdown, não na barra do Editor de Roteiro. Ele também some se a sua função não pode editar a decupagem.
+
+*"O atalho não faz nada."* `Cmd / Ctrl + Shift + P` funciona só no Editor de Roteiro, e só depois que o roteiro tem um cabeçalho de cena.
+
+*"O Populate me deu uma bagunça de cenas."* As cenas vêm dos seus cabeçalhos de cena. Arrume-os no Editor de Roteiro (`INT. KITCHEN - DAY`) e rode o Populate de novo com Replace.
+
+*"Merge está acinzentado."* Ou todas as cenas do roteiro já estão na sua decupagem, ou o limite do plano gratuito não deixa espaço.
+
+*"Meus planos não têm elenco."* O elenco vem dos personagens do Breakdown que estão vinculados a Elenco e Equipe. Confira o elenco da cena no Breakdown e rode o Populate de novo. E veja se a coluna Cast & Crew está visível.
+
+*"O Undo da decupagem não desfaz o preenchimento."* Ele está no histórico de Undo da página de onde você o rodou. Volte ao Breakdown, ou ao Editor de Roteiro se você usou a tecla, e use Undo ali.

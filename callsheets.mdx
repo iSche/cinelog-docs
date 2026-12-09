@@ -1,40 +1,46 @@
 ---
 title: Call Sheets
-lastUpdated: 2026-08-10
-description: "Generate and manage call sheets for cast and crew with scheduling, auto-populated talent, and location details."
+lastUpdated: 2026-12-08
+description: "Generate and manage call sheets for cast and crew with scheduling, auto-populated talent, location details, email sending and confirmations."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Transform CineLog from a shot planning utility into a complete production office. It automatically aggregates Cast, Crew, Schedule, and Location details into industry-standard PDFs ready for immediate distribution, saving you hours of transcription.
+Call Sheets turn your plan into the sheet the crew gets each day. CineLog pulls Cast & Crew, the day's schedule and the location details into an industry-standard PDF ready to send, so nobody has to type it all out again.
+
+For the full walkthrough, see the [Call sheets guide](/guides/generating-call-sheets).
 
 ## Core Features
 
 <CardGrid>
-<Card title="Live Schedule Engine">
-  Generate time-accurate schedules automatically based on your estimated scene times, or on the times of their shots. Entering a "Crew Call" cascades out times for your entire day, intelligently warning you of bottlenecks.
+<Card title="Live Schedule">
+  Times are worked out from your estimated scene times, or from the times of their shots. Enter the general call and the start times run down the whole day, with a warning where rows overlap or a scene needs more time than it has.
 </Card>
 
-<Card title="Global Multi-Language PDFs">
-  Pixel-perfect export of Tier-1 industry call sheets featuring automatic font fallbacks for **Arabic, Chinese, Japanese, Hebrew, Hindi, Ukrainian**, and more.
+<Card title="PDFs in Any Language">
+  Export a standard call sheet PDF, with font fallbacks for **Arabic, Chinese, Japanese, Hebrew, Hindi, Ukrainian**, and more. Set the page margins before you export.
 </Card>
 
-<Card title="Automated Logistics">
-  Capture shooting locations with Google Places autocomplete, and inject an accurate weather forecast for your shoot day automatically.
+<Card title="Locations and Weather">
+  Pick the set address from suggestions as you type, add parking and the nearest hospital, and the day's forecast fills itself in. Hide the Nearest Hospital block in **Display** when you don't need it; it's left off the sheet and the PDF.
 </Card>
 
-<Card title="One-Tap Confirmations">
-  Blast call sheets to your entire roster via email with built-in anti-threading tech. Crew confirm receipt with a single tap, updating your live dashboard.
+<Card title="Send and Confirm">
+  Email the call sheet to the people on it. Before you send, the dialog shows who can be emailed and who has no address yet. Each person confirms by opening their link, and **Confirmations** shows who has.
 </Card>
 
-<Card title="Mobile Workspace Controls">
-  Keyboard-aware overlays ensure you can easily make quick set changes from your smartphone without ever obscuring the actual document text.
+<Card title="Undo and Redo">
+  **Undo** and **Redo** are the first buttons on the call sheet's bar, for changes to times, people, locations, banners and the schedule. See [Undo, Redo and Updates](/undo).
+</Card>
+
+<Card title="On Your Phone">
+  The day's actions sit in the top bar: Undo, Redo, Export and Display Settings, with Send and Confirmations in the ⋯ menu. Double-tap a block to edit it in a sheet that ends in **Cancel** and **Save**, and use the floating day button to jump to another day.
 </Card>
 </CardGrid>
 
 ## Detailed Usage & Workflows
 
 <Aside type="tip">
-Call Sheets automatically pull data from your Shot List and Cast & Crew rosters, meaning you'll spend less time manually configuring the document, and more time getting ready for framing your shots.
+Call Sheets pull data from your Shot List and Cast & Crew, so you spend less time setting up the document and more time getting ready to shoot.
 </Aside>
 
 <Steps>
@@ -44,35 +50,37 @@ Call Sheets automatically pull data from your Shot List and Cast & Crew rosters,
 
 **Generating a Daily Schedule**
 
-Instead of typing every single shot time manually, CineLog's schedule engine does the math for you. Add a crew call, and the engine immediately cascades this time downwards, automatically plotting the exact start times for all subsequent scenes and breaks based on their estimated times.
+Instead of typing every start time by hand, let CineLog do the math. Set the general call, and the time runs down the list, giving each scene and break its start time from the estimated times above it. Every time picker follows the 12-hour or 24-hour setting in **Display**.
 
 </li>
 <li>
 
 **Managing Talent & Crew Times**
 
-Click into the Talent or Crew sections to prune the list down to exactly who is required that day. Set individualized Call Times, Hair & Make-Up, and Wardrobe times per individual, then drag-and-drop to reorder them by expected arrival.
+Open the Talent or Crew sections to trim the list down to exactly who is needed that day. Set a call time, a status and notes for each person, then drag to reorder them by expected arrival.
 
 </li>
 <li>
 
-**PDF Export and Email Sendouts**
+**PDF Export and Email Sending**
 
-Ensure everyone knows exactly what's going on. Click **Export** to format an industry-standard PDF bearing your company's logo, or hit **Send** to blast tracked email sendouts right into your team's pocket.
+Click **Export** for a PDF with your company's logo, or **Send** to email the sheet. The Send dialog ticks everyone who has a call time and an email, marks anyone without an email, and lets you add a message before **Send to N**.
 
 </li>
 
 </ol>
 </Steps>
 
+On the free plan, a project can send call sheets three times and have call sheets for up to five days. See [What the free plan includes](/guides/free-plan).
+
 ## Integrated Data Ecosystem
 
 <Aside type="tip">
-The Call Sheets schedule stays in sync with your Production view. Reordering a scene or banner, or editing an estimate, on the Call Sheet is the _same edit_ as making it in Production — the two always show the same scenes and banners in the same order.
+The Call Sheets schedule stays in sync with your Production view. Reordering a scene or banner, or editing an estimate, on the Call Sheet is the _same edit_ as making it in Production: the two always show the same scenes and banners in the same order.
 </Aside>
 
-<Aside type="tip" title="Data Routing Benefits">
--   **Cast and Crew Flows**: Talent names, crew roles, and contact details flow strictly from your central Cast and Crew hub. A new sheet seeds its Talent section from the cast in that day's scheduled scenes, in cast-number order — the pipeline that starts with tagging cast in the [Script Breakdown](/breakdown). Recurring crew carry forward from the previous day with their call times.
--   **Error Handling Guarantees**: Any invalid schedule bottleneck displays stark yellow/red UI alerts preventing timeline clashes. A red estimate shows what the scene's shots add up to when that is more time than the schedule leaves before the next pinned start.
--   **Confirmation Portal**: Anyone receiving a Call Sheet email gets a token-protected link that opens a CineLog-branded portal — opening it records their confirmation automatically, no account required, nothing to tap.
+<Aside type="tip" title="Where the Data Comes From">
+-   **Cast and Crew**: Talent names, crew roles, and contact details come from your project's Cast & Crew. A new sheet fills its Talent section from the cast in that day's scheduled scenes, in cast-number order, the far end of the pipeline that starts with tagging cast in the [Script Breakdown](/breakdown). Recurring crew carry forward from the previous day with their call times.
+-   **Schedule warnings**: A start time that overlaps the row before it turns red, and a zero-length estimate turns yellow. A red estimate shows what the scene's shots add up to when that is more time than the schedule leaves before the next pinned start.
+-   **Confirmations**: Anyone receiving a Call Sheet email gets their own confirmation link. Opening it records their confirmation, with no account required and nothing to tap.
 </Aside>

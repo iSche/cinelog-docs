@@ -1,40 +1,46 @@
 ---
 title: Ordini del Giorno
-lastUpdated: 2026-08-10
-description: "Genera e gestisci ordini del giorno per cast e troupe con pianificazione, talent popolati automaticamente e dettagli sulle location."
+lastUpdated: 2026-12-08
+description: "Genera e gestisci ordini del giorno per cast e troupe con programma della giornata, talent compilati automaticamente, dettagli delle location, invio via email e conferme."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Trasforma CineLog da utility di pianificazione delle inquadrature a un completo ufficio di produzione. Aggrega automaticamente Cast, Troupe, Programmazione e dettagli delle Location in PDF standard del settore pronti per la distribuzione immediata, facendoti risparmiare ore di trascrizione. Gli **Ordini del Giorno (O.d.G.)** sono il documento di riferimento giornaliero di ogni produzione.
+Gli Ordini del Giorno (OdG) trasformano il tuo piano nel foglio che la troupe riceve ogni giorno. CineLog riunisce Cast & Troupe, il programma della giornata e i dettagli delle location in un PDF standard del settore pronto da inviare, così nessuno deve ribattere tutto da capo.
+
+Per la guida completa, vedi la [guida agli Ordini del Giorno](/it/guides/generating-call-sheets).
 
 ## Funzionalità principali
 
 <CardGrid>
-<Card title="Motore di pianificazione live">
-  Genera automaticamente programmi accurati in termini di tempo in base ai tempi stimati delle scene, o ai tempi delle loro inquadrature. Inserire un "Crew Call" propaga gli orari a cascata su tutta la giornata, segnalandoti in modo intelligente i colli di bottiglia.
+<Card title="Programma live">
+  Gli orari vengono calcolati dai tempi stimati delle tue scene, o dai tempi delle loro inquadrature. Inserisci la convocazione generale e gli orari di inizio scendono lungo tutta la giornata, con un avviso dove le righe si sovrappongono o una scena ha bisogno di più tempo di quello che ha.
 </Card>
 
-<Card title="PDF globali multilingua">
-  Esportazione pixel-perfect di ordini del giorno Tier-1 standard del settore, con font fallback automatici per **Arabo, Cinese, Giapponese, Ebraico, Hindi, Ucraino** e altri.
+<Card title="PDF in qualsiasi lingua">
+  Esporta un PDF standard dell'ordine del giorno, con font di riserva per **arabo, cinese, giapponese, ebraico, hindi, ucraino** e altre lingue. Imposta i margini di pagina prima di esportare.
 </Card>
 
-<Card title="Logistica automatizzata">
-  Cattura le location di ripresa con l'autocompletamento Google Places e inserisce automaticamente previsioni meteo accurate per il giorno di ripresa.
+<Card title="Location e meteo">
+  Scegli l'indirizzo del set tra i suggerimenti mentre digiti, aggiungi il parcheggio e l'ospedale più vicino, e le previsioni della giornata si compilano da sole. Nascondi il blocco Nearest Hospital (ospedale più vicino) in **Display** quando non ti serve: resta fuori dal foglio e dal PDF.
 </Card>
 
-<Card title="Conferme con un tap">
-  Invia gli ordini del giorno a tutto il tuo roster via email con tecnologia anti-threading integrata. La troupe conferma la ricezione con un singolo tap, aggiornando la tua dashboard live.
+<Card title="Invio e conferme">
+  Invia l'ordine del giorno via email alle persone che vi compaiono. Prima dell'invio, la finestra di dialogo mostra chi può ricevere l'email e chi non ha ancora un indirizzo. Ogni persona conferma aprendo il proprio link, e **Confirmations** (conferme) mostra chi lo ha fatto.
 </Card>
 
-<Card title="Controlli per workspace mobile">
-  Overlay keyboard-aware ti assicurano di poter fare modifiche rapide al set dal tuo smartphone senza mai oscurare il testo effettivo del documento.
+<Card title="Annulla e ripeti">
+  **Undo** (annulla) e **Redo** (ripeti) sono i primi pulsanti nella barra dell'ordine del giorno, per le modifiche a orari, persone, location, banner e programma. Vedi [Annulla e Aggiornamenti](/it/undo).
+</Card>
+
+<Card title="Sul tuo telefono">
+  Le azioni della giornata stanno nella barra superiore: Undo, Redo, Export e Display Settings, con Send e Confirmations nel menu ⋯. Fai un doppio tocco su un blocco per modificarlo in uno sheet che termina con **Cancel** e **Save**, e usa il pulsante flottante del giorno per passare a un altro giorno.
 </Card>
 </CardGrid>
 
 ## Utilizzo dettagliato e flussi di lavoro
 
 <Aside type="tip">
-Gli Ordini del Giorno estraggono automaticamente i dati dalla tua Lista delle Inquadrature e dal Cast & Troupe, quindi spenderai meno tempo a configurare manualmente il documento e più tempo a prepararti per le tue inquadrature.
+Gli Ordini del Giorno prendono i dati dalla tua Lista delle Inquadrature e da Cast & Troupe, così passi meno tempo a preparare il documento e più tempo a prepararti a girare.
 </Aside>
 
 <Steps>
@@ -42,37 +48,39 @@ Gli Ordini del Giorno estraggono automaticamente i dati dalla tua Lista delle In
 
 <li>
 
-**Generare una programmazione giornaliera**
+**Generare il programma della giornata**
 
-Invece di digitare manualmente ogni singolo orario di ripresa, il motore di pianificazione di CineLog fa i calcoli per te. Aggiungi un crew call e il motore propaga immediatamente questo orario a cascata verso il basso, tracciando automaticamente gli orari di inizio esatti per tutte le scene successive e le pause in base ai loro tempi stimati.
-
-</li>
-<li>
-
-**Gestire orari di talent & troupe**
-
-Clicca nelle sezioni Talent o Troupe per ridurre la lista esattamente a chi è necessario quel giorno. Imposta orari di Call individualizzati, orari di Acconciatura & Trucco e Costume per singolo individuo, poi usa drag-and-drop per riordinarli per arrivo previsto.
+Invece di digitare a mano ogni orario di inizio, lascia fare i conti a CineLog. Imposta la convocazione generale e l'orario scende lungo la lista, dando a ogni scena e a ogni pausa il suo orario di inizio in base ai tempi stimati sopra di essa. Ogni selettore dell'ora segue l'impostazione a 12 o 24 ore in **Display**.
 
 </li>
 <li>
 
-**Esportazione PDF e invio email**
+**Gestire gli orari di Talent e Crew**
 
-Assicurati che tutti sappiano esattamente cosa sta succedendo. Clicca **Export** (esporta) per formattare un PDF standard del settore con il logo della tua compagnia, oppure premi **Send** (invia) per inviare email tracciate direttamente al team.
+Apri le sezioni Talent o Crew per ridurre l'elenco esattamente a chi serve quel giorno. Imposta un orario di convocazione, uno stato e delle note per ogni persona, poi trascina per riordinarle secondo l'arrivo previsto.
+
+</li>
+<li>
+
+**Esportazione in PDF e invio via email**
+
+Clicca su **Export** per un PDF con il logo della tua società, oppure su **Send** (invia) per mandare il foglio via email. La finestra Send spunta tutti quelli che hanno un orario di convocazione e un'email, segnala chi non ha un'email e ti lascia aggiungere un messaggio prima di **Send to N**.
 
 </li>
 
 </ol>
 </Steps>
 
-## Ecosistema dati integrato
+Nel piano gratuito, un progetto può inviare ordini del giorno tre volte e avere ordini del giorno per un massimo di cinque giorni. Vedi [Cosa include il piano gratuito](/it/guides/free-plan).
+
+## Ecosistema di dati integrato
 
 <Aside type="tip">
-La programmazione degli Ordini del Giorno resta sincronizzata con la tua vista Produzione. Riordinare una scena o un banner, o modificare una stima, nell'Ordine del Giorno è la _stessa modifica_ che faresti in Produzione — le due mostrano sempre le stesse scene e gli stessi banner nello stesso ordine.
+Il programma degli Ordini del Giorno resta sincronizzato con la tua vista Produzione. Riordinare una scena o un banner, o modificare una stima, nell'ordine del giorno è la _stessa modifica_ fatta in Produzione: i due mostrano sempre le stesse scene e gli stessi banner nello stesso ordine.
 </Aside>
 
-<Aside type="tip" title="Vantaggi del routing dei dati">
--   **Flussi Cast e Troupe**: Nomi dei talent, ruoli della troupe e dettagli di contatto fluiscono rigorosamente dal tuo hub centrale Cast & Troupe. Un nuovo foglio popola la sua sezione Talent con il cast delle scene programmate quel giorno, in ordine di numero di cast — il flusso che comincia con il tagging del cast nello [Spoglio della Sceneggiatura](/it/breakdown). La troupe ricorrente viene riportata dal giorno precedente con i suoi orari di call.
--   **Garanzie di gestione errori**: Qualsiasi collo di bottiglia di pianificazione non valido mostra avvisi UI giallo/rosso netti che prevengono conflitti di timeline. Una stima in rosso mostra a quanto ammontano le inquadrature della scena quando è più tempo di quanto la programmazione ne lasci prima del successivo orario di inizio fissato.
--   **Portale di conferma**: Chiunque riceva un'email con un Ordine del Giorno ottiene un link protetto da token che apre un portale con il marchio CineLog — aprirlo registra la conferma di ricezione automaticamente, nessun account necessario, niente da toccare.
+<Aside type="tip" title="Da dove vengono i dati">
+-   **Cast e troupe**: i nomi dei talent, i ruoli della troupe e i contatti vengono da Cast & Troupe del tuo progetto. Un nuovo foglio compila la sua sezione Talent con il cast delle scene pianificate quel giorno, in ordine di numero di cast: è il punto di arrivo del percorso che comincia con l'assegnazione del cast nello [Spoglio della Sceneggiatura](/it/breakdown). La troupe ricorrente viene riportata dal giorno precedente con i suoi orari di convocazione.
+-   **Avvisi del programma**: un orario di inizio che si sovrappone alla riga precedente diventa rosso, e una stima di durata zero diventa gialla. Una stima rossa mostra la somma delle inquadrature della scena quando questa supera il tempo che il programma lascia prima del successivo inizio fissato.
+-   **Conferme**: chiunque riceva un'email con l'ordine del giorno ha un proprio link di conferma. Aprirlo registra la conferma, senza bisogno di un account e senza nulla da toccare.
 </Aside>

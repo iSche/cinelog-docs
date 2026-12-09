@@ -1,0 +1,78 @@
+---
+title: Frames de referência (/refs)
+lastUpdated: 2026-12-08
+description: "Pesquise a biblioteca de frames de filmes /refs dentro do CineLog, filtre por tipo de plano, luz, cor e mais, e adicione os frames escolhidos a um espaço de PreVis, a um slide de pitch deck ou à sua biblioteca de mídia."
+---
+import { Aside } from '@astrojs/starlight/components';
+
+[/refs](https://therefs.org) é uma biblioteca de frames de filmes feita para encontrar referências visuais, e um parceiro do CineLog. A busca dele vem embutida no CineLog: onde você escolhe uma imagem para um plano, um deck ou a sua biblioteca, **Find on /refs** (buscar no /refs) abre a biblioteca /refs, e os frames que você escolhe chegam à sua [biblioteca de mídia](/pt/mediaexplorer) como qualquer arquivo que você enviou. Quando você precisa de um frame para um espaço de PreVis, um plano ou um slide do seu deck, pode encontrá-lo sem sair do app.
+
+A busca precisa de conexão com a internet.
+
+## Onde encontrar
+
+**Find on /refs** fica ao lado do envio nestes lugares:
+
+- **Um espaço de PreVis vazio** na Decupagem, no Storyboard ou no Roteiro AV. Tocar no espaço pergunta de onde vem a imagem: **Choose from Media Library** (escolher da biblioteca de mídia), **Upload from Computer** (enviar do computador, e ele cita o dispositivo em que você está) ou **Find on /refs**.
+- **O diálogo de PreVis de um plano**, aberto com **Manage PreVis Files** na Decupagem ou **Manage PreVis** no Storyboard: o botão **Find on /refs** ao lado do botão de envio, no topo.
+- **O Explorador de Mídia**: a última linha do menu **Upload** (enviar) na barra de ferramentas. No celular, a lista do botão de envio.
+- **Um pitch deck**: **Insert** (inserir), depois **Image** (imagem), e o seletor de imagem que abre quando você substitui uma imagem.
+- **O seletor de arquivos** que abre a partir de um campo de imagem em Project Info: o botão **Find on /refs** ao lado do botão de envio, no topo. Em um pitch deck o seletor o deixa de fora, porque o seletor de imagem do próprio deck já o oferece.
+
+Ele não é oferecido onde um frame de filme não faz sentido: logos de ordens do dia, fotos de perfil, imagens em uma mensagem de ordem do dia e imagens em um template de deck.
+
+Você o vê quando a sua função no projeto inclui o /refs e você pode adicionar arquivos naquele lugar. O proprietário do projeto sempre tem o /refs. Para todos os outros ele é uma linha própria no acesso de uma função, e **Full access** (acesso total) não o inclui: veja [Funções e acesso](/pt/guides/roles-and-access).
+
+## Buscar
+
+O /refs abre em um campo de busca com **Filters** (filtros) ao lado. Digite o que você procura: um plano, um clima, o título de um filme ou o nome de uma pessoa. Em um plano pago os resultados acompanham a sua digitação; `Enter` busca na hora. Mais frames carregam conforme você rola.
+
+**Filters** abre o painel de filtros abaixo da busca. Cada filtro oferece seus valores como chips. Clique em um chip uma vez para incluí-lo, de novo para excluí-lo onde o filtro permite, e uma terceira vez para limpá-lo. Os filtros em vigor se alinham ao lado da busca como chips que você pode remover um a um, com **Clear All** (limpar tudo) depois deles; **Clear Filters** (limpar filtros) no topo do painel faz o mesmo. No celular, **Filters** abre as mesmas opções como um sheet.
+
+O painel oferece, nesta ordem:
+
+- **Kind** (tipo): Feature film, Short film, Series, Commercial ou Music video.
+- **Year** (ano): um intervalo de anos.
+- **Picture size** (tamanho da imagem): **Below HD**, **HD and up** ou **4K**, um de cada vez. Escolha **HD and up** ou **4K** quando o frame precisa aguentar a tela cheia em um slide.
+- **Shot type**, **Light quality**, **Interior or exterior**, **Time of day**, **People**, **Color tone**, **Color hue** e **Genre** (tipo de plano, qualidade da luz, interior ou exterior, hora do dia, pessoas, tom de cor, matiz e gênero). A lista de Genre segue o Kind que você escolheu: gêneros de filme e série, gêneros de videoclipe, ou setores para comerciais.
+- Depois **Location type**, **Light type**, **Contrast**, **Light direction**, **Camera angle**, **Composition**, **Lens**, **Optical format**, **Aspect ratio**, **Animation** e **Tags** (tipo de locação, tipo de luz, contraste, direção da luz, ângulo de câmera, composição, lente, formato óptico, proporção de tela, animação e tags).
+
+No computador ou no tablet, o link **therefs.org** no canto abre o site do /refs no seu navegador. No celular, toque no nome **/refs** no topo do sheet.
+
+## Olhar mais de perto
+
+Clique em um frame para abri-lo maior, com o título e os dados que o /refs tem sobre ele: o ano, o tipo de obra, o diretor, o diretor de fotografia, o tamanho da imagem e os detalhes do frame. **More from This Title** (mais deste título) restringe a busca a frames do mesmo filme.
+
+Abaixo do frame, **Similar Frames** (frames parecidos) mostra frames que se parecem com ele. Abra um deles da mesma forma; **Back to Grid** (voltar à grade) retorna aos seus resultados. Quando o /refs não tem frames parecidos, a seção não aparece.
+
+## Adicionar frames
+
+Cada frame tem uma marca de seleção redonda no canto superior direito. Clique nela para escolher o frame, na grade ou na visualização maior. A barra na parte de baixo conta o que você escolheu e oferece **Select All** (selecionar tudo), **Unselect All** (desmarcar tudo) e **Add 3** (adicionar 3, e o número acompanha a sua escolha). Você pode adicionar até 20 frames por vez. Onde só cabe uma imagem, como ao substituir uma imagem, você escolhe um frame e o botão diz **Add**.
+
+Na primeira vez que você adiciona, o CineLog mostra o aviso do /refs, **Before your first download** (antes do seu primeiro download). Ele lembra que os frames continuam pertencendo aos detentores dos direitos e que um download não dá a você nenhuma licença sobre eles, e traz um link para os termos do /refs. Marque a caixa e pressione **Download** para seguir; **Not now** (agora não) não adiciona nada. O aviso aparece uma vez. **Disclaimer** (aviso legal), na barra na parte de baixo, mostra o mesmo texto a qualquer momento.
+
+Enquanto os frames estão sendo adicionados, a barra mostra o andamento ("Adding 3 of 7"). Se nada se mexer por 30 segundos, **Stop** (parar) aparece; os frames já adicionados ficam. Um frame que o /refs não consegue entregar é pulado e citado no final, e a visualização maior dele diz "This frame can't be added yet."
+
+## Onde os frames chegam
+
+- **Pelo Explorador de Mídia**: na pasta que você tem aberta.
+- **Pelo seletor de arquivos**: na pasta aberta no seletor. Os frames viram a sua escolha, e o seletor fecha.
+- **Por um espaço de PreVis vazio**: no nível superior dos arquivos do projeto, e definidos como o PreVis do plano.
+- **Pelo diálogo de PreVis**: no plano. Pela aba **Library** (biblioteca) eles também chegam à pasta aberta ali, e o diálogo passa para a aba com as imagens do próprio plano.
+- **Por um pitch deck**: no nível superior dos arquivos do projeto, e colocados no slide.
+
+A partir daí um frame é um arquivo comum na sua biblioteca. Você pode movê-lo, usá-lo em outro projeto, compartilhá-lo ou excluí-lo como qualquer coisa que você enviou, e ele conta para o armazenamento do seu workspace. A página **Updates** (atualizações) do projeto registra os frames adicionados do /refs.
+
+## Planos
+
+Todo plano pago inclui buscas ilimitadas no /refs.
+
+No plano gratuito, a sua conta recebe 20 buscas gratuitas, uma única vez. Uma linha abaixo da busca conta o que resta ("14 free searches left"). Com as buscas gratuitas, só digitar não busca: pressione `Enter` ou a seta no final do campo. Cada nova busca usa uma: novas palavras, um filtro alterado, ou **More from This Title**. Carregar mais frames da mesma busca, abrir um frame, os **Similar Frames** dele e adicionar frames não usam.
+
+Quando as 20 acabam, o /refs mostra "Thousands of titles, millions of frames" com uma mensagem de upgrade no lugar da busca. Se você pode comprar um plano para o workspace, **Upgrade** abre a página Subscription. A todos os outros se pede que o proprietário do workspace faça o upgrade. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
+
+<Aside>
+Os frames do /refs são referências, para planejar o visual dos seus próprios planos e mostrá-lo à sua equipe. Trate-os como o aviso do /refs descreve: eles pertencem aos detentores dos direitos e estão ali para referência, pesquisa, estudo e educação.
+</Aside>
+
+Leia mais sobre a parceria: [CineLog x /refs](https://cinelog.com/pt/articles/cinelog-x-refs/).

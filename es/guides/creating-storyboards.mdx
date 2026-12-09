@@ -1,44 +1,48 @@
 ---
 title: Storyboards
-lastUpdated: 2026-07-11
-description: "Planificación visual de todo tu proyecto, agrupada por escena: previsualizaciones por plano, diseño lineal o en cuadrícula, exportación a PDF. Reordenar un storyboard reordena los planos subyacentes."
+lastUpdated: 2026-12-08
+description: "Planificación visual de todo tu proyecto, agrupada por escena: imágenes de PreVis por plano, disposición lineal o en cuadrícula, exportación a PDF. Reordenar un storyboard reordena los planos subyacentes."
 ---
 
-Un storyboard en CineLog es una vista visual de los planos de todo tu proyecto, agrupados por escena, con previsualizaciones adjuntas. No es una copia separada de los datos: se asienta sobre la lista de planos, así que reordenar un storyboard reordena los planos subyacentes.
+Un storyboard en CineLog es una vista visual de los planos de todo tu proyecto, agrupados por escena, con imágenes de PreVis adjuntas. No es una copia aparte de los datos: se apoya en la lista de planos, así que reordenar un storyboard reordena los planos subyacentes.
 
-Esta guía da por supuesto [Lo básico](/es/guides/introduction).
+Esta guía da por supuesto [Conceptos básicos](/es/guides/introduction).
 
 ## Qué es un storyboard
 
-Una vista de los planos de todo tu proyecto, agrupados por escena, mostrando previsualizaciones y los campos principales de plano. Ambos diseños recorren todas las escenas en una vista continua, con marcadores de escena entre escenas — el selector de escenas en la barra de herramientas salta a una escena en lugar de filtrar por ella. No duplica planos; es una capa sobre la lista de planos.
+Una vista de los planos de todo tu proyecto, agrupados por escena, que muestra las imágenes de PreVis y los campos principales del plano. Ambas disposiciones recorren todas las escenas en una vista continua, con marcadores de escena entre escenas. El selector de escenas de la barra de herramientas salta a una escena en lugar de filtrar por ella. No duplica planos. Es una capa sobre la lista de planos.
 
-## Diseños
+## Disposiciones
 
 Dos modos de visualización:
 
-- **Lineal** — una tira horizontal de paneles de plano lado a lado en escritorio y tablet; en teléfono, un carrusel a pantalla completa que muestra un plano a la vez. Bueno para presentaciones de revisión.
-- **Cuadrícula** — varios planos lado a lado en una cuadrícula redimensionable. Bueno para referencia rápida.
+- **Linear** (lineal): una tira horizontal de paneles de plano uno al lado del otro en escritorio y tablet. En el teléfono, un carrusel a pantalla completa que muestra un plano a la vez. Va bien para presentaciones de revisión.
+- **Grid** (cuadrícula): varios planos uno al lado del otro en una cuadrícula redimensionable. Va bien como referencia de un vistazo.
 
-Cambia desde la entrada Storyboard en la barra lateral en escritorio (Lineal es el predeterminado; elige "Grid View" para cambiar). En teléfono, usa la píldora Lineal/Cuadrícula en la parte inferior de la pantalla.
+Cambia desde la entrada Storyboard de la barra lateral en escritorio (Linear es el predeterminado, elige "Grid View" para cambiar). En el teléfono, usa la píldora Linear/Grid de la parte inferior de la pantalla.
 
-## Añadir previsualizaciones
+## Añadir imágenes de PreVis
 
-Toca una celda de previsualización vacía en un plano. Se abre el selector de imágenes de tu dispositivo — galería de fotos en teléfono, explorador de archivos en escritorio. Las imágenes que seleccionas se suben directamente a ese plano, y aparecen en la biblioteca de medios del proyecto bajo él.
+Toca una celda de PreVis vacía en un plano. CineLog pregunta de dónde viene la imagen:
 
-Los fotogramas pertenecen a su plano — un fotograma nunca se comparte entre planos, así que cambiar los fotogramas de un plano nunca afecta a otro. Para añadir, reemplazar o eliminar fotogramas en un plano que ya tiene previsualización, usa el diálogo Manage PreVis Files desde la superposición de previsualización de la lista de planos.
+- **Choose from Media Library** (elegir de la biblioteca de medios) abre el diálogo de PreVis del plano en su pestaña **Library**, que muestra toda la biblioteca de tu espacio de trabajo. Elige imágenes de cualquier proyecto o carpeta y pulsa **Choose** (elegir).
+- **Upload from Computer** (subir desde el ordenador, o Phone, Tablet o Device según lo que estés usando) abre el selector de tu dispositivo. Las imágenes se suben a ese plano y aparecen en el [Explorador de Medios](/es/mediaexplorer) del proyecto.
+- **Find on /refs** (buscar en /refs) busca en la biblioteca de fotogramas de películas de [/refs](https://therefs.org), y los fotogramas que añades pasan a ser el PreVis del plano. Consulta [Fotogramas de Referencia](/es/referenceframes).
 
-## Reordenar fotogramas
+Una imagen es un solo archivo en tu biblioteca, adjunto a los planos que lo usan. La misma imagen puede estar en dos planos, o en dos proyectos, sin una segunda subida, y quitarla de un plano la deja en los demás. Para añadir, reordenar o quitar imágenes de un plano que ya tiene PreVis, abre su diálogo de PreVis: **Manage PreVis Files** en la superposición de PreVis de la lista de planos, o **Manage PreVis** en la vista ampliada del storyboard. Ahí, **Unassign Selected (N)** (desasignar seleccionadas) quita imágenes del plano y las conserva en la biblioteca. **Delete Selected (N)** (eliminar lo seleccionado) pregunta si quitar los archivos del proyecto o eliminarlos en todas partes.
 
-En el diseño Cuadrícula, arrastra planos para reordenarlos — Lineal y el carrusel del teléfono no admiten reordenar por arrastre. El reordenamiento se aplica a los planos subyacentes — no hay un "orden de storyboard" separado que diverja del orden de planos. Las letras de plano se actualizan en consecuencia.
+## Reordenar imágenes
+
+En la disposición Grid, arrastra los planos para reordenarlos. Linear y el carrusel del teléfono no admiten el reordenamiento por arrastre. El reordenamiento se aplica a los planos subyacentes: no existe un "orden de storyboard" aparte que se desvíe del orden de los planos. Las letras de plano se actualizan en consecuencia.
 
 ## Ajustes de visualización (por storyboard)
 
-Columnas de la cuadrícula, espaciado, relación de aspecto (Flexible por defecto — las proporciones nativas de cada fotograma — o una relación fija como 16:9, 4:3 o 2.35:1). Ajusta desde la barra de herramientas.
+Columnas de la cuadrícula, espaciado, relación de aspecto (Flexible por defecto, las proporciones nativas de cada imagen, o una relación fija como 16:9, 4:3 o 2.35:1). Ajústalos desde la barra de herramientas.
 
 ## Exportar
 
-`Cmd / Ctrl + P` exporta el storyboard a PDF, renderizado localmente.
+**Export** (exportar) en la barra abre **Export Storyboard**, que guarda el storyboard como un PDF creado en tu dispositivo. `Cmd / Ctrl + P` también lo abre.
 
 ## Si esto no funciona
 
-*"Reordené mi storyboard y ahora cambiaron las letras de mis planos."* Esperado. Reordenar un storyboard reordena los planos subyacentes; no hay un orden de storyboard separado.
+*"Reordené mi storyboard y ahora mis letras de plano han cambiado."* Es lo esperado. Reordenar un storyboard reordena los planos subyacentes. No existe un orden de storyboard aparte.

@@ -1,63 +1,83 @@
 ---
 title: Importar roteiros
-lastUpdated: 2026-08-08
-description: "Importe arquivos FDX, Fountain, PDF, TXT e RTF por uma tela de revisão: veja cada alteração lado a lado, aceite ou rejeite uma por uma, resolva conflitos com material bloqueado e adote os números de cena."
+lastUpdated: 2026-12-08
+description: "Importe arquivos FDX, Fountain, PDF, TXT e RTF por uma tela de revisão: veja cada alteração lado a lado, aceite ou rejeite uma a uma, resolva conflitos com material bloqueado e adote números de cena. Seções do Fountain e páginas de título em seis idiomas também são lidas."
 ---
 
-Este guia assume [O básico](/pt/guides/introduction).
+Este guia pressupõe [O básico](/pt/guides/introduction).
 
-O CineLog nunca aplica uma importação às cegas. Ele lê o arquivo na memória, compara com o roteiro que você tem aberto e mostra cada diferença antes de qualquer alteração. Você decide o que entra, linha por linha se quiser. Isso importa mais em um roteiro que já está bloqueado e distribuído, mas também é simplesmente um jeito melhor de trazer uma reescrita.
+O CineLog nunca aplica uma importação às cegas. Ele analisa o arquivo na memória, compara com o roteiro que você tem aberto e mostra cada diferença antes de qualquer coisa mudar. Você decide o que entra, linha por linha se quiser. Isso importa mais em um roteiro que já está bloqueado e distribuído, mas também é simplesmente um jeito melhor de trazer uma reescrita.
 
 ## Iniciar uma importação
 
-Clique em **Import** na barra de menu superior do Editor de Roteiro. Ele carrega o atalho `Cmd / Ctrl + I`, que inicia uma importação sempre que o atalho não estiver ocupado colocando o texto selecionado em itálico. No celular, é o ícone de importar na barra do app. Os formatos suportados são **FDX, Fountain, PDF, TXT e RTF**. Um PDF ganha um passo extra antes: um pequeno diálogo sobre como o texto é extraído.
+Clique em **Import** (importar) na barra de menu superior do Editor de Roteiro, ou pressione `Cmd / Ctrl + Shift + I`. A tecla funciona mesmo enquanto você digita no roteiro. No celular, é o ícone de importação na barra do app. Os formatos suportados são **FDX, Fountain, PDF, TXT e RTF**. Um PDF passa antes por uma etapa a mais, um pequeno diálogo sobre como o texto é trazido.
+
+Antes da 2.0.0 a tecla era `Cmd / Ctrl + I`. Essa tecla agora é Italic.
+
+Membros da equipe que só podem visualizar o roteiro não têm o botão Import nem a tecla.
 
 ## Importar em um projeto novo
 
-Se o projeto ainda tem o roteiro inicial intocado, o CineLog pula a cerimônia e mostra um único diálogo com o título e o tamanho do arquivo, como "46 scenes · 512 lines". **Import** substitui o roteiro inicial de uma vez. **Review first** leva você para a tela de revisão mesmo assim, onde cada cena se reduz a uma linha com uma escolha **Skip / Include**, caso você queira deixar algumas cenas de fora.
+Se o projeto ainda tem o roteiro inicial intocado, o CineLog dispensa a cerimônia e mostra um único diálogo com o título e o tamanho do arquivo, como "46 scenes · 512 lines". **Import** substitui o roteiro inicial de uma vez. **Review First** (revisar antes) leva você à tela de revisão mesmo assim, onde cada cena se recolhe em uma linha com uma escolha **Skip / Include** (pular / incluir), caso você queira deixar algumas cenas de fora.
 
-No instante em que você digita um único caractere no roteiro inicial, ele deixa de contar como intocado e toda importação passa pela revisão completa.
+No momento em que você digita um único caractere no roteiro inicial, ele deixa de contar como intocado e toda importação passa pela revisão completa.
+
+## O que um arquivo Fountain traz
+
+Arquivos Fountain muitas vezes carregam mais do que os elementos do roteiro, e a importação lê alguns desses extras.
+
+- **Seções.** Uma linha de seção (que começa com `#`) que contém um cabeçalho de cena vira esse cabeçalho de cena, e um número na frente dele vira o número da cena. Então `# 66 INT. KITCHEN - DAY` entra como a cena 66, INT. KITCHEN - DAY. Qualquer outra seção, como `# ACT TWO`, entra como uma linha de ação sem o `#`.
+- **Páginas de título em seis idiomas.** As chaves da página de título são lidas em inglês, italiano, espanhol, francês, alemão e português, em maiúsculas ou minúsculas e com ou sem acentos. `Titolo:`, `Título:`, `Titre:` e `Titel:` preenchem todas o campo Title, e o mesmo vale para crédito, autor, fonte, contato, copyright, data do draft e notas. Uma chave que o CineLog não conhece vai para Notes.
+- **Ênfase.** As marcas de negrito, itálico e sublinhado entram como formatação.
 
 ## A tela de revisão
 
-A tela de revisão lista cada diferença entre o arquivo e o seu roteiro atual, agrupada com cabeçalhos fixos e um contador corrente no topo, como "58 changes · 4 conflicts · 2 unresolved".
+A tela de revisão lista cada diferença entre o arquivo e o seu roteiro atual, agrupada sob cabeçalhos fixos e com um contador corrente no topo, como "58 changes · 4 conflicts · 2 unresolved".
 
-Em uma janela larga, cada linha mostra três colunas: o tipo de elemento, **In the file** e **In the editor**. Quando os dois lados são uma única linha, as próprias palavras alteradas ficam destacadas, verde para o que o arquivo acrescenta e vermelho para o que o editor perde. Em janelas estreitas, os dois lados ficam empilhados.
+Em uma janela larga, cada linha mostra três colunas: o tipo de elemento, **In the file** (no arquivo) e **In the editor** (no editor). Quando os dois lados são uma única linha, as próprias palavras alteradas são destacadas, em verde o que o arquivo acrescenta e em vermelho o que o editor perde. Em janelas estreitas, os dois lados ficam empilhados.
 
-Cada linha traz um controle **Accept / Reject**. Em um roteiro sem bloqueio, toda linha começa aceita, e um botão **Accept all** fica na barra superior. As linhas que apenas informam que uma cena está em outra posição são informativas, porque mudanças de posição não são aplicadas automaticamente.
+Cada linha tem um controle **Accept / Reject** (aceitar / rejeitar). Em um roteiro não bloqueado, toda linha começa aceita, e um botão **Accept All** (aceitar tudo) fica na barra superior. Linhas que só informam que uma cena está em outra posição são informativas, porque mudanças de posição não são aplicadas automaticamente. Cenas novas mostram o número que vão receber quando você aplicar.
 
-**Back to editor** cancela toda a preparação. Nada foi aplicado ainda.
+**Back to Editor** (voltar ao editor) cancela a preparação inteira. Nada foi aplicado ainda.
+
+No celular, a revisão é uma página própria. A barra do app tem a seta de voltar, o nome do arquivo e um menu `⋯` com **Accept All**. Cada alteração ocupa a largura inteira com **Accept | Reject** embaixo, e o botão que aplica fica em uma barra na parte de baixo.
 
 ## Quando o roteiro está bloqueado
 
-As linhas que tocam material bloqueado começam com **nada selecionado**, e o botão de aplicar mostra **Resolve N** até que todas elas tenham uma decisão. É esse o propósito do bloqueio: alterações em material já emitido precisam de um sim humano.
+Linhas que tocam material bloqueado começam com **nada selecionado**, e o botão de aplicar mostra **Resolve N** (resolver N) até que cada uma delas tenha uma decisão. Esse é o sentido do bloqueio: alterações em material emitido precisam de um sim humano.
 
-Pressionar **Resolve N** oferece três saídas: **Review** rola até a primeira linha não resolvida, ou você pode **Accept all remaining** / **Reject all remaining** de uma vez.
+Pressionar **Resolve N** oferece três saídas: **Review** (revisar) rola até a primeira linha não resolvida, ou você pode usar **Accept all remaining** (aceitar todas as restantes) / **Reject all remaining** (rejeitar todas as restantes) em um só movimento.
 
-Os conflitos bloqueados trazem um cadeado e uma nota sobre a consequência, por exemplo que aceitar uma exclusão marca a cena como OMITIDA em vez de removê-la. Omitir é como um roteiro bloqueado se livra de cenas, mantendo a numeração. Veja [Bloqueio e revisões](/pt/guides/script-lock-and-revisions).
+Conflitos com material bloqueado levam um cadeado e uma nota sobre a consequência, por exemplo que aceitar uma exclusão marca a cena como OMITTED em vez de removê-la. Omitir é como um roteiro bloqueado se livra de cenas, para que os números se mantenham. Veja [Bloqueio e revisões](/pt/guides/script-lock-and-revisions).
 
-### Importar dentro de uma revisão
+### Importar em uma revisão
 
-Em um roteiro com páginas bloqueadas, a barra superior acrescenta um destino de revisão: iniciar uma **nova** rodada de revisão com as alterações, ou **mesclá-las** na rodada atual. Mesclar em uma rodada já emitida gera um aviso antes, porque as páginas distribuídas deixariam de corresponder ao que foi enviado. Você também pode pular para uma cor mais adiante se esta produção já queimou cores em outro lugar.
+Em um roteiro com páginas bloqueadas, a barra superior acrescenta um destino de revisão: iniciar uma nova rodada de revisão com as alterações (**New: Blue**, por exemplo) ou mesclá-las na rodada atual (**Merge Into White**). Mesclar em uma rodada já emitida recebe um aviso antes, porque as páginas distribuídas deixariam de bater com o que foi enviado. Você também pode pular para uma cor mais adiante se esta produção já gastou cores em outro lugar.
 
 ## Adotar os números de cena do arquivo
 
-Quando suas cenas estão bloqueadas e o arquivo traz numeração real de produção (letras, saltos, buracos em vez de um simples 1, 2, 3), a barra superior oferece uma chave: **Use the file's scene numbers**. Linhas de aviso mostram uma prévia do resultado, como "Scene 12 will be renumbered to 14" (a cena 12 será renumerada para 14).
+Quando as suas cenas estão bloqueadas e o arquivo traz numeração real de produção (letras, saltos, buracos, em vez de um simples 1, 2, 3), a barra superior oferece uma chave: **Use the File's Scene Numbers** (usar os números de cena do arquivo). Linhas de aviso mostram o resultado de antemão, como "Scene 12 will be renumbered to 14".
 
-Como renumerar um roteiro bloqueado quebra toda ordem do dia e todo cronograma que se referiam aos números antigos, o CineLog confirma isso separadamente e em termos claros. Nenhuma cena é apagada, as cenas omitidas mantêm suas lápides, só os números mudam. Esse também é o caminho autorizado para renumerar um roteiro bloqueado, já que não existe desbloqueio.
+Como renumerar um roteiro bloqueado quebra toda ordem do dia e todo cronograma que citava os números antigos, o CineLog confirma isso à parte e em termos claros. Nenhuma cena é excluída, as cenas omitidas mantêm suas lápides, só os números mudam. Esse também é o caminho oficial para renumerar um roteiro bloqueado, já que não existe desbloqueio.
 
 ## Aplicar
 
-O botão principal aplica suas decisões: **Import** em um projeto novo, **Apply** nos demais casos. Você recebe uma mensagem de resultado direta, como "Import applied — 12 changes" (importação aplicada — 12 alterações), ou "Nothing applied — every change was rejected" (nada aplicado — todas as alterações foram rejeitadas) se você rejeitou tudo.
+O botão principal aplica as suas decisões: **Import** em um projeto novo, **Apply** (aplicar) nos outros casos. Você recebe uma mensagem simples de resultado, como "Import applied — 12 change(s).", ou "Nothing applied — every change was rejected." se você rejeitou tudo.
 
-As importações passam pelo próprio pipeline de edição do editor, então as marcações da análise técnica, as páginas bloqueadas e o histórico das cenas sobrevivem a uma importação em vez de ficarem órfãos.
+Cenas e linhas novas entram na ordem que têm no arquivo, entre as cenas que você já tem.
 
-## Se isso não estiver funcionando
+As importações passam pelo mesmo caminho de edição do editor, então as marcações da análise técnica, as páginas bloqueadas e o histórico das cenas sobrevivem a uma importação em vez de ficarem órfãos.
 
-*"Cannot import" com uma lista de formatos.* A extensão do arquivo não é um dos cinco formatos suportados. Exporte para FDX ou Fountain na outra ferramenta e tente de novo.
+## Se isto não estiver funcionando
 
-*"This file is identical to the current script." (este arquivo é idêntico ao roteiro atual)* Não há nada para revisar. É essa a mensagem inteira.
+*"Cannot import" com uma lista de formatos.* A extensão do arquivo não é de um dos cinco formatos suportados. Exporte para FDX ou Fountain na outra ferramenta e tente de novo.
 
-*O botão Aplicar está travado em "Resolve N".* N linhas que tocam material bloqueado ainda não têm nem Aceitar nem Rejeitar. Use **Resolve N** → **Review** para pular para a primeira.
+*"This file is identical to the current script."* Não há nada para revisar. A mensagem é só isso.
 
-*Não vejo "Use the file's scene numbers".* Isso aparece só quando suas cenas estão bloqueadas e o arquivo traz numeração no estilo de produção. Um arquivo numerado de 1 a n em sequência simples não tem nada a adotar.
+*O botão Apply está travado em "Resolve N".* N linhas que tocam material bloqueado ainda não têm nem Accept nem Reject. Use **Resolve N** → **Review** para ir até a primeira.
+
+*Não vejo "Use the File's Scene Numbers".* Ela só aparece quando as suas cenas estão bloqueadas e o arquivo traz numeração no estilo de produção. Um arquivo numerado de 1 a n em sequência simples não tem nada para adotar.
+
+*`Cmd / Ctrl + I` deixou meu texto em itálico em vez de importar.* A importação passou para `Cmd / Ctrl + Shift + I` na 2.0.0.
+
+*A página de título do meu Fountain foi toda parar em Notes.* O CineLog lê as chaves da página de título em seis idiomas, mas uma chave que ele não conhece vai para Notes. Renomeie a chave no arquivo para uma das habituais (Title, Credit, Author, Source, Contact, Copyright, Draft date, Notes, ou as mesmas palavras em italiano, espanhol, francês, alemão ou português) e importe de novo.

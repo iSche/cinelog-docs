@@ -1,40 +1,46 @@
 ---
 title: Feuilles de Service
-lastUpdated: 2026-08-10
-description: "Génère et gère les feuilles de service pour le casting et l'équipe avec planification, talents remplis automatiquement et détails de localisation."
+lastUpdated: 2026-12-08
+description: "Génère et gère les feuilles de service pour le casting et l'équipe, avec planning, comédiens remplis automatiquement, détails des lieux, envoi par e-mail et confirmations."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Transforme CineLog d'un utilitaire de planification de plans en un bureau de production complet. Il agrège automatiquement les détails du Casting, de l'Équipe, du Planning et des Lieux dans des PDF aux normes de l'industrie, prêts pour une distribution immédiate, te faisant gagner des heures de transcription.
+Les Feuilles de Service transforment ton plan en la feuille que l'équipe reçoit chaque jour. CineLog rassemble Casting et Équipe, le planning du jour et les détails des lieux dans un PDF au standard de la profession, prêt à envoyer, pour que personne n'ait à tout retaper.
+
+Pour le parcours complet, voir le [guide des feuilles de service](/fr/guides/generating-call-sheets).
 
 ## Fonctionnalités principales
 
 <CardGrid>
-<Card title="Moteur de planning en direct">
-  Génère automatiquement des plannings précis à la minute basés sur tes durées estimées de scènes, ou sur les durées de leurs plans. Saisir un « appel équipe » fait cascader les heures de toute ta journée, t'avertissant intelligemment des goulots d'étranglement.
+<Card title="Planning en direct">
+  Les heures sont calculées à partir de tes durées de scène estimées, ou des durées de leurs plans. Saisis la convocation générale et les heures de début se déroulent sur toute la journée, avec un avertissement là où des lignes se chevauchent ou quand une scène demande plus de temps qu'elle n'en a.
 </Card>
 
-<Card title="PDF multilingues globaux">
-  Export pixel-perfect de feuilles de service de premier rang avec des replis de police automatiques pour **l'arabe, le chinois, le japonais, l'hébreu, l'hindi, l'ukrainien**, et plus encore.
+<Card title="Des PDF dans toutes les langues">
+  Exporte un PDF de feuille de service standard, avec des polices de repli pour **l'arabe, le chinois, le japonais, l'hébreu, l'hindi, l'ukrainien**, et plus encore. Règle les marges de page avant d'exporter.
 </Card>
 
-<Card title="Logistique automatisée">
-  Saisis les lieux de tournage grâce à l'autocomplétion Google Places, et récupère automatiquement une prévision météo précise pour ton jour de tournage.
+<Card title="Lieux et météo">
+  Choisis l'adresse du décor parmi les suggestions pendant que tu tapes, ajoute le stationnement et l'hôpital le plus proche, et les prévisions du jour se remplissent toutes seules. Masque le bloc Nearest Hospital dans **Display** (affichage) quand tu n'en as pas besoin ; il est retiré de la feuille et du PDF.
 </Card>
 
-<Card title="Confirmations en un clic">
-  Envoie les feuilles de service à toute ton équipe par e-mail avec une technologie anti-thread intégrée. L'équipe confirme la réception en un clic, mettant à jour ton tableau de bord en direct.
+<Card title="Envoyer et confirmer">
+  Envoie la feuille de service par e-mail aux personnes qui y figurent. Avant l'envoi, la boîte de dialogue montre qui peut recevoir un e-mail et qui n'a pas encore d'adresse. Chaque personne confirme en ouvrant son lien, et **Confirmations** montre qui l'a fait.
 </Card>
 
-<Card title="Contrôles mobiles">
-  Les superpositions adaptées au clavier garantissent que tu peux facilement effectuer des modifications rapides depuis ton smartphone sans jamais masquer le texte du document.
+<Card title="Annuler et rétablir">
+  **Undo** (annuler) et **Redo** (rétablir) sont les premiers boutons de la barre de la feuille de service, pour les modifications des heures, des personnes, des lieux, des bannières et du planning. Voir [Annuler et Mises à jour](/fr/undo).
+</Card>
+
+<Card title="Sur ton téléphone">
+  Les actions du jour sont dans la barre supérieure : Undo, Redo, Export et Display Settings, avec Send et Confirmations dans le menu ⋯. Touche deux fois un bloc pour le modifier dans un panneau qui se termine par **Cancel** (annuler) et **Save** (enregistrer), et utilise le bouton flottant du jour pour passer à un autre jour.
 </Card>
 </CardGrid>
 
 ## Utilisation détaillée et flux de travail
 
 <Aside type="tip">
-Les Feuilles de Service tirent automatiquement les données de ton Découpage Technique et de tes listes Casting et Équipe, ce qui veut dire que tu passeras moins de temps à configurer manuellement le document et plus de temps à te préparer à cadrer tes plans.
+Les Feuilles de Service tirent leurs données de ton Découpage Technique et de Casting et Équipe, donc tu passes moins de temps à préparer le document et plus de temps à te préparer à tourner.
 </Aside>
 
 <Steps>
@@ -44,35 +50,37 @@ Les Feuilles de Service tirent automatiquement les données de ton Découpage Te
 
 **Générer un planning quotidien**
 
-Au lieu de taper manuellement chaque heure de plan, le moteur de planning de CineLog fait les calculs pour toi. Ajoute un appel équipe et le moteur fait immédiatement cascader cette heure vers le bas, traçant automatiquement les heures de début exactes pour toutes les scènes et pauses suivantes en fonction de leurs durées estimées.
+Au lieu de taper chaque heure de début à la main, laisse CineLog faire le calcul. Règle la convocation générale, et l'heure se déroule le long de la liste, donnant à chaque scène et à chaque pause son heure de début d'après les durées estimées au-dessus. Chaque sélecteur d'heure suit le réglage 12 heures ou 24 heures de **Display**.
 
 </li>
 <li>
 
-**Gérer les horaires des talents et de l'équipe**
+**Gérer les horaires des comédiens et de l'équipe**
 
-Clique dans les sections Talents ou Équipe pour réduire la liste à exactement qui est requis ce jour-là. Définis des heures d'appel individuelles, des heures de Coiffure et Maquillage et des heures de Costumes par personne, puis utilise le glisser-déposer pour les réorganiser par ordre d'arrivée prévu.
+Ouvre les sections Talent ou Crew pour réduire la liste à exactement qui est nécessaire ce jour-là. Règle une heure de convocation, un statut et des notes pour chaque personne, puis fais glisser pour les réordonner selon l'arrivée prévue.
 
 </li>
 <li>
 
-**Export PDF et envois par e-mail**
+**Export PDF et envoi par e-mail**
 
-Assure-toi que tout le monde sait exactement ce qui se passe. Clique sur **Export** (exporter) pour formater un PDF aux normes de l'industrie portant le logo de ton entreprise, ou clique sur **Send** (envoyer) pour expédier des envois d'e-mails suivis directement dans la poche de ton équipe.
+Clique sur **Export** (exporter) pour un PDF avec le logo de ta société, ou sur **Send** (envoyer) pour envoyer la feuille par e-mail. La boîte de dialogue Send coche toutes les personnes qui ont une heure de convocation et un e-mail, signale celles qui n'ont pas d'e-mail, et te laisse ajouter un message avant **Send to N**.
 
 </li>
 
 </ol>
 </Steps>
 
+Avec le forfait gratuit, un projet peut envoyer des feuilles de service trois fois et avoir des feuilles de service pour cinq jours au plus. Voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
+
 ## Écosystème de données intégré
 
 <Aside type="tip">
-Le planning des Feuilles de Service reste synchronisé avec ta vue Production. Réorganiser une scène ou une bannière, ou modifier une estimation, sur la Feuille de Service est la _même modification_ que la faire en Production — les deux affichent toujours les mêmes scènes et bannières dans le même ordre.
+Le planning des Feuilles de Service reste synchronisé avec ta vue Production. Réordonner une scène ou une bannière, ou modifier une estimation, sur la feuille de service est la _même modification_ que la faire dans Production : les deux affichent toujours les mêmes scènes et bannières dans le même ordre.
 </Aside>
 
-<Aside type="tip" title="Avantages du routage de données">
--   **Flux Casting et Équipe** : Les noms des talents, les rôles de l'équipe et les détails de contact proviennent strictement de ton hub central Casting et Équipe. Une nouvelle feuille remplit sa section Talents à partir du casting des scènes planifiées ce jour-là, dans l'ordre des numéros de casting — la chaîne qui commence par l'étiquetage du casting dans le [Dépouillement du Scénario](/fr/breakdown). L'équipe récurrente est reportée depuis la veille avec ses heures d'appel.
--   **Garanties de gestion des erreurs** : Tout goulot d'étranglement de planning invalide affiche des alertes UI jaunes/rouges marquées empêchant les conflits de chronologie. Une estimation en rouge affiche le total des plans de la scène quand ce total dépasse le temps que le planning laisse avant la prochaine heure de début fixée.
--   **Portail de confirmation** : Toute personne recevant un e-mail de Feuille de Service reçoit un lien protégé par jeton qui ouvre un portail aux couleurs de CineLog — l'ouvrir enregistre sa confirmation automatiquement, aucun compte requis, rien à toucher.
+<Aside type="tip" title="D'où viennent les données">
+-   **Casting et équipe** : Les noms des comédiens, les fonctions de l'équipe et les coordonnées viennent de la page Casting et Équipe de ton projet. Une nouvelle feuille remplit sa section Talent à partir du casting des scènes planifiées ce jour-là, dans l'ordre des numéros de casting, le bout de la chaîne qui commence par le marquage du casting dans le [Dépouillement du Scénario](/fr/breakdown). L'équipe récurrente est reportée depuis la veille avec ses heures de convocation.
+-   **Avertissements du planning** : Une heure de début qui chevauche la ligne précédente passe au rouge, et une estimation de durée nulle passe au jaune. Une estimation en rouge affiche le total des plans de la scène quand il dépasse le temps que le planning laisse avant la prochaine heure de début fixée.
+-   **Confirmations** : Toute personne qui reçoit un e-mail de feuille de service reçoit son propre lien de confirmation. L'ouvrir enregistre sa confirmation, sans compte requis et sans rien à toucher.
 </Aside>

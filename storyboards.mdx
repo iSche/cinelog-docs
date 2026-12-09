@@ -1,6 +1,6 @@
 ---
 title: Storyboards
-lastUpdated: 2026-07-11
+lastUpdated: 2026-12-08
 description: "Visual planning tools to help you map out scenes and visualize your creative vision."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
@@ -15,7 +15,7 @@ The CineLog Storyboard feature is a visual extension of your Linear Shot List. I
 </Card>
 
 <Card title="Rich Media Panels">
-  Support for multiple image uploads per shot panel. The first image acts as the cover, with the alternatives a swipe away.
+  Several pictures per shot panel, uploaded, picked from your media library or found on /refs. The first picture acts as the cover, with the alternatives a swipe away.
 </Card>
 
 <Card title="Drag-and-Drop Sequencing">
@@ -29,11 +29,21 @@ The CineLog Storyboard feature is a visual extension of your Linear Shot List. I
 
 ## Detailed Usage & Workflows
 
-### Uploading & Managing Content
+### Adding & Managing Pictures
 
-Tap to Upload
+Add a Picture
 
-Tap the image area of a panel to upload media. Your device's image picker opens — photo gallery on phone, file browser on desktop — and the images upload directly to that shot.
+Tap the image area of an empty panel. CineLog asks where the picture comes from, in a small menu where you clicked (a sheet on a phone):
+
+- **Choose from Media Library** opens the shot's PreVis dialog on its **Library** tab, with your whole workspace library. Pick pictures from any project or folder and press **Choose**.
+- **Upload from Computer** opens your device's picker (it says Phone, Tablet or Device to match what you're on). The pictures upload to that shot and appear in the project's [Media Explorer](/mediaexplorer).
+- **Find on /refs** searches the [/refs](https://therefs.org) library of film frames, and the frames you add become the shot's pictures. See [Reference frames](/referenceframes).
+
+A picture is one file in your library, so the same one can be on several shots, and in other projects, without a second upload.
+
+Manage a Panel's Pictures
+
+On a panel that already has pictures, tap the center of the picture to open the expanded view, and press **Manage PreVis**. On a phone, double-tap the picture. The PreVis dialog shows the shot's own pictures on one tab and the **Library** on the other, with the upload button and **Find on /refs** at the top. Press and hold a picture to drag it into a new order. **Unassign Selected (N)** takes pictures off the shot and leaves them in the library.
 
 Scrub through Sequences
 
@@ -41,7 +51,7 @@ If you upload multiple images to a single panel, tap near the panel's edges to c
 
 Cover Image
 
-The first image in a panel's order is the cover shown in Grid view and included in PDF exports. Reorder a panel's images to change which one is the cover.
+The first image in a panel's order is the cover shown in Grid view and included in PDF exports. Reorder a panel's images in the PreVis dialog to change which one is the cover.
 
 ### Working with Views
 
@@ -65,8 +75,8 @@ On phones, all tappable fields require a **double-tap** to edit to prevent accid
 
 ### PreVis Aspect Ratios
 
-Storyboard views automatically render your images in their true user-selected aspect ratio, including tall vertical formats like 9:16 (TikTok/Reels format) without cropping.
+Storyboard views automatically render your images in their true user-selected aspect ratio, including tall vertical formats like 9:16 without cropping.
 
 ### Professional PDF Export
 
-Generate clean, production-ready PDF sheets directly from your storyboard views. Hit `Cmd+P` to configure a PDF export, with controls for aspect ratio, image fit, columns per page, page size, scene range, and spacing. Every panel renders its image together with its shot metadata.
+Generate clean, production-ready PDF sheets directly from your storyboard views. **Export** on the bar, or `Cmd / Ctrl + P`, opens **Export Storyboard**, with controls for aspect ratio, image fit, columns per page, page orientation, scene range, and spacing. Every panel renders its image together with its shot metadata.

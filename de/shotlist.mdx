@@ -1,102 +1,117 @@
 ---
 title: Einstellungsliste
-lastUpdated: 2026-09-04
-description: "Plane und organisiere deine Einstellungen mit detaillierten Informationen wie Kamerawinkeln, Objektivwahl und Szenenanforderungen."
+lastUpdated: 2026-12-08
+description: "Plane und organisiere deine Einstellungen mit detaillierten Informationen wie Kamerawinkeln, Objektivwahl und Szenenanforderungen. Füge Einstellungen von Hand hinzu, importiere eine Tabelle oder befülle die Liste aus dem Drehbuch."
 ---
-import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Das Einstellungslisten-System ist die umfangreichste Funktion von CineLog und bietet zwei verschiedene Ansichtsmodi sowie ausgefeiltes Datenmanagement für Filmproduktions-Workflows. Organisiere Einstellungen sequenziell oder plane sie nach Drehtagen.
+In der Einstellungsliste steckt der größte Teil deiner Vorproduktion. Sie gibt dir zwei Ansichten derselben Einstellungen: eine in Drehbuchreihenfolge, um die Liste aufzubauen, und eine in Drehtag-Reihenfolge, um die Tage zu planen. Darunter liegen dieselben Einstellungen. Eine Änderung in einer Ansicht ist also eine Änderung in beiden, und du musst nie zwei Dokumente von Hand abgleichen.
 
 ## Zwei Hauptansichten
 
 ### Lineare Einstellungsliste
 
-Die primäre Ansicht zum Aufbau deiner Einstellungsliste. Einstellungen sind in sequenzieller Reihenfolge mit einer hierarchischen Struktur Szene → Einstellung organisiert, identifiziert als `1A`, `1B`, `2A`. Perfekt für die initiale Planung und das Drehbuch-Breakdown. **Szenen- und Einstellungs-Nummerierung wird automatisch aktualisiert**, wenn du Änderungen vornimmst.
+Die primäre Ansicht zum Aufbau deiner Einstellungsliste. Die Einstellungen stehen in Drehbuchreihenfolge mit einer Struktur Szene → Einstellung und heißen `1A`, `1B`, `2A`. Nutze sie für die erste Planung der Einstellungen und den Drehbuchauszug. **Szenen- und Einstellungsnummern aktualisieren sich automatisch**, wenn du etwas änderst.
 
 ### Drehtage
 
-Organisiere deine Einstellungen nach Drehplan statt nach Erzählreihenfolge. Jeder Drehtag zeigt nur die Einstellungen, die du an diesem Tag aufnehmen musst, mit einer dedizierten Seitenleiste zur schnellen Navigation zwischen den Tagen. Das System bewältigt intelligent komplexe Planungs-Szenarien und erhält **Szenenbeziehungen und Einstellungs-Organisation automatisch**.
+Organisiere deine Einstellungen nach Drehplan statt nach Erzählreihenfolge. Jeder Drehtag zeigt nur die Einstellungen, die du an diesem Tag drehen musst. Die Ansicht erhält **Szenenbeziehungen und die Organisation der Einstellungen**, während du den Tag umstellst.
+
+## Die Liste füllen
+
+Ein neues Projekt beginnt mit einer leeren Liste. Du kannst sie auf drei Arten füllen und die Arten mischen:
+
+- **New Shot** (Neue Einstellung) fügt Einstellungen von Hand hinzu. Es öffnet **Add New Shot**, wo du die Szenennummer wählst. Eine Nummer, die es noch nicht gibt, beginnt eine neue Szene.
+- **Import** liest eine Einstellungsliste, die du schon hast, aus einer Excel-, CSV-, TSV- oder JSON-Datei. Siehe [Eine Einstellungsliste importieren](/de/guides/shot-list/importing).
+- **Populate Shot List** (Einstellungsliste befüllen), auf der Seite Drehbuchauszug, baut einen ersten Entwurf aus deinem Drehbuch: die Szenen, je einen Master, die Einstellungen, die das Drehbuch verlangt, und Coverage für die Figuren, die sprechen. Siehe [Einstellungsliste automatisch befüllen](/de/guides/shot-list/populate).
+
+Im kostenlosen Tarif fasst ein Projekt bis zu 50 Einstellungen und 25 Szenen. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
+
+## Die Leiste
+
+Auf Desktop und Tablet beginnt die Leiste der linearen Ansicht mit **Undo** (Rückgängig) und **Redo** (Wiederholen), den beiden Pfeil-Buttons, dann folgen **Script**, **Export** und **Import**. **New Shot** und **Display** sitzen am rechten Ende. Die Leiste eines Drehtags hat **Undo**, **Redo**, **Export** und **Call Sheet Day** mit der Nummer des Tages, das die Disposition dieses Tages öffnet, und am rechten Ende **New Banner** und **Display**. In einem schmalen Fenster behalten manche Buttons nur ihr Symbol.
+
+Auf dem Smartphone sind dieselben Aktionen Symbole in der App-Leiste: Undo, Redo, Export, Import, `+` für eine neue Einstellung (an einem Drehtag ein neues Banner) und Display Settings. Eine schwebende Leiste am unteren Rand der Liste wechselt zwischen **Linear** und **Production**.
+
+Undo, Redo, Import, New Shot, New Banner und Display sehen nur Personen, die die Einstellungsliste bearbeiten dürfen. Wer sie öffnen kann, kann sie auch exportieren. Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
 
 ## So nutzt du die lineare Einstellungsliste
 
-Die lineare Ansicht ist dein Ausgangspunkt für den Aufbau der Einstellungsliste. Verwende sie, um Szenen und Einstellungen hinzuzufügen, Einstellungs-Details zu bearbeiten und die Grundstruktur deiner Produktion festzulegen.
+Die lineare Ansicht ist dein Ausgangspunkt für den Aufbau der Einstellungsliste. Nutze sie, um Szenen und Einstellungen hinzuzufügen, Details der Einstellungen zu bearbeiten und die Grundstruktur deiner Produktion festzulegen.
 
-Szenen und Einstellungen hinzufügen
+### Szenen und Einstellungen hinzufügen
 
-Erstelle neue Szenen und Einstellungen in sequenzieller Reihenfolge. Jede Einstellung wird automatisch nummeriert (1A, 1B, 2A) basierend auf ihrer Szene und Position.
+Erstelle neue Szenen und Einstellungen der Reihe nach. Jede Einstellung wird automatisch nummeriert (1A, 1B, 2A), nach ihrer Szene und Position. Den Nummerierungsstil, US, EU oder UK, wählst du in den [Anzeigeeinstellungen](/de/guides/shot-list/display-settings).
 
-Einstellungs-Details bearbeiten
+### Details der Einstellung bearbeiten
 
-Auf Desktop und Tablet verhält sich die Einstellungsliste wie eine professionelle Tabelle – einfach **einmal tippen** in eine beliebige Zelle, um sie direkt zu bearbeiten. Auf Mobiltelefonen tippe auf eine Einstellung, um ihre Details auszuklappen, und dann **tippe** auf eine spezifische Eigenschaft.
+Auf Desktop und Tablet verhält sich die Einstellungsliste wie eine Tabelle: **klicke** in eine beliebige Zelle, und ihr Editor öffnet sich daneben. Listenfelder wie Shot Type und Lens öffnen eine Liste, die du durchsuchen oder durch Tippen eines neuen Werts ergänzen kannst. Status, Sound und VFX schaltest du mit einem Klick ein und aus.
 
-Per Drag-and-Drop umordnen
+Auf dem Smartphone tippst du auf eine Einstellung, um ihre Details auszuklappen, und dann **doppelt** auf einen Wert, um ihn in einem Sheet zu bearbeiten. Eine Auswahl aus einer Liste wird sofort gespeichert. Ein Sheet, in das du tippst, endet mit **Cancel** (Abbrechen) und **Save** (Speichern), und nur Save schreibt. Wische eine Einstellung nach links und tippe auf den Stift, um **Edit Shot** zu öffnen, mit allen Feldern auf einer Seite.
 
-Ziehe Einstellungen, um sie innerhalb oder zwischen Szenen umzuordnen. Das System aktualisiert automatisch Szenen-Nummerierung und Einstellungs-Buchstaben.
+Die Einzelheiten zu jedem Editor stehen in [Grundlagen der Einstellungsliste](/de/guides/shot-list/essentials#einstellungsfelder-bearbeiten).
 
-Drehtage zuweisen
+### Per Drag-and-Drop umordnen
 
-Tippe auf das Drehtag-Feld einer Einstellung, um sie zu planen. Nutze "Auf alle Einstellungen der Szene anwenden", um ganze Szenen schnell gemeinsam zu planen.
+Ziehe Einstellungen, um sie innerhalb einer Szene oder zwischen Szenen umzuordnen. CineLog aktualisiert die Szenennummern und die Buchstaben der Einstellungen für dich.
+
+### Drehtage zuweisen
+
+Öffne das Feld Day einer Einstellung, um sie einzuplanen. Hat die Szene mehr als eine Einstellung, gibt **Apply to All Shots in Scene** (Auf alle Einstellungen der Szene anwenden) allen denselben Tag.
+
+### Das Drehbuch neben der Liste lesen
+
+**Script** in der Leiste oder `Shift + S` öffnet das Drehbuch in einem Bereich neben der linearen Liste, auf Desktop und Tablet. Während du durch die Liste scrollst, folgt das Drehbuch zu der Szene, die du gerade ansiehst. In den Display Settings legt **Script Width** fest, wie breit der Bereich ist, und **Script Auto-scroll** schaltet das Mitlaufen ein oder aus.
 
 ## So nutzt du Drehtage
 
-Die Drehtage-Ansicht verwandelt deine sequenzielle Einstellungsliste in einen Drehplan, mit ausgefeilten Werkzeugen zur Bewältigung der Komplexität realer Produktionsbedingungen.
+Die Produktionsansicht macht aus deiner sequenziellen Einstellungsliste einen Drehplan, mit Werkzeugen für die Zwänge eines echten Drehtags.
 
-Zwischen Tagen navigieren
+### Zwischen Tagen navigieren
 
-Nutze die Seitenleiste, um zwischen verschiedenen Drehtagen zu wechseln. Jeder Tag zeigt nur die für diesen Tag geplanten Einstellungen.
+Auf Desktop und Tablet steht jeder Tag in der Seitenleiste unter **Linear Shot List** als **Production day** mit seiner Nummer. Auf dem Smartphone tippst du in der schwebenden Leiste auf **Production** und dann auf den Tag-Button daneben, um in **Select Day** einen anderen Tag zu wählen. Jeder Tag zeigt nur die Einstellungen, die für ihn geplant sind.
 
-Innerhalb eines Tages umordnen
+### Innerhalb eines Tages umordnen
 
-Ziehe Einstellungen innerhalb desselben Drehtages, um deine Drehreihenfolge festzulegen. Verschiebe Einstellungen zwischen Szenen oder teile Szenen auf verschiedene Tageszeiten auf, je nach Bedarf.
+Ziehe Einstellungen innerhalb desselben Drehtags, um deine Drehreihenfolge festzulegen. Wähle einen Szenen-Header, um alle Einstellungen dieser Szene gemeinsam zu verschieben. Szenen- und Einstellungsnummern bleiben, wie sie sind.
 
-Mehrfachauswahl für Massenoperationen
+### Mehrere Zeilen auswählen
 
-Drücke lang auf eine Einstellung, um in den Auswahlmodus zu wechseln, und tippe dann auf weitere Einstellungen, um mehrere auszuwählen. Drücke lang auf Szenen-Header, um ganze Szenen auszuwählen.
+Auf Desktop und Tablet fügt `Cmd / Ctrl` + Klick eine Zeile zur Auswahl hinzu, und `Shift` + Klick wählt einen Bereich. Auf jedem Gerät wählt ein langer Druck auf eine Zeile sie aus, und solange Zeilen ausgewählt sind, fügt ein Tippen eine hinzu oder entfernt sie. An einem Drehtag wählt die Auswahl eines Szenen-Headers seinen ganzen Block, und eine Auswahl bleibt innerhalb eines Szenenblocks. Banner können zu jeder Auswahl dazukommen. **Select All** (Alle auswählen) nimmt den ganzen Tag, den du löschen, aber nicht ziehen kannst. Siehe [Linear vs Produktion](/de/guides/shot-list/linear-vs-production).
 
-Smartes Szenen-Splitting
+### Smartes Szenen-Splitting
 
-Wenn du einige Einstellungen einer Szene an andere Positionen innerhalb desselben Drehtages verschiebst, erstellt das System automatisch separate Szenen-Abschnitte. So kannst du Teile derselben Szene zu unterschiedlichen Tageszeiten planen, während die Organisation klar bleibt.
+Wenn du einige Einstellungen einer Szene an eine andere Stelle im selben Drehtag verschiebst, teilt CineLog die Szene in getrennte Abschnitte. So kannst du Teile einer Szene zu verschiedenen Tageszeiten drehen und siehst trotzdem, zu welcher Szene jeder Teil gehört.
 
-### Drehtag-Operationen
+### Drehtage-Banner
 
-#### Operationen innerhalb einer Szene
+Ergänze jeden Drehtag mit Bannern um Pausen und Planungsnotizen: Mittagspausen, Equipment-Wechsel, Motivwechsel oder alles andere, was den Drehtag ordnen hilft. Nutze **New Banner** in der Leiste oder `Cmd / Ctrl + N`. Auf dem Smartphone tippst du auf `+`.
 
-Ziehe Einstellungen innerhalb einer Szene, um sie umzuordnen – **Szenen- und Einstellungs-Nummern bleiben bestehen**.
+## Rückgängig und Wiederholen
 
-#### Teilszenen-Operationen
-
-Wenn du einige Einstellungen einer Szene an andere Positionen innerhalb desselben Drehtages verschiebst, erstellt das System automatisch separate Szenen-Abschnitte. So kannst du Teile derselben Szene zu unterschiedlichen Tageszeiten planen, während die Organisation klar bleibt.
-
-#### Operationen auf ganze Szenen
-
-Wähle einen Szenen-Header, um alle Einstellungen dieser Szene gemeinsam an eine andere Position innerhalb desselben Drehtages zu verschieben.
-
-#### Drehtage-Banner
-
-Ergänze beliebige Drehtage mit individuellen Bannern um Pausen und Planungsinformationen. Füge Mittagspausen, Equipment-Wechsel, Ortswechsel oder beliebige Planungsnotizen hinzu, die deine Drehtag-Timeline organisieren helfen.
+Änderungen an der Liste, auch einen Import, machst du mit **Undo** in der Leiste oder `Cmd / Ctrl + Z` rückgängig und holst sie mit **Redo** oder `Cmd / Ctrl + Shift + Z` zurück. Die lineare Ansicht und die Produktionsansicht führen getrennte Schritte. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
 
 ## Weitere Funktionen
 
 ### Anzeige & Anpassung der Einstellungsliste
 
-Passe deine Einstellungslisten-Ansicht mit **kompakten/erweiterten Anzeigemodi** für die Steuerung der Informationsdichte an. Wähle zwischen **Fit-Layout** (alle Spalten sichtbar) oder **Scroll-Layout** (horizontales Scrollen für mehr Spalten). **Schalte Spalten-Sichtbarkeit** für optionale integrierte Felder um (Status, Einstellung und Tag bleiben gesperrt) und füge eigene **benutzerdefinierte Spalten** hinzu, um produktionsspezifische Informationen zu erfassen. Eine der optionalen Spalten ist **Estimated Time** (geschätzte Zeit), Minuten pro Einstellung und standardmäßig aus; der Drehplan und die Dispositionen summieren diese Minuten pro Szene, sobald die Schätzung einer Szene auf **Auto** steht.
+Lege die **Zeilengröße** fest, wähle zwischen **Fit** (alle Spalten im Fenster) und **Scroll** (horizontales Scrollen für mehr Spalten) und **blende** die optionalen integrierten Spalten **ein oder aus** (Status, Shot und Day bleiben immer). Füge eigene **benutzerdefinierte Spalten** hinzu, um produktionsspezifische Informationen zu erfassen. Eine der optionalen Spalten ist **Estimated Time** (Geschätzte Zeit), Minuten pro Einstellung und standardmäßig aus. Der Drehplan und die Dispositionen summieren diese Minuten pro Szene, sobald die Schätzung einer Szene auf **Auto** steht. Siehe [Anzeigeeinstellungen](/de/guides/shot-list/display-settings).
 
 ### Teilen & Export
 
-Erstelle professionelle, produktionsfertige Dokumente direkt aus deiner Einstellungsliste. Generiere paginierte **PDF-Aktionspläne** für die gesamte Crew mit Coverage in Drehbuchreihenfolge oder Drehplan-Reihenfolge. Passe Exporte an, indem du Spalten filterst und verschiedene Bild-Layouts auswählst.
+Erzeuge produktionsfertige PDFs direkt aus deiner Einstellungsliste. **Export** in der Leiste oder `Cmd / Ctrl + P` öffnet **Export Shot List**, wo du die lineare Liste oder einen Drehtag, die Spalten und das Layout der PreVis-Bilder wählst.
 
 ### Local-First-Sync
 
-CineLog arbeitet **Offline-First** mit automatischer Echtzeit-Synchronisation über alle deine Geräte und Teammitglieder, sobald eine Verbindung besteht. Mache Änderungen wo und wann du willst – alles bleibt im Takt synchron. Perfekt für On-Set-Anpassungen und kollaborative Planung, wo die Internetverbindung unzuverlässig sein kann.
+CineLog arbeitet **Offline-First** und synchronisiert über alle deine Geräte und Teammitglieder, sobald eine Verbindung besteht. Ändere etwas, wo und wann du willst, und alles bleibt auf demselben Stand. Das hilft am Set und überall, wo die Internetverbindung kommt und geht.
 
 ### Benutzerdefinierte Produktionswerte
 
-Definiere deine eigenen Optionen für **Einstellungs-Typen**, **Kamerawinkel**, **Equipment**, **Bewegung**, **Bildrate** und **Seitenverhältnis**. Erstelle standardisierte Dropdown-Menüs, die den spezifischen Anforderungen und Workflows deiner Produktion entsprechen und sorgen für Konsistenz im gesamten Team.
+Füge eigene Optionen für **Shot Type**, **Camera Angle**, **Equipment**, **Movement**, **Lens**, **Frame Rate** und **Aspect Ratio** hinzu. Tippe einen neuen Wert in **Search or add** im Editor des Felds, und er kommt unter **Custom** in die Liste, sodass das ganze Team aus denselben Werten wählt.
 
 ### Tastenkürzel
 
-Arbeite schneller mit umfangreichen Tastenkürzeln für Navigation, Einstellungs-Erstellung, Ansicht-Wechsel und Massenoperationen. **[Vollständige Tastenkürzel-Referenz ansehen](/de/keyboardshortcuts)** für die gesamte Liste zeitsparender Befehle. Optimiere deinen Workflow mit schnellem Zugriff auf alle Hauptfunktionen, ohne zur Maus zu greifen.
+Zu den Tasten der Einstellungsliste gehören `Cmd / Ctrl + N` für eine neue Einstellung, `Shift + S` für den Drehbuchbereich, `Shift + D` für die Display Settings und `Cmd / Ctrl + P` für den Export. Drücke `Cmd / Ctrl + K`, um alle in der App zu sehen. **[Vollständige Tastenkürzel-Referenz ansehen](/de/keyboardshortcuts)** oder [jede Taste ändern](/de/guides/keyboard-shortcuts).
 
 ### Visuelle Organisation
 
-Organisiere visuell mit **zuweisbaren Farben für Szenen**, einzelnen **Einstellungs-Zellen** und **Banner-Hintergründen**. Erstelle visuelle Codierungssysteme für Drehorte, Equipment-Bedarf, Komplexitätsstufen oder jede Kategorisierung, die deinem Produktionsteam hilft, Einstellungen schnell zu identifizieren und zu organisieren. Baue eigene Farbschemata auf, die zu deinem Produktions-Workflow passen.
+Organisiere visuell mit **zuweisbaren Farben für Szenen**, einzelnen **Einstellungszellen** und **Banner-Hintergründen**. Lege Farbcodes für Drehorte, Equipment-Bedarf, Komplexität oder jede Kategorie an, die deinem Team hilft, Einstellungen schnell zu finden und zu ordnen.

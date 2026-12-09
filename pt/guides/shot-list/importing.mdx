@@ -1,0 +1,152 @@
+---
+title: Importar uma decupagem
+lastUpdated: 2026-12-08
+description: "Traga uma decupagem de uma planilha para o CineLog: Excel, CSV, TSV ou JSON. Associe suas colunas, confira como as cenas e os planos foram lidos, adicione à sua lista ou substitua-a, e coloque as abas de dias de uma pasta de trabalho nos dias de filmagem delas."
+---
+
+Este guia assume [O básico](/pt/guides/introduction) e [O essencial da decupagem](/pt/guides/shot-list/essentials).
+
+Muitas decupagens nascem em uma planilha. A importação da decupagem lê esse arquivo, mostra como o entendeu e deixa você corrigir o que saiu errado antes de qualquer coisa ser gravada. Nada muda no seu projeto até o último botão. Cancele em qualquer etapa e o projeto fica como estava.
+
+## Iniciar uma importação
+
+No desktop e no tablet, clique em **Import** (importar) na barra superior da Decupagem Linear, entre Export e os botões da direita. No celular, é o ícone de importação na barra do app, logo depois de Export. Em uma decupagem vazia, a frase no meio da página também tem um link: "Start by adding a new shot or **import a shot list**." (comece adicionando um novo plano ou importe uma decupagem).
+
+Import não fica na barra de um dia de produção. Os planos importados vão para a lista Linear, e você escolhe se eles também vão para um dia de filmagem (veja [Dias de filmagem](#dias-de-filmagem) abaixo).
+
+Só os membros que podem editar a decupagem veem Import. Ele não tem atalho de teclado de fábrica. Aparece em **Keyboard Shortcuts** (atalhos de teclado, `Cmd / Ctrl + K`) como **Import**, onde você pode executá-lo ou dar a ele uma tecla sua. Veja [Alterar atalhos de teclado](/pt/guides/keyboard-shortcuts).
+
+O seletor de arquivos do seu sistema abre primeiro. Escolha o arquivo e o diálogo de importação, **Import Shot List** (importar decupagem), abre na primeira etapa. No celular, o diálogo é um sheet alto com as mesmas etapas.
+
+## Arquivos que ele lê
+
+| Arquivo | Como é lido |
+|---|---|
+| Pasta de trabalho do Excel (`.xlsx`) | Do Excel, ou da exportação para Excel de qualquer app de planilhas. Uma pasta de trabalho com várias abas ganha uma primeira etapa extra, [Choose Sheets](#pastas-de-trabalho-com-várias-abas). |
+| CSV (`.csv`, `.txt`) | Vírgula, ponto e vírgula, tabulação ou barra vertical entre os valores. O CineLog descobre qual deles o arquivo usa. |
+| TSV (`.tsv`) | Tabulação entre os valores. |
+| JSON (`.json`) | Uma lista de objetos, um por plano, cada um com as mesmas chaves. Valores aninhados também são lidos. |
+
+O CineLog identifica o tipo de arquivo pelo que há dentro dele, não pelo nome, então uma pasta de trabalho que alguém renomeou para `.csv` continua sendo lida como pasta de trabalho.
+
+Alguns arquivos são recusados, cada um com uma mensagem que diz o que fazer:
+
+- Um arquivo antigo do Excel (`.xls`): salve-o como `.xlsx` ou CSV e depois importe.
+- Uma pasta de trabalho salva com senha: salve uma cópia sem a senha.
+- Qualquer outra coisa, como um arquivo `.numbers` ou um documento: salve primeiro como `.xlsx` ou CSV.
+
+### Limites que você pode encontrar
+
+- **2.000 linhas** em uma importação. Em uma pasta de trabalho, isso vale para todas as abas que você marcar, somadas.
+- **60 colunas** e **20 abas**.
+- **5 MB** para um arquivo CSV, TSV ou JSON. Uma pasta de trabalho pode ser bem maior, até 200 MB, porque as imagens dentro dela nunca são lidas.
+- **2.000 caracteres** em uma célula. Um valor mais longo fica de fora, e o Summary (resumo) o conta.
+- **15 colunas novas** em uma importação (mais sobre colunas novas abaixo).
+
+### A linha de cabeçalho
+
+O CineLog procura sua linha de cabeçalho entre as dez primeiras linhas do arquivo: a linha cujas células dão nome às colunas, como "Scene", "Shot", "Description". Linhas de título acima dela, como o nome do projeto ou uma data, são puladas. Se o arquivo não tem nenhuma linha de cabeçalho, as colunas entram como "Column 1", "Column 2" e assim por diante, e a primeira etapa oferece uma chave, **First Row Is a Header** (a primeira linha é um cabeçalho), caso o CineLog tenha adivinhado errado.
+
+## Pastas de trabalho com várias abas
+
+Muitas decupagens mantêm uma aba por dia de filmagem. Quando uma pasta de trabalho tem mais de uma aba com linhas, a primeira etapa é **Choose Sheets** (escolher abas): uma linha por aba, com uma caixa de seleção, os nomes das colunas da aba e quantas linhas ela tem.
+
+O CineLog marca as abas que parecem decupagens. Uma lista de objetos de cena ou uma lista de elenco ao lado delas fica desmarcada, e você pode marcá-la à mão. Uma aba que repete os planos de uma aba anterior também fica desmarcada, e avisa isso abaixo do nome, por exemplo "Same shots as DAY 1" (mesmos planos de DAY 1). **Select All** (selecionar tudo) e **Unselect All** (desmarcar tudo) ficam acima da lista.
+
+Toda aba que você marca faz parte de uma única importação. Você associa as colunas uma vez para todas elas e depois confere cenas e planos aba por aba: o nome da etapa diz qual é, como "Scenes and Shots · Day 2 (2 of 4)". A importação inteira, com todas as abas, é desfeita de uma vez.
+
+## Etapa 1: Match Columns
+
+Cada coluna do seu arquivo ganha uma linha. À esquerda, em **In Your File** (no seu arquivo), o cabeçalho e os primeiros valores dela. À direita, em **In CineLog** (no CineLog), a coluna para onde ela vai. O CineLog escolhe uma correspondência para cada uma antes de você começar, pelo nome do cabeçalho ou pelos próprios valores: uma coluna de `CU`, `MS`, `WS` é associada a Shot Type, seja qual for o nome dela.
+
+Abra o seletor em qualquer linha para mudar isso. As opções vêm em três grupos:
+
+- **Shot:** Scene and Shot (uma célula como "12A"), Shot, Description, Notes, Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate, Aspect Ratio, Estimated Time, Sound, VFX, Status.
+- **Scene:** Scene (o número), Scene Heading (como "INT. KITCHEN - DAY"), Location, INT/EXT, Time of Day.
+- **Custom:** as colunas personalizadas do seu projeto.
+
+**Skip** (pular), no topo, deixa uma coluna de fora. A maioria das colunas do CineLog recebe uma coluna do seu arquivo. Se você escolher uma que já está ocupada, ela muda de lugar, e o seletor diz qual coluna a tinha ("Used by Size"). Description, Notes e as colunas personalizadas podem receber várias das suas colunas ao mesmo tempo. Os valores delas são reunidos em linhas separadas, e em Notes cada parte mantém seu cabeçalho na frente, como "Gear: Dolly".
+
+### Colunas que o CineLog não tem
+
+Uma coluna sua que não corresponde a nada mas tem valores, como "Talent" ou "Props", começa em **New column "Talent"** (nova coluna "Talent"). A importação então adiciona à sua decupagem uma coluna de texto com esse nome, para que nada do que você escreveu se perca. Se o nome já está em uso, a nova coluna ganha um número depois dele. Coloque a linha em **Skip** se preferir deixar a coluna de fora. Uma importação pode adicionar até 15 colunas novas.
+
+Abaixo da lista, uma linha conta o que está associado, como "124 rows · 9 of 12 columns matched". **Next** (avançar) fica desligado até que pelo menos uma coluna esteja associada. **Choose Another File** (escolher outro arquivo) recomeça com um arquivo diferente.
+
+### Adicionar ou substituir
+
+Se o projeto já tem uma decupagem, uma chave fica acima das colunas: **Add to Shot List** (adicionar à decupagem) ou **Replace Shot List** (substituir a decupagem). Add vem selecionado de início. O que cada um faz está em [Ao adicionar ou ao substituir](#ao-adicionar-ou-ao-substituir) abaixo.
+
+## Etapa 2: Scenes and Shots
+
+Esta etapa mostra cada linha do seu arquivo como a importação a leu: uma cena, um plano ou uma linha deixada de fora. Cada linha tem um pequeno menu com **Scene** (cena), **Shot** (plano) e **Leave Out** (deixar de fora), para você mudar como qualquer linha é lida. Mudar uma linha atualiza na hora as linhas abaixo dela.
+
+- **Linhas de cena** são as linhas entre os planos que iniciam uma cena, como `SCENE 5`, `5. INT. KITCHEN - DAY`, ou um cabeçalho sozinho. Uma linha de cena mostra seu número em um campo que você pode alterar, o cabeçalho que a cena vai receber (como "INT. KITCHEN · Day") e uma etiqueta: **New** para uma cena que a importação cria, **Exists** para uma cena que sua decupagem já tem (os planos entram nela), ou **No Shots** quando não há nada abaixo dela, e então nada é criado.
+- **Linhas de plano** mostram o nome que o arquivo dá ao plano, o começo da descrição e, em um campo, o nome que ele terá no CineLog, como `12A`. A letra de um plano é mantida (`12C` continua `12C`), um número vira a letra daquela posição (`3.2` vira `3B`), e um plano sem nome aproveitável recebe a próxima letra livre. Se o nome já está em uso, a próxima letra livre é usada e a linha avisa, por exemplo "3A is taken." (3A já está em uso). Você pode digitar qualquer nome.
+- **Linhas deixadas de fora** trazem o motivo: Empty, Header again (um cabeçalho repetido por uma quebra de página), Total, Day break (linhas como `LUNCH` ou `COMPANY MOVE`, ou uma linha de cronograma com horário), ou Note. Uma linha deixada de fora pode ser transformada em plano ou em cena.
+
+Acima das linhas há uma contagem, como "118 shots · 12 scenes · 9 rows left out", e um filtro: **All** (todas), **Unsure** (em dúvida), **Renamed** (renomeadas), **Left Out** (deixadas de fora). Quando a importação ficou em dúvida sobre algumas linhas, a etapa abre em Unsure e diz quantas há para conferir.
+
+Algumas configurações aparecem acima das linhas quando seu arquivo precisa delas:
+
+- **Scene for Shots With No Scene** (cena para planos sem cena): para onde vão os planos quando o arquivo nunca diz em que cena eles estão.
+- **New Scene When Location Changes** (nova cena quando a locação muda): para um arquivo com uma coluna Location mas sem números de cena. Ligada por padrão, ela inicia uma cena nova cada vez que a locação muda de um plano para o seguinte, e uma locação à qual o arquivo retorna volta para a cena dela.
+- **Continue Scene Numbers Across Sheets** (continuar os números de cena entre as abas): para uma pasta de trabalho em que cada aba de dia começa suas cenas no 1. Ligada, as cenas de cada aba são numeradas depois das abas anteriores. Desligada, o mesmo número significa a mesma cena.
+
+### Dias de filmagem
+
+A etapa de cada aba tem um menu **Shooting Day** (dia de filmagem). Ele começa em **No Day** (sem dia), que coloca os planos apenas na lista Linear. Escolha um dia ("Day 1", "Day 2" e assim por diante) e os planos daquela aba também vão para aquele dia do cronograma, na ordem das linhas da aba, depois de tudo o que o dia já tem. Um dia que já tem planos mostra quantos ao lado. Escolher um dia que o projeto ainda não tem cria esse dia.
+
+É assim que uma pasta de trabalho com uma aba por dia de filmagem cai nos seus dias de uma vez: defina o Shooting Day de cada aba conforme você passa por elas. Um CSV simples recebe o mesmo menu.
+
+As linhas de cronograma da aba, como `CREW CALL` ou `LUNCH`, continuam de fora. Elas não viram banners.
+
+## Etapa 3: Check Values
+
+Esta etapa aparece apenas quando alguns valores não puderam ser lidos, por exemplo um tipo de plano escrito como `HERO` ou um movimento escrito como `STATIC / WHIP PAN`. Cada valor diferente ganha uma linha, agrupada por coluna, com quantos planos o trazem.
+
+Para cada valor, escolha uma das opções do CineLog, uma sugestão, **Skip** (a célula fica vazia, e o plano é importado mesmo assim), ou **Add** para criá-lo como uma opção nova daquela coluna, como **Add "Tracking-ish"**. **Skip All** (pular todos) e **Add All as New** (adicionar todos como novos) respondem todas as linhas de uma vez. As opções novas entram na lista da coluna como se você as tivesse digitado em uma célula.
+
+## Etapa 4: Summary
+
+O Summary diz em linhas simples o que a importação está prestes a fazer: quantos planos em quantas cenas, quais abas, quais dias de filmagem, opções novas e colunas novas, valores deixados vazios e linhas deixadas de fora. Com Replace, a primeira linha diz o que sai.
+
+Clique em **Import** para gravar. Com Replace, o botão diz **Replace and Import** (substituir e importar), e o CineLog pergunta mais uma vez, **Replace Shot List?**, antes de começar. Uma barra de progresso corre enquanto a importação grava. Quando termina, o diálogo fecha, uma mensagem diz quantos planos entraram, como "Imported 124 shots.", e a lista rola até o primeiro.
+
+## Ao adicionar ou ao substituir
+
+- **Add to Shot List** mantém tudo o que você tem. Cenas novas são criadas. Os planos de uma cena que você já tem entram nela depois do último plano, e o cabeçalho dessa cena não é alterado.
+- **Replace Shot List** esvazia a decupagem primeiro: todos os planos, cenas e banners. Os planos levam com eles seus quadros de storyboard (as imagens ficam na sua biblioteca de mídia), suas linhas do Roteiro AV e seus lugares nos dias de filmagem. As ordens do dia ficam, mas perdem o cronograma, e o Summary diz quantas. Seu roteiro, a análise técnica dele, suas colunas e as opções delas, e Elenco e Equipe não são tocados.
+
+## Desfazer
+
+A importação inteira é um único passo no **Undo** (desfazer) da decupagem, não importa quantas abas ela leu, inclusive com Replace. Undo traz a lista antiga de volta, com os planos que ela tinha nos dias de filmagem. Veja [Desfazer e Atualizações](/pt/undo).
+
+Uma importação muito grande, com mais de 5.000 alterações, não pode ser desfeita. Nesse caso, o Summary e a pergunta de Replace terminam com "This cannot be undone." (isto não pode ser desfeito).
+
+## No plano gratuito
+
+O plano gratuito inclui até 50 planos e 25 cenas por projeto, e a importação conta para os dois limites (veja [O que o plano gratuito inclui](/pt/guides/free-plan)). Quando uma importação passaria de um limite, o Summary diz quantos cabem, por exemplo "Your free plan includes up to 50 shots per project. The first 10 of 124 shots fit.", e oferece **Import First 10** (importar os 10 primeiros) e **Upgrade**. Import First mantém os primeiros planos, na ordem do arquivo, que cabem nos dois limites.
+
+## O que não é importado
+
+- Uma coluna Day. Em vez disso, coloque abas inteiras em um dia com [Shooting Day](#dias-de-filmagem).
+- Cast & Crew e imagens de PreVis. Adicione-os depois, na decupagem.
+- Os nomes de plano do seu arquivo. Os planos recebem nomes do CineLog, como mostra a Etapa 2.
+- Quebras de dia e linhas de cronograma. Elas ficam de fora, não viram banners.
+
+## Se isso não estiver funcionando
+
+*"This file has no rows to import."* O arquivo, ou a aba, está vazio, ou tudo nele está em branco. Confira se você escolheu o arquivo certo.
+
+*"Old Excel files (.xls) cannot be read."* Abra o arquivo no seu app de planilhas e salve-o como `.xlsx` ou CSV.
+
+*"This file has 2,431 rows."* Uma importação aceita até 2.000 linhas. Divida o arquivo, ou desmarque algumas abas e importe-as separadamente.
+
+*Next está acinzentado em Match Columns.* Nenhuma coluna está associada ainda. Associe pelo menos uma, em geral Description ou Scene and Shot.
+
+*Next está acinzentado em Scenes and Shots.* Um nome de plano precisa de correção ("2 names need fixing."), ou nenhuma linha é um plano ainda. Use o filtro Renamed, depois digite um número de cena e uma letra, como `3B`.
+
+*Tudo caiu na cena 1.* Seu arquivo nunca diz em que cena um plano está. Defina **Scene for Shots With No Scene**, marque as linhas de cena como Scene ou, se o arquivo tem locações, ligue **New Scene When Location Changes**.
+
+*"The shot list changed while the import was open."* Alguém alterou a decupagem em outro dispositivo enquanto você importava. Confira o Summary de novo e importe.

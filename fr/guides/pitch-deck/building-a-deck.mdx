@@ -1,0 +1,149 @@
+---
+title: Créer un Pitch Deck
+lastUpdated: 2026-12-08
+description: "De New Deck à un pitch deck terminé pour un film, en utilisant ce que le projet contient déjà : les informations de Project Settings, les vignettes du storyboard, les plans du Script AV et le plan de travail."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Ce guide construit un pitch deck pour un film, d'une page Pitch Deck vide à un deck que tu es prêt à présenter. L'idée est de laisser le projet faire la saisie. La logline, l'équipe et les personnages viennent de Project Settings, et les vignettes du storyboard, les plans du Script AV et le plan de travail viennent des outils que tu as déjà remplis.
+
+Il te faut l'accès Edit (modification) au Pitch Deck pour en construire un (le propriétaire du projet le règle ; voir [Rôles et accès](/fr/guides/roles-and-access)). Pour une référence de chaque commande, voir [Pitch Deck](/fr/pitchdeck). Ce guide suppose que tu connais [Les bases](/fr/guides/introduction).
+
+## 1. Noter les informations du film
+
+Les informations qu'un deck répète d'habitude (logline, genre, réalisateur, liste des personnages) vivent à un seul endroit, la section **Advanced** (avancé) de **Project Settings** (paramètres du projet). Remplis-la une fois et chaque deck du projet peut s'en servir.
+
+<Steps>
+1. **Ouvre Project Settings.** Sur ordinateur ou tablette, ouvre le sélecteur de projet en haut de la barre latérale et appuie sur **Settings** à côté du projet actuel. Sur un téléphone, touche **More**, puis **Project Settings**.
+2. **Déplie Advanced.** Appuie sur **Advanced** sous le nom et la description du projet.
+3. **Script.** Title, Written By, Draft, Draft Date et Pages viennent du scénario. Title et Written By suivent la page de titre du scénario jusqu'à ce que tu tapes les tiens. Le bouton à côté de Title (Use a Different Title) permet au deck d'utiliser un autre nom. Draft affiche "Set after Page Lock" jusqu'à ce que le scénario ait passé le Page Lock.
+4. **Story.** Écris la **Logline** et le **Synopsis**, ajoute jusqu'à six genres sous **Genre** (choisis une suggestion ou tape le tien, puis `Enter`), et remplis **Format** et **Comparable Titles** (titres comparables).
+5. **Team.** **Director** (réalisateur), **Producer** (producteur), **Company** (société) et **Contact Details** (coordonnées).
+6. **Budget.** Le montant, sa devise et une note.
+7. **Characters.** Une ligne pour chaque personnage que tu as étiqueté comme rôle dans le [Dépouillement](/fr/breakdown), avec de la place pour une ligne ou deux sur qui il est. La description est la même que celle que le Dépouillement affiche, donc l'écrire ici la remplit là-bas aussi.
+8. **Custom Fields.** **Add Field** (ajouter un champ) pour tout ce dont le deck a encore besoin : Short Text, Long Text ou Image. Une demande de financement, une accroche ou une affiche sont des cas typiques.
+</Steps>
+
+Chaque champ s'enregistre un instant après que tu as arrêté de taper. Il n'y a pas de bouton Save.
+
+<Aside type="tip">
+Si le groupe Characters indique "No characters yet. Tag them in the Breakdown.", ouvre le [Dépouillement](/fr/breakdown) et étiquette d'abord tes rôles. La liste suit le Dépouillement.
+</Aside>
+
+## 2. Créer le deck
+
+<Steps>
+1. **Ouvre Pitch Deck.** Il est dans la barre latérale gauche sur ordinateur et tablette, juste au-dessus de Script Editor, et sous **More** sur un téléphone.
+2. **Démarre un deck.** Dans un projet qui n'a pas encore de deck, clique sur **new deck** dans la phrase affichée sur la page. Sinon, appuie sur **New Deck** à l'extrémité droite de la barre supérieure (le **+** en haut sur un téléphone). La boîte de dialogue **New Pitch Deck** s'ouvre.
+3. **Choisis la forme des diapositives.** **Slide Ratio** (format des diapositives), en haut, démarre en 16:9, la forme de la plupart des écrans et des projecteurs. Change-le si le deck sera surtout lu sur un téléphone, par exemple en 9:16. Tu peux le changer plus tard : tout ce qui se trouve sur les diapositives est mis à l'échelle pour s'adapter.
+4. **Choisis un modèle.** Sous **CineLog Templates**, appuie sur **Film** pour afficher les decks de film, et clique sur celui qui est le plus proche de ce que tu veux. Les cartes affichent le nom de ton projet sur la couverture. **Blank Canvas** part à la place d'une seule diapositive vide.
+5. **Appuie sur Create.** Si le modèle contient des images, elles sont d'abord copiées dans la bibliothèque de médias du projet, avec une barre sous les cartes ("Copying picture 2 of 5"). Le deck s'ouvre sur la diapositive 1.
+6. **Nomme-le.** Un nouveau deck s'appelle "Untitled Deck". Appuie sur **Display** (affichage), puis **Rename** (renommer) sur la ligne **Deck**, et donne-lui un nom que ton équipe reconnaîtra, comme « Deck investisseurs ». Sur un téléphone, touche le nom du deck en haut, puis **Rename**.
+</Steps>
+
+Avec le forfait gratuit, un projet contient un seul deck. Un deuxième **New Deck** affiche à la place un message de passage à un forfait payant. Voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
+
+## 3. Remplacer le texte et les images du modèle
+
+Un modèle vient avec du texte provisoire et des cadres d'image. Parcours-le diapositive par diapositive : appuie sur **Slides** sur la barre pour les voir toutes, ou utilise les flèches en bas de la diapositive.
+
+- **Le texte.** Double-clique sur une zone de texte et tape par-dessus. `Esc` termine.
+- **Un cadre d'image.** Clique sur l'image, puis appuie sur **Format** (un clic sur une image la sélectionne sans ouvrir le panneau). Dans la section **Image**, appuie sur **Replace** (remplacer) et choisis dans la bibliothèque de médias, téléverse un fichier, ou utilise **Find on /refs** pour chercher dans la bibliothèque d'images de films [/refs](https://therefs.org) ([Images de Référence](/fr/referenceframes)). La nouvelle image prend la place et la forme du cadre.
+- **Le recadrage.** Double-clique sur une image pour la recadrer. Fais glisser les poignées, puis appuie sur **Done** (terminé), ou `Enter`.
+- **Le fond de la diapositive.** Appuie sur **Slide Settings** (le bouton rond au-dessus du coin supérieur droit de la diapositive). Choisis une couleur sous **Background** (fond), ou appuie sur **Choose** (choisir) à côté de **Image** pour une image derrière toute la diapositive.
+
+Tout ce dont tu n'as pas besoin, sélectionne-le et appuie sur `Delete`. Pour retirer une diapositive entière, fais un clic droit dessus dans la liste des diapositives et choisis **Delete** (supprimer).
+
+## 4. Mettre les informations du projet sur des diapositives
+
+Les informations de l'étape 1 vont sur une diapositive depuis **Insert** (insérer).
+
+<Steps>
+1. **Va sur la diapositive** qui doit porter la logline (ou l'équipe, ou les personnages).
+2. **Ouvre Insert, puis Project Info.** La liste affiche chaque information. Celles que tu n'as pas remplies sont grisées.
+3. **Choisis-en une.** **Logline**, par exemple, arrive sous forme de zone de texte dans la couleur de texte de la diapositive (texte clair sur une diapositive sombre). Fais-la glisser à sa place, et mets-la en forme dans Format comme n'importe quel texte.
+4. **Characters** ouvre une liste de tes personnages. Chacun arrive avec le nom en majuscules sur la première ligne et la description en dessous.
+5. **Un champ personnalisé Image** arrive sous forme d'image.
+</Steps>
+
+Ce qui arrive sur la diapositive est une copie de l'information telle qu'elle est maintenant. Si tu changes la logline dans Project Settings plus tard, insère-la à nouveau ou modifie le texte sur la diapositive.
+
+## 5. Ajouter le storyboard
+
+Si tu as mis des images PreVis sur tes plans, le storyboard peut devenir des diapositives de vignettes.
+
+<Steps>
+1. **Va sur la diapositive** après laquelle le storyboard doit commencer. Les nouvelles diapositives sont ajoutées après celle sur laquelle tu es.
+2. **Ouvre Insert, puis From This Project, puis Storyboard.** Un sélecteur liste les plans du projet sous leurs scènes.
+3. **Coche les plans.** La case d'une scène coche toute la scène. Shift-clic coche une série de plans (sur écran tactile, fais un appui long sur un deuxième plan pour cocher tout ce qui est entre les deux).
+4. **Choisis Per Slide :** 4, 6 ou 9 vignettes sur chaque diapositive.
+5. **Appuie sur Insert.** CineLog construit les diapositives et indique combien il en a ajouté.
+</Steps>
+
+Chaque vignette affiche la première image PreVis du plan, avec sa description, son type de plan et son mouvement en dessous. Un plan sans image PreVis affiche une vignette vide : sélectionne-la et appuie sur **Replace** dans la section **Frame** de Format pour lui donner une image. La section **Frame** active aussi le numéro du plan, et active ou désactive la description, le type de plan et le mouvement. Double-clique sur une description pour la réécrire sur la diapositive.
+
+Les vignettes sont des copies. Modifier ensuite un plan dans le découpage technique ne change pas les diapositives, et modifier une diapositive ne touche pas au plan. Si le storyboard change beaucoup, supprime ces diapositives et insère à nouveau. Un seul Undo retire tout ce qu'une insertion a ajouté.
+
+## 6. Ajouter des lignes de Script AV
+
+Pour une publicité, un clip ou la séquence clé d'un film, les lignes de Script AV placent l'image à côté des mots.
+
+<Steps>
+1. **Ouvre Insert, puis From This Project, puis AV Script.** C'est le même sélecteur que celui du storyboard, avec les plans dans l'ordre du Script AV.
+2. **Coche les plans** et choisis **Per Slide** : 1, 2, 3 ou 6 lignes.
+3. **Appuie sur Insert.**
+</Steps>
+
+Chaque ligne affiche l'image du plan avec son minutage, sa VO et sa description. Sélectionne une ligne et utilise la section **Shot** de Format pour en montrer plus, comme Dialogue, SFX, MX ou GFX, ou pour masquer ce dont tu n'as pas besoin. Le minutage est la durée cumulée au moment où tu insères.
+
+## 7. Ajouter le plan de travail
+
+Les investisseurs et les producteurs veulent souvent voir que le tournage est planifié. Si tu as construit des jours de tournage dans le [Plan de Travail](/fr/schedule), ils deviennent un tableau.
+
+<Steps>
+1. **Ouvre Insert, puis From This Project, puis Shooting Schedule.**
+2. **Coche les jours** que tu veux. Ils sont tous cochés au départ.
+3. **Choisis les Columns :** Day, Date, Location, Scenes, Pages et Cast. Pages n'est disponible qu'après le Scene Lock.
+4. **Laisse Summary Line activé** pour une ligne au-dessus du tableau avec le nombre de jours de tournage, le premier jour et la fin du tournage.
+5. **Appuie sur Insert.** Les jours arrivent sous forme de tableau sur de nouvelles diapositives. Un long plan de travail se poursuit sur autant de diapositives qu'il en faut, avec la ligne d'en-tête répétée.
+</Steps>
+
+Chaque jour affiche la date de sa feuille de service quand il en a une, et "Day 3" sinon.
+
+Si le sélecteur indique "No shoot days yet. Build them in the Schedule.", il n'y a pas encore de jours à afficher.
+
+## 8. Ajouter une vidéo
+
+Un teaser, un mood reel ou un travail précédent du réalisateur peut se trouver sur une diapositive sous forme de vidéo. Appuie sur **Insert**, puis **Video Link** (lien vidéo), et colle un lien YouTube ou Vimeo. CineLog récupère le titre et l'affiche de la vidéo et la place au milieu de la diapositive. Comment et où elle est lue (dans la diapositive sur certains appareils, dans le navigateur sur d'autres) est expliqué dans [Pitch Deck](/fr/pitchdeck#lien-vidéo).
+
+## 9. Lui donner l'allure d'un seul deck
+
+- **Aligne les choses.** Le glissement s'aimante aux bords et au centre de la diapositive et aux autres éléments. Pour aligner plusieurs éléments, sélectionne-les et utilise **Align** (aligner) et **Distribute** (répartir) dans la section **Arrange** de Format.
+- **Garde tes couleurs.** Dans n'importe quel champ de couleur, appuie sur **+** sous **Saved** (enregistrées) pour garder la couleur pour ce deck, afin que la couleur du titre de la diapositive 2 corresponde à celle de la diapositive 9. La pipette à côté de **Hex** prélève une couleur sur la diapositive, comme un ton pris dans une photo du film.
+- **Répète une apparence.** Fais un clic droit sur un titre mis en forme et choisis **Copy Style** (copier le style), puis un clic droit sur un autre et choisis **Paste Style** (coller le style).
+- **Les polices.** Choisis une famille dans le menu **Font** de la section Text, ou tape pour en chercher d'autres.
+- **Verrouille le fond.** Il est plus facile de travailler par-dessus une image pleine diapositive une fois qu'elle est verrouillée : fais un clic droit dessus et choisis **Lock** (verrouiller).
+
+## 10. Mettre les diapositives dans l'ordre
+
+Appuie sur **Slides** sur la barre. Maintiens une diapositive appuyée dans la liste et fais-la glisser à sa place. Fais un clic droit pour **Duplicate** (dupliquer) ou **Delete**. Cmd / Ctrl-clic ou Shift-clic sélectionne d'abord plusieurs diapositives. Une diapositive que tu veux garder mais pas montrer (une annexe, une page budget pour un autre public) peut être masquée au lieu d'être supprimée : voir [Masquer une diapositive](/fr/guides/pitch-deck/presenting-and-sharing#masquer-une-diapositive).
+
+Une erreur quelque part ? **Undo** (annuler) est le premier bouton de la barre, ou `Cmd / Ctrl + Z`.
+
+## 11. L'enregistrer comme modèle (facultatif)
+
+Si la mise en page de ce deck doit servir de départ au deck de ton prochain film, appuie sur **Export**, puis **Save Template** (enregistrer le modèle), donne-lui un nom et appuie sur **Save**. Il apparaît sous **Workspace Templates** dans la boîte de dialogue New Pitch Deck pour tout le monde dans l'espace de travail. Le modèle garde la mise en page et le texte mais aucune des images : ses cadres d'image arrivent vides. Enregistrer des modèles demande un forfait payant.
+
+## Ensuite
+
+Le deck est prêt à être montré. [Présenter et partager](/fr/guides/pitch-deck/presenting-and-sharing) couvre Present, le PDF, le lien partagé et les commentaires.
+
+## Si ça ne marche pas
+
+*« Project Info est entièrement grisé. »* Rien n'est encore rempli. Ouvre Project Settings, appuie sur **Advanced**, et remplis les informations (étape 1).
+
+*« La section Advanced est en lecture seule. »* Ton rôle a l'accès View (lecture) au Pitch Deck. Modifier les informations demande Edit, que le propriétaire du projet règle.
+
+*« Ma diapositive de storyboard montre une ancienne vignette. »* Les vignettes insérées sont des copies. Utilise **Replace** dans la section Frame, ou insère à nouveau le storyboard.
+
+*« New Deck affiche un message de passage à un forfait payant. »* Le forfait gratuit contient un deck par projet. Supprime l'ancien deck ou passe à un forfait payant.

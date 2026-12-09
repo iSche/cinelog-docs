@@ -1,76 +1,100 @@
 ---
 title: Gérer casting et équipe
-lastUpdated: 2026-08-10
-description: "Ajoute des rôles et des départements, crée des rôles personnalisés, numérote ton casting et relie-le aux personnages, gère les contacts de l'espace de travail et contrôle l'accès avec les boutons d'intention. Les données de l'équipe alimentent directement les feuilles de service de CineLog."
+lastUpdated: 2026-12-08
+description: "Ajoute des rôles et des départements, crée des rôles personnalisés, change le rôle d'un emplacement, numérote ton casting et relie-le aux personnages, gère les contacts de l'espace de travail et donne aux gens l'accès à l'application. Les données de l'équipe alimentent directement les feuilles de service de CineLog."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Le module Casting et Équipe de CineLog agit à la fois comme ton annuaire de production et ta passerelle de sécurité. Il sépare strictement les contacts globaux des membres actifs du projet pour garantir un contrôle d'accès robuste.
+Le module Casting et Équipe de CineLog est à la fois l'annuaire de ta production et l'endroit où tu décides qui entre dans le projet. Il garde tes contacts séparés des personnes qui travaillent sur ce projet, donc ajouter quelqu'un à ton carnet d'adresses ne lui donne jamais l'accès à lui seul.
 
 ## 1. La structure unifiée de l'annuaire
 
-CineLog gère ton équipe en utilisant deux couches distinctes :
-- **Contacts de l'espace de travail :** C'est ton rolodex principal. Toute personne que tu ajoutes à un projet est automatiquement enregistrée ici.
-- **Casting et Équipe du projet :** C'est l'équipe pour ton projet *actuel*. Elle relie les personnes de tes Contacts d'espace de travail à des rôles spécifiques sur ce projet.
+CineLog gère ton équipe avec deux couches distinctes :
+- **Contacts de l'espace de travail :** c'est ton carnet d'adresses principal. Toute personne que tu ajoutes à n'importe quel projet y est enregistrée automatiquement.
+- **Cast & Crew du projet :** c'est la liste d'équipe de ton projet *actuel*. Elle relie des personnes de tes contacts de l'espace de travail à des rôles précis sur ce projet.
 
 ## 2. Ajouter des membres d'équipe
 
-Tu peux facilement ajouter de nouveaux membres directement à ton projet. CineLog utilise une boîte de dialogue unifiée qui gère à la fois la création du contact et l'assignation de son rôle en une seule étape transparente.
+Tu ajoutes un rôle et la personne qui l'occupe dans une seule boîte de dialogue, ou tu ajoutes le rôle seul et tu le pourvois plus tard.
 
 <Steps>
-1. **Ouvre Casting et Équipe :** Navigue vers le module Casting et Équipe en utilisant la barre latérale gauche. Le module a deux vues — **Cast & Crew**, le casting et l'équipe de ce projet, et **Contacts**, ton carnet d'adresses à l'échelle de l'espace de travail (un sous-élément sous Cast & Crew dans la barre latérale, un sélecteur en pilule sur téléphone). Assure-toi d'être sur **Cast & Crew**.
-2. **Ajoute un rôle :** Clique sur le bouton **"+ Add Role"**.
-3. **Sélectionne ou crée :** La boîte de dialogue unifiée s'ouvrira. Tu peux soit rechercher et sélectionner une personne existante dans tes Contacts d'espace de travail, soit simplement taper un nouveau nom pour créer instantanément un nouveau contact.
-4. **Choisis un rôle :** Cherche dans la liste des rôles et choisis-en un (par exemple, *1st Assistant Director*, *Gaffer*, *Lead Actor*).
-5. **Détails du contact :** Saisis l'e-mail et le numéro de téléphone de la personne. Bien que facultatifs, ils sont fortement recommandés si tu prévois de lui envoyer des Feuilles de Service ou de l'inviter sur l'application.
+1. **Ouvrir Cast & Crew :** va dans le module Casting et Équipe par la barre latérale gauche. Le module contient deux vues : **Cast & Crew**, la liste d'équipe de ce projet, et **Contacts**, le carnet d'adresses de tout ton espace de travail. Sur ordinateur ou tablette, Contacts est un sous-élément de Cast & Crew dans la barre latérale ; sur téléphone, passe de l'une à l'autre avec le sélecteur **Cast & Crew** | **Contacts** en bas de l'écran. Assure-toi d'être sur **Cast & Crew**.
+2. **Ajouter un rôle :** clique sur **Add Role** (ajouter un rôle) dans la barre supérieure. Sur téléphone, c'est l'icône de personne avec un plus dans la barre supérieure.
+3. **Choisir un rôle :** cherche dans la liste des rôles et choisis-en un (par exemple *1st Assistant Director*, *Gaffer*, *Principal*).
+4. **Choisir la personne :** cherche dans tes contacts de l'espace de travail et choisis quelqu'un. Pour une nouvelle personne, choisis **Add Contact** (ajouter un contact) à la fin de la liste (il indique **Add "Jane Doe"** une fois que tu as tapé un nom qui n'y est pas) et renseigne son nom, son e-mail et son téléphone. L'e-mail et le téléphone sont facultatifs, mais les feuilles de service et les invitations passent par l'e-mail.
+5. **Send Invite :** cet interrupteur (envoyer une invitation), activé par défaut, lui envoie par e-mail une invitation au projet. Désactive-le pour garder la personne dans la liste d'équipe et sur les feuilles de service sans accès à l'application. Il reste désactivé pour un contact sans adresse e-mail.
+6. **Confirmer :** appuie sur **Add Role**. Si personne n'est choisi, le rôle va sur le tableau comme emplacement vacant que tu pourras pourvoir plus tard en cliquant dessus.
 </Steps>
 
-Tu peux assigner plusieurs rôles à une seule personne si elle porte plusieurs casquettes sur ta production !
+Tu peux attribuer plusieurs rôles à une même personne si elle porte plusieurs casquettes sur ta production !
+
+### Un contact par adresse e-mail
+
+Chaque adresse e-mail appartient à un seul contact de ton espace de travail. Si l'e-mail que tu tapes pour une nouvelle personne appartient déjà à un contact, CineLog demande **Assign Existing Contact?**, nomme le contact qui l'a, et propose **Assign Existing** (attribuer l'existant), pour que la même personne ne se retrouve pas deux fois dans ta liste d'équipe. Le formulaire **Add Contact** de Contacts fait de même avec **Open Existing Contact?** et **Open Existing** (ouvrir l'existant).
+
+### Rôles standard
+
+La liste des rôles suit la façon dont les productions se constituent : des groupes comme Production, Camera, Grip & Electric et Cast, des départements à l'intérieur, et des rôles dans ceux-ci. Le département Grip, par exemple, a Key Grip, Best Boy Grip, Grip et Dolly Grip. Les emplacements de casting utilisent les rôles Talent (Principal, Supporting, Day Player) et les rôles Background (Extra, Stand-in).
 
 ### Rôles personnalisés
 
-Quand ta production a un poste que la liste standard ne connaît pas, crée le tien. Tape le nom dans le champ de recherche de rôle et, quand rien ne correspond, tu obtiens l'option **Create "…" as a custom role**. Quelques points à connaître :
+Quand ta production a un poste que la liste standard ne connaît pas, crée le tien. Tape le nom dans le champ de recherche de rôle, et quand rien ne correspond tu obtiens l'option **Create "Unit Medic" as a custom role** (avec ton propre nom entre les guillemets). Quelques points à savoir :
 
-- Les rôles personnalisés appartiennent à l'**espace de travail**, pas au projet : tous les projets de ton espace de travail peuvent donc les utiliser à partir de ce moment-là.
+- Les rôles personnalisés appartiennent à l'**espace de travail**, pas au projet, donc tous les projets de ton espace de travail peuvent les utiliser à partir de là.
 - Ils vivent tous dans un seul département appelé **Custom**, qui se classe après les départements standard sur le tableau.
-- Les noms doivent être uniques. Si le nom existe déjà comme rôle standard ou personnalisé, CineLog te dit lequel, et tu choisis le rôle existant à la place.
-- L'option de création apparaît sur le parcours principal **+ Add Role**. L'ajout depuis le bouton **+** propre à un département ne propose que les rôles de ce département, car un rôle personnalisé ne peut pas y vivre.
-- Il n'y a pas encore de renommage ni de suppression des rôles personnalisés dans l'application. Nomme-les tels qu'ils doivent s'imprimer sur la feuille de service.
+- Les noms doivent être uniques. Si le nom existe déjà comme rôle standard ou personnalisé, CineLog te dit lequel, et tu choisis l'existant à la place.
+- L'option de création apparaît quand tu ajoutes depuis **Add Role** dans la barre supérieure. Ajouter depuis le bouton **+** propre à un département ne propose que les rôles de ce département, parce qu'un rôle personnalisé ne peut pas y vivre.
+- Il n'y a pas encore de renommage ni de suppression des rôles personnalisés dans l'application. Nomme-les comme la feuille de service doit les imprimer.
+
+### Changer le rôle d'un emplacement
+
+Le rôle d'un emplacement peut être changé après sa création, qu'il soit vacant ou occupé, sans retirer l'emplacement. C'est surtout utile pour les emplacements de casting créés par le [Dépouillement du Scénario](/fr/breakdown), dont le rôle (Principal, Supporting ou Day Player) est une supposition d'après le nombre de scènes où figure le personnage.
+
+- Sur un emplacement occupé, ouvre la boîte de dialogue de son rôle et appuie sur **Change** (changer) sur la ligne **Role**.
+- Sur un emplacement vacant, survole la carte et appuie sur l'icône d'échange (**Change Role**).
+- Sur téléphone, ouvre le menu **⋯** de la carte et choisis **Change Role**.
+
+Choisis le nouveau rôle et appuie sur **Change Role** (changer de rôle). Un emplacement Talent ne passe qu'à un autre rôle Talent, et tout autre emplacement (Background compris) qu'à un rôle hors Talent. La personne dans l'emplacement reste, et l'emplacement garde son numéro de casting et son lien vers le personnage. Si la personne a accès à l'application, son accès vient désormais du nouveau rôle. Plus de détails dans [Rôles et accès](/fr/guides/roles-and-access#changer-le-rôle-de-quelquun).
 
 ### Numéros de casting et personnages
 
-Les emplacements du groupe Casting (Talent et Background) portent deux choses que les emplacements d'équipe n'ont pas : un **numéro de casting** et un **personnage**.
+Les emplacements du groupe Cast (Talent et Background) portent deux choses que les emplacements de l'équipe n'ont pas : un **numéro de casting** et un **personnage**.
 
-- Le numéro est ce que les feuilles de service et le Day Out of Days (tableau de présence des comédiens) impriment à côté du comédien. Touche la puce du numéro dans la section **Character** d'un emplacement pour le définir à la main. Les numéros sont uniques : si le 3 est pris, CineLog te dit qui l'a.
-- **Link…** connecte l'emplacement à un personnage du [Dépouillement du Scénario](/fr/breakdown), et l'emplacement se met à se lire comme une fiche de casting : « Jane Doe as MARIA », avec « 1 · MARIA — Lead » en dessous. S'il n'y a pas encore de personnages à lier, marque d'abord le casting dans le dépouillement.
-- Le dépouillement fait généralement le premier passage pour toi : il crée un emplacement Talent vacant et numéroté pour chaque personnage détecté, avec un rôle deviné que tu peux changer. Voir [Dépouillement du Scénario](/fr/breakdown).
-- Pour réordonner le casting, appuie longuement sur une ligne de casting et fais-la glisser. Tout le groupe Casting est renuméroté selon le nouvel ordre, Talent d'abord, puis Background, pour que le tableau se lise toujours de 1 à N depuis le haut.
+- Le numéro est ce que les feuilles de service et le Day Out of Days impriment à côté du comédien. Il s'affiche en petit badge au bout de la carte de l'emplacement.
+- Le [Dépouillement du Scénario](/fr/breakdown) fait en général la première passe pour toi : il crée un emplacement Talent vacant et numéroté par personnage détecté, avec un rôle supposé que tu peux changer.
+- Pour réordonner le casting, maintiens l'appui sur une ligne du casting et fais-la glisser. Tout le groupe Cast se renumérote selon le nouvel ordre, Talent d'abord, puis Background, donc le tableau se lit toujours de 1 à N depuis le haut.
+- **Link** (lier), sur la ligne **Character** de la boîte de dialogue du rôle, relie l'emplacement à un personnage du Dépouillement. La deuxième ligne de la carte se lit alors comme une feuille de casting : "MARIA — Principal". Une fois le lien fait, la ligne propose **Change** et **Unlink** (délier). S'il n'y a pas encore de personnages à lier, marque d'abord le casting dans le dépouillement.
 
 ---
 
 ## 3. Contrôle d'accès et invitations
 
-Assigner un contact à un rôle de projet règle automatiquement son accès sur **pending** et lui envoie un e-mail d'invitation. Il devient un collaborateur actif dès qu'il accepte, ou instantanément s'il collabore déjà sur un autre projet de ton espace de travail.
+Attribuer un contact avec **Send Invite** activé lui envoie un e-mail d'invitation. Il devient un collaborateur actif une fois qu'il accepte, ou tout de suite s'il a déjà accepté une invitation à un autre projet de ton espace de travail.
 
-Pour garder quelqu'un comme simple contact — sur ton équipe et tes feuilles de service mais sans accès à l'application — laisse son emplacement de rôle vacant, ou désactive son accès avec l'Intent Toggle (bouton d'intention d'accès) ci-dessous.
+Pour garder quelqu'un comme simple contact, dans ta liste d'équipe et sur les feuilles de service mais sans accès à l'application, laisse son emplacement de rôle vacant, attribue-le avec **Send Invite** désactivé, ou désactive son accès dans la boîte de dialogue du rôle.
 
-### Le « bouton d'intention »
+### La boîte de dialogue du rôle
 
-Clique sur le rôle de n'importe quelle personne dans la liste Casting et Équipe du projet pour ouvrir son **Role Details Dialog** (boîte de dialogue Détails du rôle). À l'intérieur, tu trouveras l'**Access Control Form** (formulaire de contrôle d'accès).
+Clique sur une carte occupée pour ouvrir la boîte de dialogue de son rôle. À gauche se trouve la personne : **Role** avec **Change**, **Character** pour un emplacement de casting, **Email** avec **Edit** (modifier), et **Phone**. À droite se trouve son accès. En bas, **Unassign** (désattribuer) retire la personne du rôle et **Remove Role** (retirer le rôle) retire l'emplacement ; les deux demandent d'abord confirmation. Sur téléphone, les mêmes parties s'ouvrent dans un panneau : la personne d'abord, puis son accès, avec **Unassign** et **Remove Role** comme dernières lignes.
 
-En haut de ce formulaire se trouve l'**Access Intent Toggle**.
+En haut du côté accès se trouve **App Access** (accès à l'application), le statut de la personne en toutes lettres et un interrupteur :
 
-- **ACTIVÉ (Accordé/En attente) :** L'état par défaut dès l'instant où tu assignes un contact à un rôle. CineLog lui envoie un e-mail d'invitation et il rejoint dès qu'il accepte ; s'il collabore déjà sur un autre projet de ton espace de travail, il est admis instantanément.
-- **DÉSACTIVÉ (Interdit) :** La personne reste sur ton équipe et tes feuilles de service mais ne peut pas se connecter au projet. Désactive-le pour les contacts qui ne doivent pas avoir accès à l'application.
+- **Activé :** l'invitation part ("Invitation will be sent", puis "Invited, not accepted yet", avec **Resend**), et une fois qu'elle accepte la ligne indique "Has access".
+- **Désactivé :** "No app access". La personne reste dans ta liste d'équipe et sur les feuilles de service mais ne peut pas ouvrir le projet.
+- Si elle a refusé, la ligne indique "Declined the invitation" et **Invite Again** (inviter à nouveau) en envoie une nouvelle.
+
+La liste complète des statuts se trouve dans [Rôles et accès](/fr/guides/roles-and-access#donner-à-quelquun-laccès-à-lapplication).
 
 <Aside type="note">
-**Gestion d'équipe :** Toute personne qui a la permission **Edit** pour le module Casting et Équipe peut basculer les intentions d'accès et modifier l'ACL pour d'autres membres de l'équipe. Cela te permet de déléguer les tâches d'intégration et de sécurité à tes Directeurs de production ou Coordinateurs !
+**Gestion de l'équipe :** toute personne dont le rôle a **Edit** sur **Cast & Crew** peut activer et désactiver l'accès des gens et changer ce que chaque rôle peut faire, donc tu peux confier l'accueil des nouveaux à ton directeur de production ou à ton coordinateur. L'accès au Pitch Deck reste au propriétaire du projet.
 </Aside>
 
-### Contrôle d'accès basé sur les rôles (RBAC)
+### Ce que chaque rôle peut faire
 
-Lorsque tu accordes l'accès à un utilisateur sur ton projet, que peut-il réellement *faire* ?
+Sous App Access se trouve la **grille d'accès** du rôle, titrée avec le nom du rôle ("Principal Access") et le nombre de personnes qu'elle touche. Chaque outil a une coche **View** (voir) et une coche **Edit**, et **Full access** (accès complet) active tout sauf /refs et Pitch Deck. Les changements s'enregistrent au clic et s'appliquent à toutes les personnes qui ont ce rôle dans ce projet.
 
-CineLog utilise le **Contrôle d'accès basé sur les rôles (RBAC)**. Les permissions d'un utilisateur sont influencées par le rôle de l'industrie que tu lui as assigné, avec des valeurs par défaut sensées appliquées en fonction de son département et de sa position dans la hiérarchie.
+L'accès vient du rôle, pas de la personne : deux personnes dans le même rôle ont le même accès, et quelqu'un qui a plusieurs rôles obtient tout ce que l'un d'eux autorise. Chaque département commence avec des valeurs par défaut raisonnables, et **Reset** (réinitialiser) y remet un rôle que tu as modifié. Un membre dont le rôle ne peut que voir un outil y obtient une page en lecture seule. Voir [Rôles et accès](/fr/guides/roles-and-access) pour chaque coche et ce que voit un membre en lecture seule.
 
-En tant que propriétaire du projet, tu peux remplacer les permissions par défaut dans le Role Details Dialog, en ajustant l'accès View/Edit pour des modules individuels pour cette personne spécifique.
+### Qui a accès dans ton espace de travail
+
+En tant que propriétaire de l'espace de travail, **Access** dans la barre supérieure de Casting et Équipe (sur téléphone, une icône dans la barre supérieure) ouvre **Workspace Access** (accès à l'espace de travail) : toutes les personnes qui ont accès à l'application dans chaque projet de ton espace de travail, avec un interrupteur par personne et par projet et le nombre de licences que ton forfait utilise. Une personne occupe une licence quel que soit le nombre de projets où elle se trouve, et toi tu n'en occupes aucune. Avec le forfait gratuit, deux personnes en plus de toi peuvent avoir accès à l'application ; voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).

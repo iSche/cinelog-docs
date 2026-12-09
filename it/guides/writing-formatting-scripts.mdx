@@ -1,32 +1,32 @@
 ---
 title: Scrittura e formattazione sceneggiature
-lastUpdated: 2026-08-08
-description: "Scrivi su vere pagine US Letter con formattazione Fountain live: la pagina del titolo, come il tasto Invio ti sposta tra gli elementi, le interruzioni di pagina con (MORE) e (CONT'D), zoom, analytics ed esportazione."
+lastUpdated: 2026-12-08
+description: "Scrivi su vere pagine US Letter con formattazione Fountain in tempo reale: la pagina del titolo, come il tasto Invio ti sposta tra gli elementi, i tasti degli elementi, grassetto, corsivo e sottolineato, la ricerca nel testo, Undo, le interruzioni di pagina con (MORE) e (CONT'D), zoom, statistiche ed esportazione."
 ---
 
-Questa guida assume [Le basi](/it/guides/introduction). L'importazione ha ormai una sua schermata di revisione e una sua guida: [Importare sceneggiature](/it/guides/importing-scripts). Blocco e revisioni si trovano in [Blocco e revisioni](/it/guides/script-lock-and-revisions).
+Questa guida presuppone [Le basi](/it/guides/introduction). L'importazione ha ormai una sua schermata di revisione e una sua guida: [Importare sceneggiature](/it/guides/importing-scripts). Blocco e revisioni si trovano in [Blocco e revisioni](/it/guides/script-lock-and-revisions).
 
 L'Editor di Sceneggiatura scrive su pagine vere. Quello che vedi è una pila di schede di pagina US Letter, Courier 12 pt, con il numero di pagina nell'angolo in alto a destra e le interruzioni di pagina che cadono esattamente dove cadranno in stampa. Le pagine dell'editor e il PDF esportato vengono dallo stesso layout. La pagina che stai guardando è la pagina.
 
-Non c'è nemmeno un pulsante Salva. Ogni modifica viene salvata sul tuo dispositivo entro circa mezzo secondo e sincronizzata in cloud in background.
+Non c'è nemmeno un pulsante Salva. Ogni modifica viene salvata sul tuo dispositivo entro circa mezzo secondo e sincronizzata con il cloud in background.
 
 ## La pagina del titolo
 
-Ogni sceneggiatura inizia con una pagina del titolo, e la modifichi direttamente sul posto. Ha otto campi: Title, Credit, Author, Source, Contact, Copyright, Draft date e Notes. I campi vuoti mostrano un segnaposto grigio e non stampano nulla.
+Ogni sceneggiatura inizia con una pagina del titolo, e la modifichi direttamente sul posto. Ha otto campi: Title, Credit, Author, Source, Contact, Copyright, Draft date e Notes (titolo, credito, autore, fonte, contatto, copyright, data della bozza e note). I campi vuoti mostrano un segnaposto grigio e non stampano nulla.
 
-`Tab` passa al campo successivo con il suo valore già selezionato, così puoi scriverci sopra direttamente. `Shift + Tab` torna indietro. `Tab` sull'ultimo campo ti fa entrare nel corpo della sceneggiatura. Invio dentro un campo aggiunge una riga all'interno di quel campo, e ogni campo ha un budget di righe così che la pagina del titolo resti sempre esattamente una pagina.
+`Tab` passa al campo successivo con il suo valore già selezionato, così puoi scriverci sopra direttamente. `Shift + Tab` torna indietro. `Tab` sull'ultimo campo ti porta nel corpo della sceneggiatura. Invio dentro un campo aggiunge una riga all'interno di quel campo, e ogni campo ha un numero massimo di righe, così la pagina del titolo resta sempre esattamente una pagina.
 
 Un documento nuovo arriva con una piccola sceneggiatura di partenza e una pagina del titolo già compilata, con il tuo nome nel campo Author. Scrivici sopra quello che vuoi.
 
-## Digitare una sceneggiatura
+## Scrivere una sceneggiatura
 
-CineLog usa le convenzioni **Fountain** sotto il cofano, ma non devi conoscere Fountain per scrivere. Digita naturalmente e l'editor classifica ogni riga man mano.
+CineLog usa internamente le convenzioni **Fountain**, ma non devi conoscere Fountain per scrivere. Scrivi normalmente e l'editor classifica ogni riga man mano.
 
 Il tasto Invio fa gran parte degli spostamenti tra gli elementi:
 
 - Dopo un'intestazione di scena, Invio ti dà azione.
 - Dopo un nome di personaggio, Invio ti dà dialogo.
-- Dopo un dialogo, Invio ti dà **altro dialogo**, così una battuta cresce paragrafo per paragrafo. Per chiudere la battuta, premi di nuovo Invio sulla riga vuota, e quella diventa azione al suo posto. Quindi la via d'uscita da una battuta è Invio, Invio.
+- Dopo un dialogo, Invio ti dà **altro dialogo**, così una battuta cresce paragrafo per paragrafo. Per chiudere la battuta, premi di nuovo Invio sulla riga vuota, e quella diventa azione sul posto. Quindi per uscire da una battuta si preme Invio, Invio.
 - Dopo una transizione, Invio ti dà un'intestazione di scena.
 - `Shift + Return` spezza una riga all'interno dello stesso elemento.
 
@@ -35,64 +35,96 @@ Il tasto Invio fa gran parte degli spostamenti tra gli elementi:
 Puoi anche forzare qualsiasi elemento con i caratteri di sintassi di Fountain:
 
 - **Intestazioni di scena**: inizia una riga con `INT.` o `EXT.`, oppure forzala con un punto iniziale (`.`).
-- **Azione**: il testo standard è azione. Forzala con un punto esclamativo iniziale (`!`).
+- **Azione**: il testo normale è azione. Forzala con un punto esclamativo iniziale (`!`).
 - **Personaggi**: scrivi il nome in MAIUSCOLO, oppure forzalo con una chiocciola iniziale (`@`).
 - **Dialogo**: scrivi sulla riga successiva a un nome di personaggio.
-- **Parentetiche**: avvolgi il testo tra parentesi `(come questo)`.
-- **Transizioni**: terminazioni MAIUSCOLE standard come `CUT TO:`, oppure forzale con un `>` iniziale.
+- **Parentetiche**: racchiudi il testo tra parentesi `(come questo)`.
+- **Transizioni**: chiusure standard in MAIUSCOLO come `CUT TO:`, oppure forzale con un `>` iniziale.
 - **Testo centrato**: `> Centra questo testo <`.
 - **Enfasi**: `*corsivo*`, `**grassetto**`, `_sottolineato_`.
 
-Non ancora supportati nell'editor: dialogo doppio (`^`), boneyard (`/* */`), sezioni (`#`) e sinossi (`=`), e note inline (`[[ ]]`).
+Non ancora supportati nell'editor: dialogo doppio (`^`), boneyard (`/* */`), sezioni (`#`) e sinossi (`=`), e note inline (`[[ ]]`). Per un file Fountain che importi il discorso è diverso: lì una riga di sezione che contiene un'intestazione di scena diventa quell'intestazione di scena. Vedi [Importare sceneggiature](/it/guides/importing-scripts#cosa-importa-un-file-fountain).
 
-### Scorciatoie di override manuale
+### Impostare tu l'elemento
 
-Quando il rilevamento sbaglia, imposta tu stesso il tipo di elemento:
+Quando il rilevamento sbaglia, imposta tu il tipo di elemento. Su computer o tablet, a sinistra della pagina c'è una colonna di pulsanti. Metti il cursore sulla riga e clicca **Scene Heading** (intestazione di scena), **Action** (azione), **Character** (personaggio), **Parenthetical** (parentetica), **Dialogue** (dialogo), **Transition** (transizione), **Lyrics** (versi) o **Centered** (centrato). In una finestra stretta i pulsanti usano nomi più corti.
 
-- `Cmd / Ctrl + 1`: Intestazione di Scena
-- `Cmd / Ctrl + 2`: Personaggio
-- `Cmd / Ctrl + 3`: Dialogo
-- `Cmd / Ctrl + 4`: Azione
-- `Cmd / Ctrl + 5`: Parentetica
-- `Cmd / Ctrl + 6`: Transizione
-- `Cmd / Ctrl + 7`: Versi
-- `Cmd / Ctrl + E`: Centrato
+Ogni pulsante ha un tasto, da premere tenendo `Cmd / Ctrl`, numerato nell'ordine in cui i pulsanti scendono lungo la colonna, che è l'ordine in cui scorre una sceneggiatura:
+
+- `Cmd / Ctrl + 1`: Scene Heading
+- `Cmd / Ctrl + 2`: Action
+- `Cmd / Ctrl + 3`: Character
+- `Cmd / Ctrl + 4`: Parenthetical
+- `Cmd / Ctrl + 5`: Dialogue
+- `Cmd / Ctrl + 6`: Transition
+- `Cmd / Ctrl + 7`: Lyrics
+- `Cmd / Ctrl + E`: Centered
+
+Tieni fermo il mouse su un pulsante e il suo tasto compare accanto. Questi tasti sono cambiati nella 2.0.0. Se le tue mani conoscono quelli vecchi (`2` Character, `3` Dialogue, `4` Action, `5` Parenthetical), puoi ripristinarli nell'elenco Keyboard Shortcuts (scorciatoie da tastiera): [Modificare le scorciatoie da tastiera](/it/guides/keyboard-shortcuts#rimettere-i-vecchi-tasti-della-sceneggiatura) spiega come.
+
+`Cmd / Ctrl + Alt + T` (Color Theming) colora sulla pagina ogni tipo di elemento con un colore suo, e un elemento sbagliato si nota subito. Premilo di nuovo per spegnere i colori.
+
+## Grassetto, corsivo e sottolineato
+
+Seleziona alcune parole e clicca **Bold** (grassetto), **Italic** (corsivo) o **Underline** (sottolineato) nella colonna dei pulsanti, oppure premi `Cmd / Ctrl + B`, `Cmd / Ctrl + I` o `Cmd / Ctrl + U`. Senza selezione, viene formattata la parola su cui si trova il cursore. Premi di nuovo lo stesso pulsante o tasto per togliere la formattazione, su tutta la selezione o solo su una parte.
+
+La formattazione viene salvata con la sceneggiatura come segni Fountain, quindi resta dopo che chiudi l'app, arriva ai tuoi collaboratori e compare nelle esportazioni PDF e Fountain. I nomi dei personaggi, la pagina del titolo e le scene omesse non accettano formattazione.
+
+## Cercare nel testo
+
+Premi `Cmd / Ctrl + F` e sopra la pagina si apre una barra di ricerca. Scrivi una parola o una frase, e la barra evidenzia ogni corrispondenza e le conta, per esempio "3 of 17". Premi `Enter` o `Cmd / Ctrl + G` per la corrispondenza successiva, e `Shift + Enter` o `Cmd / Ctrl + Shift + G` per la precedente. `Esc` chiude la barra e rimette il cursore dove era.
+
+La ricerca ignora maiuscole e minuscole, accenti, punteggiatura e i segni Fountain di grassetto e corsivo, quindi non devi scrivere una riga in modo esatto. Salta la pagina del titolo e le scene omesse. Trovi più dettagli nella pagina [Editor di Sceneggiatura](/it/scripteditor#cercare-nel-testo).
+
+## Undo e Redo
+
+**Undo** (annulla) e **Redo** (ripeti) sono i primi due pulsanti all'estremità sinistra della barra del menu in alto, e `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fanno la stessa cosa. Tieni premuto il tasto e continua un passo dopo l'altro. Una modifica fatta nell'Editor di Sceneggiatura si può annullare anche più tardi da Updates (aggiornamenti). Vedi [Annulla e Aggiornamenti](/it/undo).
 
 ## Come si spezzano le pagine
 
-Una pagina contiene 54 righe, il conteggio standard del settore. Quando un paragrafo non ci sta, si spezza all'ultima frase che ci sta e il resto prosegue sul retro, invece di far saltare l'intero paragrafo alla pagina successiva. Una battuta che continua oltre l'interruzione stampa **(MORE)** in fondo e ripete il nome del personaggio con **(CONT'D)** in cima, e CineLog tiene almeno due righe su ciascun lato di una divisione così non ti ritrovi mai con una riga isolata.
+Una pagina contiene 54 righe, il conteggio standard del settore. Quando un paragrafo non ci sta, si divide all'ultima frase che ci sta e il resto continua sulla pagina successiva, invece di far saltare l'intero paragrafo alla pagina dopo. Una battuta che prosegue oltre l'interruzione stampa **(MORE)** in fondo e ripete il nome del personaggio con **(CONT'D)** in cima, e CineLog tiene almeno due righe su ciascun lato di una divisione, così non resta mai una riga isolata.
 
-L'editor, il contatore di pagine e il PDF esportato girano tutti su questo unico layout, quindi non possono contraddirsi.
+L'editor, il contatore di pagine e il PDF esportato usano tutti questo unico layout, quindi non possono essere in disaccordo.
 
 ## Zoom
 
-Il gruppo dello zoom sta al centro della barra del menu in alto: meno, la percentuale corrente, più. Lo zoom va dal 50% al 200% a passi del 25%, e cliccare sulla percentuale riporta all'adattamento alla larghezza della finestra. `Cmd / Ctrl + =` e `Cmd / Ctrl + -` avanzano di un passo dentro e fuori, `Cmd / Ctrl + 0` adatta alla larghezza, e `Cmd / Ctrl + scroll` o una pinzata fanno lo stesso sul puntatore. Lo zoom scala l'intera pagina, quindi le righe vanno sempre a capo sugli stessi caratteri a qualsiasi livello, e il conteggio delle pagine non si sposta mai perché hai zoomato.
+Il gruppo dello zoom sta al centro della barra del menu in alto: meno, la percentuale attuale, più. Lo zoom va dal 50% al 200% a passi del 25%, e cliccando la percentuale si torna ad adattare la pagina alla larghezza della finestra. `Cmd / Ctrl + =` e `Cmd / Ctrl + -` ingrandiscono e riducono di un passo, `Cmd / Ctrl + 0` mostra la pagina al 100%, e `Cmd / Ctrl + Alt + 0` adatta alla larghezza, come il clic sulla percentuale. Anche `Cmd / Ctrl + scroll` o un pizzico con le dita fanno lo zoom. Lo zoom scala l'intera pagina, quindi le righe vanno a capo sempre sugli stessi caratteri a qualunque livello, e il conteggio pagine non cambia mai perché hai zoomato.
 
-## Analytics
+## Statistiche
 
-La sidebar delle analytics tiene i totali live mentre scrivi: il conteggio pagine in ottavi di sceneggiatura (tipo 12 3/8), scene, righe, parole e caratteri. Seleziona del testo e compaiono altre due righe, che mostrano il conteggio caratteri della selezione e la sua dimensione in ottavi di pagina. È il modo più rapido per rispondere a "quanto è lunga questa scena", perché l'ottavo di pagina è l'unità in cui parla il piano di lavorazione.
+La barra laterale delle statistiche tiene i totali aggiornati mentre scrivi: il conteggio pagine in ottavi di sceneggiatura (come 12 3/8), scene, righe, parole e caratteri. Seleziona del testo e compaiono altre due righe, con il conteggio caratteri della selezione e la sua dimensione in ottavi di pagina. È il modo più rapido per rispondere a "quanto è lunga questa scena", perché l'ottavo di pagina è l'unità in cui parla il piano di lavorazione.
 
 ## Scrivere su telefono
 
-L'editor su telefono è un editor completo, non un visualizzatore. Il testo si riadatta allo schermo a una dimensione di lettura comoda invece di rimpicciolire una pagina Letter, e dei divisori sottili etichettati **PAGE 7** segnano esattamente dove cadono le interruzioni di pagina della versione stampata. I numeri di pagina corrispondono a quelli del desktop e del PDF, perché vengono dalla stessa impaginazione.
+L'editor su telefono è un editor completo, non un visualizzatore. La sceneggiatura si adatta allo schermo a una dimensione di lettura comoda invece di rimpicciolire una pagina Letter, e sottili divisori con l'etichetta **PAGE 7** segnano esattamente dove si spezzano le pagine stampate. I numeri di pagina coincidono con il desktop e con il PDF, perché vengono dalla stessa impaginazione.
 
-## Esportazione
+## Esportare
 
-Clicca **Export**, il primo pulsante nella barra del menu in alto. Scegli un formato:
+Clicca **Export** (esporta) verso l'estremità sinistra della barra del menu in alto, dopo Undo e Redo. Si apre la finestra di dialogo **Export Script**. Scegli un **Format** (formato):
 
-- **PDF Document (.pdf)** — impaginato e formattato secondo gli standard del settore, con interruzioni esattamente dove le fa l'editor.
-- **Fountain Script (.fountain)** — markup in testo semplice per la massima compatibilità.
-- **FDX (.fdx)** — per portare la sceneggiatura in altri software di produzione.
-- **Plain Text (.txt)** — una semplice copia di lettura.
-- **JSON Data (.json)** — dati strutturati per integrazioni e tooling personalizzato.
-- **Scene Report (.csv)** — un elenco tabellare delle scene per i fogli di calcolo.
+- **PDF Document (.pdf)**: impaginato e formattato secondo lo standard del settore, con le interruzioni esattamente dove le mette l'editor.
+- **Fountain Script (.fountain)**: markup in testo semplice per la massima compatibilità.
+- Il formato `.fdx`, per portare la sceneggiatura in altri software di scrittura e di produzione cinematografica.
+- **Plain Text (.txt)**: una semplice copia di lettura.
+- **JSON Data (.json)**: dati strutturati per integrazioni e strumenti personalizzati.
+- **Scene Report (.csv)**: un elenco tabellare delle scene per i fogli di calcolo.
 
-Su una sceneggiatura bloccata con un round di revisione aperto, il PDF guadagna due opzioni: **Revised pages only** esporta la pagina del titolo più le pagine toccate dal round corrente, che è esattamente l'insieme che una produzione distribuisce davvero, e **Revision paper color** riempie ogni pagina revisionata con il colore della sua revisione. Lascia il colore disattivato quando stampi su carta colorata vera. Vedi [Blocco e revisioni](/it/guides/script-lock-and-revisions).
+Grassetto, corsivo e sottolineato compaiono nel PDF e nel file Fountain.
+
+Un PDF può portare una filigrana. Attiva **Burn in a Recipient** (imprimi un destinatario) per stampare un nome in diagonale al centro di ogni pagina, così una copia che finisce in giro si può rintracciare. **Fill From Cast & Crew** sceglie un nome tra le persone del progetto, oppure scrivilo in **Watermark Text** (testo della filigrana). **Watermark Date** aggiunge la data di esportazione su una seconda riga sotto il nome.
+
+Su una sceneggiatura bloccata con un round di revisione aperto, il PDF ha altre due opzioni: **Revised Pages Only** (solo pagine revisionate) esporta la pagina del titolo più le pagine toccate dal round in corso, cioè l'insieme che una produzione distribuisce davvero, e **Revision Paper Color** (colore della carta di revisione) riempie ogni pagina revisionata con il suo colore di revisione. Lascia il colore disattivato quando stampi su vera carta colorata. Vedi [Blocco e revisioni](/it/guides/script-lock-and-revisions).
 
 ## Se non funziona
 
-*Invio non mi porta fuori dal dialogo.* Premilo due volte: una per aprire una riga di continuazione vuota, un'altra per trasformare quella riga in azione.
+*Invio non mi fa uscire dal dialogo.* Premilo due volte: una per aprire una riga di continuazione vuota, un'altra per trasformare quella riga in azione.
 
-*Il conteggio pagine è diverso da quello della mia vecchia bozza.* CineLog impagina 54 righe per pagina, il conteggio standard del settore, con divisione reale dei paragrafi. Le stime precedenti alla v1.5.0 usavano un calcolo più approssimativo.
+*`Cmd / Ctrl + 2` crea un'azione, non un personaggio.* I tasti degli elementi sono cambiati nella 2.0.0 per seguire l'ordine della pagina. Puoi ripristinare quelli vecchi: vedi [Modificare le scorciatoie da tastiera](/it/guides/keyboard-shortcuts#rimettere-i-vecchi-tasti-della-sceneggiatura).
 
-*Non riesco a scrivere in una scena segnata OMITTED.* È una scena omessa su una sceneggiatura bloccata. Ripristinala prima. Vedi [Blocco e revisioni](/it/guides/script-lock-and-revisions).
+*`Cmd / Ctrl + I` non importa più.* Ora è Italic. L'importazione è `Cmd / Ctrl + Shift + I`, o il pulsante **Import**.
+
+*Il grassetto non si applica a un nome di personaggio.* I nomi dei personaggi non accettano grassetto, corsivo o sottolineato. Formatta invece il dialogo o l'azione.
+
+*Il conteggio pagine sembra diverso da quello della mia vecchia bozza.* CineLog impagina 54 righe per pagina, il conteggio standard del settore, con una vera divisione dei paragrafi. Le stime precedenti alla v1.5.0 usavano un calcolo meno preciso.
+
+*Non riesco a scrivere in una scena marcata OMITTED.* È una scena omessa su una sceneggiatura bloccata. Prima ripristinala. Vedi [Blocco e revisioni](/it/guides/script-lock-and-revisions).

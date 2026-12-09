@@ -1,0 +1,185 @@
+---
+title: Desfazer e Atualizações
+lastUpdated: 2026-12-08
+description: "Undo e Redo em todas as páginas de produção, o que um passo desfaz, e a página Updates, onde você pode reverter uma única alteração mais antiga, restaurá-la ou recuperar um arquivo excluído."
+---
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+O CineLog guarda dois tipos de histórico. Cada página de produção lembra as alterações que você fez nela durante esta sessão, então um arrastar errado ou um plano excluído está a um toque em **Undo** (desfazer). Por trás disso, a página **Updates** (atualizações) do projeto lista as alterações que todos da equipe fizeram, e deixa você voltar uma única delas, por mais antiga que seja.
+
+<CardGrid>
+<Card title="Desfazer em todas as páginas">
+  Undo e Redo são os dois primeiros botões da barra da Decupagem, do Storyboard, do Roteiro AV, do Cronograma, da Análise Técnica, das Ordens do Dia, de Elenco e Equipe e do Editor de Roteiro. `Cmd / Ctrl + Z` também funciona.
+</Card>
+
+<Card title="Uma ação, um passo">
+  Mover um plano renumera os planos em volta dele, e uma importação de decupagem pode adicionar centenas de linhas. Qualquer uma delas volta com um único Undo.
+</Card>
+
+<Card title="Reverter por Updates">
+  Escolha uma alteração do histórico do projeto e volte só essa alteração. O que aconteceu depois dela fica como está.
+</Card>
+
+<Card title="Arquivos excluídos voltam">
+  Um arquivo excluído de um projeto pode ser restaurado por Updates durante 30 dias.
+</Card>
+</CardGrid>
+
+## Desfazer e Refazer
+
+### Onde ficam
+
+No computador ou no tablet, **Undo** e **Redo** (refazer) são os dois botões de seta na ponta esquerda da barra da página, antes de todo o resto. No celular são os dois primeiros ícones da fileira de botões no topo da tela. Você os encontra nestas páginas:
+
+- Decupagem, na visualização Linear e nos dias de produção
+- Storyboard
+- Roteiro AV
+- Cronograma
+- Análise Técnica
+- Ordens do Dia, na lista de ordens do dia e na ordem de cada dia
+- Elenco e Equipe
+- Editor de Roteiro
+
+Um botão fica acinzentado quando não há nada para desfazer ou refazer. Se a sua função permite ver uma página mas não editá-la, essa página não mostra Undo nem Redo.
+
+O Pitch Deck tem um Undo próprio, descrito [abaixo](#pitch-deck).
+
+### Teclas
+
+`Cmd / Ctrl + Z` desfaz e `Cmd / Ctrl + Shift + Z` refaz. No Windows e no Android, `Ctrl + Y` também refaz. Segure a tecla para continuar passando pelos passos. As duas teclas podem ser alteradas em [Keyboard Shortcuts](/pt/guides/keyboard-shortcuts).
+
+Passe o mouse sobre qualquer um dos botões para ver o nome e a tecla dele. Para ver qual alteração o Undo voltaria, abra Keyboard Shortcuts com `Cmd / Ctrl + K`. O Undo aparece ali pelo passo que voltaria, por exemplo "Undo Move Shot 3B".
+
+Enquanto você digita em um campo de texto, `Cmd / Ctrl + Z` pertence ao campo e desfaz a sua digitação ali. Quando você sai do campo, o Undo da página volta a edição inteira. O Editor de Roteiro é a exceção: ali as teclas sempre percorrem o histórico do próprio roteiro.
+
+### O que é um passo
+
+Um passo é uma coisa que você fez, não importa quantas linhas ela mudou. Arrastar um plano para outra cena renumera os planos em volta dele, e um Undo devolve o plano e todos os números. Uma importação inteira de decupagem é um passo, e uma execução de **Populate Shot List** também.
+
+Digitar em um campo é um passo, do momento em que você clica no campo até sair dele, não importa quantas vezes o CineLog salvou no caminho.
+
+No Editor de Roteiro, digitar em um parágrafo é um passo até você ir para outro parágrafo, fazer outro tipo de edição ou parar de digitar por dois segundos. Qualquer outra edição é um passo próprio: um novo parágrafo, um colar, um recortar, excluir parágrafos, uma mudança de tipo de elemento, negrito, itálico ou sublinhado. Undo devolve o cursor para onde estava antes do passo, e Redo o coloca onde estava depois.
+
+Os passos têm o nome que a página dá às coisas, como "Move Shot 3B", "Delete 3 Shots" ou "Unschedule Scene 12". Você vê esses nomes em Keyboard Shortcuts e em qualquer mensagem sobre o passo.
+
+### Suas próprias alterações, nesta sessão
+
+- Cada página guarda seu próprio histórico. Undo no Cronograma volta a última alteração que você fez no Cronograma, nunca uma que você fez na Decupagem. A visualização Linear da Decupagem e os dias de produção dela guardam históricos separados, assim como a lista de ordens do dia e uma ordem do dia aberta.
+- Uma página lembra seus últimos 100 passos.
+- Undo só volta alterações que você fez neste dispositivo. As alterações de um colaborador nunca estão no seu histórico, e o seu Undo nunca volta o trabalho dele.
+- O histórico dura esta sessão. Trocar de projeto, sair da conta ou fechar o app o limpa.
+- Undo e Redo também funcionam offline.
+
+### Quando alguém mudou depois
+
+Se um colaborador mudou algo depois do seu passo, Undo mantém a alteração dele e devolve o resto. Um passo que move, renumera, adiciona ou exclui linhas é a exceção: ele volta inteiro ou não volta.
+
+A maioria dos Undos acontece na hora e não diz nada, porque a mudança na tela é a resposta. Quando parte de um passo fica, uma mensagem avisa, por exemplo "Undid Move Shot 3B, except 2 fields changed later". Quando nada pode voltar, a mensagem diz "Couldn't undo Move Shot 3B because it was changed again".
+
+Um passo grande, ou um em que algo mudou depois, pergunta antes. O diálogo leva o nome do passo, como **Undo Move Shot 3B?**. Em **Will Change** (vai mudar) ele lista o que o Undo vai fazer, e em **Kept** (mantido) lista o que fica como está agora. Se o seu passo criou algo que outros editaram depois, uma nota **Edited Since** (editado depois) avisa, porque desfazer remove isso junto com as edições deles. Pressione **Undo** para seguir, ou **Cancel** (cancelar) para deixar tudo como está.
+
+### O que o Undo não cobre
+
+Algumas alterações não podem ser desfeitas. Quando você faz uma delas em uma página que tem Undo, o histórico dessa página é limpo antes, então o Undo nunca passa por cima dela. São estas:
+
+- Qualquer coisa no Explorador de Mídia, e o envio de arquivos ou imagens.
+- Qualquer coisa alterada em **Project Settings** (configurações do projeto).
+- Em Elenco e Equipe: vagas, pessoas, funções, acesso e convites. A ordem do elenco, os números do elenco e os nomes de personagens podem ser desfeitos.
+- Na Análise Técnica: marcar um novo personagem, porque isso cria uma vaga de elenco, e mesclar ou excluir um personagem que tem uma.
+- Enviar uma ordem do dia, e alterações no perfil da empresa.
+- Enviar um Roteiro AV para revisão do cliente, e os comentários do Roteiro AV.
+- No Editor de Roteiro: **Lock Scene Numbers**, **Lock Pages**, **New Revision**, omitir ou restaurar uma cena, e importar um roteiro. A revisão de importação é onde você confere uma importação antes de ela ser aplicada.
+
+As configurações de exibição, como o formato de hora ou as cores das tiras, não são passos. Mudá-las deixa o histórico como está.
+
+## A página Updates
+
+**Updates** é a primeira entrada da barra lateral. No celular fica no sheet **More** (mais). O proprietário do projeto e todos que entraram no projeto podem abri-la.
+
+Ela lista o que as pessoas fizeram no projeto, do mais novo para o mais antigo, sob títulos de dia. Cada linha mostra quem fez, o que fez e quando. Quando uma pessoa faz o mesmo tipo de alteração várias vezes seguidas, as alterações se juntam em uma linha com uma contagem ao lado da hora, como x3. Os chips **All Time** (todo o período) e **All Users** (todos os usuários) no topo restringem a lista a um intervalo de datas ou a uma pessoa.
+
+Updates precisa de conexão. Offline, a página diz "Updates are available online only".
+
+Seus próprios Undo e Redo também aparecem aqui, como linhas que começam com "Reverted:" e "Restored:".
+
+### Quem vê o quê
+
+Cada pessoa vê as alterações nas partes do projeto que a função dela permite ver. Quem só pode ver as Ordens do Dia vê alterações de ordens do dia e não edições de roteiro. Algumas regras ficam por cima disso:
+
+- As alterações no que uma função pode acessar são mostradas apenas ao proprietário e a pessoas com **Full access** (acesso total).
+- As alterações do Pitch Deck são mostradas apenas a pessoas cuja função inclui o Pitch Deck.
+- O proprietário vê tudo.
+
+As funções são definidas em Elenco e Equipe. Veja [Funções e acesso](/pt/guides/roles-and-access).
+
+## Reverter uma alteração
+
+Reverter volta uma única alteração de qualquer ponto do histórico do projeto. Vai mais longe que o Undo: a alteração pode ter dias, ter sido feita em outro dispositivo ou, para o proprietário, feita por outra pessoa.
+
+1. Abra **Updates** e encontre a alteração.
+2. Abra o botão **More** no final da linha dela e escolha **Revert** (reverter).
+3. O diálogo **Revert Change?** abre (no celular, como um sheet que sobe da parte de baixo). Ele mostra a alteração, depois:
+   - **Will Change**: o que a reversão vai fazer, como "12 shots restored", "1 scene removed" ou "3 fields set back".
+   - **Kept**: o que vai ficar como está agora porque alguém mudou ou excluiu depois, com quem fez e quando.
+   - **Edited Since**, quando a alteração criou algo que outros editaram depois. Reverter remove isso junto com essas edições.
+4. Pressione **Revert**.
+
+Reverter volta essa única alteração e nada mais. Um campo que alguém mudou depois mantém o valor mais novo, e toda alteração posterior fica onde está.
+
+Uma mensagem confirma o resultado: "Change reverted", ou "Change reverted, except 2 fields changed later" quando parte dela foi mantida. A lista então recarrega. A linha que você reverteu ganha uma etiqueta **Reverted** abaixo dela, ou **Partly Reverted** (revertida em parte) se algo foi mantido; passe o mouse sobre a etiqueta para ver quem reverteu e quando. A reversão em si é uma nova linha no topo da lista, começando com "Reverted:".
+
+Quando tudo em uma alteração foi mudado de novo depois, não sobra nada para voltar, e o diálogo diz "Everything in this change was changed again later, so there is nothing to revert".
+
+### Restaurar
+
+Uma linha que começa com "Reverted:" tem **Restore** (restaurar) no menu em vez de Revert. Restore traz a alteração de volta, pelo mesmo tipo de diálogo, com o título **Restore Change?**. A nova linha começa com "Restored:", e o menu dela oferece Revert de novo.
+
+### Recuperar um arquivo excluído
+
+Quando um arquivo é excluído de dentro de um projeto com **Delete file everywhere** (excluir o arquivo de todos os lugares), a exclusão aparece em Updates como uma linha **Deleted file**. Durante 30 dias você pode escolher **Revert** nessa linha, e o arquivo volta com sua miniatura e os lugares do projeto onde era usado. A restauração funciona para um arquivo que nenhum outro projeto estava usando. Um arquivo excluído de qualquer outra forma, como pela biblioteca do workspace ou enquanto outros projetos também o usavam, não pode ser restaurado aqui.
+
+- Se a pasta do arquivo foi excluída nesse meio-tempo, o arquivo volta no nível superior do projeto, e a mensagem diz "File restored to the project's top level".
+- Se restaurá-lo fizesse o workspace passar do seu armazenamento, ele continua excluído, e o diálogo diz "Not enough storage to restore this file".
+- Depois de 30 dias o menu diz "Deleted more than 30 days ago".
+
+Um arquivo restaurado não pode ser revertido por Updates. Para desfazer isso, exclua o arquivo de novo.
+
+### Quem pode reverter
+
+O proprietário do projeto pode reverter a alteração de qualquer pessoa. Todos os outros só podem reverter as próprias. Reverter também exige acesso de edição ao que a reversão mudaria; sem ele, a mensagem diz "You don't have permission to revert this change".
+
+### Quando Revert está acinzentado
+
+Revert fica no menu mesmo quando você não pode usá-lo, e diz por quê:
+
+| O menu diz | O que significa |
+|---|---|
+| Pitch Deck changes are undone in the deck | Use o Undo do próprio deck. Veja [Pitch Deck](#pitch-deck). |
+| Made before reverting was available | A alteração é mais antiga que este recurso. |
+| Already reverted | Alguém já a voltou. A linha "Reverted:" dela pode restaurá-la. |
+| This change includes areas you can't view | Parte da alteração está em uma parte do projeto que a sua função não pode ver. |
+| Nothing to revert | A alteração na verdade não mudou nada. |
+| Changed again later | Tudo o que ela mudou foi mudado de novo depois. |
+| Deleted more than 30 days ago | Um arquivo excluído é guardado por 30 dias. |
+| To undo a restored file, delete it again | Restaurar um arquivo não pode ser revertido. |
+| This kind of change can't be reverted | Por exemplo envios de arquivos, bloqueios e revisões do roteiro, e alterações em pessoas, funções e acesso. |
+| Only the project owner can revert other people's changes | A alteração não é sua, e você não é o proprietário. |
+| Connect to the internet to revert | Reverter precisa de conexão. |
+
+Se algo mudar entre abrir o diálogo e pressionar Revert, você pode ver "Nothing was reverted because it was changed again", ou "Couldn't revert this change" quando outra pessoa reverteu primeiro. A lista recarrega para que a linha mostre como as coisas estão.
+
+## Pitch Deck
+
+O [Pitch Deck](/pt/pitchdeck) guarda seus próprios Undo e Redo dentro do deck. Eles ficam no mesmo lugar, na ponta esquerda da barra do deck, e usam as mesmas teclas, mas percorrem o histórico do próprio deck. As alterações do deck aparecem em Updates para quem pode ver o deck, e o Revert delas fica acinzentado com "Pitch Deck changes are undone in the deck".
+
+## Se isso não estiver funcionando
+
+*O Undo está acinzentado, mas acabei de mudar algo.* Ou a alteração era uma que o Undo não cobre, o que limpa o histórico da página, ou você a fez em outra página, que guarda seu próprio histórico. Trocar de projeto, sair da conta e reiniciar o app também o limpam. Para qualquer coisa mais antiga, use Revert em Updates.
+
+*Não há botões Undo e Redo na página.* Sua função permite ver esta página mas não editá-la.
+
+*O Undo trouxe de volta só parte da minha alteração.* Alguém mudou esses campos depois de você, e o Undo mantém o trabalho dessa pessoa. A mensagem diz quantos campos ficaram.
+
+*Quero voltar a alteração de um colaborador.* O seu Undo só cobre as suas próprias alterações. O proprietário do projeto pode reverter a alteração de qualquer pessoa por Updates.
+
+*Não encontro Updates no meu celular.* Fica no sheet **More**.

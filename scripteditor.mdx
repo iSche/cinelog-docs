@@ -1,25 +1,37 @@
 ---
 title: Script Editor
-lastUpdated: 2026-08-08
-description: "Professional screenplay editing on true US Letter pages with real-time Fountain formatting, reviewed imports, script lock and colored revisions, breakdown tagging, live analytics, and shot list integration."
+lastUpdated: 2026-12-08
+description: "Screenplay editing on true US Letter pages with live Fountain formatting, bold, italic and underline that export, find in the script, Undo and Redo, reviewed imports, script lock and colored revisions, breakdown tagging, live analytics, and shot list population."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-CineLog's Script Editor is a professional screenplay editing system built for modern film production workflows. You write on real US Letter pages that break exactly where the printed script breaks, import through a change-by-change review, lock scene numbers and track colored revision rounds, tag the [breakdown](/breakdown) directly on the page, and populate the shot list from the script.
+CineLog's Script Editor is where the script is written, and everything else in the project reads from it. You write on real US Letter pages that break exactly where the printed script breaks, import through a change-by-change review, lock scene numbers and track colored revision rounds, tag the [breakdown](/breakdown) directly on the page, and populate the shot list from the script.
 
 ## Core Features
 
 <CardGrid>
-<Card title="Continuous Persistent Saving">
-  Say goodbye to the "Save" button. The Script Editor silently saves every change to your local device within about half a second, then syncs to the cloud in the background—ensuring you never lose a word of inspiration.
+<Card title="Continuous Saving">
+  There's no Save button. The Script Editor saves every change to your device within about half a second, then syncs it to the cloud in the background.
 </Card>
 
 <Card title="Real-time Fountain Formatting">
-  Live formatting as you type. Automatic element classification for scene headings, character names, dialogue, and action with manual override hotkeys for precise control.
+  Lines format as you type. Scene headings, character names, dialogue and action are recognised automatically, and a key or a button beside the page sets the element yourself when the guess is wrong.
 </Card>
 
 <Card title="True Paged Layout">
   The editor renders real US Letter pages, 54 lines each, with paragraphs splitting across the seam under **(MORE)** and **(CONT'D)**. The pages on screen, the page counter, and the exported PDF are the same pages. See [Writing & formatting](/guides/writing-formatting-scripts).
+</Card>
+
+<Card title="Bold, Italic, Underline">
+  Formatting you add with the buttons or `Cmd / Ctrl + B`, `I` and `U` is saved with the script and comes out in your PDF and Fountain exports. Press the same key again to take it off.
+</Card>
+
+<Card title="Find in the Script">
+  `Cmd / Ctrl + F` opens a find bar over the page. Type a word and step through every match. It works the same in the [Breakdown](/breakdown).
+</Card>
+
+<Card title="Undo and Redo">
+  **Undo** and **Redo** are the first two buttons on the top menu bar, and `Cmd / Ctrl + Z` and `Cmd / Ctrl + Shift + Z` do the same. See [Undo, Redo and Updates](/undo).
 </Card>
 
 <Card title="Reviewed Import">
@@ -35,69 +47,77 @@ CineLog's Script Editor is a professional screenplay editing system built for mo
 </Card>
 
 <Card title="Live Analytics">
-  A stats sidebar tracks the page count in screenplay eighths, plus scenes, lines, words, and characters — and the size of whatever you have selected.
+  A stats sidebar tracks the page count in screenplay eighths, plus scenes, lines, words, and characters, and the size of whatever you have selected.
 </Card>
 
 <Card title="Shot List Integration">
-  **Populate shot lists directly from script content** with intelligent coverage estimation, content-aware descriptions, and smart shot placement near source material.
+  **Populate Shot List** builds scenes and shots from the script, with a shot density you pick and descriptions taken from the script lines.
 </Card>
 
 </CardGrid>
 
-## Professional Editing Experience
-
-<Aside type="tip">
-The Script Editor provides a professional screenplay editing environment with industry-standard formatting and powerful automation features that streamline your writing workflow.
-</Aside>
+## Writing in the Editor
 
 <Steps>
 <ol>
 
 <li>
 
-**Smart Element Detection**
+**Automatic Element Detection**
 
-Automatic classification of scene headings (INT./EXT.), character names, dialogue, action, and transitions with real-time visual styling. Type naturally and watch your script format itself professionally.
+Scene headings (INT./EXT.), character names, dialogue, action, and transitions are recognised as you type and styled on the spot. Type the way you would on paper and the page formats itself.
 
 </li>
 <li>
 
-**Manual Override Controls**
+**Setting the Element Yourself**
 
-Precise control with hotkeys: **Cmd+1** Scene Heading, **Cmd+2** Character, **Cmd+3** Dialogue, **Cmd+4** Action, **Cmd+5** Parenthetical, **Cmd+6** Transition, **Cmd+7** Lyrics, **Cmd+E** Centered text element.
+On a computer or a tablet, a column of buttons sits to the left of the page: **Scene Heading**, **Action**, **Character**, **Parenthetical**, **Dialogue**, **Transition** and **Lyrics**, then **Bold**, **Italic**, **Underline** and **Centered**. Click an element button to set the line the caret is on, or a format button to format the selected words. Each element has a key, in the same order as the column: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics, and `Cmd / Ctrl + E` Centered. Rest the mouse on a button to see its key.
+
+These keys changed in 2.0.0 to follow the order a script runs in. If you prefer the old ones, you can set them back: see [Changing keyboard shortcuts](/guides/keyboard-shortcuts#setting-the-old-script-keys-back).
 
 </li>
 <li>
 
 **Fountain Support**
 
-Core Fountain support with forced syntax elements (@Character, !Action, .Scene) and text formatting (\*italics\*, \*\*bold\*\*, \_underline\_). Sections (#), synopses (=), inline notes ([[ ]]), page breaks (===), and side-by-side dual dialogue are not supported.
+Core Fountain support with forced syntax elements (@Character, !Action, .Scene) and text formatting (\*italics\*, \*\*bold\*\*, \_underline\_). Bold, italic and underline are stored as these Fountain marks, which is why they survive saving and exporting. Synopses (=), inline notes ([[ ]]), page breaks (===), and side-by-side dual dialogue are not supported in the editor. Sections (#) aren't either, but a Fountain import turns a section that holds a scene heading into that scene heading, and any other section into an action line.
 
 </li>
 <li>
 
 **Industry Typography**
 
-Character-precise positioning with 12-point Courier Prime font, proper margins, and element-specific indentation following professional screenplay standards.
+Character-precise positioning with 12-point Courier Prime, proper margins, and element-specific indentation following screenplay standards.
 
 </li>
 
 </ol>
 </Steps>
 
+## Finding Text
+
+Press `Cmd / Ctrl + F` and a find bar opens over the page with the keyboard in its field. If you had a few words selected on one line, the bar starts with them.
+
+As you type, every match is highlighted and the bar counts them, like "3 of 17", or says "No results". Step through the matches with the bar's **Next** and **Previous** buttons, `Enter` and `Shift + Enter`, the arrow keys, or `Cmd / Ctrl + G` and `Cmd / Ctrl + Shift + G` from anywhere on the page. Find starts from where your caret was, and wraps around at the end. `Esc` or **Close** closes the bar and puts you back where you were.
+
+Find is forgiving about the small things: it ignores case, accents, punctuation, extra spaces, curly quotes and the Fountain bold and italic marks, so "dont" finds "DON'T". It won't guess at typos, a match never runs from one line to the next, and it skips the title page and omitted scenes. It only reads the script, so it works on a locked script and for team members who can only view it.
+
+There's no find bar on the phone.
+
 ## Import & Analytics
 
 ### Multi-Format Script Import
 
-Need to bring in writing from another app? Click the **Import** button in the Script Editor's top menu bar. The file is parsed and compared with your current script, and a review screen shows every change side by side before anything is applied — you accept or reject them change by change. On a locked script, changes touching issued material wait for your explicit decision. The full walkthrough is in [Importing scripts](/guides/importing-scripts).
+Need to bring in writing from another app? Click the **Import** button in the Script Editor's top menu bar, or press `Cmd / Ctrl + Shift + I`, even while you're typing. The file is parsed and compared with your current script, and a review screen shows every change side by side before anything is applied. You accept or reject them change by change. On a locked script, changes touching issued material wait for your explicit decision. The full walkthrough is in [Importing scripts](/guides/importing-scripts).
 
 <CardGrid>
 <Card title="FDX (.fdx)">
-  Professional XML parsing with complete metadata preservation, character formatting, and scene properties.
+  XML parsing that keeps the title page, character formatting, and scene properties.
 </Card>
 
 <Card title="Fountain (.fountain)">
-  Native format support with forced elements, title page parsing, and boneyard comment stripping.
+  Forced elements, title pages, and boneyard comment stripping. Section lines that hold a scene heading become scene headings, and title pages are read in English, Italian, Spanish, French, German and Portuguese.
 </Card>
 
 <Card title="PDF Scripts">
@@ -105,7 +125,7 @@ Need to bring in writing from another app? Click the **Import** button in the Sc
 </Card>
 
 <Card title="Plain Text (.txt)">
-  Intelligent heuristic detection using scene patterns, character recognition, and context clues.
+  Detection by scene patterns, character names, and context clues.
 </Card>
 
 <Card title="Rich Text (.rtf)">
@@ -119,7 +139,7 @@ A stats sidebar on the desktop editor updates live as you write. It shows five m
 
 <CardGrid>
 <Card title="Page Count in Eighths">
-  The page count reads in screenplay eighths, like 12 3/8 — the unit schedules speak. It comes from the same pagination the editor renders and the PDF prints, so it is the real count, not an estimate.
+  The page count reads in screenplay eighths, like 12 3/8, the unit schedules speak. It comes from the same pagination the editor renders and the PDF prints, so it is the real count, not an estimate.
 </Card>
 
 <Card title="Scenes & Lines">
@@ -131,54 +151,44 @@ A stats sidebar on the desktop editor updates live as you write. It shows five m
 </Card>
 
 <Card title="Selection Stats">
-  Select any stretch of the script and the sidebar adds the selection's character count and its length in page eighths — the quick answer to "how long is this scene".
+  Select any stretch of the script and the sidebar adds the selection's character count and its length in page eighths, the quick answer to "how long is this scene".
 </Card>
 </CardGrid>
 
 ## Shot List Integration
 
-<Aside type="tip">
-Bridge the gap between script and production with intelligent shot list population that analyzes your script content and creates comprehensive coverage automatically.
-</Aside>
+**Populate Shot List** reads the script and builds the shot list from it. It's on the [Breakdown](/breakdown) page's top menu bar, and on the phone it's an icon in the Breakdown's app bar. From the Script Editor, press `Cmd / Ctrl + Shift + P`.
 
 <Steps>
 <ol>
 
 <li>
 
-**Content Analysis**
+**Pick what to create**
 
-The system analyzes your script content to understand scenes, character interactions, action sequences, and dialogue moments.
-
-</li>
-<li>
-
-**Intelligent Shot Estimation**
-
-Creates coverage shots based on content type—action coverage for sequences, dialogue coverage for conversations, and reaction shots for character moments.
+**Scenes + Shots** creates the scenes and estimated shots for each one. **Scenes Only** creates the scenes with one empty shot each.
 
 </li>
 <li>
 
-**Smart Placement**
+**Pick a Shot Density**
 
-Shots are placed near their source content with descriptions that include actual script text, helping directors understand WHY each shot is needed.
+**Light**, **Standard** or **Detailed** sets how many shots each scene gets.
 
 </li>
 <li>
 
-**Flexible Population**
+**Merge or replace**
 
-Choose from Replace or Merge modes to integrate with existing shot lists while preserving your manual customizations.
+When the shot list already has shots, **Merge With Existing** adds to it, and **Replace Existing** deletes the current list first. The dialog says how many scenes and shots each choice would add or remove before you pick.
 
 </li>
 
 </ol>
 </Steps>
 
-<Aside type="tip" title="Population Benefits">
--   **Content-Aware Descriptions**: Shot descriptions include actual script content instead of generic text
--   **Element-Type Based Coverage**: Different shot types based on whether content is action, dialogue, or reactions
--   **Smart Shot Placement**: Coverage shots intelligently placed near source content, not dumped at scene end
--   **Actionable Direction**: Help directors understand the purpose of each shot with content context
+Each shot gets its own cast and a description taken from the script line it comes from. The full walkthrough is in [Populate Shot List](/guides/shot-list/populate).
+
+<Aside type="note">
+On the free plan a project holds up to 25 scenes and 50 shots, and Populate stops adding scenes when the next one wouldn't fit. See [What the free plan includes](/guides/free-plan).
 </Aside>

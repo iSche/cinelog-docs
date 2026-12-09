@@ -1,61 +1,233 @@
 ---
 title: Atalhos de teclado
-lastUpdated: 2026-09-04
-description: "Todos os atalhos de teclado do CineLog, agrupados por contexto. O diálogo dentro do app (Cmd / Ctrl + K) é uma referência separada, mantida à mão, que pode ficar desatualizada."
+lastUpdated: 2026-12-08
+description: "Todos os atalhos de teclado padrão do CineLog, agrupados por página como a lista Keyboard Shortcuts do app os agrupa. Toda tecla pode ser alterada, e suas teclas são salvas na sua conta."
 ---
+import { Aside } from '@astrojs/starlight/components';
 
-Usuários de Mac veem `Cmd`; usuários de Windows substituem por `Ctrl`. O diálogo no app aberto com `Cmd / Ctrl + K` é uma referência parecida, mantida separadamente à mão, então pode ficar desatualizada em relação a esta página.
+Esta página lista as teclas com que o CineLog vem. Você pode alterar quase todas, e as teclas que você define são salvas na sua conta, então acompanham você nos seus outros computadores. Como alterar uma está em [Alterar atalhos de teclado](/pt/guides/keyboard-shortcuts).
 
-O celular não exibe uma referência de atalhos — não há diálogo no app no celular, já que o uso em celular normalmente não envolve atalhos de teclado. Usuários de tablet com teclado físico podem usar todos os atalhos listados aqui.
+## Abrir a lista no app
 
-## Global
+O app tem a mesma lista embutida, e ela sempre mostra as teclas que você tem agora, incluindo as que você alterou.
 
-- `[` — alterna a barra lateral esquerda (expandida ↔ recolhida)
-- `Cmd / Ctrl + K` — abre o diálogo de atalhos de teclado
-- `Cmd / Ctrl + Shift + M` — alterna o tema (claro / escuro)
+- Abra o menu **More** (mais, a engrenagem no final da barra lateral) e escolha **Keyboard Shortcuts** (atalhos de teclado). Isso abre uma página com todos os atalhos, agrupados por página.
+- Ou pressione `Cmd / Ctrl + K` em qualquer página, mesmo enquanto digita. Um diálogo abre com os atalhos da página em que você está primeiro. Pressione `Cmd / Ctrl + K` de novo ou `Esc` para fechá-lo.
 
-## Decupagem (Linear e Produção)
+## Como ler as teclas
 
-- `Cmd / Ctrl + N` — adiciona um plano (ou um banner se estiver na visualização Produção)
-- `Shift + D` — alterna as [Configurações de Exibição](/pt/guides/shot-list/display-settings)
-- `Shift + L` — alterna o layout de colunas (ajustado ↔ rolagem)
-- `Shift + M` — alterna entre altura de linha compacta ↔ expandida
-- `Shift + S` — alterna o painel lateral do roteiro. Somente na visualização Linear, na Produção não faz nada
-- `1` a `9` — alterna a visibilidade das primeiras nove colunas após as colunas fixas Status / Plano / Dia
-- `Esc` — limpa a seleção atual
-- `Delete` / `Backspace` — exclui em lote os itens selecionados
+`Cmd / Ctrl` significa `Cmd` no Mac e no iPad, e `Ctrl` no Windows, Linux e Android. No navegador, em app.cinelog.com, segue o seu computador, então um navegador no Mac usa `Cmd`. `Alt` é a tecla Option no Mac.
 
-## Editor de Roteiro
+Os atalhos de uma página funcionam só naquela página, e os de General funcionam em todo lugar. Breakdown conta como uma página própria, então as teclas do Editor de Roteiro não funcionam ali. Um atalho precisa das suas teclas exatas: `Cmd / Ctrl + Shift + 1` não define um Scene Heading.
 
-- `Cmd / Ctrl + 1` a `7` — define o tipo do parágrafo atual (1 cabeçalho de cena, 2 personagem, 3 diálogo, 4 ação, 5 parêntese, 6 transição, 7 letra de música)
-- `Cmd / Ctrl + B` / `I` / `U` — negrito / itálico / sublinhado
-- `Cmd / Ctrl + E` — define o parágrafo atual como o tipo de elemento texto-centralizado (não um alternador geral de alinhamento)
-- `Cmd / Ctrl + I` — com o cursor sobre um texto, alterna o itálico. Caso contrário, inicia uma importação de roteiro (o seletor de arquivos e a [revisão de importação](/pt/guides/importing-scripts)) — o mesmo que o botão **Import**, que carrega o atalho no próprio rótulo
-- `Shift + Return` — quebra de linha dentro do elemento atual
-- `Shift + P` — Popular a partir do Roteiro (roda aqui no Editor de Roteiro; inerte na decupagem)
+"Sem tecla" significa que o atalho vem sem nenhuma. Ele ainda está na lista, e você pode dar uma tecla a ele.
 
-### Zoom
+## General (geral)
 
-- `Cmd / Ctrl + =` / `Cmd / Ctrl + -` — aproxima / afasta o zoom (passos de 25%, 50–200%)
-- `Cmd / Ctrl + 0` — redefine o zoom para ajustar à largura
-- `Cmd / Ctrl + scroll` — zoom no ponteiro (pinça também funciona)
+| Atalho | Tecla padrão |
+|---|---|
+| Keyboard Shortcuts | `Cmd / Ctrl + K` |
+| Toggle Sidebar (mostrar ou recolher a barra lateral) | `Cmd / Ctrl + \` |
+| Toggle Light / Dark (tema claro / escuro) | Sem tecla |
+| Clear Selection (limpar seleção) | `Esc` |
+| Delete Selected (excluir selecionados) | `Delete` ou `Backspace` |
+| Export (exportar) | `Cmd / Ctrl + P` |
+| Undo (desfazer) | `Cmd / Ctrl + Z` |
+| Redo (refazer) | `Cmd / Ctrl + Shift + Z`, e também `Ctrl + Y` no Windows, Linux e Android |
 
-### Página de título
+**Export** salva a página como PDF na Decupagem, na Decupagem de Produção e no Storyboard. No Roteiro AV ele abre o diálogo de compartilhamento no lado Export. **Undo** e **Redo** agem na página em que você está, do mesmo jeito que os dois botões na ponta esquerda da barra dela. Veja [Desfazer e Atualizações](/pt/undo). **Delete Selected** pergunta antes de excluir.
 
-- `Tab` / `Shift + Tab` — próximo campo / campo anterior da página de título, com o valor pré-selecionado; `Tab` no último campo entra no corpo do roteiro
+## Projects (projetos)
 
-## Editor de marcações da Análise Técnica
+| Atalho | Tecla padrão |
+|---|---|
+| New Project (novo projeto) | `Cmd / Ctrl + N` |
 
-- `1` a `9` — escolhe uma das primeiras nove categorias (enquanto nenhum campo estiver em foco)
-- `Tab` — pula para o campo Elemento com o texto selecionado
-- `Enter` — salva a marcação
-- `Esc` — fecha sem salvar
+## Pitch Deck
 
-## Exportações
+| Atalho | Tecla padrão |
+|---|---|
+| Duplicate (duplicar) | `Cmd / Ctrl + D` |
+| Copy (copiar) | `Cmd / Ctrl + C` |
+| Cut (recortar) | `Cmd / Ctrl + X` |
+| Paste (colar) | `Cmd / Ctrl + V` |
+| Select All (selecionar tudo) | `Cmd / Ctrl + A` |
+| Bring Forward (trazer para frente) | `Cmd / Ctrl + ]` |
+| Send Backward (enviar para trás) | `Cmd / Ctrl + [` |
+| To Front (para a frente de tudo) | `Cmd / Ctrl + Shift + ]` |
+| To Back (para o fundo) | `Cmd / Ctrl + Shift + [` |
+| Lock (bloquear) | `Cmd / Ctrl + L` |
+| Unlock (desbloquear) | `Cmd / Ctrl + Alt + L` |
+| Copy Style (copiar estilo) | `Cmd / Ctrl + Alt + C` |
+| Paste Style (colar estilo) | `Cmd / Ctrl + Alt + V` |
+| Flip Horizontal (espelhar na horizontal) | Sem tecla |
+| Flip Vertical (espelhar na vertical) | Sem tecla |
+| Nudge Left, Right, Up, Down (deslocar um pouco) | As teclas de seta |
+| Nudge Left, Right, Up, Down by 10 (deslocar em 10) | `Shift` + as teclas de seta |
+| Next Element (próximo elemento) | `Tab` |
+| Previous Element (elemento anterior) | `Shift + Tab` |
+| Edit Element (editar elemento) | `Enter` (`Return` no Mac) |
+| New Slide (novo slide) | `Cmd / Ctrl + N` |
+| Previous Slide (slide anterior) | `Page Up` |
+| Next Slide (próximo slide) | `Page Down` |
+| Zoom In (aproximar) | `Cmd / Ctrl + =` ou `Cmd / Ctrl + Shift + =` |
+| Zoom Out (afastar) | `Cmd / Ctrl + -` |
+| Actual Size (tamanho real) | `Cmd / Ctrl + 0` |
+| Zoom to Fit (ajustar à janela) | `Cmd / Ctrl + Alt + 0` |
+| Zoom to Selection (ajustar à seleção) | `Cmd / Ctrl + Shift + 0` |
+| Format Panel (painel Format) | `Cmd / Ctrl + Alt + I` |
+| Present (apresentar) | `Cmd / Ctrl + Alt + P` |
+| Present from the First Slide (apresentar do primeiro slide) | `Cmd / Ctrl + Alt + Shift + P` |
+| Link | `Cmd / Ctrl + K` enquanto você digita em uma caixa de texto |
 
-- `Cmd / Ctrl + P` — exporta a visualização atual para PDF na decupagem e no storyboard; no Roteiro AV, abre o diálogo de compartilhamento em modo de exportação. Não está vinculado nas ordens do dia — use o botão Exportar na barra de menu superior da ordem do dia.
+Duplicate, Select All e Delete Selected agem em slides em vez de elementos enquanto a lista de slides tem o teclado. Dentro de uma caixa de texto, `Cmd / Ctrl + K` é Link, não a lista de atalhos.
 
-## Notas
+Estas teclas do Pitch Deck estão na lista mas não podem ser alteradas:
 
-- `Cmd / Ctrl + N` é sensível ao contexto: um plano na visualização Linear, um banner na Produção. `Shift + S` só funciona na Linear. A lista acima descreve os dois.
-- O diálogo no app (`Cmd / Ctrl + K`) mostra a maioria desses atalhos, mas não todos — ele não tem uma seção de Roteiro AV, e sua lista é mantida à mão, então pode ficar desatualizada em relação a esta página.
+| Atalho | Tecla |
+|---|---|
+| Bold, Italic, Underline (negrito, itálico, sublinhado) em uma caixa de texto | `Cmd / Ctrl + B`, `Cmd / Ctrl + I`, `Cmd / Ctrl + U` |
+| Presenting: Next Slide | `→`, `↓`, `Space`, `Enter` ou `Page Down` |
+| Presenting: Previous Slide | `←`, `↑`, `Backspace` (`Delete` no Mac) ou `Page Up` |
+| Presenting: First Slide (primeiro slide) | `Home` |
+| Presenting: Last Slide (último slide) | `End` |
+| Stop Presenting (parar de apresentar) | `Esc` |
+| Presenting: Black Screen (tela preta) | `B` |
+| Presenting: White Screen (tela branca) | `W` |
+| Presenting: Keys (teclas) | `/` ou `?` |
+
+Mais sobre decks em [Pitch Deck](/pt/pitchdeck).
+
+## Script (roteiro)
+
+Estes funcionam na página do Editor de Roteiro, e todos funcionam enquanto você digita no roteiro.
+
+| Atalho | Tecla padrão |
+|---|---|
+| Import Script (importar roteiro) | `Cmd / Ctrl + Shift + I` |
+| Populate Shot List (preencher a decupagem) | `Cmd / Ctrl + Shift + P` |
+| Scene Heading (cabeçalho de cena) | `Cmd / Ctrl + 1` |
+| Action (ação) | `Cmd / Ctrl + 2` |
+| Character (personagem) | `Cmd / Ctrl + 3` |
+| Parenthetical (rubrica) | `Cmd / Ctrl + 4` |
+| Dialogue (diálogo) | `Cmd / Ctrl + 5` |
+| Transition (transição) | `Cmd / Ctrl + 6` |
+| Lyrics (letra de música) | `Cmd / Ctrl + 7` |
+| Centered (centralizado) | `Cmd / Ctrl + E` |
+| Bold | `Cmd / Ctrl + B` |
+| Italic | `Cmd / Ctrl + I` |
+| Underline | `Cmd / Ctrl + U` |
+| Color Theming (cores dos elementos) | `Cmd / Ctrl + Alt + T` |
+| Zoom In | `Cmd / Ctrl + =` ou `Cmd / Ctrl + Shift + =` |
+| Zoom Out | `Cmd / Ctrl + -` |
+| Actual Size | `Cmd / Ctrl + 0` |
+| Fit Width (ajustar à largura) | `Cmd / Ctrl + Alt + 0` |
+| Find (buscar) | `Cmd / Ctrl + F` |
+| Find Next (buscar próximo) | `Cmd / Ctrl + G` |
+| Find Previous (buscar anterior) | `Cmd / Ctrl + Shift + G` |
+
+<Aside type="note" title="As teclas de elemento mudaram na 2.0.0">
+As teclas de elemento agora seguem a ordem em que um roteiro corre: `1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, com `Cmd / Ctrl` pressionado. Os botões de elemento ao lado da página estão na mesma ordem. Se suas mãos conhecem as teclas antigas, você pode defini-las de volta na lista. Veja [Alterar atalhos de teclado](/pt/guides/keyboard-shortcuts).
+</Aside>
+
+**Color Theming** mostra ou oculta as cores dos elementos na página. **Actual Size** mostra a página em 100%, e **Fit Width** a ajusta à janela, o mesmo que clicar na porcentagem de zoom na barra. No celular o roteiro não tem zoom nem barra de busca, então essas teclas não fazem nada ali.
+
+## Breakdown (análise técnica)
+
+| Atalho | Tecla padrão |
+|---|---|
+| Find | `Cmd / Ctrl + F` |
+| Find Next | `Cmd / Ctrl + G` |
+| Find Previous | `Cmd / Ctrl + Shift + G` |
+
+## AV Script (roteiro AV)
+
+| Atalho | Tecla padrão |
+|---|---|
+| New Row (nova linha) | `Cmd / Ctrl + N` |
+
+## Shot List (decupagem)
+
+| Atalho | Tecla padrão |
+|---|---|
+| New Shot (novo plano) | `Cmd / Ctrl + N` |
+| Script Panel (painel do roteiro) | `Shift + S` |
+| Import (importar) | Sem tecla |
+| Display Settings (configurações de exibição) | `Shift + D` |
+| Columns Layout (layout das colunas) | `Shift + L` |
+| Display Mode (modo de exibição) | `Shift + M` |
+| Column 1 a Column 9 (coluna 1 a 9) | Sem tecla |
+
+**Columns Layout** alterna entre rolar as colunas e encaixá-las na tela, e **Display Mode** entre linhas compactas e expandidas. **Column 1** a **Column 9** mostram ou ocultam as colunas da lista em ordem. Elas eram as teclas de dígito sozinhas; agora não têm tecla até você dar uma.
+
+## Production Shot List (decupagem de produção)
+
+| Atalho | Tecla padrão |
+|---|---|
+| New Banner (novo banner) | `Cmd / Ctrl + N` |
+| Display Settings | `Shift + D` |
+| Columns Layout | `Shift + L` |
+| Display Mode | `Shift + M` |
+| Column 1 a Column 9 | Sem tecla |
+
+## Storyboard
+
+| Atalho | Tecla padrão |
+|---|---|
+| New Shot | `Cmd / Ctrl + N` |
+| Display Settings | `Shift + D` |
+
+## Cast & Crew (elenco e equipe)
+
+| Atalho | Tecla padrão |
+|---|---|
+| Display Settings | `Shift + D` |
+
+## Media (mídia)
+
+Estes funcionam no Explorador de Mídia. Todos, menos Rename Folder, precisam que a grade tenha o teclado: clique na grade para dar o teclado a ela.
+
+| Atalho | Tecla padrão |
+|---|---|
+| Rename Folder (renomear pasta) | `F2` |
+| Select Left, Right, Up, Down (selecionar ao lado, acima, abaixo) | As teclas de seta |
+| Extend Selection Left, Right, Up, Down (estender a seleção) | `Shift` + as teclas de seta |
+| Select All | `Cmd / Ctrl + A` |
+| Open (abrir) | `Enter` (`Return` no Mac) ou `Space` |
+
+## Teclas que não estão na lista
+
+Algumas teclas pertencem a um único controle. Elas não são atalhos, então não estão na lista e não podem ser alteradas.
+
+**No roteiro**
+
+- `Shift + Return`: uma quebra de linha dentro do mesmo elemento.
+- `Tab` e `Shift + Tab` na página de título: o próximo campo e o anterior, com o texto selecionado. `Tab` no último campo entra no roteiro.
+- `Cmd / Ctrl` + rolagem, ou uma pinça: zoom na página.
+
+**Na barra de busca** (Editor de Roteiro e Análise Técnica)
+
+- `↓` ou `Enter`: a próxima ocorrência.
+- `↑` ou `Shift + Enter`: a ocorrência anterior.
+- `Esc`: fecha a barra e volta para onde você estava no roteiro.
+
+**No editor de marcações da análise técnica**
+
+- `1` a `9`: escolhe uma das primeiras nove categorias, enquanto nenhum campo tem o teclado.
+- `Tab`: vai para o campo Element com o texto selecionado.
+- `Enter`: marca.
+- `Esc`: fecha sem marcar.
+
+**Em uma caixa de comentário do Pitch Deck**
+
+- `Cmd / Ctrl + Enter`: envia o comentário. `Enter` sozinho começa uma nova linha.
+
+## No navegador
+
+Um navegador guarda algumas teclas para si e nunca as entrega à página: nova janela, nova aba, fechar aba e reabrir aba (`Cmd / Ctrl + N`, `T`, `W`, `Shift + N` e `Shift + T`), e no Mac também `Cmd + Q`. No navegador, as teclas de New Shot, New Banner, New Row, New Project e New Slide abrem uma janela do navegador. Elas funcionam nos apps de desktop e de celular. Se você trabalha no navegador, dê outra tecla a esses atalhos na lista, ou use os botões. Mais em [CineLog no navegador](/pt/guides/cinelog-in-the-browser).
+
+## No celular ou no tablet
+
+Com um teclado físico, um iPad ou um tablet Android usa todos os atalhos desta página. Um iPad usa `Cmd`.
+
+Em um celular com teclado físico, as teclas de página funcionam, e `Cmd / Ctrl + K` abre a lista, mas no celular a lista é só para ler e executar comandos: as teclas são alteradas no computador ou no tablet. O sheet More do celular não tem a linha Keyboard Shortcuts.

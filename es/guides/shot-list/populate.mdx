@@ -1,0 +1,97 @@
+---
+title: Relleno automático (Populate Shot List)
+lastUpdated: 2026-12-08
+description: "Construye una primera versión de la lista de planos a partir de tu guion: las escenas salen de los encabezados y, para cada escena, un máster, los planos que el guion pide, la cobertura de los personajes que hablan y primeros planos donde alguien mira algo. Elige cuántos con Shot Density, y luego fusiona o reemplaza."
+---
+
+Esta guía da por sabidos los [Conceptos básicos](/es/guides/introduction) y los [Fundamentos de la lista de planos](/es/guides/shot-list/essentials).
+
+Populate Shot List (rellenar la lista de planos) lee tu guion y escribe por ti una primera versión de la lista de planos. Cada encabezado de escena se convierte en una escena, y cada escena recibe un conjunto de planos con un tipo de plano, una descripción tomada del guion y el elenco que aparece en ellos. Es un punto de partida. Después moverás, cortarás y añadirás planos, como harías con cualquier primer borrador.
+
+## Dónde encontrarlo
+
+Populate Shot List está en la página del Desglose, porque lee el mismo guion que el Desglose.
+
+- **Escritorio y tablet:** en el Editor de Guion, haz clic en **Breakdown** (desglose) en la barra superior. En la barra del Desglose, haz clic en **Populate Shot List**, junto a Export.
+- **Teléfono:** abre el Desglose desde el panel **More** (más), o desde el icono de Breakdown de la barra de la app del Editor de Guion. **Populate Shot List** es un icono en la barra de la app del Desglose.
+
+La primera vez que abres el Desglose, CineLog te pide bloquear los números de escena. El bloqueo impide que el número de una escena se mueva cuando se añaden o se cortan escenas, que es lo que permite que la lista de planos, el Desglose y las órdenes de rodaje coincidan sobre la "escena 12". La página del [Desglose del Guion](/es/breakdown) y [Bloqueo y revisiones](/es/guides/script-lock-and-revisions) lo explican.
+
+También hay un atajo de teclado. En el Editor de Guion, `Cmd / Ctrl + Shift + P` abre el mismo diálogo, incluso mientras escribes. No hace nada hasta que el guion tiene al menos un encabezado de escena.
+
+Solo los miembros que pueden editar la Lista de Planos ven el botón o pueden usar la tecla.
+
+## El diálogo
+
+El diálogo primero lee el guion y va contando ("Found: 12 scenes • 64 estimated shots"). Luego dice lo que encontró, como "Based on the script analysis we found 12 scenes and 64 shots.", y pregunta tres cosas.
+
+**Create** (crear) es qué construir:
+
+- **Scenes + Shots** crea las escenas y los planos de cada una.
+- **Scenes Only** crea las escenas con un plano vacío cada una, para cuando prefieres planificar tú cada plano.
+
+**Shot Density** (densidad de planos) aparece con Scenes + Shots y fija cuántos planos recibe cada escena:
+
+- **Light** escribe unos seis planos por cada diez que escribiría Standard: el máster, la cobertura de los personajes que más hablan y los momentos de acción más fuertes.
+- **Standard** está seleccionado de entrada. Apunta al número de planos que las listas de planos reales suelen tener para una escena parecida.
+- **Detailed** escribe unos dieciséis planos por cada diez que escribiría Standard, y añade tamaños más cerrados de los planos ya elegidos (ver más abajo).
+
+Los recuentos del diálogo siguen la densidad a medida que cambias, así que puedes comparar antes de decidirte.
+
+**Shot List** es qué ocurre con los planos que ya tienes:
+
+- En una lista de planos vacía no hay nada que elegir. Una línea dice lo que Populate añadirá, como "The shot list is empty. Populate adds 12 scenes and 64 shots."
+- En otro caso eliges **Merge With Existing** (fusionar con lo existente) o **Replace Existing** (reemplazar lo existente). Cada uno dice lo que hará, con números: "Add 3 scenes and 18 shots to the current shot list", o "Delete 9 scenes and 41 shots, then add 12 scenes and 64 shots".
+
+Haz clic en **Populate** para construir. Cuando Replace eliminaría algo, el botón lo dice en su lugar: **Replace Shot List** (reemplazar la lista de planos). Una barra de progreso muestra las escenas y los planos a medida que se crean, y cuando termina CineLog abre la lista de planos Lineal.
+
+## Fusionar o reemplazar
+
+**Merge With Existing** añade solo las escenas del guion que tu lista de planos todavía no tiene, emparejadas por número de escena. Las escenas que ya tienes conservan sus planos. Si alguna todavía tiene la localización en blanco, o una hora del día o un INT/EXT por defecto, el encabezado del guion lo rellena. Lo que hayas fijado tú se queda. Cuando todas las escenas del guion ya están en tu lista, Merge aparece atenuado: "Nothing to merge, the shot list already has 12 scenes".
+
+**Replace Existing** elimina todas las escenas y planos de la lista de planos, incluidos los que añadiste a mano, y construye la lista de nuevo a partir del guion. Si tu lista de planos tiene escenas que el guion no tiene, un aviso las nombra antes de que empieces, por ejemplo "Scene 14 is in the shot list but not in the script. Replace deletes it and its shots."
+
+## Qué construye para cada escena
+
+**La escena.** Su número sale del guion. Su localización, INT o EXT, y su hora del día salen del encabezado. DAWN y DUSK pasan a ser Sunrise y Sunset, CONTINUOUS y LATER heredan la hora de la escena anterior, y un encabezado sin hora es Day.
+
+**Los planos.** Cada escena tiene un número de planos que llenar, mayor cuantos más personajes hablan y cuanta más acción hay. Populate lo llena en este orden de prioridad, y se detiene cuando la escena está llena o el guion no le da nada más que rodar:
+
+1. Un **Wide Shot** (plano general) descrito como "Master".
+2. **Los planos que el guion pide.** Una línea de acción como `CLOSE ON the letter` o `INSERT - THE PHONE`, o una línea de plano, se convierte en un plano del tamaño que nombra, descrito por esa línea.
+3. **Cobertura para cada personaje que habla más de una vez,** empezando por el que tiene más líneas: un **Medium Close-Up** (plano medio corto) descrito como "ANNA coverage".
+4. **Un plano de dos** cuando hablan exactamente dos personajes en la escena: un **Medium Shot** (plano medio) descrito como "ANNA and LEO".
+5. **Momentos de acción,** los mejores primero. Donde el guion dice que alguien mira algo, un **Close-Up** (primer plano). Después, las entradas y salidas como **Medium Shots**. Cada uno se describe con su frase del guion.
+6. Personajes que hablan solo una vez.
+
+Detailed añade, antes de tomar más momentos de acción: un **Close-Up** más cerrado para un personaje con muchas líneas, un **Point of View** (punto de vista) después del Close-Up de cada mirada, y un segundo plano en un párrafo de acción largo.
+
+Los planos terminados se ponen en orden de guion. Las acotaciones y las notas del guionista nunca generan un plano.
+
+**El elenco.** Cuando los personajes de la escena están vinculados a Elenco y Equipo a través del Desglose, cada plano recibe su propio elenco. Un plano de cobertura o un plano de dos lleva a los personajes que aparecen en él, otro plano lleva a los personajes que nombra su línea, y el máster, como cualquier plano que no nombra a nadie, lleva el elenco de toda la escena. La columna Cast & Crew está oculta por defecto. Actívala en los [Ajustes de visualización](/es/guides/shot-list/display-settings) para verla.
+
+## Escenas con número con letra
+
+En un guion con los números de escena bloqueados, una escena añadida más tarde recibe un número con letra, como 12A. La lista de planos numera las escenas solo con números enteros, así que Populate se salta esas escenas y lo dice antes de que empieces: "Scene 12A has a letter number and will not be added." Cuando termina, un mensaje las vuelve a nombrar. Añade sus planos a mano con **New Shot** (nuevo plano).
+
+## Deshacer
+
+Un relleno automático es un solo paso en el historial de Undo de la página desde la que lo iniciaste: el Desglose, o el Editor de Guion si usaste la tecla. Undo allí deshace el relleno entero, y antes te pide confirmación porque es un cambio grande. Consulta [Deshacer y Actualizaciones](/es/undo).
+
+## En el plan gratuito
+
+El plan gratuito incluye hasta 25 escenas y 50 planos por proyecto (consulta [Qué incluye el plan gratuito](/es/guides/free-plan)). El diálogo lo dice en una nota, y los números de **Merge With Existing** y **Replace Existing** ya muestran lo que Populate añadirá dentro de ese límite, no lo que contiene el guion. Populate toma las escenas del guion en orden y se detiene antes de la primera que no cabe, así que tu lista nunca se salta una escena. Cuando no queda nada de sitio, Merge dice "Nothing can be added within your plan's limit".
+
+## Si esto no funciona
+
+*"No encuentro Populate Shot List."* Está en la página del Desglose, no en la barra del Editor de Guion. Tampoco aparece si tu rol no puede editar la Lista de Planos.
+
+*"El atajo no hace nada."* `Cmd / Ctrl + Shift + P` funciona solo en el Editor de Guion, y solo cuando el guion ya tiene un encabezado de escena.
+
+*"Populate me dio un lío de escenas."* Las escenas salen de tus encabezados de escena. Límpialos en el Editor de Guion (`INT. KITCHEN - DAY`) y ejecuta Populate otra vez con Replace.
+
+*"Merge está atenuado."* O bien todas las escenas del guion ya están en tu lista de planos, o bien el límite del plan gratuito no deja sitio.
+
+*"Mis planos no tienen elenco."* El elenco sale de los personajes del Desglose que están vinculados a Elenco y Equipo. Comprueba el elenco de la escena en el Desglose y ejecuta Populate otra vez. Y asegúrate de que la columna Cast & Crew está visible.
+
+*"Undo en la Lista de Planos no deshace el relleno."* Está en el historial de Undo de la página desde la que lo ejecutaste. Vuelve al Desglose, o al Editor de Guion si usaste la tecla, y usa Undo allí.

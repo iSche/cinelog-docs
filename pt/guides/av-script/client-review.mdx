@@ -1,117 +1,120 @@
 ---
 title: Aprovação do cliente
-lastUpdated: 2026-07-11
-description: "Envie um Roteiro AV para o cliente revisar — links de compartilhamento e códigos de acesso, rodadas de revisão, status de linha, o que o cliente vê, comentários entre rodadas, o e-mail de feedback e o que acontece depois da aprovação."
+lastUpdated: 2026-12-08
+description: "Envie um Roteiro AV para o cliente revisar: links de compartilhamento e códigos de acesso, rodadas de revisão, status das linhas, o que o cliente vê, comentários entre rodadas, o e-mail de feedback e o que acontece depois da aprovação."
 ---
 
-O [Roteiro AV](/pt/avscript) tem um fluxo embutido de aprovação do cliente: você envia um link, o cliente aprova ou pede reescritas linha a linha, e as respostas dele voltam para o app como status de linha e comentários. Este guia cobre o ciclo inteiro — o link, as rodadas, os status e o que seu cliente realmente vê.
+O [Roteiro AV](/pt/avscript) tem um fluxo embutido de aprovação do cliente. Você envia um link, o cliente aprova linhas ou pede reescritas linha a linha, e as respostas dele voltam para o app como status de linha e comentários. Este guia cobre o ciclo inteiro: o link, as rodadas, os status e o que o seu cliente realmente vê.
 
-Este guia assume [Roteiro AV essencial](/pt/guides/av-script/essentials).
+Este guia pressupõe [Roteiro AV essencial](/pt/guides/av-script/essentials).
 
 ## O link de revisão
 
-Cada projeto tem um Roteiro AV e um link de revisão. Abra **Share** na barra superior do Roteiro AV, mude para a aba **Share link** e você verá o fluxo do link.
+Cada projeto tem um Roteiro AV e um link de revisão. Pressione **Share** (compartilhar) na barra do Roteiro AV (no celular, o ícone **Export** na barra superior), depois mude o diálogo de **Export** (exportar) para **Share Link** (link de compartilhamento). O título do diálogo passa a ser **Share AV Script**.
 
-Antes de criar o link, escolha as opções:
+Antes de criar o link, escolha as opções dele:
 
-- **Nível de acesso** — **View only** (o cliente pode ler o roteiro, mas não responder) ou **Comment & Approve** (o fluxo completo de revisão: aprovar/reescrever por linha, comentários e aprovação do documento).
-- **Require access code** (exigir código de acesso) — uma barreira opcional; veja a próxima seção.
+- **Link Access** (acesso do link): **View Only** (somente leitura: o cliente pode ler o roteiro mas não responder) ou **Comment & Approve** (comentar e aprovar: a revisão completa, com aprovar ou reescrever cada linha, comentários e aprovação do documento inteiro).
+- **Require Access Code** (exigir código de acesso): uma barreira opcional. Veja a próxima seção.
 
-Depois aperte **Create link**. O link é uma URL estável em `share.cinelog.com/av/…` — mudar o nível de acesso ou o toggle do código depois atualiza a mesma URL no lugar, então um link que você já mandou por e-mail continua funcionando com as novas configurações. Seu cliente não precisa de conta no CineLog; o próprio link é a credencial.
+Depois pressione **Create Link** (criar link). O link é um endereço estável em `share.cinelog.com/av/`. Mudar **Link Access** ou a chave do código depois atualiza o mesmo link, e o app diz "Link settings updated." (configurações do link atualizadas), então um link que você já mandou por e-mail continua funcionando com as novas configurações. O seu cliente não precisa de conta no CineLog. O próprio link é a chave.
 
-**Revoke link** mata a URL — quem a abrir depois vê "This review link is invalid or has expired." (este link de revisão é inválido ou expirou). Você pode criar um link novo (nova URL) em seguida.
+Depois que o link existe, o diálogo o mostra como **Review Link** (ou **View-Only Link**) com um botão de copiar, o código de acesso se você ligou um, o campo **Recipient Email** (e-mail do destinatário) e **Revoke Link** (revogar link) embaixo.
+
+**Revoke Link** desliga o link na hora, sem perguntar. Quem o abrir depois vê "This review link is invalid or has expired." (este link de revisão é inválido ou expirou). **Create Link** então cria um link novo com um endereço novo.
 
 ## O código de acesso
 
-Ligue **Require access code** e o link abre em uma barreira em vez do roteiro: o cliente digita um código curto para entrar.
+Ligue **Require Access Code** e o link abre em uma barreira em vez do roteiro: o cliente digita um código curto para entrar.
 
-- O código tem **6 caracteres**, sem diferenciar maiúsculas de minúsculas.
-- Quando você envia o link por e-mail pelo diálogo Share, o código vai incluído **no mesmo e-mail**, em um bloco próprio abaixo do link — o cliente recebe tudo em uma única mensagem.
-- O código vale por **24 horas a partir do primeiro uso**. Depois disso ele expira, e o cliente vê uma mensagem de código expirado na barreira.
-- O cliente não consegue renovar o código sozinho. Quando ele expirar, reabra o diálogo Share — um código expirado é substituído por um novo automaticamente, que você pode copiar para o seu cliente junto com o link. Reenviar o e-mail também entrega o código novo, mas em um link **Comment & Approve** essa pressão em **Send for review** inicia uma nova rodada e conta contra as rodadas do plano gratuito (veja abaixo) — copiar é a solução sem gastar rodada.
+- O código tem **6 caracteres**, e letras maiúsculas ou minúsculas funcionam.
+- Quando você envia o link por e-mail pelo diálogo, o código vai **no mesmo e-mail**, em um bloco próprio abaixo do link, então o cliente recebe tudo em uma única mensagem.
+- O código funciona por **24 horas a partir do primeiro uso**. Depois disso a barreira o recusa como expirado.
+- O navegador do cliente lembra por cerca de uma hora de um código que aceitou, então recarregar a página não pede de novo.
+- O cliente não consegue obter um código novo sozinho. Quando ele tiver expirado, abra o diálogo Share de novo: o código expirado é substituído por um novo, mostrado em **Access Code** (código de acesso) pronto para copiar. Enviar o link por e-mail de novo também entrega o código novo, mas em um link **Comment & Approve** esse toque em **Send for Review** (enviar para revisão) inicia uma nova rodada e conta para o limite do plano gratuito (veja abaixo). Copiar o código não conta.
 
-Se você copiar o link e enviá-lo por conta própria (chat, seu próprio e-mail), o código não vai junto — mande-o por um segundo canal, separado do link.
+Se você copiar o link e enviá-lo por conta própria (em um chat, ou do seu próprio e-mail), o código não vai junto. Envie-o separadamente, como o diálogo sugere.
 
-## Iniciando uma rodada de revisão
+## Iniciar uma rodada de revisão
 
-Com um link **Comment & Approve**, digite o e-mail do cliente no diálogo Share e aperte **Send for review**. Isso faz duas coisas ao mesmo tempo:
+Com um link **Comment & Approve**, digite o endereço do cliente em **Recipient Email** e pressione **Send for Review**. A linha acima do botão diz: "Sending begins a fresh review round." (o envio inicia uma nova rodada de revisão). Isso faz duas coisas ao mesmo tempo:
 
-1. **Envia o link por e-mail** (e o código de acesso, se ativado) para o destinatário.
-2. **Inicia uma nova rodada de revisão** — o status de todas as linhas volta para **Review**, e o contador de rodadas avança. A página do cliente e o e-mail de feedback do time mostram esse número de rodada.
+1. **Inicia uma nova rodada de revisão.** O status de todas as linhas volta para REVIEW, e o número da rodada sobe. A página do cliente e o e-mail de feedback da equipe mostram esse número de rodada.
+2. **Envia o link por e-mail** (e o código de acesso, se estiver ligado) para esse endereço.
 
-Com um link **View only**, o botão lê **Send link** e apenas o envia por e-mail — nenhuma rodada começa, nenhum status muda.
+O app confirma com "New round started — review link sent to" e o endereço.
 
-No plano gratuito, cada projeto tem **3 rodadas de Send for review**; nos planos pagos são ilimitadas. **Cada pressão em Send for review consome uma rodada** — incluindo reenviar o link por e-mail. Copiar o link ou mudar as opções do link nunca consome. Se você bater no limite, o app oferece um upgrade.
+Com um link **View Only**, o botão diz **Send Link** (enviar link) e só envia o link por e-mail. Nenhuma rodada começa e nenhum status muda.
 
-## Status de linha
+No plano gratuito, cada projeto pode enviar o seu Roteiro AV para revisão 3 vezes. Os planos pagos não têm limite. Cada toque em **Send for Review** conta, inclusive enviar o mesmo link de novo. **Send Link**, copiar o link e mudar as opções dele nunca contam. No limite, o app avisa e oferece **Upgrade**. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
 
-Cada linha carrega um de quatro status, exibido na coluna **Status**:
+## Status das linhas
 
-- **Draft** (rascunho) — ainda não enviada para revisão.
-- **Review** (revisão) — enviada ao cliente, aguardando a resposta dele. É para este status que todas as linhas voltam quando uma rodada começa.
-- **Approved** (aprovada) — o cliente (ou seu time) deu o aval na linha.
-- **Rewrite** (reescrita) — mudanças solicitadas.
+Cada linha leva um de quatro status, mostrado como uma etiqueta na coluna **Status**:
+
+- **DRAFT**: ainda não enviada para revisão.
+- **REVIEW**: enviada ao cliente e aguardando resposta. Todas as linhas voltam para este status quando uma rodada começa.
+- **APPROVED**: o cliente (ou a sua equipe) aprovou a linha.
+- **REWRITE**: alterações pedidas.
 
 O que move uma linha entre eles:
 
-- Os botões **Approve** e **Rewrite** do cliente no site de revisão definem Approved e Rewrite diretamente.
-- **Qualquer comentário ou resposta novos — do cliente ou do seu time — viram a linha para Rewrite.** Isso inclui linhas antes Approved: um comentário é tratado como feedback que precisa ser resolvido, então a aprovação é retirada.
-- **Editar o conteúdo de uma linha Approved** — a duração, o áudio, os GFX ou a descrição — também retira a aprovação e vira a linha para Rewrite. O cliente aprovou o que viu; mudar isso invalida a aprovação.
-- Seu time pode **sobrescrever manualmente** o status de qualquer linha pela célula de status. Um diálogo de confirmação pergunta antes de a sobrescrita valer.
+- Os botões **Approve** (aprovar) e **Rewrite** (reescrever) do cliente na página de revisão definem APPROVED e REWRITE.
+- **Um comentário novo ou uma resposta, do cliente ou da sua equipe, põe a linha em REWRITE.** Isso inclui linhas que estavam APPROVED: um comentário conta como feedback que precisa ser tratado, então a aprovação é retirada.
+- **Editar a duração, o áudio, o GFX ou o texto Visual de uma linha aprovada** também retira a aprovação e define REWRITE. O cliente aprovou o que viu, e mudar isso desfaz a aprovação.
+- A sua equipe pode definir à mão o status de qualquer linha pela célula de status dela. **Set Status?** (definir status?) pergunta antes, porque normalmente o status é definido para você.
 
-A barra superior do app mostra um badge em nível de documento derivado das linhas: qualquer Rewrite torna o documento Rewrite; senão, qualquer Review o torna Review; senão, qualquer Draft o torna Draft; ele só lê Approved quando todas as linhas estão aprovadas. Se todas as linhas estão aprovadas mas o cliente nunca aprovou o documento inteiro, um ícone de aviso âmbar aparece ao lado do badge — o cliente deu o aval linha a linha sem uma aprovação final do documento em si.
+A barra mostra um status para o roteiro inteiro, calculado a partir das linhas: qualquer linha REWRITE o torna REWRITE, senão qualquer linha REVIEW o torna REVIEW, senão qualquer linha DRAFT o torna DRAFT. Ele só mostra APPROVED quando todas as linhas estão aprovadas. Se todas as linhas estão aprovadas mas o cliente nunca aprovou o documento como um todo, **Sign-Off Pending** (aprovação final pendente) aparece ao lado: o cliente aprovou linha a linha, sem uma aprovação final do roteiro inteiro.
 
-## O que seu cliente vê
+## O que o seu cliente vê
 
-O site de revisão é uma página única. O cabeçalho mostra o **nome do projeto**, o **número da rodada** com a **duração total** do roteiro e uma pílula de status do documento (por exemplo, "IN REVIEW"). Abaixo, as linhas — as mesmas linhas da sua Decupagem Linear, com os mesmos números de plano, durações, áudio, visuais, GFX e imagens de pré-visualização (GFX e pré-visualização dividem uma coluna que só aparece enquanto **Show PreVis** está ligado nas suas configurações de exibição).
+A página de revisão é uma página única. O cabeçalho mostra o **nome do projeto**, o **número da rodada** com a **duração total** do roteiro ("Round 2 · Total 0:30") e o status do documento ("IN REVIEW", por exemplo). Abaixo ficam as linhas, as mesmas da sua Decupagem Linear, com os mesmos números de plano, durações, áudio e visuais. Um visual começa com uma linha curta para INT/EXT, o tipo de plano e o movimento de câmera. GFX e imagens de PreVis dividem uma coluna que só aparece enquanto **Show PreVis** (mostrar PreVis) está ligado no menu **Display** (exibição) do Roteiro AV.
 
 Em um link **Comment & Approve**, cada linha tem:
 
-- Botões de alternância **Approve** e **Rewrite**. Um ou outro; tocar no que está ativo desfaz a ação e devolve a linha para Review.
-- Uma **thread de comentários**, recolhida por padrão atrás de um disclosure "N comments". Linhas sem comentários mostram um link **Add comment**. As respostas vão um nível de profundidade.
+- Botões **Approve** e **Rewrite**. Um ou outro. Pressionar de novo o que está ativo ("Approved", "Rewrite requested") devolve a linha para REVIEW.
+- **Comentários**, recolhidos atrás de "N comments" até o cliente abri-los. Uma linha sem comentários mostra **Add comment** (adicionar comentário). As respostas têm um nível só. Depois que uma linha é aprovada, os comentários dela se recolhem e ela não aceita novos.
 
-O cliente só vê **os comentários da rodada atual**. Comentários de rodadas anteriores — inclusive os dele próprio — somem do site quando você inicia uma nova rodada; seu time mantém o histórico completo no app (veja a próxima seção).
+O cliente só vê **os comentários da rodada atual**, os dele e os da sua equipe. Os comentários da sua equipe levam o nome do membro. Os do próprio cliente mostram só quando foram escritos. Os comentários de rodadas anteriores somem da página quando você inicia uma nova rodada, enquanto a sua equipe mantém o histórico completo no app (veja a próxima seção).
 
-Uma linha conta como *tratada* quando o cliente a aprovou, pediu uma reescrita ou comentou nela. Quando todas as linhas foram tratadas, um aviso **All rows reviewed** (todas as linhas revisadas) aparece, oferecendo o envio. Duas ações encerram a revisão:
+Uma linha conta como respondida quando o cliente a aprovou, pediu uma reescrita ou comentou nela. Sempre que todas as linhas estão respondidas, um aviso **All rows reviewed** (todas as linhas revisadas) oferece o envio (ou **Keep reviewing**, continuar revisando). Dois botões no fim da página encerram a revisão:
 
-- **Send responses** — envia o feedback do cliente para o seu time. Fica bloqueado até todas as linhas serem tratadas; o diálogo lista as linhas ainda pendentes.
-- **Approve entire document** — disponível a qualquer momento, independentemente do estado por linha. Aprova todas as linhas e o documento inteiro em um único passo, e trava o link de revisão em somente leitura.
+- **Send responses** (enviar respostas) envia o feedback do cliente à sua equipe. Só é enviado quando todas as linhas estão respondidas. Até lá, o diálogo lista as linhas que ainda esperam ("Rows 3, 5 are not approved or commented.").
+- **Approve entire document** (aprovar o documento inteiro) funciona a qualquer momento, digam o que disserem as linhas. Depois de **Approve this AV Script?** e **Approve document**, ele aprova todas as linhas e o documento inteiro em um passo e deixa a página somente leitura. Quando todas as linhas já estão aprovadas, é o único botão que resta.
 
-Em um link **View only**, a página mostra um banner "This link is view-only" (este link é somente visualização) e nenhum dos controles — sem botões de alternância, sem campos de comentário, sem rodapé.
+Em um link **View Only**, a página mostra "This link is view-only." (este link é somente leitura) e nenhum dos controles: nem botões, nem caixas de comentário.
 
 ## Comentários e rodadas
 
-Todo comentário é marcado com a rodada em que foi escrito. O site de revisão mostra ao cliente apenas a rodada atual; o app mostra ao seu time **todos os comentários de todas as rodadas**, então nada do que o cliente escreveu se perde — uma nova rodada apenas move a conversa adiante do lado do cliente.
+Todo comentário pertence à rodada em que foi escrito. A página de revisão mostra ao cliente só a rodada atual. O app mostra à sua equipe **todos os comentários de todas as rodadas**, então nada do que o cliente escreveu se perde. Uma nova rodada só faz a conversa avançar do lado do cliente.
 
-A atribuição funciona assim:
+Nomes no app:
 
-- Comentários do cliente mostram o endereço de e-mail para o qual o link foi enviado (ou "Client" se o link só foi copiado, nunca enviado por e-mail).
-- Comentários do time mostram o nome do membro; os seus aparecem como "You".
+- Os comentários do cliente mostram o endereço para o qual o link foi enviado, ou "Client" se o link só foi copiado, nunca enviado por e-mail.
+- Os comentários da equipe mostram o nome do membro. Os seus aparecem como "You".
 
-**Resolve** é uma ação exclusiva do time no app — o site de revisão não tem controle de resolução, então use-a para rastrear internamente qual feedback você já resolveu. Só o autor de um comentário pode apagá-lo, o que significa que comentários do cliente não podem ser apagados pelo app de jeito nenhum.
+**Mark as resolved** (marcar como resolvido) é só para a sua equipe, no app. A página de revisão não tem esse controle, então use-o para acompanhar qual feedback você já tratou. Só o autor de um comentário pode excluí-lo, então os comentários do cliente não podem ser excluídos pelo app de jeito nenhum.
 
 ## O e-mail de feedback
 
-Quando o cliente aperta **Send responses** ou **Approve entire document**, o CineLog envia um e-mail para o seu time: *"The client finished an AV Script review."* (o cliente concluiu uma revisão do Roteiro AV). Ele vai para o dono do projeto mais todos cuja função concede acesso ao Roteiro AV, e inclui o número da rodada e as contagens de linhas aprovadas/para reescrever.
+Quando o cliente pressiona **Send responses** ou aprova o documento inteiro, o CineLog manda um e-mail à sua equipe: "The client finished an AV Script review" (o cliente terminou uma revisão do Roteiro AV). Ele vai para o proprietário do projeto e para todos cuja função pode editar o Roteiro AV, e traz o número da rodada, quantas linhas foram aprovadas e quantas precisam de alterações, com um link para a revisão.
 
-O e-mail dispara **uma vez por rodada**. Se o cliente continuar fazendo alterações depois de enviar, o site avisa a ele que o time já foi notificado e que as alterações mais recentes estão visíveis — sem e-mails duplicados. O próximo **Send for review** rearma o disparo para a nova rodada.
+O e-mail vai **uma vez por rodada**. Se o cliente continua fazendo alterações depois de enviar, a página diz a ele "The team was already notified for this round — your latest changes are visible to them." (a equipe já foi avisada nesta rodada, e as suas últimas alterações estão visíveis para ela). O próximo **Send for Review** inicia uma nova rodada e, com ela, um novo e-mail.
 
 ## Depois da aprovação
 
-Quando o cliente aprova o documento inteiro:
+Depois que o cliente aprova o documento inteiro:
 
-- O **link de revisão vira somente leitura**. O cliente ainda pode abri-lo e ler tudo — linhas e comentários — mas não pode mais aprovar, pedir reescritas ou comentar.
-- **Seu time pode continuar editando** no app normalmente; a aprovação não trava nada do seu lado.
-- O próximo **Send for review** reabre a revisão: uma nova rodada começa, as linhas voltam para Review e o link volta a aceitar respostas.
+- A **página de revisão fica somente leitura**, com "This AV Script has been approved and is now read-only." O cliente ainda pode abri-la e ler tudo, linhas e comentários, mas não pode mais aprovar, pedir reescritas nem comentar.
+- **A sua equipe pode continuar editando** no app como sempre. A aprovação não bloqueia nada do seu lado.
+- O próximo **Send for Review** reabre a revisão: uma nova rodada começa, as linhas voltam para REVIEW e a página aceita respostas de novo.
 
-## Permissões
+## Quem pode enviar
 
-O compartilhamento é controlado pela mesma permissão que edita o roteiro. Criar, atualizar, enviar e revogar o link de revisão — e iniciar rodadas — exigem a permissão de **edição da Decupagem** no projeto. Visualizar o Roteiro AV exige visualização da Decupagem, ou uma concessão avulsa de visualização do Roteiro AV, útil para uma função que deve acompanhar as revisões do cliente sem ver o resto da decupagem. Funções e permissões vivem em [Elenco e Equipe](/pt/castandcrew).
+Criar, alterar, revogar e enviar o link de revisão, e portanto iniciar rodadas, exige **Edit** na Decupagem, que é o mesmo Edit do Roteiro AV. Ler o Roteiro AV exige View na Decupagem, ou View só no Roteiro AV, o que serve para alguém que deve acompanhar as revisões do cliente sem ver o resto da decupagem. Veja [Funções e acesso](/pt/guides/roles-and-access).
 
 ## Comportamento offline
 
-Do seu lado, editar linhas e escrever comentários funcionam totalmente offline — as alterações salvam localmente e sincronizam quando você reconecta, como todo o resto no CineLog. O gerenciamento do link, não: criar, atualizar, revogar e enviar o link exigem conexão.
+Do seu lado, editar linhas e escrever comentários funcionam offline. As alterações são salvas no dispositivo e sincronizam quando você reconecta, como todo o resto no CineLog. A gestão do link não: criar, alterar, revogar e enviar o link precisam de conexão.
 
-**O lado do seu cliente não funciona offline de jeito nenhum.** O site de revisão é uma página web comum: seu cliente precisa de conexão com a internet para abrir o link, ler o roteiro, comentar e aprovar. Nada do que ele faz fica em fila ou salvo offline — se a conexão cair no meio da revisão, a próxima ação dele simplesmente falha até ele voltar a ficar online.
-
-Uma sutileza: um comentário que você escreve offline é marcado com a rodada que estiver **atual quando ele sincronizar**. Se alguém do seu time enviar uma nova rodada enquanto você está offline, seu comentário cai nessa nova rodada.
+**O lado do seu cliente não funciona offline de jeito nenhum.** A página de revisão é uma página web comum: o seu cliente precisa de conexão com a internet para abrir o link, ler o roteiro, comentar e aprovar. Nada do que ele faz é guardado para depois. Se a conexão cair no meio da revisão, a próxima ação dele falha até ele voltar a ficar online.

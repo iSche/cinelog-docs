@@ -1,0 +1,104 @@
+---
+title: Was der kostenlose Tarif umfasst
+lastUpdated: 2026-12-08
+description: "Jedes Limit des kostenlosen Tarifs, was CineLog sagt und tut, wenn du es erreichst, was mit Arbeit passiert, die schon über einem Limit liegt, die kostenlosen /refs-Suchen, wie die bezahlten Tarife im Vergleich aussehen und wo du upgradest."
+---
+import { Aside } from '@astrojs/starlight/components';
+
+Jedes Werkzeug in CineLog funktioniert im kostenlosen Tarif. Was der kostenlose Tarif begrenzt, ist der Umfang: ein Projekt, ein kleiner Dateispeicher, zwei Personen mit App-Zugriff und eine Obergrenze dafür, wie viel ein Projekt von manchen Dingen enthalten kann. Diese Seite listet jedes Limit auf und was passiert, wenn du es erreichst.
+
+## Die Limits
+
+| Was | Kostenloser Tarif |
+|---|---|
+| Eigene Projekte | 1 |
+| Speicher für hochgeladene Dateien | 50 MB |
+| Personen mit App-Zugriff | 2 |
+| Szenen pro Projekt | 25 |
+| Einstellungen pro Projekt | 50 |
+| Dispositionen pro Projekt | 5 |
+| Dispositions-Versände pro Projekt | 3 |
+| AV-Skript-Versände zur Freigabe pro Projekt | 3 |
+| Pitch Decks pro Projekt | 1 |
+| /refs-Suchen | 20, einmalig pro Konto |
+
+Die bezahlten Tarife (Filmmaker, Production Company und Studio) haben keines der Limits pro Projekt. Sie unterscheiden sich nur bei Projekten, Speicher und Personen mit App-Zugriff. Siehe [Bezahlte Tarife](#bezahlte-tarife).
+
+Ab zwei Tagen nach deiner Registrierung, solange dein eigener Workspace im kostenlosen Tarif ist, steht über dem Button **More** unten in der Seitenleiste ein Hinweis "You're on the Free plan." mit **Upgrade**. Auf dem Smartphone ist er der erste Eintrag im More-Sheet.
+
+## Was an jedem Limit passiert
+
+Wenn CineLog dich an einem Limit stoppt, nennt die Meldung das Limit, und die meisten bieten **Upgrade** an, das die Seite Subscription öffnet.
+
+### Projekte
+
+Der kostenlose Tarif fasst ein eigenes Projekt. Projekte, die andere mit dir teilen, zählen nicht, und du kannst in so vielen davon arbeiten, wie du eingeladen wirst. Sobald du dein eines Projekt hast, öffnet **New Project** statt des Formulars **Project Limit Reached** (Projektlimit erreicht), mit **Upgrade**. Wenn du gerade eben woanders upgegradet hast, drücke im selben Dialog **Already upgraded? Refresh**.
+
+### Speicher
+
+Die 50 MB umfassen jede Datei, die in deinen Workspace hochgeladen wird, in jedem Projekt und von wem auch immer: Bilder und Videos im [Medien-Explorer](/de/mediaexplorer), PreVis-Frames, Logos und Referenzbilder. Drehbücher, Einstellungslisten, Drehpläne, Kontakte und der Rest deiner Projektdaten zählen nicht. Der Button **Storage** im Medien-Explorer zeigt, wie viel belegt ist. Ein Upload, der das Limit überschreiten würde, findet nicht statt, und die App sagt "Your workspace's storage is full. Upgrade for more space."
+
+### Personen mit App-Zugriff
+
+Zwei Personen außer dir können in deinem ganzen Workspace App-Zugriff haben. Du kannst so viele Personen zu deinem Cast & Crew hinzufügen, wie du willst. Das Limit zählt nur, wer das Projekt in der App öffnen kann. Eine Person belegt einen Platz, egal wie viele Rollen oder Projekte sie hat, eine eingeladene Person belegt einen Platz schon, bevor sie annimmt, und du als Inhaber belegst keinen.
+
+Wenn beide Plätze belegt sind, steht im Rollen-Dialog der nächsten Person "App access limit reached" und "Your plan includes app access for 2 people", mit deaktiviertem Schalter und **Upgrade** daneben. Diese Person bleibt ohne App-Zugriff in deiner Besetzungsliste und auf deinen Dispositionen. Um einen Platz freizumachen, schalte den Zugriff einer Person in ihrem Rollen-Dialog oder auf der Seite Workspace Access aus. Siehe [Rollen & Zugriff](/de/guides/roles-and-access#wie-plätze-gezählt-werden).
+
+### Szenen und Einstellungen
+
+Die Einstellungsliste eines Projekts fasst bis zu 25 Szenen und 50 Einstellungen. Dein Drehbuch selbst hat kein Limit.
+
+- Wenn du am Limit von Hand eine Einstellung oder Szene hinzufügst, wird sie nicht hinzugefügt. Die App sagt zum Beispiel "Your free plan includes up to 50 shots per project. Upgrade to keep adding."
+- [Einstellungsliste automatisch befüllen](/de/guides/shot-list/populate) zeigt das Limit in seinem Dialog und fügt Szenen in Drehbuchreihenfolge hinzu, bis die nächste nicht mehr passen würde. Wenn das Drehbuch mehr hat, sagt der Dialog, dass die Szenen jenseits des Limits nicht hinzugefügt werden.
+- [Eine Einstellungsliste importieren](/de/guides/shot-list/importing) sagt, wie viele Einstellungen der Datei passen, und bietet an, diese zu importieren, zum Beispiel **Import First 10**.
+
+### Dispositionen
+
+Ein Projekt fasst Dispositionen für bis zu 5 Drehtage. Eine sechste zu erstellen, über **New Call Sheet**, das Raster oder einen Tag der Produktions-Einstellungsliste, findet nicht statt, und die App sagt "Your free plan includes up to 5 call sheets per project. Upgrade to keep adding." Lösche eine, und du kannst eine andere erstellen.
+
+### Dispositions-Versände
+
+Jedes Projekt kann 3-mal Dispositionen versenden. Ein Versand zählt einmal, egal an wie viele Personen er geht. Der vierte Versand geht nicht raus, und die App sagt dir, dass das Limit des kostenlosen Tarifs erreicht ist. Siehe [Dispositionen](/de/guides/generating-call-sheets).
+
+### AV-Skript-Versände zur Freigabe
+
+Jedes Projekt kann 3 Review-Runden mit Kunden starten. Jeder Druck auf **Send for Review** im Share-Dialog des AV-Skripts startet eine Runde und zählt, auch wenn du denselben Link noch einmal sendest. **Send Link** bei einem Link nur zum Ansehen und das Kopieren des Links zählen nie. Am Limit sagt die App das und bietet **Upgrade** an. Siehe [Kundenfreigabe im AV-Skript](/de/guides/av-script/client-review).
+
+### Pitch Decks
+
+Jedes Projekt hat ein Pitch Deck. **New Deck** erstellt kein zweites, und die App sagt "Your free plan includes up to 1 pitch deck per project. Upgrade to keep adding." Die CineLog-Vorlagen kannst du kostenlos als Ausgangspunkt nehmen. Ein Deck als Vorlage für deinen ganzen Workspace zu speichern und Vorlagendateien zu exportieren oder zu importieren, braucht einen bezahlten Tarif. Siehe [Pitch Deck](/de/pitchdeck).
+
+### /refs-Suchen
+
+[/refs](https://therefs.org) ist eine Partner-Bibliothek von Filmbildern, die du direkt in CineLog durchsuchen und zu deinem PreVis, deinem Pitch Deck oder deiner Medienbibliothek hinzufügen kannst (siehe [Referenzbilder](/de/referenceframes)). Jeder bezahlte Tarif enthält unbegrenztes Suchen. Im kostenlosen Tarif bekommt dein Konto einmalig 20 kostenlose Suchen, gemeinsam für jeden kostenlosen Workspace, in dem du arbeitest.
+
+Eine Suche zählt, wenn sie einen neuen Satz Ergebnisse bringt: neue Wörter, ein geänderter Filter oder **More from This Title**. Weiterblättern in denselben Ergebnissen, das Öffnen eines Frames, seine Similar Frames und das Hinzufügen von Frames zählen nicht. Eine Zeile unter dem Suchfeld sagt, wie viele übrig sind, zum Beispiel "14 free searches left". Wenn sie aufgebraucht sind, zeigt der Browser "You've used your 20 free searches." mit dem Weg zum Upgrade.
+
+## Arbeit, die schon über einem Limit liegt
+
+Nichts wird ausgeblendet, gesperrt oder gelöscht, weil es über einem Limit liegt. Wenn ein Projekt mehr Einstellungen, Dispositionen oder Decks hat, als der kostenlose Tarif erlaubt (zum Beispiel, nachdem ein bezahlter Tarif endet), bleibt jedes davon erhalten und bearbeitbar. Du kannst nur keine weiteren hinzufügen, bis das Projekt wieder unter dem Limit liegt. Personen, die schon App-Zugriff haben, behalten ihn, und schon hochgeladene Dateien bleiben.
+
+## Im Projekt von jemand anderem arbeiten
+
+Limits richten sich nach dem Tarif des Workspace, zu dem das Projekt gehört, nicht nach deinem. In einem Projekt, das jemand mit dir geteilt hat, entscheidet dessen Tarif, und nur diese Person kann ein Limit durch ein Upgrade aufheben. Dein eigener Tarif ändert daran nichts, weder so noch so.
+
+## Bezahlte Tarife
+
+| Tarif | Projekte | Speicher | Personen mit App-Zugriff |
+|---|---|---|---|
+| Filmmaker | 3 | 3 GB | 20 |
+| Production Company | 10 | 20 GB | 50 |
+| Studio | 30 | 60 GB | 100 |
+
+Keiner der bezahlten Tarife hat die Limits pro Projekt für Szenen, Einstellungen, Dispositionen, Versände oder Pitch Decks, und jeder enthält unbegrenztes Suchen auf /refs. Die Preise stehen auf [cinelog.com/pricing](https://cinelog.com/de/pricing/).
+
+## Upgraden
+
+Auf Desktop und Tablet öffnest du das Menü **More** (das Zahnrad unten in der Seitenleiste) und wählst **Subscription** (Abonnement). Auf dem Smartphone tippst du in der unteren Leiste auf **More** und wählst im More-Sheet **Subscription**. **Upgrade** in jeder Limit-Meldung und im Hinweis zum kostenlosen Tarif öffnet dieselbe Seite.
+
+- Auf iPhone, iPad, Mac und Android verkauft die Seite Subscription die Tarife über den App Store oder Google Play.
+- Im Browser unter app.cinelog.com und unter Windows sagt die Seite "Plans are managed on cinelog.com", und **See plans** öffnet die Tarife auf der Website. Dein Workspace wechselt in den neuen Tarif, sobald der Kauf abgeschlossen ist. Siehe [CineLog im Browser](/de/guides/cinelog-in-the-browser#abonnements-im-browser).
+
+<Aside type="note">
+Die Personen, die du einlädst, brauchen keinen bezahlten Tarif, um in deinem Projekt zu arbeiten. Ihr Zugriff kommt aus deinem Tarif.
+</Aside>

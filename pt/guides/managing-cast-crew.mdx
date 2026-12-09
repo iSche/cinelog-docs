@@ -1,76 +1,100 @@
 ---
 title: Gerenciar elenco e equipe
-lastUpdated: 2026-08-10
-description: "Adicione funções e departamentos, crie funções personalizadas, numere e vincule seu elenco a personagens, gerencie contatos do workspace e controle acesso com toggles de intenção. Os dados de equipe fluem diretamente para as ordens do dia do CineLog."
+lastUpdated: 2026-12-08
+description: "Adicione funções e departamentos, crie funções personalizadas, mude a função de uma vaga, numere seu elenco e vincule-o a personagens, gerencie os contatos do workspace e dê às pessoas acesso ao app. Os dados da equipe seguem direto para as ordens do dia do CineLog."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-O módulo de Elenco e Equipe do CineLog atua tanto como seu diretório de produção quanto como sua porta de segurança. Ele separa estritamente os contatos globais dos membros ativos do projeto para garantir um controle de acesso robusto.
+O módulo Elenco e Equipe do CineLog é ao mesmo tempo o diretório da sua produção e o lugar onde você decide quem entra no projeto. Ele mantém seus contatos separados das pessoas que trabalham neste projeto, então adicionar alguém à sua agenda de contatos nunca dá acesso por si só.
 
 ## 1. A estrutura unificada do diretório
 
 O CineLog gerencia sua equipe usando duas camadas distintas:
-- **Contatos do Workspace:** este é seu rolodex mestre. Qualquer pessoa que você adicione a qualquer projeto é salva aqui automaticamente.
-- **Elenco e Equipe do Projeto:** este é o roster do seu *projeto atual*. Ele vincula pessoas dos seus Contatos do Workspace a funções específicas neste projeto.
+- **Contatos do workspace:** esta é a sua agenda principal. Qualquer pessoa que você adicione a qualquer projeto é salva aqui automaticamente.
+- **Elenco e Equipe do projeto:** esta é a lista do seu projeto *atual*. Ela liga pessoas dos seus contatos do workspace a funções específicas neste projeto.
 
-## 2. Adicionando membros à equipe
+## 2. Adicionar membros da equipe
 
-Você pode adicionar facilmente novos membros diretamente ao seu projeto. O CineLog usa um diálogo unificado que cuida da criação do contato e da atribuição da função em uma única etapa perfeita.
+Você adiciona uma função e a pessoa que a ocupa em um único diálogo, ou adiciona a função sozinha e a preenche depois.
 
 <Steps>
-1. **Abra Elenco e Equipe:** navegue até o módulo de Elenco e Equipe pela barra lateral esquerda. O módulo tem duas visões — **Cast & Crew**, o elenco e a equipe deste projeto, e **Contacts**, sua agenda de todo o workspace (um subitem sob Cast & Crew na barra lateral, e um seletor em pílula no celular). Certifique-se de estar em **Cast & Crew**.
-2. **Adicionar uma Função:** clique no botão **"+ Add Role"**.
-3. **Selecionar ou Criar:** o diálogo unificado abre. Você pode buscar e selecionar uma pessoa existente nos seus Contatos do Workspace, ou simplesmente digitar um novo nome para criar instantaneamente um contato novo.
-4. **Escolha uma Função:** busque na lista de funções e escolha uma (ex.: *1º Assistente de Direção*, *Gaffer*, *Ator Principal*).
-5. **Detalhes de Contato:** insira o e-mail e o telefone da pessoa. Embora opcional, eles são altamente recomendados se você pretende enviar Ordens do Dia ou convidá-la para o app.
+1. **Abra Cast & Crew:** vá até o módulo Cast & Crew pela barra lateral esquerda. O módulo tem duas visualizações: **Cast & Crew**, a lista deste projeto, e **Contacts** (contatos), a agenda de contatos de todo o workspace. No computador ou no tablet, Contacts é um subitem abaixo de Cast & Crew na barra lateral. No celular, alterne entre as duas com a chave **Cast & Crew** | **Contacts** na parte de baixo da tela. Confira se você está em **Cast & Crew**.
+2. **Adicione uma função:** clique em **Add Role** (adicionar função) na barra superior. No celular, é o ícone de pessoa com um sinal de mais na barra superior.
+3. **Escolha uma função:** pesquise na lista de funções e escolha uma (por exemplo, *1st Assistant Director*, *Gaffer*, *Principal*).
+4. **Escolha a pessoa:** pesquise nos contatos do workspace e escolha alguém. Para uma pessoa nova, escolha **Add Contact** (adicionar contato) no fim da lista (ele diz **Add "Jane Doe"** depois que você digita um nome que não está lá) e preencha nome, e-mail e telefone. E-mail e telefone são opcionais, mas as ordens do dia e os convites vão por e-mail.
+5. **Send Invite:** esta chave (enviar convite), ligada por padrão, envia à pessoa um convite para o projeto por e-mail. Desligue-a para manter a pessoa na lista e nas ordens do dia sem acesso ao app. Ela fica desligada para um contato sem endereço de e-mail.
+6. **Confirme:** pressione **Add Role**. Sem ninguém escolhido, a função vai para o quadro como uma vaga em aberto que você pode preencher depois clicando nela.
 </Steps>
 
-Você pode atribuir múltiplas funções a uma única pessoa caso ela esteja usando muitos chapéus na sua produção!
+Você pode atribuir várias funções a uma única pessoa se ela acumula muitos papéis na sua produção!
+
+### Um contato por endereço de e-mail
+
+Cada endereço de e-mail pertence a um único contato no seu workspace. Se o e-mail que você digita para uma pessoa nova já pertence a um contato, o CineLog pergunta **Assign Existing Contact?** (atribuir contato existente?), diz qual contato o tem e oferece **Assign Existing**, para que a mesma pessoa não acabe duas vezes na sua lista. O formulário **Add Contact** em Contacts faz o mesmo com **Open Existing Contact?** (abrir contato existente?) e **Open Existing**.
+
+### Funções padrão
+
+A lista de funções segue o modo como as produções montam a equipe: grupos como Production, Camera, Grip & Electric e Cast, departamentos dentro deles, e funções dentro destes. O departamento Grip, por exemplo, tem Key Grip, Best Boy Grip, Grip e Dolly Grip. As vagas de elenco usam as funções de Talent (Principal, Supporting, Day Player) e as funções de Background (Extra, Stand-in).
 
 ### Funções personalizadas
 
-Quando sua produção tem um cargo que a lista padrão não conhece, crie o seu. Digite o nome no campo de busca de funções e, quando nada corresponder, você recebe a opção **Create "…" as a custom role**. Algumas coisas para saber:
+Quando a sua produção tem um trabalho que a lista padrão não conhece, crie o seu. Digite o nome no campo de busca de funções e, quando nada corresponde, você recebe a opção **Create "Unit Medic" as a custom role** (criar como função personalizada, com o seu nome entre as aspas). Algumas coisas a saber:
 
-- Funções personalizadas pertencem ao **workspace**, não ao projeto, então todo projeto do seu workspace pode usá-las a partir dali.
-- Todas ficam em um único departamento chamado **Custom**, que vem depois dos departamentos padrão no quadro.
-- Os nomes precisam ser únicos. Se o nome já existe como função padrão ou personalizada, o CineLog avisa qual é, e você escolhe a existente.
-- A opção de criar aparece no caminho principal **+ Add Role**. Adicionar pelo botão **+** de um departamento específico oferece apenas as funções daquele departamento, porque uma função personalizada não pode ficar ali.
-- Ainda não dá para renomear ou excluir funções personalizadas dentro do app. Dê a elas o nome que deve sair impresso na ordem do dia.
+- As funções personalizadas pertencem ao **workspace**, não ao projeto, então todos os projetos do seu workspace podem usá-las dali em diante.
+- Todas ficam em um departamento chamado **Custom**, que vem depois dos departamentos padrão no quadro.
+- Os nomes precisam ser únicos. Se o nome já existe como função padrão ou personalizada, o CineLog diz qual, e você escolhe a existente.
+- A opção de criar aparece quando você adiciona por **Add Role** na barra superior. Adicionar pelo botão **+** de um departamento específico oferece apenas as funções daquele departamento, porque uma função personalizada não pode ficar ali.
+- Ainda não há como renomear ou excluir funções personalizadas dentro do app. Dê a elas o nome que a ordem do dia deve imprimir.
+
+### Mudar a função de uma vaga
+
+A função de uma vaga pode ser mudada depois que ela é criada, esteja em aberto ou preenchida, sem remover a vaga. Isso é mais útil para as vagas de elenco que a [Análise Técnica do Roteiro](/pt/breakdown) criou, cuja função (Principal, Supporting ou Day Player) é um palpite baseado em quantas cenas o personagem tem.
+
+- Em uma vaga preenchida, abra o diálogo da função e pressione **Change** (mudar) na linha **Role**.
+- Em uma vaga em aberto, passe o mouse sobre o cartão e pressione o ícone de troca (**Change Role**, mudar função).
+- No celular, abra o menu **⋯** do cartão e escolha **Change Role**.
+
+Escolha a nova função e pressione **Change Role**. Uma vaga de Talent só muda para outra função de Talent, e qualquer outra vaga (Background inclusive) só para uma função fora de Talent. A pessoa na vaga fica, e a vaga mantém seu número de elenco e seu vínculo com o personagem. Se a pessoa tem acesso ao app, o acesso dela agora vem da nova função. Mais em [Funções e acesso](/pt/guides/roles-and-access#mudar-a-função-de-alguém).
 
 ### Números de elenco e personagens
 
-As vagas do grupo Elenco (os departamentos Elenco e Figurantes) carregam duas coisas que as vagas da equipe não têm: um **número de elenco** e um **personagem**.
+As vagas do grupo Cast (Talent e Background) têm duas coisas que as vagas de equipe não têm: um **número de elenco** e um **personagem**.
 
-- O número é o que as ordens do dia e o Day Out of Days imprimem ao lado do ator. Toque no chip de número na seção **Character** da vaga para defini-lo à mão. Os números são únicos — se o 3 já está ocupado, o CineLog diz quem está com ele.
-- **Link…** conecta a vaga a um personagem da [Análise Técnica do Roteiro](/pt/breakdown), e a vaga passa a se ler como uma folha de casting: "Jane Doe como MARIA", com "1 · MARIA — Principal" embaixo. Se ainda não houver personagens para vincular, marque o elenco na análise técnica primeiro.
-- A análise técnica normalmente faz a primeira passada por você: cria uma vaga de elenco em aberto e numerada para cada personagem detectado, com uma função sugerida que você pode mudar. Veja [Análise Técnica do Roteiro](/pt/breakdown).
-- Para reordenar o elenco, pressione e segure uma linha do elenco e arraste. Todo o grupo Elenco é renumerado conforme a nova ordem, primeiro Elenco, depois Figurantes, para que o quadro sempre leia de 1 a N de cima para baixo.
+- O número é o que as ordens do dia e o Day Out of Days imprimem ao lado do ator. Ele aparece como um pequeno selo no fim do cartão da vaga.
+- A [Análise Técnica do Roteiro](/pt/breakdown) normalmente faz a primeira passagem para você: ela cria uma vaga de Talent em aberto e numerada para cada personagem detectado, com uma função estimada que você pode mudar.
+- Para reordenar o elenco, pressione e segure uma linha do elenco e arraste-a. O grupo Cast inteiro é renumerado na nova ordem, Talent primeiro, depois Background, então o quadro sempre vai de 1 a N a partir do topo.
+- **Link** (vincular), na linha **Character** do diálogo da função, conecta a vaga a um personagem do Breakdown. A segunda linha do cartão passa a ser lida como uma ficha de elenco: "MARIA — Principal". Depois de vinculada, a linha oferece **Change** e **Unlink** (desvincular). Se ainda não há personagens para vincular, marque o elenco na análise técnica primeiro.
 
 ---
 
 ## 3. Controle de acesso e convites
 
-Atribuir um contato a uma função do projeto define automaticamente o acesso dele como **pendente** e envia um e-mail de convite. Ele se torna um colaborador ativo assim que aceita, ou instantaneamente se já colabora em outro projeto do seu workspace.
+Atribuir um contato com **Send Invite** ligado envia a ele um e-mail de convite. Ele se torna um colaborador ativo quando aceita, ou na hora, se já aceitou um convite para outro projeto do seu workspace.
 
-Para manter alguém apenas como contato — no seu roster e nas ordens do dia, mas sem acesso ao app — deixe a vaga da função em aberto, ou desligue o acesso dele com o Toggle de Intenção abaixo.
+Para manter alguém apenas como contato, na sua lista e nas ordens do dia mas sem acesso ao app, deixe a vaga da função em aberto, atribua a pessoa com **Send Invite** desligado, ou desligue o acesso dela no diálogo da função.
 
-### O "Toggle de Intenção"
+### O diálogo da função
 
-Clique na função de qualquer pessoa na lista de Elenco e Equipe do Projeto para abrir o **Diálogo de Detalhes da Função**. Dentro dele, você encontrará o **Formulário de Controle de Acesso**.
+Clique em um cartão preenchido para abrir o diálogo da função. À esquerda fica a pessoa: **Role** com **Change**, **Character** para uma vaga de elenco, **Email** com **Edit** (editar) e **Phone**. À direita fica o acesso dela. Na parte de baixo, **Unassign** (desatribuir) tira a pessoa da função e **Remove Role** (remover função) remove a vaga. Os dois perguntam antes. No celular, as mesmas partes abrem como um sheet: primeiro a pessoa, depois o acesso dela, com **Unassign** e **Remove Role** como as últimas linhas.
 
-No topo desse formulário está o **Toggle de Intenção de Acesso**.
+No topo do lado do acesso fica **App Access** (acesso ao app), a situação da pessoa em palavras e uma chave:
 
-- **ON (Concedido/Pendente):** o estado padrão no momento em que você atribui um contato a uma função. O CineLog envia a ele um e-mail de convite e ele entra assim que aceita; se já colabora em outro projeto do seu workspace, é admitido instantaneamente.
-- **OFF (Não Permitido):** a pessoa permanece no seu roster e nas ordens do dia, mas não pode entrar no projeto. Desligue para contatos que não devem ter acesso ao app.
+- **On:** o convite é enviado ("Invitation will be sent", depois "Invited, not accepted yet", com **Resend**, reenviar), e quando a pessoa aceita a linha diz "Has access".
+- **Off:** "No app access". A pessoa fica na sua lista e nas ordens do dia, mas não consegue abrir o projeto.
+- Se ela recusou, a linha diz "Declined the invitation" e **Invite Again** (convidar de novo) envia um novo convite.
+
+A lista completa de situações está em [Funções e acesso](/pt/guides/roles-and-access#dar-acesso-ao-app-a-alguém).
 
 <Aside type="note">
-**Gerenciamento de equipe:** qualquer pessoa com permissão de **Edit** no módulo de Elenco e Equipe pode alternar as intenções de acesso e modificar a ACL para outros membros da equipe. Isso permite delegar tarefas de onboarding e segurança aos seus Gerentes ou Coordenadores de Produção!
+**Gestão da equipe:** qualquer pessoa cuja função tenha **Edit** em **Cast & Crew** pode ligar e desligar o acesso das pessoas e mudar o que cada função pode fazer, então você pode passar a entrada de novas pessoas para o seu diretor de produção ou coordenador. O acesso ao Pitch Deck fica com o proprietário do projeto.
 </Aside>
 
-### Controle de Acesso Baseado em Função (RBAC)
+### O que cada função pode fazer
 
-Quando você concede acesso a um usuário ao seu projeto, o que ele pode realmente *fazer*?
+Abaixo de App Access fica a **grade de acesso** da função, com o nome da função no título ("Principal Access") e o número de pessoas que ela alcança. Cada ferramenta tem uma marcação **View** (ver) e uma marcação **Edit**, e **Full access** (acesso total) liga tudo, exceto /refs e Pitch Deck. As alterações são salvas conforme você clica e valem para todos com aquela função neste projeto.
 
-O CineLog usa **Controle de Acesso Baseado em Função (RBAC)**. As permissões de um usuário são influenciadas pela função da indústria que você atribuiu a ele, com padrões sensatos aplicados com base em seu departamento e posição na hierarquia.
+O acesso vem da função, não da pessoa: duas pessoas na mesma função recebem o mesmo acesso, e alguém com várias funções recebe tudo o que qualquer uma delas permite. Cada departamento começa com padrões sensatos, e **Reset** (restaurar) devolve a eles uma função que você mudou. Um membro cuja função só pode ver uma ferramenta recebe ali uma página somente leitura. Veja [Funções e acesso](/pt/guides/roles-and-access) para cada marcação e para o que um membro somente leitura vê.
 
-Como Proprietário do Projeto, você pode sobrescrever as permissões padrão dentro do Diálogo de Detalhes da Função, ajustando o acesso de Visualização/Edição para módulos individuais daquela pessoa específica.
+### Quem tem acesso em todo o seu workspace
+
+Como proprietário do workspace, **Access** (acesso) na barra superior de Cast & Crew (no celular, um ícone na barra superior) abre **Workspace Access**: todos com acesso ao app em todos os projetos do seu workspace, com uma chave por pessoa por projeto e o número de assentos que seu plano usa. Uma pessoa ocupa um assento, não importa em quantos projetos esteja, e você não ocupa nenhum. No plano gratuito, duas pessoas além de você podem ter acesso ao app. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).

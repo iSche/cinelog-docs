@@ -1,63 +1,83 @@
 ---
 title: Importer des scénarios
-lastUpdated: 2026-08-08
-description: "Importe des fichiers FDX, Fountain, PDF, TXT et RTF via un écran de vérification : compare chaque changement côte à côte, accepte ou refuse ligne par ligne, résous les conflits avec le matériel verrouillé et adopte les numéros de scène."
+lastUpdated: 2026-12-08
+description: "Importe des fichiers FDX, Fountain, PDF, TXT et RTF via un écran de vérification : vois chaque modification côte à côte, accepte ou refuse chacune, résous les conflits avec le matériel verrouillé et adopte des numéros de scène. Les sections Fountain et les pages de titre en six langues sont lues aussi."
 ---
 
-Ce guide suppose que tu as lu [Les bases](/fr/guides/introduction).
+Ce guide suppose [Les bases](/fr/guides/introduction).
 
-CineLog n'applique jamais un import à l'aveugle. Il analyse le fichier en mémoire, le compare au scénario que tu as ouvert et te montre chaque différence avant que quoi que ce soit ne change. C'est toi qui décides de ce qui passe, ligne par ligne si tu veux. Ça compte surtout sur un scénario déjà verrouillé et diffusé, mais c'est aussi tout simplement une meilleure façon de récupérer une réécriture.
+CineLog n'applique jamais un import à l'aveugle. Il analyse le fichier en mémoire, le compare au scénario que tu as ouvert, et te montre chaque différence avant que quoi que ce soit ne change. Tu décides de ce qui entre, ligne par ligne si tu veux. C'est surtout important sur un scénario déjà verrouillé et diffusé, mais c'est aussi tout simplement une façon plus agréable d'intégrer une réécriture.
 
 ## Lancer un import
 
-Clique sur **Import** dans la barre de menu supérieure du Logiciel de Scénario. Le bouton porte le raccourci `Cmd / Ctrl + I`, qui lance un import chaque fois que le raccourci n'est pas occupé à mettre en italique le texte sélectionné. Sur téléphone, c'est l'icône d'import dans la barre d'application. Les formats pris en charge sont **FDX, Fountain, PDF, TXT et RTF**. Un PDF passe d'abord par une étape supplémentaire : une petite boîte de dialogue pour choisir comment le texte est extrait.
+Clique sur **Import** dans la barre de menu supérieure du Logiciel de Scénario, ou appuie sur `Cmd / Ctrl + Shift + I`. La touche fonctionne même pendant que tu tapes dans le scénario. Sur le téléphone, c'est l'icône d'import dans la barre supérieure. Les formats pris en charge sont **FDX, Fountain, PDF, TXT et RTF**. Un PDF passe d'abord par une étape de plus, une petite boîte de dialogue sur la façon dont le texte est récupéré.
+
+Avant la version 2.0.0, la touche était `Cmd / Ctrl + I`. Cette touche est maintenant Italic.
+
+Les membres de l'équipe qui peuvent seulement consulter le scénario n'ont ni le bouton Import ni la touche.
 
 ## Importer dans un projet neuf
 
-Si le projet contient encore le scénario de démarrage intact, CineLog fait l'économie du cérémonial et affiche une seule boîte de dialogue avec le titre et la taille du fichier, du genre « 46 scenes · 512 lines ». **Import** remplace le scénario de démarrage d'un coup. **Review first** (vérifier d'abord) t'emmène quand même à l'écran de vérification, où chaque scène se réduit à une ligne avec un choix **Skip / Include** (ignorer / inclure), au cas où tu voudrais en laisser certaines de côté.
+Si le projet contient encore le scénario de départ intact, CineLog saute le cérémonial et affiche une seule boîte de dialogue avec le titre et la taille du fichier, par exemple "46 scenes · 512 lines". **Import** remplace le scénario de départ d'un seul coup. **Review First** (vérifier d'abord) t'emmène quand même à l'écran de vérification, où chaque scène se réduit à une ligne avec un choix **Skip / Include** (ignorer / inclure), au cas où tu voudrais laisser certaines scènes de côté.
 
-Dès que tu as tapé un seul caractère dans le scénario de démarrage, il cesse de compter comme intact et chaque import passe par la vérification complète.
+Dès que tu as tapé un seul caractère dans le scénario de départ, il ne compte plus comme intact et chaque import passe par la vérification complète.
+
+## Ce que contient un fichier Fountain
+
+Les fichiers Fountain portent souvent plus que les éléments du scénario, et l'import lit quelques-uns de ces extras.
+
+- **Sections.** Une ligne de section (une ligne qui commence par `#`) qui contient un en-tête de scène devient cet en-tête de scène, et un nombre placé devant devient le numéro de scène. Ainsi `# 66 INT. KITCHEN - DAY` entre comme la scène 66, INT. KITCHEN - DAY. Toute autre section, comme `# ACT TWO`, entre comme une ligne d'action sans le `#`.
+- **Pages de titre en six langues.** Les clés de la page de titre sont lues en anglais, italien, espagnol, français, allemand et portugais, quelle que soit la casse et avec ou sans accents. `Titolo:`, `Título:`, `Titre:` et `Titel:` remplissent tous le champ Title, et il en va de même pour la mention, l'auteur, la source, le contact, le copyright, la date de la version et les notes. Une clé que CineLog ne connaît pas atterrit dans Notes.
+- **Emphase.** Les marques de gras, d'italique et de souligné entrent comme mise en forme.
 
 ## L'écran de vérification
 
-L'écran de vérification liste chaque différence entre le fichier et ton scénario actuel, regroupée sous des en-têtes épinglés, avec un compteur en haut, du genre « 58 changes · 4 conflicts · 2 unresolved ».
+L'écran de vérification liste chaque différence entre le fichier et ton scénario actuel, regroupées sous des en-têtes épinglés, avec un compteur en haut, par exemple "58 changes · 4 conflicts · 2 unresolved" (58 modifications, 4 conflits, 2 non résolus).
 
-Sur une fenêtre large, chaque ligne affiche trois colonnes : le type d'élément, **In the file** (dans le fichier) et **In the editor** (dans l'éditeur). Quand les deux côtés tiennent sur une seule ligne, ce sont les mots modifiés eux-mêmes qui sont surlignés, en vert pour ce que le fichier ajoute et en rouge pour ce que l'éditeur perd. Sur les fenêtres étroites, les deux côtés s'empilent.
+Dans une fenêtre large, chaque ligne affiche trois colonnes : le type d'élément, **In the file** (dans le fichier) et **In the editor** (dans l'éditeur). Quand les deux côtés tiennent sur une seule ligne, les mots modifiés eux-mêmes sont surlignés, en vert pour ce que le fichier ajoute et en rouge pour ce que l'éditeur perd. Dans les fenêtres étroites, les deux côtés s'empilent.
 
-Chaque ligne porte un contrôle **Accept / Reject** (accepter / refuser). Sur un scénario non verrouillé, chaque ligne démarre acceptée, et un bouton **Accept all** se trouve dans la barre supérieure. Les lignes qui signalent seulement qu'une scène se trouve à une position différente sont informatives, car les changements de position ne sont pas appliqués automatiquement.
+Chaque ligne porte un contrôle **Accept / Reject** (accepter / refuser). Sur un scénario non verrouillé, chaque ligne démarre acceptée, et un bouton **Accept All** (tout accepter) se trouve dans la barre supérieure. Les lignes qui signalent seulement qu'une scène se trouve à une position différente sont informatives, parce que les changements de position ne sont pas appliqués automatiquement. Les nouvelles scènes affichent le numéro qu'elles recevront quand tu appliqueras.
 
-**Back to editor** (retour à l'éditeur) annule toute la préparation. Rien n'a encore été appliqué.
+**Back to Editor** (retour à l'éditeur) annule toute la préparation. Rien n'a encore été appliqué.
+
+Sur un téléphone, la vérification est une page à part entière. La barre supérieure contient la flèche de retour, le nom du fichier et un menu `⋯` avec **Accept All**. Chaque modification prend toute la largeur avec **Accept | Reject** en dessous, et le bouton qui applique se trouve dans une barre en bas.
 
 ## Quand le scénario est verrouillé
 
-Les lignes qui touchent du matériel verrouillé démarrent avec **rien de sélectionné**, et le bouton d'application affiche **Resolve N** (résoudre N) tant que chacune d'elles n'a pas reçu de décision. C'est tout l'intérêt du verrouillage : les changements sur du matériel déjà diffusé exigent un oui humain.
+Les lignes qui touchent du matériel verrouillé démarrent avec **rien de sélectionné**, et le bouton d'application affiche **Resolve N** (résoudre N) tant que chacune d'elles n'a pas reçu de décision. C'est le but du verrouillage : les modifications du matériel publié ont besoin d'un oui humain.
 
-Appuyer sur **Resolve N** propose trois issues : **Review** te fait défiler jusqu'à la première ligne non résolue, ou bien tu peux **Accept all remaining** / **Reject all remaining** (accepter / refuser tout le reste) en une seule fois.
+Appuyer sur **Resolve N** offre trois issues : **Review** (vérifier) te fait défiler jusqu'à la première ligne non résolue, ou tu peux choisir **Accept all remaining** (accepter tout le reste) / **Reject all remaining** (refuser tout le reste) en un geste.
 
-Les conflits verrouillés portent un cadenas et une note sur la conséquence : par exemple, accepter une suppression marque la scène comme omise (OMITTED) au lieu de la retirer. L'omission, c'est la façon dont un scénario verrouillé se débarrasse de scènes sans casser la numérotation. Voir [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
+Les conflits verrouillés portent un cadenas et une note sur la conséquence, par exemple qu'accepter une suppression marque la scène OMITTED au lieu de la retirer. Omettre, c'est la façon dont un scénario verrouillé se défait de scènes, pour que les numéros tiennent. Voir [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
 
 ### Importer dans une révision
 
-Sur un scénario verrouillé en pages, la barre supérieure ajoute une cible de révision : démarrer un **nouveau** tour de révision avec les changements, ou les **fusionner** dans le tour en cours. Fusionner dans un tour déjà diffusé déclenche d'abord un avertissement, parce que les pages distribuées ne correspondraient plus à ce qui a été envoyé. Tu peux aussi sauter directement à une couleur ultérieure si cette production a déjà consommé des couleurs ailleurs.
+Sur un scénario aux pages verrouillées, la barre supérieure ajoute une cible de révision : lance une nouvelle série de révisions avec les modifications (**New: Blue**, par exemple) ou fusionne-les dans la série en cours (**Merge Into White**). La fusion dans une série déjà publiée affiche d'abord un avertissement, parce que les pages diffusées ne correspondraient plus à ce qui a été envoyé. Tu peux aussi sauter à une couleur plus lointaine si cette production a déjà utilisé des couleurs ailleurs.
 
 ## Adopter les numéros de scène du fichier
 
-Quand tes scènes sont verrouillées et que le fichier porte une vraie numérotation de production (lettres, sauts, trous plutôt qu'un simple 1, 2, 3), la barre supérieure propose une bascule : **Use the file's scene numbers** (utiliser les numéros de scène du fichier). Des lignes de bannière donnent un aperçu du résultat, du genre « Scene 12 will be renumbered to 14 ».
+Quand tes scènes sont verrouillées et que le fichier porte une vraie numérotation de production (des lettres, des écarts, des trous plutôt qu'un simple 1, 2, 3), la barre supérieure propose un interrupteur : **Use the File's Scene Numbers** (utiliser les numéros de scène du fichier). Des lignes de bannière donnent un aperçu du résultat, par exemple "Scene 12 will be renumbered to 14" (la scène 12 sera renumérotée 14).
 
-Comme renuméroter un scénario verrouillé casse toutes les feuilles de service et tous les plans de travail qui référençaient les anciens numéros, CineLog te le fait confirmer séparément et en termes clairs. Aucune scène n'est supprimée, les scènes omises conservent leur marqueur d'omission, seuls les numéros changent. C'est aussi la façon officielle de renuméroter un scénario verrouillé, puisqu'il n'existe pas de déverrouillage.
+Parce que renuméroter un scénario verrouillé casse chaque feuille de service et chaque plan de travail qui faisait référence aux anciens numéros, CineLog le confirme séparément et en termes clairs. Aucune scène n'est supprimée, les scènes omises gardent leur marqueur, seuls les numéros changent. C'est aussi la façon prévue de renuméroter un scénario verrouillé, puisqu'il n'y a pas de déverrouillage.
 
 ## Appliquer
 
-Le bouton principal applique tes décisions : **Import** sur un projet neuf, **Apply** sinon. Tu obtiens un message de résultat sobre, du genre « Import applied — 12 changes », ou « Nothing applied — every change was rejected » si tu as tout refusé.
+Le bouton principal applique tes décisions : **Import** sur un projet neuf, **Apply** (appliquer) sinon. Tu obtiens un message de résultat simple, par exemple "Import applied — 12 change(s).", ou "Nothing applied — every change was rejected." si tu as tout refusé.
 
-Les imports passent par le propre pipeline d'édition de l'éditeur : les étiquettes de dépouillement, les pages verrouillées et l'historique des scènes survivent donc à un import au lieu de s'y retrouver orphelins.
+Les nouvelles scènes et les nouvelles lignes arrivent dans l'ordre qu'elles ont dans le fichier, parmi les scènes que tu as déjà.
+
+Les imports empruntent le circuit d'édition de l'éditeur lui-même, donc les étiquettes de dépouillement, les pages verrouillées et l'historique des scènes survivent à un import au lieu de se retrouver orphelins.
 
 ## Si ça ne marche pas
 
-*« Cannot import » avec une liste de formats.* L'extension du fichier ne fait pas partie des cinq formats pris en charge. Exporte en FDX ou en Fountain depuis l'autre outil et réessaie.
+*"Cannot import" avec une liste de formats.* L'extension du fichier ne fait pas partie des cinq formats pris en charge. Exporte en FDX ou en Fountain depuis l'autre outil et réessaie.
 
-*« This file is identical to the current script. »* Il n'y a rien à vérifier. C'est tout le message.
+*"This file is identical to the current script."* Il n'y a rien à vérifier. C'est tout le message.
 
-*Le bouton Apply reste bloqué sur « Resolve N ».* N lignes touchant du matériel verrouillé n'ont toujours ni Accept ni Reject. Utilise **Resolve N** → **Review** pour sauter à la première.
+*Le bouton Apply reste bloqué sur "Resolve N".* N lignes qui touchent du matériel verrouillé n'ont encore ni Accept ni Reject. Utilise **Resolve N** → **Review** pour aller à la première.
 
-*Je ne vois pas « Use the file's scene numbers ».* Elle n'apparaît que quand tes scènes sont verrouillées et que le fichier porte une numérotation de type production. Un fichier numéroté 1..n d'une seule traite n'a rien à adopter.
+*Je ne vois pas "Use the File's Scene Numbers".* Il n'apparaît que lorsque tes scènes sont verrouillées et que le fichier porte une numérotation de type production. Un fichier numéroté de 1 à n d'une seule traite n'a rien à faire adopter.
+
+*`Cmd / Ctrl + I` a mis mon texte en italique au lieu d'importer.* L'import est passé à `Cmd / Ctrl + Shift + I` dans la version 2.0.0.
+
+*Toute ma page de titre Fountain a atterri dans Notes.* CineLog lit les clés de la page de titre en six langues, mais une clé qu'il ne connaît pas va dans Notes. Renomme la clé dans le fichier avec l'une des clés habituelles (Title, Credit, Author, Source, Contact, Copyright, Draft date, Notes, ou les mêmes mots en italien, espagnol, français, allemand ou portugais) et importe de nouveau.

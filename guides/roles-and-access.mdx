@@ -1,0 +1,135 @@
+---
+title: Roles and access
+lastUpdated: 2026-12-08
+description: "Who can open a project and what they can change: app access per person, the View and Edit grid per role, what a view-only member sees, Change Role, the Workspace Access page and how seats are counted."
+---
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+This guide assumes [The basics](/guides/introduction) and [Managing Cast & Crew](/guides/managing-cast-crew).
+
+Everyone who works in a project with you gets in through a role on the [Cast & Crew](/castandcrew) board. Two things decide what they can do there. The first is whether that person has **app access** at all: someone can sit on your roster and your call sheets without ever opening the app. The second is the role's **access grid**, which says what anyone holding that role can view and edit in this project.
+
+Access belongs to the role, not to the person. If two actors are both Principal, they see and do the same things, and changing Principal's access changes it for both. A person who holds several roles in a project gets everything any of their roles allows. The project owner always has everything.
+
+## Giving someone app access
+
+Open the person's role dialog: on the Cast & Crew board, click their card (on a phone, tap it). The dialog has the person on the left and their access on the right. At the top of the right side is **App Access**: a line saying where they stand, and a switch.
+
+| The status line says | What it means |
+|---|---|
+| No app access | They are on the roster only. Turn the switch on to invite them. |
+| Invitation will be sent | The switch is on and the invitation email is on its way. |
+| Invited, not accepted yet | The email went out. **Resend** sends it again. |
+| Has access | They accepted and are working in the project. |
+| Declined the invitation | They said no. **Invite Again** (or the switch) sends a new invitation. |
+| Needs an email address to be invited | The contact has no email. Use **Edit** on the Email row to add one. |
+| App access limit reached | Every seat of your plan is taken. See [How seats are counted](#how-seats-are-counted). |
+| Owner, full access | The project owner. There is no switch. |
+
+Turning the switch off takes their access away at once; they stay on the roster and on call sheets. Someone who already accepted an invitation to another project in your workspace is let in straight away, without a new email.
+
+After **Resend** or **Invite Again** the app says "Invitation sent to" and the person's name, and the button rests for a minute so a double click sends one email. CineLog sends at most one invitation a minute, and ten in all, to the same person for the same project. Past that the app tells you why it didn't send.
+
+## The access grid
+
+Under App Access is the role's own part of the dialog. Its title names the role, for example **Principal Access**, and the line under it says how many people it reaches: "Applies to 2 people with this role". Below that is the grid: one row per tool, with a **View** tick and an **Edit** tick.
+
+The rows, top to bottom: **Full access**, **Shot List**, **Storyboard**, **AV Script**, **Schedule**, **Script**, **Call Sheets**, **Cast & Crew**, **Media Explorer**, **/refs** (the [/refs](https://therefs.org) library of film frames) and **Pitch Deck**.
+
+A tick applies the moment you click it. There is no Save button, and the grid always shows what is stored, so if someone else changes the role while you have it open, the ticks move.
+
+How the ticks work together:
+
+- **Edit includes View.** Ticking Edit ticks View and holds it. Unticking Edit leaves View ticked.
+- **Shot List, Storyboard and AV Script share one Edit**, drawn as one tall box beside the three rows, because all three edit the same shots.
+- **Shot List's View includes Storyboard, AV Script and Schedule.** Without it, each of those three can be ticked on its own. That is how you give a client reviewer the AV Script and nothing else.
+- **Schedule has its own Edit.** It lets the role rearrange the [Schedule](/schedule): strip order, day breaks, banners, start times, estimates and the board's colours. A role with Shot List Edit can still change a shot's day or a scene's cast from the Shot List.
+- **Media Explorer's Edit** includes adding files, as well as moving, renaming and deleting them.
+- **/refs** has one tick, its View: "Search and add reference frames" (see [Reference frames](/referenceframes)). Without it, every /refs entry in the project is hidden from that person. It is on by default for the Production and Creative departments, the Writer, the Director of Photography and the Cinematographer.
+- **Pitch Deck** is the project owner's to set. For anyone else the row is dimmed and reads "Set by the project owner". View lets a person open, present and comment on the [Pitch Deck](/pitchdeck); Edit lets them change, export and share it.
+- **Full access** is the first row, a switch instead of ticks: "Everything except /refs and Pitch Deck". With it on, every tick it covers is on and held. Turn it off and every one of those stays ticked at Edit, so you lose nothing and can lower single ticks from there.
+
+When a role's access in this project differs from its default, **Reset** appears next to the title and puts it back.
+
+### Who can change access
+
+Anyone whose role has **Edit** on **Cast & Crew** can change the roster and every role's access, not only the owner. That lets you hand onboarding to a production coordinator. Some things stay with the project owner whatever the role:
+
+- Pitch Deck access, and putting someone into a role that has Pitch Deck access.
+- The company profiles on call sheets (creating, editing, and their logos).
+- The [Workspace Access](#workspace-access) page.
+
+You can't take away your own right to manage access. If a change would leave none of your roles with Cast & Crew Edit, the tick stays where it was and the app says "You would lose the right to manage access". The owner is never stopped.
+
+Someone whose role can view Cast & Crew but not edit it sees the same dialog with every switch and tick disabled.
+
+## What a view-only member sees
+
+A member whose role gives a tool View but not Edit can open that tool and read everything in it. Nothing on the page writes:
+
+- Buttons that add, delete or move things are gone: **New Shot**, **New Banner**, **New Call Sheet**, **Send**, **Import**, **Add Role**, **Add Contact**, **Import CSV**, and Undo and Redo. **Display** goes too on the Shot List, the Storyboard, Call Sheets and Cast & Crew; the Script Editor, the Breakdown, the AV Script and the Schedule keep it.
+- Rows and cells don't open for editing, nothing can be selected or dragged, and the keyboard shortcuts that edit do nothing.
+- In the script, the cursor moves and text can be selected and copied, but typing changes nothing. The element and format buttons and the scene menu are gone.
+- In Call Sheets, only days that already have a call sheet are listed, and opening one creates nothing.
+- Export, Print, Find and zoom stay.
+
+A tool the role can't view at all is closed to them. **AV Script** and **Schedule** leave the navigation. The other tools open on **Access Restricted**, "You don't have permission to view Shot List." (with the tool's name), and a list under "You have access to" that links to the tools they can open.
+
+## Changing someone's role
+
+A slot's role can change after it is made, whether it is vacant or has someone in it. The usual case is a cast slot the [Breakdown](/breakdown) created: it guesses Principal, Supporting or Day Player from how many scenes the character is in, and the guess isn't always right.
+
+<Steps>
+1. Start the change from wherever the slot is. In the role dialog, press **Change** on the **Role** row. On a vacant card, hover and press the swap icon (its tooltip is **Change Role**). On a phone, open the card's **⋯** menu and choose **Change Role**.
+2. Pick the new role from the list. A Talent slot (Principal, Supporting, Day Player) only offers other Talent roles. Any other slot, Background included, only offers roles outside Talent.
+3. Press **Change Role**.
+</Steps>
+
+The slot keeps the person in it, its cast number and its link to the character in the Breakdown. Running the cast auto-tag again doesn't change it back. The card moves to the new role's department, and if the person has app access, their access now comes from the new role's grid. Changing a role needs Cast & Crew Edit.
+
+## Workspace Access
+
+The workspace owner has one page that lists everyone with app access, in every project of the workspace. Open it from **More** → **Workspace Access**, or with **Access** on the Cast & Crew bar. On a phone it is in the More sheet, and **Access** is an icon in the Cast & Crew app bar. Anyone who isn't the workspace owner reads "Only the workspace owner can manage access" there.
+
+The top of the page counts the seats in use, for example "2 of 2 seats used", with the rule under it: "One person takes one seat, in any number of projects. The owner takes none." When every seat is taken, **Upgrade** appears.
+
+Below, each project where someone has access gets a section, the open project first. Each person shows their email, their roles and a status line. Someone who works in several projects reads "Same seat in" and the other project, because they still take one seat. Projects where nobody has access are left out.
+
+Each person has one switch per project. Turning it off removes their access in that project, for all their roles there at once, and frees their seat if they hold none elsewhere. The row stays on the page, dimmed and marked "Access removed", until you leave, so you can turn it back on. Turning a person back on who had already accepted gives them access again without a new invitation email.
+
+### How seats are counted
+
+- One person takes one seat, however many roles and projects they have.
+- The owner takes none.
+- A person takes a seat as soon as they are invited, before they accept.
+- Turning their access off, or their declining the invitation, frees the seat.
+
+The free plan has 2 seats, Filmmaker 20, Production Company 50 and Studio 100. See [What the free plan includes](/guides/free-plan).
+
+When every seat is taken, the role dialog of someone without access shows "App access limit reached" and "Your plan includes app access for 2 people" (your plan's number). Its switch is disabled, **Upgrade** opens the Subscription page, and the workspace owner also gets a **See who has access** link to this page. The person stays on your roster and your call sheets. People who already have access keep a working switch.
+
+## Undo and reverting changes
+
+Undo and Redo only take back what you did on this device. The **Updates** page lists recent changes in the project, and every member can open it. Each person sees the changes in the tools their role can view.
+
+From Updates, the project owner can revert anyone's change. A member can revert only their own; on someone else's row the option is disabled with "Only the project owner can revert other people's changes". See [Undo, Redo and Updates](/undo).
+
+## Sharing media
+
+Files in the workspace media library follow their own sharing, separate from the role grid. The workspace owner can share the library, one of its folders or a single file with a person or with a role, at View or Edit. See [Media Explorer](/mediaexplorer).
+
+## If this isn't working
+
+*I can't tick Pitch Deck.* Only the project owner sets Pitch Deck access.
+
+*My tick jumped back and the app said "You would lose the right to manage access".* The change would have left you without Cast & Crew Edit. Ask the owner to make it.
+
+*The switch is greyed out and says "Needs an email address to be invited".* Press **Edit** on the Email row, add the address, and the switch wakes up.
+
+*The app said "Access for this role was changed elsewhere. Try again."* Someone changed the same role on another device first. The dialog now shows their version; make your change again.
+
+*Someone accepted the invitation but sees Access Restricted.* Their role has no View on that tool. Tick it in the role's grid.
+
+<Aside type="note">
+Access is set per project. Changing what Principal can do in one project leaves every other project as it was.
+</Aside>

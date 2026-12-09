@@ -1,252 +1,282 @@
 ---
-title: Dispositionen (Dispo)
-lastUpdated: 2026-08-10
-description: "Tägliche Dispositionen (Dispo) in CineLog – Header und Call-Time, Drehorte, Plan mit Zeit-Kaskade, Wetter, automatisch befülltes Talent mit Status, Rich-Text-Crew-Message, Versand und Bestätigungs-Tracking, PDF-Export."
+title: Dispositionen
+lastUpdated: 2026-12-08
+description: "Tagesdispositionen in CineLog: Header und Call-Time, Drehorte, Zeitplan mit Zeit-Kaskade, Wetter, automatisch befülltes Talent mit Status, Versand mit Nachricht, Bestätigungs-Tracking, PDF-Export."
 ---
 
-Eine Disposition (Dispo) in CineLog ist der tägliche Produktionsplan: der Drehplan, der Drehort, die Personen, das Wetter und die Nachricht, die mit der E-Mail rausgeht. Sie ist eng mit dem Rest des Projekts verknüpft – der Plan ist dieselben Daten wie die Drehtage-Ansicht für diesen Tag, und das Personal kommt direkt aus Cast & Crew.
+Eine Disposition in CineLog ist der Produktionsplan pro Tag: der Zeitplan, der Drehort, die Personen, das Wetter und die Nachricht, die mit der E-Mail hinausgeht. Sie ist eng mit dem Rest des Projekts verbunden. Der Zeitplan sind dieselben Daten wie die Produktionsansicht dieses Tages, und die Personen kommen direkt aus Cast & Crew.
 
-Dieser Guide setzt [Die Grundlagen](/de/guides/introduction) und [Linear vs Drehtage](/de/guides/shot-list/linear-vs-production) voraus.
+Diese Anleitung setzt [Die Grundlagen](/de/guides/introduction) und [Linear vs Produktion](/de/guides/shot-list/linear-vs-production) voraus.
 
 ## Eine Disposition erstellen
 
-Dispositionen sind tagesbasiert – eine pro Drehtag. Sie erscheinen automatisch als Untereinträge unter **Dispositionen** in der Seitenleiste; klicke auf einen Tag, um seine Dispo zu öffnen.
+Dispositionen sind tagesbasiert: eine pro Drehtag. Jeder Tag mit einer Disposition erscheint als Untereintrag unter **Call Sheets** in der Seitenleiste. Klicke auf einen Tag, um seine Disposition zu öffnen.
 
-Wenn du eine neue Disposition erstellst, befüllt CineLog sie aus deinen vorherigen Tagen, anstatt blank zu starten:
+Die Seite **Call Sheets** zeigt eine Karte pro Tag. Ein Drehtag aus der Einstellungsliste, der noch keine Disposition hat, zeigt eine Karte **+ Create**. **New Call Sheet** (Neue Disposition) in der Leiste der Seite fragt nach einer **Production Day Number** (Nummer des Drehtags). Auf dem Smartphone listet das + in der oberen Leiste die Tage auf, die noch keine Disposition haben, plus den nächsten neuen Tag.
 
-- Wenn ein vorheriger Tag **denselben Drehort** verwendet hat, startet deine neue Disposition mit der Crew und den Adressen dieses Drehorts bereits ausgefüllt.
+Wenn du eine neue Disposition erstellst, befüllt CineLog sie aus deinen vorherigen Tagen, statt leer zu beginnen:
+
+- Hat ein vorheriger Tag **denselben Drehort** genutzt, beginnt deine neue Disposition mit der Crew und den Adressen dieses Drehorts bereits ausgefüllt.
 - Andernfalls, wenn du **drei oder mehr vorherige Dispositionen** mit derselben Crew hast, werden diese Crew-Zuweisungen übernommen.
-- Andernfalls **klont** die Disposition vom unmittelbar vorhergehenden Tag.
-- Wenn nichts davon zutrifft (erster Tag des Projekts), bekommst du eine leere Disposition.
+- Andernfalls **klont** die Disposition **den unmittelbar vorhergehenden Tag**.
+- Trifft nichts davon zu (erster Tag des Projekts), bekommst du eine leere Disposition.
 
-Du kannst alles ändern, was vorbefüllt wurde; es ist nur ein Ausgangspunkt.
+Du kannst alles ändern, was vorbefüllt wurde. Es ist nur ein Ausgangspunkt.
+
+Im kostenlosen Tarif kann ein Projekt Dispositionen für bis zu fünf Tage haben. Tage, die du schon hast, bleiben. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
+
+## Die Leiste der Disposition
+
+Auf dem Desktop enthält die Leiste über einer Disposition **Undo** (Rückgängig) und **Redo** (Wiederholen), dann **Export**, **Send** (Senden) und **Confirmations** (Bestätigungen), mit **Display** am rechten Ende.
+
+Auf dem Smartphone steht in der oberen Leiste "Day 3" mit einem Zurück-Pfeil, dann folgen **Undo**, **Redo**, **Export** und **Display Settings** als Symbole. Das Menü ⋯ enthält **Send** und **Confirmations**. Ein kleiner schwebender Button am unteren Bildschirmrand nennt den Tag, auf dem du bist. Tippe darauf, um einen anderen Tag zu wählen.
+
+**Send**, **Display** und die Undo-Buttons erscheinen nur, wenn deine Rolle dich Dispositionen bearbeiten lässt. Mit Ansichtszugriff kannst du eine Disposition öffnen, sie exportieren und Confirmations sehen.
+
+### Rückgängig
+
+**Undo** nimmt Änderungen am Blatt Schritt für Schritt zurück: Call-Time und Datum, die Key Crew, Drehorte, Banner und Zeitplan-Zeilen, Personen und ihre Call-Times, Status und Notizen, eine Wetter-Aktualisierung und das Hinzufügen oder Löschen einer Disposition. Ein Versand lässt sich nicht rückgängig machen, ebenso wenig Änderungen an einer Firma. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
 
 ## Der Header
 
-Der Header läuft über die Oberseite und trägt die wichtigsten Informationen des Tages auf einen Blick.
+Der Header läuft über den oberen Rand und zeigt die wichtigsten Informationen des Tages auf einen Blick.
 
 ### Allgemeine Call-Time
 
-Das wichtigste einzelne Feld. Setzt die Basis-Startzeit für den Tag (z.B. 08:00). Klicke darauf, um es zu bearbeiten. Diese Zeit verankert die Zeit-Kaskade des Plans (unten) und ist die Standardzeit, die jedem Empfänger gemailt wird, es sei denn, er hat eine persönliche Call-Time gesetzt (siehe [Personal](#personensektionen)).
+Das wichtigste einzelne Feld. Es setzt die Basis-Startzeit für den Tag (z. B. 08:00). Klicke darauf, um es zu bearbeiten. Diese Zeit verankert die Zeit-Kaskade des Zeitplans (unten) und ist die Standardzeit, die jedem Empfänger gemailt wird, es sei denn, für ihn ist eine persönliche Call-Time gesetzt (siehe [Personensektionen](#personensektionen)).
+
+Jede Zeitauswahl auf einer Disposition folgt der 12-Stunden- oder 24-Stunden-Einstellung in Display.
 
 ### Datum
 
-Das Produktionsdatum. Optional – wird vom Drehtag der Einstellungsliste übernommen, du kannst es aber manuell setzen oder überschreiben. Wird im Header und in der exportierten PDF angezeigt.
+Das Produktionsdatum. Optional: Es wird aus dem Drehtag der Einstellungsliste gezogen, aber du kannst es von Hand setzen oder überschreiben. Es steht im Header und auf dem exportierten PDF.
 
-### Firmen-Branding
+### Firma
 
-Die linke Seite des Headers trägt dein Firmenprofil (Name, Adresse, Telefon) und Logo. Lade das Logo einmal auf Workspace-Ebene über den Firmenprofil-Dialog hoch; es erscheint dann im Header jeder Dispo und auf gemailten PDFs.
+Ein Drittel des Headers trägt deine Firma (Name, Adresse, Telefon) und das Logo. Klicke darauf, um **Companies** zu öffnen, die Liste der Firmen deines Workspace. Wähle eine oder wähle **No Company** (Keine Firma), um den Firmenblock leer zu lassen. Nur der Inhaber kann mit **New Company** eine Firma hinzufügen, eine bearbeiten oder ihr Logo setzen. Wer Dispositionen bearbeiten kann, kann eine auswählen.
+
+Ein Blatt ohne Firma ist ein echtes Blatt. Hast du keine gewählt, steht in diesem Drittel des Headers **ADD COMPANY**, statt dass es kaputt aussieht, und das exportierte PDF lässt den Platz einfach leer. Den falschen Briefkopf zu entfernen ist also eine echte Option und nichts, worum du herumarbeiten musst.
 
 ### Projektname
 
-Rechte Seite des Headers. Wird aus der Projekt-Entität übernommen – keine separate Bearbeitung hier.
+Rechte Seite des Headers. Aus dem Projekt gezogen, hier nicht separat bearbeitbar.
 
-### Anzeige-Einstellungen (Header-Verhalten)
+### Anzeigeeinstellungen
 
-Öffne das Anzeige-Einstellungen-Popup über das obere Menü der Disposition, um umzuschalten:
+**Display** in der Leiste der Disposition (**Display Settings** auf dem Smartphone) enthält:
 
-- **Zeitformat** — 12-Stunden (`8:00 AM`) oder 24-Stunden (`08:00`).
-- **Temperatureinheit** — °F oder °C.
+- **Temperature**: °F oder °C.
+- **Time Format**: 12h (`8:00 AM`) oder 24h (`08:00`).
+- **Date Format**: M/D/Y, D/M/Y oder Y-M-D.
+- **Profile Pictures** (Profilbilder): an oder aus.
+- **Sections** (Sektionen): welche Sektionen angezeigt werden. Siehe [Sichtbarkeit der Sektionen](#sichtbarkeit-der-sektionen).
 
-Beide Optionen sind pro Nutzer und bleiben über Sessions bestehen.
+Das sind Einstellungen für das Projekt, alle darin sehen also dasselbe Blatt. Time Format und Date Format sind dieselben Schalter wie in den anderen Display-Menüs des Projekts. Eine Änderung hier ändert sie also auch dort.
 
 ## Drehorte
 
-Eine umordnungsfähige Liste benannter Drehorte für den Tag. Jeder Drehort hat diese Felder:
+Eine umsortierbare Liste benannter Drehorte für den Tag. Jeder Drehort hat drei Teile:
 
-- **Set-Name und Adresse.** Optionale Notiz daneben.
-- **Parken.** Ein Parkname + Detail-Feld (wo die Trucks hinkommen, wo die Crew parkt).
-- **Krankenhaus.** Nächstes Krankenhaus mit Name und Adresse – wichtig für Sicherheits-/Notfall-Logistik.
+- **Set Location**: Name, Adresse und eine optionale Notiz.
+- **Parking**: ein Name und Details (wo die Lkw hinkommen, wo die Crew parkt).
+- **Nearest Hospital** (Nächstes Krankenhaus): Name und Adresse, für Sicherheit und Notfall-Logistik.
 
-Hinzufügen und Bearbeiten über das Drehort-Overlay. Auf dem Desktop kannst du eine Drehort-Zeile lang drücken und ziehen, um umzuordnen; auf dem Smartphone doppeltippst du eine Zeile, um das Bearbeitungs-Overlay zu öffnen.
+Auf dem Desktop klickst du auf den Set-Drehort, das Parken oder das Krankenhaus, um diesen Teil in einer kleinen Karte daneben zu bearbeiten, dann auf **Save** (Speichern). Auf dem Smartphone tippst du doppelt auf einen Drehort, um ein Sheet mit allen drei Teilen zu öffnen, das mit **Cancel** (Abbrechen) und **Save** endet. Auf dem Desktop kannst du lange auf eine Drehort-Zeile drücken und sie zum Umordnen ziehen.
 
-**Google Places Autocomplete** ist in das Adressfeld des Drehorts eingebaut. Fang an zu tippen und du siehst vorgeschlagene Orte; das Auswählen eines füllt die Adresse aus und speichert die Koordinaten, damit die Wettersuche (unten) einen Ort hat, mit dem sie arbeiten kann.
+**Adressvorschläge** erscheinen, während du im Adressfeld des Set-Drehorts tippst. Wählst du einen, wird die Adresse ausgefüllt und gespeichert, wo sie liegt, sodass die Wetterabfrage (unten) einen Ort hat, mit dem sie arbeiten kann.
 
-Um den gesamten Drehort-Bereich aus der Disposition auszublenden (z.B. wenn der Drehort noch nicht feststeht), nutze den Sichtbarkeits-Toggle in den Anzeige-Einstellungen.
+Um die ganze Locations-Sektion aus der Disposition auszublenden (z. B. wenn der Drehort noch nicht feststeht) oder nur den Block Nearest Hospital, nutze die Schalter in Display. Siehe [Sichtbarkeit der Sektionen](#sichtbarkeit-der-sektionen).
 
-## Plan
+## Zeitplan
 
-Der Plan ist die Drehtage-Ansicht, gefiltert auf diesen Tag. Er listet Szenen und Banner – nicht einzelne Einstellungen. Die Szenen und Banner in der Disposition sind die **selben Objekte** wie in der Drehtage-Ansicht – sie hier umzuordnen oder zu bearbeiten ist dasselbe wie sie dort umzuordnen oder zu bearbeiten. Die Gesten-Grammatik ist identisch wie überall sonst in der App.
+Der Zeitplan ist die Produktionsansicht, gefiltert auf diesen Tag. Er listet Szenen und Banner, keine einzelnen Einstellungen. Die Szenen und Banner auf der Disposition sind **dieselben Objekte** wie in Production: Sie hier umzuordnen oder zu bearbeiten ist dasselbe, wie sie dort umzuordnen oder zu bearbeiten. Die Gesten sind dieselben wie überall sonst in der App.
 
-Drei Spalten: **Startzeit** | **Szene** | **geschätzte Dauer**.
+Drei Spalten: **Start**, **Details** und **Estimate**. **EDIT** oben in der Sektion öffnet den Tag in der Produktionsansicht der Einstellungsliste.
 
 ### Banner
 
-Banner sind Nicht-Einstellungs-Zeilen, die Essenspausen, Company Moves, Wraps oder andere Plan-Markierungen anzeigen. Sie existieren nur in der Drehtage-Ansicht und im Plan. Füge einen Banner über die Werkzeugleiste hinzu (oder `Cmd / Ctrl + N` in der Drehtage-Ansicht); benenne ihn ("Lunch", "Company Move"), setze seine Dauer.
+Banner sind Zeilen ohne Einstellung, die Essenspausen, Motivwechsel, Drehschluss oder andere Planmarken kennzeichnen. Es gibt sie nur in der Produktionsansicht und im Zeitplan. Das + oben in der Schedule-Sektion (**Add Banner**) fügt eines hinzu. Benenne es ("Lunch", "Company move") und lege seine Dauer fest.
 
-Aus dem Plan hinzugefügte Banner landen zwischen ganzen Szenen, können hier also keine Szene aufteilen. Um eine Szene mit einem Banner aufzuteilen, lege ihn zwischen den Einstellungen der Szene in der Drehtage-Ansicht ab – siehe [Linear vs Drehtage](/de/guides/shot-list/linear-vs-production) für das vollständige Split-and-Merge-Verhalten; der Plan zeigt die Aufteilung dann als separate Szenen-Zeilen.
+Banner, die aus dem Zeitplan hinzugefügt werden, landen zwischen ganzen Szenen, können hier also keine Szene teilen. Um eine Szene mit einem Banner zu teilen, lege es in der Produktionsansicht zwischen die Einstellungen der Szene. Das vollständige Verhalten beim Teilen und Zusammenführen steht in [Linear vs Produktion](/de/guides/shot-list/linear-vs-production). Der Zeitplan zeigt die Teilung dann als getrennte Szenenzeilen.
 
 ### Die Zeit-Kaskade
 
-Du gibst nicht für jede Zeile eine Startzeit ein. Der Plan hat eine kaskadierende Zeit-Engine: Sie liest die allgemeine Call-Time, dann läuft sie durch die Liste und addiert die geschätzte Dauer jeder Zeile, um die Startzeit der nächsten Zeile zu berechnen.
+Du gibst nicht für jede Zeile eine Startzeit ein. Der Zeitplan hat eine kaskadierende Zeitberechnung: Sie liest die allgemeine Call-Time und geht dann die Liste hinunter, wobei sie die geschätzte Dauer jeder Zeile addiert, um die Startzeit der nächsten Zeile zu berechnen.
 
-Eine Szene, der du keine Dauer gegeben hast, wird für dich geschätzt: die Lücke bis zur nächsten festgepinnten Startzeit, wenn es eine gibt, sonst das, worauf sich die Einstellungen der Szene summieren, sobald sie Zeiten in der Spalte **Estimated Time** der Einstellungsliste tragen (standardmäßig aus, einzuschalten über **Display**), sonst eine Stunde.
+Eine Szene, der du keine Dauer gegeben hast, wird für dich geschätzt: der Abstand zur nächsten festgelegten Startzeit, wenn es eine gibt, sonst die Summe der Einstellungen der Szene, sobald sie Zeiten in der Spalte **Estimated Time** (Geschätzte Zeit) der Einstellungsliste tragen (standardmäßig aus, eingeschaltet über **Display**), sonst eine Stunde.
 
-Wenn die explizite Startzeit einer Zeile früher liegt, als die laufende Uhr sie ansetzen würde (eine Überlappung), wird die Startzeit **rot** hervorgehoben. Eine **gelbe** Hervorhebung markiert eine Zeile mit einer Schätzung der Länge null. Die Schätzung selbst wird **rot** hervorgehoben und zeigt dann, worauf sich die Einstellungen der Szene summieren, wenn das mehr ist, als die Lücke bis zur nächsten festgepinnten Startzeit ihnen lässt; das PDF druckt die Dauer, die passt. Die geschätzte Dauer der Zeile selbst steuert die Startzeit der nächsten Zeile.
+Liegt die ausdrückliche Startzeit einer Zeile früher, als die laufende Uhr sie setzen würde (eine Überschneidung), wird die Startzeit **rot** hervorgehoben. Eine **gelbe** Hervorhebung markiert eine Zeile mit einer Schätzung der Länge null. Die Schätzung selbst wird **rot** hervorgehoben und zeigt, worauf sich die Einstellungen der Szene summieren, wenn das mehr ist, als der Abstand zur nächsten festgelegten Startzeit ihnen lässt. Das PDF druckt die Dauer, die passt. Die eigene geschätzte Dauer der Zeile steuert die Startzeit der nächsten Zeile.
 
-### Plan umordnen
+### Den Zeitplan umordnen
 
-Desktop: Lange auf einen Banner oder eine Szenen-Zeile drücken und ziehen. Mobil: Eine Zeile doppeltippen, um das Bearbeitungs-Overlay zu öffnen (kein Inline-Drag). Umordnungen werden zurück in die Drehtage-Ansicht persistiert, da das dieselben Objekte sind.
+Desktop: Drücke lange auf eine Banner- oder Szenenzeile und ziehe sie. Smartphone: Tippe doppelt auf eine Zeile, um ihr Sheet zu öffnen (Typ, Titel, Startzeit, geschätzte Dauer, Szenenbeschreibung), das mit **Cancel** und **Save** endet. Auf dem Smartphone gibt es kein Ziehen. Umordnungen wirken zurück auf die Produktionsansicht, weil es dieselben Objekte sind.
 
-Der Plan-Bereich kann nicht ausgeblendet werden – er wird immer angezeigt.
+Die Zeitplan-Sektion lässt sich nicht ausblenden. Sie wird immer angezeigt.
 
 ## Wetter
 
-Wenn die Disposition einen Drehort mit Koordinaten hat, holt CineLog das Wetter des Tages automatisch, wenn du die Disposition zum ersten Mal öffnest. Die Anzeige zeigt:
+Hat die Disposition einen Drehort, der aus den Adressvorschlägen gewählt wurde, holt CineLog die Vorhersage des Tages automatisch, wenn du das Blatt zum ersten Mal öffnest. Tippe auf den Wetterblock, um die ganze Karte zu öffnen.
 
-- Temperatur, mit Tageshöchst- und Tagestiefstwert
-- Sonnenauf- und Sonnenuntergang
-- Bedingungen
+Die Karte teilt sich in eine Spalte **Day** und eine Spalte **Night**, und jede Spalte trägt dieselben vier Werte:
 
-Die Temperatureinheit folgt der Anzeige-Einstellung (°F / °C). Um sie zu überschreiben oder Wetter manuell einzugeben (Vorhersage wurde nicht geholt, oder du willst eine andere Quelle nutzen), tippe auf den Wetter-Block und bearbeite ihn. Die Überschreibung wird auf der Disposition gespeichert und bei jedem Reload wiederverwendet.
+- Temperatur, mit der gefühlten Temperatur darunter
+- Die Wetterlage, mit einem Symbol
+- Niederschlagswahrscheinlichkeit, nach Art benannt, wenn es eine gibt, wie "Rain 40%"
+- Windgeschwindigkeit und -richtung, mit Böen, wenn sie vorhergesagt sind, wie "12 mph NW · gusts 24"
+
+Unter den beiden Spalten stehen drei Werte für den Tag als Ganzes: UV-Index, Bewölkung und Luftfeuchtigkeit. Darunter **Sun** und **Moon**, jeweils mit einer Aufgangs- und einer Untergangszeit, und die Mondphase steht unter seinen Zeiten.
+
+All diese Zeiten folgen deiner Anzeigeeinstellung 12h / 24h. Ein Blatt, das auf 24 Stunden steht, druckt den Sonnenaufgang also als 06:14 statt 6:14 AM. Auch die Temperatureinheit folgt der Anzeigeeinstellung (°F / °C).
+
+Es gibt keine manuelle Wettereingabe. Die Karte zeigt, was die Vorhersage geliefert hat, und das einzige Bedienelement darauf ist **Refresh Weather** (Wetter aktualisieren), das für denselben Ort und dasselbe Datum erneut abruft. Vorhersagen reichen etwa zehn Tage voraus. Ein Blatt, das weiter in der Zukunft datiert ist, zeigt also einen Hinweis statt Zahlen und füllt sich von selbst, sobald das Datum in Reichweite kommt.
 
 ## Personensektionen
 
-Fünf verschiedene Sektionen, jede mit eigener Rolle und eigenem Layout. Personen kommen aus [Cast & Crew](/de/guides/managing-cast-crew) des Projekts; die Disposition referenziert sie, kopiert sie nicht.
+Fünf getrennte Sektionen, jede mit eigener Aufgabe und eigenem Layout. Die Personen kommen aus [Cast & Crew](/de/guides/managing-cast-crew) des Projekts. Die Disposition verweist auf sie und kopiert sie nicht.
 
 ### Key Crew (Header-Zeile)
 
-Eine Schnellreferenz-Liste in der zweiten Header-Zeile, die die wichtigsten Rollen des Tages zeigt (Director, DP, 1st AD, Producer, etc.) mit Namen und Telefonnummern. Bis zu etwa sechs Slots. Klicke auf den Bearbeiten-Button, um auszuwählen, welche Rollen erscheinen.
+Eine Schnellübersicht in der zweiten Zeile des Headers, die die Schlüsselrollen des Tages (Director, DP, 1st AD, Producer usw.) mit Namen und Telefonnummern zeigt. Bis zu etwa sechs Slots. Klicke auf den Bearbeiten-Button, um zu wählen, welche Rollen erscheinen.
 
 ### Talent
 
-Drei-Spalten-Tabelle – **NAME**, **ROLE**, **CALL**. Eine neue Disposition füllt diesen Bereich für dich: Sie liest, welcher Cast in den an diesem Tag geplanten Szenen steckt, in der Reihenfolge der Cast-Nummern. Das ist das andere Ende der Pipeline, die im [Drehbuchauszug](/de/breakdown) beginnt – tagge den Cast einmal, und die Dispo jedes Tages ruft genau die Personen, die seine Szenen brauchen. Nimm jemanden aus einer Szene heraus, und er fällt aus der Dispo dieses Tages.
+Tabelle mit drei Spalten: **NAME**, **ROLE**, **CALL**. Eine neue Disposition füllt diese Sektion für dich: Sie liest, welcher Cast in den Szenen ist, die an diesem Tag geplant sind, in der Reihenfolge der Cast-Nummern. Das ist das hintere Ende der Pipeline, die im [Drehbuchauszug](/de/breakdown) beginnt: Tagge den Cast einmal, und das Blatt jedes Tages ruft genau die Personen, die seine Szenen brauchen. Nimm jemanden aus einer Szene, und die Person verschwindet vom Blatt dieses Tages.
 
-Die Cast-Nummern kommen aus dem Slot in [Cast & Crew](/de/castandcrew) und werden live gelesen – eine Umnummerierung des Casts aktualisiert also jede Dispo. Ein Slot ohne gebuchten Darsteller druckt **TBD**, wobei die Figur, für die er steht, auf der Rolle mitgeführt wird, etwa "PRINCIPAL - JOHN".
+Cast-Nummern kommen vom Slot in [Cast & Crew](/de/castandcrew) und werden live gelesen. Den Cast neu zu nummerieren aktualisiert also jedes Blatt. Ein Slot, für den noch kein Schauspieler gebucht ist, druckt **TBD**, wobei die Figur, für die er steht, in der Rolle mitgeführt wird, wie "PRINCIPAL - JOHN".
 
-Du kannst weiterhin Personen von Hand hinzufügen, und sobald eine Dispo existiert, gehört ihre Reihenfolge dir – CineLog befüllt neue Dispos in der Reihenfolge der Cast-Nummern, ordnet aber nie eine Dispo um, die du angefasst hast. Klicke in eine beliebige Zeile, um Notizen hinzuzufügen, eine Call-Time zu setzen oder einen Status zu setzen. Lange drücken auf eine Zeile, um umzuordnen.
+Du kannst weiterhin Personen von Hand hinzufügen, und sobald ein Blatt existiert, gehört seine Reihenfolge dir. CineLog legt neue Blätter in der Reihenfolge der Cast-Nummern an, ordnet aber nie ein Blatt um, das du angefasst hast. Klicke auf eine beliebige Zeile, um Notizen hinzuzufügen, eine Call-Time zu setzen oder einen Status zu setzen. Drücke lange auf eine Zeile, um sie umzuordnen.
 
-### Personenbezogener Status
+### Status pro Person
 
-Jede Person kann einen Arbeitsstatus tragen – dasselbe Vokabular, das ein Day Out of Days verwendet. Talent bekommt den vollen Satz: **Start, Work, Finish, Start/Work, Work/Finish, Hold, Day Off, Travel**. Crew und Clients bekommen den kürzeren Satz: Start, Work, Finish, Start/Work, Work/Finish.
+Jede Person kann einen Arbeitsstatus tragen, dasselbe Vokabular, das ein Day Out of Days nutzt. Talent bekommt den vollen Satz: **Start, Work, Finish, Start/Work, Work/Finish, Hold, Day Off, Travel**. Crew und Kunden bekommen den kürzeren Satz: Start, Work, Finish, Start/Work, Work/Finish.
 
 ### Crew
 
-Die größte Sektion, gruppiert nach Abteilung. Auf dem Desktop ein Multi-Spalten-Raster; auf dem Smartphone eine vertikale Kartenliste. Jedes Crew-Mitglied zeigt Avatar, Name, Rolle und (falls gesetzt) Call-Time und Telefonnummer. Gleiches Bearbeitungsmuster wie bei Talent.
+Die größte Sektion, nach Abteilung gruppiert. Auf dem Desktop ein mehrspaltiges Raster, auf dem Smartphone eine vertikale Kartenliste. Jedes Crew-Mitglied zeigt Avatar, Name, Rolle und (falls gesetzt) Call-Time und Telefon. Dasselbe Bearbeitungsmuster wie bei Talent.
 
 ### Clients / Agency
 
-Drei-Spalten-Tabelle für Client Reps, Agency Producers, Executives – jeder außerhalb des Produktionsteams, der auf der Dispo stehen muss. Gleiches Bearbeitungsmuster wie bei Talent.
+Tabelle mit drei Spalten für Kundenvertreter, Agentur-Producer, Führungskräfte: alle außerhalb des Produktionsteams, die auf dem Blatt stehen müssen. Dasselbe Bearbeitungsmuster wie bei Talent.
 
 ### Extras / Background
 
-Raster oder ausklappbare Liste von Background-Darstellern. Keine Avatare in dieser Sektion (absichtlich – hält das Layout schlank bei vielen Extras).
+Raster oder ausklappbare Liste der Komparsen. In dieser Sektion gibt es bewusst keine Avatare. Das hält das Layout kompakt, wenn es viele Komparsen gibt.
 
-### Personenbezogene Notizen
+### Notizen pro Person
 
-Jede Personenzeile in Talent, Crew oder Clients kann Notizen tragen. Sie erscheinen auf der Disposition sowie auf der exportierten und gemailten PDF und sind für jeden sichtbar, der diese Dispo erhält – nutze sie also für gemeinsame Anweisungen ("Am Seiteneingang parken", "Garderobenanprobe vor dem Call") und nicht für private Nachrichten.
+Jede Personenzeile in Talent, Crew oder Clients kann Notizen tragen. Sie stehen auf der Disposition und auf dem exportierten und gemailten PDF, sichtbar für alle, die dieses Blatt erhalten. Nutze sie für gemeinsame Anweisungen ("am Seiteneingang parken", "Kostümprobe vor dem Call"), nicht für private Nachrichten.
 
-### Personenbezogene Call-Time
+### Call-Time pro Person
 
-Jede Person kann auch eine persönliche Call-Time haben, die die allgemeine Call-Time überschreibt. Wenn du die Disposition versendest, hebt die E-Mail und PDF jedes Empfängers seine persönliche Zeit hervor. Personen ohne persönliche Zeit bekommen die allgemeine Call-Time.
+Jede Person kann auch eine persönliche Call-Time haben, die die allgemeine Call-Time überschreibt. Wenn du die Disposition sendest, heben E-Mail und PDF jedes Empfängers seine persönliche Zeit hervor. Personen ohne persönliche Zeit bekommen die allgemeine Call-Time.
 
 ### Profilbilder
 
-Jede Person steuert ihr eigenes Profilbild über ihren Konto-Screen – der Projekteigentümer kann keines im Namen eines Kontakts hochladen. Bis jemand sein eigenes Bild hochlädt, wird er mit einem farbcodierten Initialen-Avatar angezeigt (deterministisch aus seiner User-ID, sodass dieselbe Person über jede Disposition dieselbe Farbe bekommt).
+Jede Person steuert ihr eigenes Profilbild über ihren Konto-Bildschirm. Der Projektinhaber kann keines im Namen eines Kontakts hochladen. Bis jemand ein eigenes Bild hochlädt, wird die Person mit einem farbcodierten Initialen-Avatar gezeigt, und dieselbe Person bekommt auf jeder Disposition immer dieselbe Farbe.
 
-Für Kontakte, die CineLog noch nicht beigetreten sind (du hast sie zu Cast & Crew hinzugefügt, aber sie haben die Einladung noch nicht akzeptiert), ist der Initialen-Avatar die einzige Option. Sobald sie sich einloggen und ihr eigenes Bild hochladen, verbreitet es sich überall, wo sie referenziert werden – inklusive vergangener Dispositionen, in denen sie waren.
+Auf deinem eigenen Konto-Bildschirm gibt dir ein Tipp auf deinen Avatar **Change photo** (Foto ändern), **Reposition** (Neu ausrichten) und **Remove** (Entfernen). Reposition öffnet den Zuschnitt wieder auf dem Originalfoto, das du hochgeladen hast, statt auf der kleinen Version, die die App zeichnet. Du kannst dasselbe Bild also beliebig oft neu ausrichten, ohne dass es mit jedem Durchgang unschärfer wird.
 
-Schalte "Profilbilder" in den Anzeige-Einstellungen aus, wenn du unabhängig davon nur Initialen-Avatare willst.
+Für Kontakte, die CineLog noch nicht beigetreten sind (du hast sie zu Cast & Crew hinzugefügt, aber sie haben die Einladung noch nicht angenommen), ist der Initialen-Avatar die einzige Möglichkeit. Sobald sie sich anmelden und ein eigenes Bild hochladen, erscheint es überall, wo sie referenziert sind, auch auf vergangenen Dispositionen, auf denen sie standen.
 
-### Sektions-Sichtbarkeit
+Schalte **Profile Pictures** in Display aus, wenn du in jedem Fall nur Initialen-Avatare willst.
 
-Jede Sektion (Drehorte, Clients, Talent, Crew, Extras) kann über das Anzeige-Einstellungen-Popup aus der Disposition ausgeblendet werden. Der Toggle blendet die Sektion sowohl in der UI als auch in der exportierten PDF aus.
+### Sichtbarkeit der Sektionen
 
-## Produktions-Notizen
+Unter **Sections** in Display hat jede Sektion (Locations, Clients, Talent, Crew, Extras) einen Schalter. Eine ausgeblendete Sektion fehlt auf dem Blatt, im exportierten PDF und im PDF, das per E-Mail hinausgeht.
 
-Ein Fußnotenfeld für produktionsweite Notizen, Sicherheitserinnerungen, COVID-Protokolle oder alles, was du am unteren Rand der PDF jedes Empfängers haben willst. Erscheint zentriert, in Großbuchstaben.
+**Nearest Hospital** sitzt unter Locations und blendet nur den Krankenhaus-Block aus, auf dem Blatt und in beiden PDFs. Set Location und Parking teilen sich dann den Platz. Es ist ausgegraut, solange Locations aus ist. Das Ausblenden löscht nichts: Schalte es wieder ein, und das Krankenhaus ist noch da.
 
 ## Verteilung
 
-Die fertige Disposition zu den Personen darauf bringen: die gemeinsame Nachricht, die mitgeht, die Wahl der Empfänger, das Senden selbst und das Verfolgen von Zustellung und Bestätigungen. Den Inhalt der Dispo zu bearbeiten ist oben behandelt; hier geht es um die ausgehende Seite.
-
-### Crew-Message
-
-Ein Rich-Text-Block für die Nachricht, die zusammen mit der Dispositions-PDF rausgeht. Dieselbe Nachricht für alle Empfänger – für individuelle Anweisungen nutze die personenbezogenen Notizen oben.
-
-Die Editor-Werkzeugleiste unterstützt:
-
-- **Fett, kursiv, unterstrichen.**
-- **Farbe.** Acht kuratierte Farbpaletten (Weiß, Gold, Kupfer, Rosé, Lavendel, Sea Glass, Salbei, Pergament).
-- **Bild einbetten.** Klicke auf den Bild-Button, wähle ein Bild. JPEG / PNG / WebP, bis zu 1 MB – die App verkleinert große Bilder automatisch. Die Bild-URL wird in die Nachricht eingebettet und erscheint im E-Mail-Body.
-- **Formatierung löschen.**
-
-Die gerenderte E-Mail wendet auf der Empfängerseite dieselbe Formatierung an. Der Server bereinigt die Nachricht vor dem Versand – nur die in der Allowlist enthaltenen Formatierungs-Tags kommen durch.
+Die fertige Disposition zu den Personen bringen, die darauf stehen: Empfänger wählen, die Nachricht, die mit hinausgeht, der Versand selbst und das Verfolgen von Zustellung und Bestätigungen. Das Bearbeiten des Blattinhalts steht oben. Hier geht es um die ausgehende Seite.
 
 ### Senden
 
-Wenn die Disposition fertig ist, öffnet **Senden** in der oberen Menüleiste den Versanddialog. Zwei Schritte:
+Ist die Disposition fertig, öffnet **Send** in der Leiste (im Menü ⋯ auf dem Smartphone) **Send Call Sheet**. Zwei Schritte:
 
-1. **Empfänger.** Eine nach Sektion gruppierte Liste (Talent, Crew, Extras, Clients), sortiert nach Abteilung und Rolle. Jeder mit einer Call-Time auf der Dispo ist standardmäßig vorausgewählt. Mengen-Toggles erlauben dir, eine ganze Sektion auf einmal aus- oder abzuwählen.
-2. **Nachricht.** Optionale zusätzliche Nachricht spezifisch für diesen Versand, oberhalb der Crew-Message geschichtet.
+1. **Recipients** (Empfänger). Eine Liste, gruppiert in Talent, Crew, Extras und Clients & Agency, sortiert nach Abteilung und Rolle. Jede Zeile zeigt die Rolle der Person und ihre Zeit, wie "Call 7:00 AM", oder "General Call" für jemanden, der zur allgemeinen Call-Time kommt. Die Zeit folgt deiner Einstellung 12h / 24h. Alle, die sowohl eine Call-Time auf dem Blatt als auch eine E-Mail haben, sind zu Beginn angehakt. Über der Liste steht "N of M selected" mit **Select All** (Alle auswählen) und **Unselect All** (Auswahl aufheben), und ein Kästchen an jedem Sektions-Header erledigt die ganze Sektion.
+
+   Bevor du sendest, sagt dir der Dialog, wer eine E-Mail bekommen kann. Jemand ohne E-Mail in Cast & Crew steht ausgegraut mit "No email" in der Liste und lässt sich nicht anhaken, und eine Zeile unter der Zählung sagt, wie viele eine E-Mail bekommen können, wie "2 of 3 can be emailed." Hat niemand auf dem Blatt eine E-Mail, sagt der Dialog "Add an email in Cast & Crew to send them the call sheet." mit einem Link zu Cast & Crew. **Next** (Weiter) bleibt aus, bis mindestens eine Person mit E-Mail angehakt ist.
+2. **Add a Message** (Nachricht hinzufügen). Eine optionale Nachricht für diesen Versand, mit **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** und **Clear Formatting**. Text Color bietet acht Farbfelder: White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage und Parchment. Insert Image nimmt ein Bild bis 1 MB, das im Text der E-Mail erscheint. **Back** kehrt zur Liste zurück, und **Send to N** sendet.
+
+Die Nachricht ist für jeden Empfänger dieselbe. Für individuelle Anweisungen nutze die Notizen pro Person oben.
+
+Im kostenlosen Tarif kann ein Projekt dreimal Dispositionen senden. Jeder Druck auf **Send to N** zählt einmal. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
 
 ### Was Empfänger erhalten
 
-Jeder Empfänger erhält:
+Jeder Empfänger bekommt:
 
-- Eine personalisierte PDF mit hervorgehobener Call-Time.
-- Die Crew-Message (Rich-Text) plus jede optionale Nachricht, die du hinzugefügt hast.
-- Alle personenbezogenen Notizen auf der Dispo, die auf der Dispositions-PDF selbst gedruckt werden (sie sind Teil der Dispo, die jeder mit dieser Call-Time erhält).
-- Einen **Bestätigungs-Link** — eine eindeutige, token-geschützte URL unter `links.cinelog.com/confirm-call-sheet/<token>`. Das Öffnen des Links erfasst die Bestätigung automatisch – kein Konto nötig, nichts anzutippen.
+- Ein personalisiertes PDF, in dem seine Call-Time hervorgehoben ist.
+- Die Nachricht, die du geschrieben hast, mit ihrer Formatierung.
+- Alle Notizen pro Person auf dem Blatt, die auf dem PDF der Disposition selbst gedruckt werden (sie sind Teil des Blatts, das alle erhalten).
+- Einen eigenen **Bestätigungslink**. Das Öffnen des Links hält die Bestätigung automatisch fest, ohne Konto und ohne etwas antippen zu müssen.
 
-### Confirmations-Seite
+### Die Seite Confirmations
 
-Öffne die **Confirmations**-Seite über den Button im oberen Menü der Disposition (oder navigiere zu `…/call-sheets/<day>/sendouts`), um zu sehen, an wen die Disposition gesendet wurde. Empfänger sind nach **Sende-Batch** gruppiert – jedes Drücken von Senden erstellt einen neuen Batch, sodass das erneute Senden nach Änderungen die volle Historie erhält. Jeder Batch-Header zeigt eine "N / M bestätigt"-Zählung.
+**Confirmations** in der Leiste (im Menü ⋯ auf dem Smartphone) öffnet die Liste derer, denen die Disposition geschickt wurde. Die Empfänger sind nach **Versand-Batch** gruppiert: Jeder Versand erzeugt einen neuen Batch, sodass ein erneuter Versand nach Änderungen den ganzen Verlauf behält. Jeder Batch-Header zeigt eine Zählung "N / M confirmed".
 
 Jede Empfängerzeile zeigt:
 
-- **Liefer-Status** — einer von:
-  - **queued** — an den Mail-Provider übergeben, noch nicht gesendet.
-  - **delivered** — vom Mail-Server des Empfängers akzeptiert.
-  - **opened** — der Mail-Client des Empfängers hat die Nachricht geöffnet.
-  - **bounced** — der Mail-Server des Empfängers hat sie abgelehnt (falsche Adresse, volles Postfach).
-  - **failed** — der Mail-Provider konnte nicht senden.
-- **Bestätigungs-Zeitstempel** — sobald sie ihren Link klicken.
+- **Zustellstatus**, einer von:
+  - **Queued**: an den Mail-Dienst übergeben, noch nicht gesendet.
+  - **Delivered**: vom Mailserver des Empfängers angenommen.
+  - **Opened**: Die Mail-App des Empfängers hat die Nachricht geöffnet.
+  - **Bounced**: Der Mailserver des Empfängers hat sie abgelehnt (falsche Adresse, volles Postfach).
+  - **Spam**: Der Empfänger hat sie als Spam markiert.
+  - **Failed**: Der Mail-Dienst konnte nicht senden.
+- **Bestätigungszeit**, sobald die Person ihren Link öffnet.
 
-Lieferung und Bestätigung sind unabhängig: Eine E-Mail kann geliefert werden, ohne bestätigt zu sein (der Empfänger hat nicht geöffnet oder nicht geklickt), oder schnell bestätigt sein (sie waren in der Mail, als sie ankam).
+Zustellung und Bestätigung sind unabhängig: Eine E-Mail kann zugestellt sein, ohne bestätigt zu sein (der Empfänger hat noch nicht geöffnet oder noch nicht geklickt), oder schnell bestätigt sein (er war gerade in seinen E-Mails, als sie ankam).
 
-### Erneutes Senden und Bearbeitungen
+### Erneuter Versand und Änderungen
 
-Du kannst dieselbe Disposition nach dem Bearbeiten erneut senden (eine Drehbuchänderung, ein Crew-Tausch, eine Garderobennotiz). Das neue Senden erstellt einen neuen Batch auf der Confirmations-Seite; vorherige Batches bleiben für den Audit-Trail intakt.
+Du kannst dieselbe Disposition nach einer Bearbeitung erneut senden (eine Drehbuchänderung, ein Crew-Tausch, eine Kostümnotiz). Der neue Versand erzeugt einen frischen Batch auf der Seite Confirmations. Frühere Batches bleiben zur Dokumentation unverändert.
 
 ## PDF-Export
 
-Zwei Wege, eine PDF zu bekommen, je nach Anwendungsfall:
+Zwei Wege zu einem PDF, je nach Anwendungsfall:
 
-### Lokaler Export aus der Werkzeugleiste
+### Export aus der Leiste
 
-Der **Export**-Button im oberen Menü öffnet den Export-Dialog – hier gibt es kein Tastenkürzel (`Cmd / Ctrl + P`-Export funktioniert auf den Screens Einstellungsliste, Storyboard und AV-Skript, nicht bei Dispositionen). Du kannst Seitenränder einstellen (oben, unten, links, rechts in Punkten) und dann exportieren. Das Rendering ist lokal – kein Upload, kein serverseitiges Rendering – also funktioniert es offline. Nützlich, wenn du eine PDF außerhalb des E-Mail-Flows verteilen willst (Slack, WhatsApp, persönliche Übergabe).
+**Export** in der Leiste öffnet **Export Call Sheet**. Ein Tastenkürzel gibt es hier nicht (der Export mit `Cmd / Ctrl + P` funktioniert in Einstellungsliste, Storyboard und AV-Skript, nicht in Dispositionen). Lege die **Page Margins** (Seitenränder) fest (oben, unten, links, rechts in Punkt) und exportiere dann. Das PDF entsteht auf deinem Gerät, der Export funktioniert also offline. Nützlich, wenn du ein PDF außerhalb des E-Mail-Flusses teilen willst (eine Messaging-App, eine persönliche Übergabe).
 
-### Personenbezogene PDFs beim Senden
+### PDFs pro Empfänger beim Senden
 
-Wenn du Senden drückst, generiert der Server eine personalisierte PDF für jeden Empfänger mit hervorgehobener Call-Time und angehängten personenbezogenen Notizen. Du triggerst diese nicht direkt – sie sind ein Nebeneffekt des Sendens.
+Wenn du sendest, bekommt jeder Empfänger ein eigenes PDF, in dem seine Call-Time hervorgehoben ist und die Notizen pro Person stehen. Du erstellst sie nicht selbst. Sie gehen mit dem Versand hinaus.
 
-Beide Export-Pfade respektieren Anzeige-Einstellungen: Ausgeblendete Sektionen bleiben ausgeblendet, die Temperatureinheit und das Zeitformat werden angewendet. Die PDF druckt den Plan als Textzeilen mit Zeiten – sie enthält keine Einstellungs-Medien, und Cast und Crew erscheinen immer mit Initialen-Avataren, nie mit Fotos.
+Beide Exportwege folgen Display: Ausgeblendete Sektionen (und ein ausgeblendetes Nearest Hospital) bleiben ausgeblendet, und Temperatureinheit und Zeitformat werden angewendet. Das PDF druckt den Zeitplan als Textzeilen mit Zeiten. Es enthält keine Medien der Einstellungen, und Cast und Crew erscheinen immer mit Initialen-Avataren, nie mit Fotos.
 
-Internationale Schriften (Arabisch, Hebräisch, Devanagari, CJK, Thai) werden über Font-Fallbacks korrekt gerendert.
+Internationale Schriften (Arabisch, Hebräisch, Devanagari, CJK, Thai) werden über Schrift-Fallbacks korrekt dargestellt.
 
 ## Berechtigungen
 
-Bearbeiten und Senden von Dispositionen sind durch die `call_sheets`-ACL-Ressource des Projekts geschützt. Viewer können Dispositionen sehen, zu denen sie Zugriff haben; nur Rollen mit Edit-Berechtigung können den Plan, die Personen oder die Nachricht ändern; Senden erfordert dieselbe Edit-Berechtigung.
+Was du mit Dispositionen tun kannst, folgt deiner Rolle im Projekt. Mit Ansichtszugriff kannst du Dispositionen öffnen, sie exportieren und Confirmations sehen. Mit Bearbeitungszugriff kannst du außerdem den Zeitplan, die Personen und die Drehorte ändern, Display ändern und senden. Eine Firma auszuwählen gehört zum Bearbeiten. Eine Firma anzulegen oder zu bearbeiten ist Sache des Inhabers. Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
 
 ## Offline-Verhalten
 
-Das Bearbeiten von Dispositionen funktioniert offline – Änderungen werden in der lokalen Datenbank gespeichert und synchronisieren sich, wenn du wieder verbunden bist, wie alles andere in CineLog. **Senden** benötigt Verbindung (es ist ein ausgehender E-Mail-Flow). **Lokaler PDF-Export** funktioniert offline.
+Das Bearbeiten von Dispositionen funktioniert offline. Änderungen werden auf dem Gerät gespeichert und synchronisiert, wenn du wieder verbunden bist, wie alles andere in CineLog. **Senden** braucht eine Verbindung (es ist eine ausgehende E-Mail). **Export** funktioniert offline.
 
-## Falls das nicht funktioniert
+## Wenn das nicht funktioniert
 
-*"Meine neue Disposition wurde mit Zeug vorbefüllt, das ich nicht angefordert habe."* Das ist das Smart-Seeding-Verhalten. CineLog kopiert von einer passenden vorherigen Disposition (gleicher Drehort → gleiche Crew + Drehorte, sonst der unmittelbar vorhergehende Tag), damit du nicht jeden Tag mit einer leeren Dispo startest. Bearbeite oder lösche, was du nicht willst.
+*"Meine neue Disposition hat sich mit Dingen vorbefüllt, um die ich nicht gebeten habe."* Das ist die Vorbefüllung. CineLog kopiert aus einer passenden vorherigen Disposition (derselbe Drehort → dieselbe Crew + Drehorte, sonst der unmittelbar vorhergehende Tag), damit du nicht jeden Tag mit einem leeren Blatt beginnst. Bearbeite oder leere, was du nicht willst, oder drücke **Undo**.
 
-*"Meine Planreihenfolge passt nicht zur Drehtage-Ansicht."* Sie sollte – sie sind dieselben Daten. Wenn sie sich unterscheiden, hat die Sync-Anzeige wahrscheinlich ausstehende Änderungen. Warte, bis sie geleert ist.
+*"Ich kann keinen sechsten Tag hinzufügen."* Der kostenlose Tarif erlaubt Dispositionen für fünf Tage pro Projekt. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
 
-*"Wie ändere ich das Profilfoto eines Crew-Mitglieds?"* Kannst du nicht – Profilbilder werden von jedem Nutzer über seinen eigenen Konto-Screen gesteuert. Als Projekteigentümer kannst du keines in seinem Namen hochladen. Personen, die CineLog noch nicht beigetreten sind, zeigen den Initialen-Avatar; sobald sie sich einloggen und hochladen, erscheint ihr Bild in jeder Disposition, in der sie sind.
+*"Die Reihenfolge meines Zeitplans stimmt nicht mit der Produktionsansicht überein."* Sie sollte, weil es dieselben Daten sind. Weichen sie ab, hat die Sync-Anzeige wahrscheinlich ausstehende Änderungen. Warte, bis sie fertig ist.
 
-*"Die Planzeit ist rot / gelb hervorgehoben."* Rot an einer Startzeit heißt, die Startzeit der Zeile liegt, bevor die vorherige Zeile fertig ist (eine Überlappung). Gelb markiert eine Zeile mit einer Schätzung der Länge null. Passe die Dauern oder die Startzeit an, um sie aufzulösen. Rot an einer Schätzung ist etwas anderes: Sie zeigt, worauf sich die Einstellungen der Szene summieren, und das ist mehr Zeit, als der Plan bis zur nächsten festgepinnten Startzeit lässt. Verschiebe die nächste Startzeit nach hinten, kürze die Zeiten der Einstellungen oder pinne die Schätzung fest, die du der Szene wirklich geben kannst.
+*"Wie ändere ich das Profilfoto eines Crew-Mitglieds?"* Gar nicht. Profilbilder steuert jeder Nutzer über seinen eigenen Konto-Bildschirm, und als Projektinhaber kannst du keines in seinem Namen hochladen. Personen, die CineLog noch nicht beigetreten sind, zeigen den Initialen-Avatar. Sobald sie sich anmelden und hochladen, erscheint ihr Bild auf jeder Disposition, auf der sie stehen.
 
-*"Wetter wurde nicht geladen."* Das Auto-Fetch braucht einen Drehort mit Koordinaten. Setze einen Drehort über Google Places Autocomplete (damit Lat/Lng erfasst wird), dann lade die Disposition neu. Du kannst Wetter auch manuell eingeben.
+*"Die Zeit im Zeitplan ist rot / gelb hervorgehoben."* Rot an einer Startzeit bedeutet, dass die Startzeit der Zeile vor dem Ende der vorherigen Zeile liegt (eine Überschneidung). Gelb markiert eine Zeile mit einer Schätzung der Länge null. Passe die Dauern oder die Startzeit an, um das auszugleichen. Rot an einer Schätzung ist etwas anderes: Es zeigt, worauf sich die Einstellungen der Szene summieren, und das ist mehr Zeit, als der Zeitplan vor der nächsten festgelegten Startzeit lässt. Verschiebe die nächste Startzeit nach hinten, kürze die Zeiten der Einstellungen oder lege die Schätzung fest, die du der Szene tatsächlich geben kannst.
 
-*"Ein Crew-Mitglied sagt, sie haben die Disposition nicht erhalten."* Öffne die Confirmations-Seite für diesen Tag und finde ihre Zeile. **delivered** oder **opened** heißt, sie hat CineLog verlassen und wurde von ihrem Mail-Provider akzeptiert – das Problem ist nachgelagert (Spam-Ordner, Mailbox-Regeln, versehentlich gelöscht). **bounced** oder **failed** heißt, die E-Mail hat sie nie erreicht; prüfe die Adresse in Cast & Crew und sende erneut. **queued** heißt, sie ist noch unterwegs; gib ihr eine Minute.
+*"Das Wetter wurde nicht geladen."* Der automatische Abruf muss wissen, wo der Drehort liegt. Setze die Adresse also, indem du einen der Vorschläge wählst, statt sie frei einzutippen. Öffne die Disposition dann erneut. Ist sie immer noch leer, tippe auf den Wetterblock und drücke **Refresh Weather**. Ein Datum, das mehr als etwa zehn Tage voraus liegt, hat noch keine Vorhersage, und die Karte sagt das, statt dich raten zu lassen.
 
-*"Der Bestätigt-Zähler steigt nicht."* Bestätigung erfordert, dass der Empfänger den Link in der E-Mail klickt. Lieferung allein reicht nicht.
+*"Jemand ist in Send Call Sheet nicht angehakt."* Personen sind nur dann zu Beginn angehakt, wenn sie eine Call-Time auf dem Blatt und eine E-Mail haben. Eine ausgegraute Zeile mit "No email" hat keine Adresse in Cast & Crew. Trage dort eine ein und öffne Send erneut.
 
-*"Mein Crew-Message-Bild wurde nicht hochgeladen."* Prüfe die Datei: JPEG / PNG / WebP, bis zu 1 MB (große Bilder werden automatisch verkleinert). Andere Formate werden abgelehnt.
+*"Ein Crew-Mitglied sagt, es habe die Disposition nicht bekommen."* Öffne Confirmations für diesen Tag und suche seine Zeile. **Delivered** oder **Opened** bedeutet, dass sie CineLog verlassen hat und von seinem Mail-Anbieter angenommen wurde. Das Problem liegt auf seiner Seite (Spam-Ordner, Postfachregeln, versehentlich gelöscht). **Spam** bedeutet, dass die Person oder ihre Mail-App sie als Spam markiert hat. **Bounced** oder **Failed** bedeutet, dass die E-Mail sie nie erreicht hat. Prüfe die Adresse in Cast & Crew und sende erneut. **Queued** bedeutet, dass sie noch unterwegs ist. Gib ihr eine Minute.
+
+*"Die Zahl der Bestätigungen steigt nicht."* Für die Bestätigung muss der Empfänger den Link in der E-Mail öffnen. Zustellung allein reicht nicht.
+
+*"Das Bild in meiner Nachricht wurde nicht hochgeladen."* Das Bild darf höchstens 1 MB groß sein.
+
+*"Display steht nicht in der Leiste meiner Disposition."* Display, Send und Undo sehen nur Personen, die Dispositionen bearbeiten dürfen.

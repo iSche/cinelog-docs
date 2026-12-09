@@ -1,44 +1,48 @@
 ---
 title: Storyboards
-lastUpdated: 2026-07-11
-description: "Planejamento visual do seu projeto inteiro, agrupado por cena — frames de pré-visualização por plano, layout linear ou em grade, exportação para PDF. Reordenar um storyboard reordena os planos subjacentes."
+lastUpdated: 2026-12-08
+description: "Planejamento visual do projeto inteiro, agrupado por cena: quadros de PreVis por plano, layout linear ou em grade, exportação em PDF. Reordenar um storyboard reordena os planos de base."
 ---
 
-Um storyboard no CineLog é uma visualização visual dos planos do seu projeto inteiro, agrupados por cena, com frames de pré-visualização anexados. Não é uma cópia separada dos dados — ele fica em cima da decupagem, então reordenar um storyboard reordena os planos subjacentes.
+Um storyboard no CineLog é uma visualização dos planos do projeto inteiro, agrupados por cena, com quadros de PreVis anexados. Ele não é uma cópia separada dos dados. Ele fica sobre a decupagem, então reordenar um storyboard reordena os planos de base.
 
-Este guia assume [O básico](/pt/guides/introduction).
+Este guia pressupõe [O básico](/pt/guides/introduction).
 
 ## O que é um storyboard
 
-Uma visualização dos planos do seu projeto inteiro, agrupados por cena, mostrando frames de pré-visualização e os principais campos do plano. Ambos os layouts rolam por todas as cenas em uma única visualização contínua, com marcadores de cena entre as cenas — o seletor de cena na barra de ferramentas salta para uma cena em vez de filtrá-la. Não duplica planos; é uma camada sobre a decupagem.
+Uma visualização dos planos do projeto inteiro, agrupados por cena, mostrando os quadros de PreVis e os principais campos do plano. Os dois layouts percorrem todas as cenas em uma visualização contínua, com marcadores entre as cenas. O seletor de cena na barra de ferramentas vai até uma cena em vez de filtrar por ela. O storyboard não duplica planos. É uma camada sobre a decupagem.
 
 ## Layouts
 
 Dois modos de exibição:
 
-- **Linear** — uma faixa horizontal de painéis de plano lado a lado no desktop e tablet; no celular, um carrossel de tela cheia mostrando um plano por vez. Bom para apresentações de revisão.
-- **Grade** — múltiplos planos lado a lado em uma grade redimensionável. Bom para referência rápida.
+- **Linear**: uma faixa horizontal de painéis de plano lado a lado no desktop e no tablet. No celular, um carrossel em tela cheia que mostra um plano por vez. Bom para apresentações de revisão.
+- **Grid**: vários planos lado a lado em uma grade redimensionável. Bom para consulta rápida.
 
-Alterne pela entrada Storyboard na barra lateral no desktop (Linear é o padrão; escolha "Grid View" para trocar). No celular, use a pílula Linear/Grade na parte inferior da tela.
+Troque pela entrada Storyboard na barra lateral no desktop (Linear é o padrão, e você escolhe "Grid View" para trocar). No celular, use a pílula Linear/Grid na parte de baixo da tela.
 
-## Adicionando frames de pré-visualização
+## Adicionar quadros de PreVis
 
-Toque em uma célula de pré-visualização vazia de um plano. O seletor de imagens do seu dispositivo abre — galeria de fotos no celular, navegador de arquivos no desktop. As imagens que você seleciona sobem diretamente para aquele plano e aparecem na biblioteca de mídia do projeto sob ele.
+Toque em uma célula de PreVis vazia de um plano. O CineLog pergunta de onde vem a imagem:
 
-Os frames pertencem ao seu plano — um frame nunca é compartilhado entre planos, então mudar os frames de um plano nunca afeta outro. Para adicionar, substituir ou remover frames em um plano que já tem pré-visualização, use o diálogo Manage PreVis Files na sobreposição de pré-visualização da decupagem.
+- **Choose from Media Library** (escolher da biblioteca de mídia) abre o diálogo PreVis do plano na aba **Library** (biblioteca), que mostra a biblioteca inteira do seu workspace. Escolha imagens de qualquer projeto ou pasta e pressione **Choose** (escolher).
+- **Upload from Computer** (enviar do computador, e ele diz Phone, Tablet ou Device conforme o aparelho em que você está) abre o seletor do seu dispositivo. As imagens são enviadas para aquele plano e aparecem no [Explorador de Mídia](/pt/mediaexplorer) do projeto.
+- **Find on /refs** (buscar no /refs) busca na biblioteca [/refs](https://therefs.org) de frames de filmes, e os frames que você adiciona viram o PreVis do plano. Veja [Frames de referência](/pt/referenceframes).
 
-## Reordenando frames
+Um quadro é um arquivo na sua biblioteca, anexado aos planos que o usam. A mesma imagem pode estar em dois planos, ou em dois projetos, sem um segundo envio, e tirá-la de um plano a deixa nos outros. Para adicionar, reordenar ou tirar quadros de um plano que já tem PreVis, abra o diálogo PreVis dele: **Manage PreVis Files** (gerenciar arquivos de PreVis) na sobreposição de PreVis da decupagem, ou **Manage PreVis** na visualização expandida do storyboard. Ali, **Unassign Selected (N)** (desvincular selecionadas) tira quadros do plano e os mantém na biblioteca. **Delete Selected (N)** (excluir selecionados) pergunta se é para remover os arquivos do projeto ou excluí-los de todo lugar.
 
-No layout em Grade, arraste planos para reordenar — Linear e o carrossel do celular não suportam reordenação por arrastar. A reordenação se aplica aos planos subjacentes — não existe "ordem de storyboard" separada que diverge da ordem dos planos. As letras de plano são atualizadas conforme isso.
+## Reordenar quadros
+
+No layout Grid, arraste os planos para reordenar. A Linear e o carrossel do celular não permitem reordenar arrastando. A reordenação vale para os planos de base, e não existe uma "ordem do storyboard" separada que se afaste da ordem dos planos. As letras dos planos se atualizam de acordo.
 
 ## Configurações de exibição (por storyboard)
 
-Colunas da grade, espaçamento, aspect ratio (Flexible por padrão — as proporções nativas de cada frame — ou uma proporção fixa como 16:9, 4:3 ou 2.35:1). Ajuste pela barra de ferramentas.
+Colunas da grade, espaçamento, proporção (Flexible por padrão, ou seja, as proporções nativas de cada quadro, ou uma proporção fixa como 16:9, 4:3 ou 2.35:1). Ajuste pela barra de ferramentas.
 
 ## Exportar
 
-`Cmd / Ctrl + P` exporta o storyboard para PDF, renderizado localmente.
+**Export** (exportar) na barra abre **Export Storyboard**, que salva o storyboard como um PDF gerado no seu dispositivo. `Cmd / Ctrl + P` também o abre.
 
-## Se isso não estiver funcionando
+## Se isto não estiver funcionando
 
-*"Eu reordenei meu storyboard e agora minhas letras de plano mudaram."* Esperado. Reordenar um storyboard reordena os planos subjacentes; não há ordem separada de storyboard.
+*"Reordenei meu storyboard e agora as letras dos meus planos mudaram."* É o esperado. Reordenar um storyboard reordena os planos de base, e não existe uma ordem de storyboard separada.

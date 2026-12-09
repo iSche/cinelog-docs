@@ -1,252 +1,282 @@
 ---
 title: Ordens do Dia
-lastUpdated: 2026-08-10
-description: "Ordens do dia diárias no CineLog — cabeçalho e hora de apresentação, locações, cronograma com cascata de tempos, clima, elenco preenchido automaticamente com status, mensagem rica para a equipe, envio e rastreamento de confirmações, exportação em PDF."
+lastUpdated: 2026-12-08
+description: "Ordens do dia diárias no CineLog: cabeçalho e hora de apresentação, locações, cronograma com cascata de horários, previsão do tempo, elenco preenchido automaticamente com status, envio com mensagem, acompanhamento de confirmações, exportação em PDF."
 ---
 
-Uma ordem do dia no CineLog é o plano de produção por dia: o cronograma, a locação, as pessoas, o clima e a mensagem que vai junto com o e-mail. Ela é fortemente acoplada ao resto do projeto — o cronograma é o mesmo dado da visualização Produção daquele dia, e o pessoal vem direto de Elenco e Equipe.
+Uma ordem do dia no CineLog é o plano de produção de cada dia: o cronograma, a locação, as pessoas, a previsão do tempo e a mensagem que vai junto com o e-mail. Ela é fortemente ligada ao resto do projeto. O cronograma são os mesmos dados da visualização Produção daquele dia, e as pessoas vêm direto de Elenco e Equipe.
 
 Este guia assume [O básico](/pt/guides/introduction) e [Linear vs Produção](/pt/guides/shot-list/linear-vs-production).
 
-## Criando uma ordem do dia
+## Criar uma ordem do dia
 
-As ordens do dia são por dia — uma por Dia de Produção. Elas aparecem automaticamente como sub-entradas em **Ordens do Dia** na barra lateral; clique em um dia para abrir sua ordem do dia.
+As ordens do dia são por dia: uma por dia de produção. Cada dia com ordem do dia aparece como uma subentrada abaixo de **Call Sheets** na barra lateral. Clique em um dia para abrir a ordem do dia dele.
 
-Quando você cria uma nova ordem do dia, o CineLog a inicia a partir dos seus dias anteriores em vez de começar em branco:
+A página **Call Sheets** mostra um cartão por dia. Um dia de produção da decupagem que ainda não tem ordem do dia mostra um cartão **+ Create** (criar). **New Call Sheet** (nova ordem do dia), na barra da página, pede um **Production Day Number** (número do dia de produção). No celular, o + da barra superior lista os dias que ainda não têm ordem do dia, mais o próximo dia novo.
 
-- Se um dia anterior usou **a mesma locação**, sua nova ordem do dia começa com a equipe e os endereços daquela locação já preenchidos.
-- Caso contrário, se você tem **três ou mais ordens do dia anteriores** que compartilham a mesma equipe, essas atribuições de equipe são levadas para a nova.
-- Caso contrário, a ordem do dia **clona do dia imediatamente anterior**.
-- Se nada disso se aplicar (primeiro dia do projeto), você recebe uma ordem do dia em branco.
+Quando você cria uma ordem do dia nova, o CineLog a preenche a partir dos seus dias anteriores em vez de começar em branco:
 
-Você pode alterar qualquer coisa que tenha sido pré-preenchida; é só um ponto de partida.
+- Se um dia anterior usou **a mesma locação**, a nova ordem do dia começa com a equipe e os endereços daquela locação já preenchidos.
+- Caso contrário, se você tem **três ou mais ordens do dia anteriores** com a mesma equipe, essas atribuições de equipe são levadas adiante.
+- Caso contrário, a ordem do dia é **clonada do dia imediatamente anterior**.
+- Se nada disso se aplica (primeiro dia do projeto), você recebe uma ordem do dia em branco.
+
+Você pode alterar tudo o que foi preenchido. É só um ponto de partida.
+
+No plano gratuito, um projeto pode ter ordens do dia para até cinco dias. Os dias que você já tem ficam. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
+
+## A barra da ordem do dia
+
+No desktop, a barra acima de uma ordem do dia traz **Undo** (desfazer) e **Redo** (refazer), depois **Export** (exportar), **Send** (enviar) e **Confirmations** (confirmações), com **Display** (exibição) na ponta direita.
+
+No celular, a barra superior diz "Day 3" com uma seta de voltar, depois **Undo**, **Redo**, **Export** e **Display Settings** como ícones. O menu ⋯ traz **Send** e **Confirmations**. Um pequeno botão flutuante perto da parte de baixo da tela mostra o dia em que você está. Toque nele para escolher outro dia.
+
+**Send**, **Display** e os botões de Undo aparecem apenas se a sua função permite editar ordens do dia. Com acesso de visualização, você pode abrir uma ordem do dia, exportá-la e ver Confirmations.
+
+### Desfazer
+
+**Undo** desfaz as alterações da folha um passo por vez: a hora de apresentação e a data, a equipe-chave, locações, banners e linhas do cronograma, as pessoas e suas horas de apresentação, status e notas, uma atualização da previsão do tempo, e adicionar ou excluir uma ordem do dia. O envio não pode ser desfeito, nem as alterações em uma empresa. Veja [Desfazer e Atualizações](/pt/undo).
 
 ## O cabeçalho
 
-O cabeçalho roda no topo e carrega as principais informações do dia em um relance.
+O cabeçalho atravessa o topo e traz de relance as informações principais do dia.
 
 ### Hora de apresentação geral
 
-O campo mais importante. Define a hora base de início do dia (ex.: 08:00). Clique para editar. Esse horário ancora a cascata de tempos do cronograma (abaixo) e é o horário padrão enviado por e-mail a cada destinatário, a menos que ele tenha uma hora de apresentação pessoal definida (veja [Pessoal](#seções-de-pessoal)).
+O campo mais importante de todos. Define o horário base de início do dia (por exemplo, 08:00). Clique nele para editar. Esse horário ancora a cascata de horários do cronograma (abaixo) e é o horário padrão enviado por e-mail a cada destinatário, a menos que a pessoa tenha uma hora de apresentação pessoal definida (veja [Seções de pessoas](#seções-de-pessoas)).
+
+Todo seletor de horário de uma ordem do dia segue a configuração de 12 ou 24 horas em Display.
 
 ### Data
 
-A data da produção. Opcional — é puxada do Dia de Produção da decupagem, mas você pode definir ou sobrescrever manualmente. Exibida no cabeçalho e no PDF exportado.
+A data de produção. Opcional: ela vem do dia de produção da decupagem, mas você pode defini-la ou substituí-la manualmente. Aparece no cabeçalho e no PDF exportado.
 
-### Identidade da empresa
+### Empresa
 
-O lado esquerdo do cabeçalho leva o perfil da sua empresa (nome, endereço, telefone) e logotipo. Faça upload do logotipo uma vez no nível do workspace via o diálogo de perfil da empresa; ele então aparece no cabeçalho de cada ordem do dia e nos PDFs enviados por e-mail.
+Um terço do cabeçalho traz a sua empresa (nome, endereço, telefone) e o logo. Clique nele para abrir **Companies** (empresas), a lista das empresas do seu workspace. Escolha uma, ou escolha **No Company** (sem empresa) para deixar o bloco da empresa vazio. Só o proprietário pode adicionar uma empresa com **New Company** (nova empresa), editar uma ou definir o logo dela. Qualquer pessoa que possa editar ordens do dia pode escolher uma.
+
+Uma folha sem empresa é uma folha de verdade. Se você não escolheu nenhuma, esse terço do cabeçalho diz **ADD COMPANY** (adicionar empresa) em vez de ficar ali parecendo quebrado, e o PDF exportado simplesmente deixa o espaço vazio. Então tirar o timbre errado é uma opção real, não algo que você precisa contornar.
 
 ### Nome do projeto
 
-Lado direito do cabeçalho. Puxado da entidade do projeto — sem edição separada aqui.
+Lado direito do cabeçalho. Vem do projeto, sem edição separada aqui.
 
-### Configurações de exibição (comportamento do cabeçalho)
+### Configurações de exibição
 
-Abra o popup de configurações de exibição no menu superior da ordem do dia para alternar:
+**Display** na barra da ordem do dia (**Display Settings** no celular) traz:
 
-- **Time format** — 12 horas (`8:00 AM`) ou 24 horas (`08:00`).
-- **Temperature unit** — °F ou °C.
+- **Temperature** (temperatura): °F ou °C.
+- **Time Format** (formato de hora): 12h (`8:00 AM`) ou 24h (`08:00`).
+- **Date Format** (formato de data): M/D/Y, D/M/Y ou Y-M-D.
+- **Profile Pictures** (fotos de perfil): ligado ou desligado.
+- **Sections** (seções): quais seções aparecem. Veja [Visibilidade das seções](#visibilidade-das-seções).
 
-Ambas as escolhas são por usuário e persistem entre sessões.
+Essas são configurações do projeto, então todos nele veem a mesma folha. Time Format e Date Format são as mesmas chaves dos outros menus Display do projeto, então mudá-los aqui os muda lá também.
 
 ## Locações
 
-Uma lista reordenável de locações de filmagem nomeadas para o dia. Cada locação tem estes campos:
+Uma lista reordenável de locações de filmagem nomeadas para o dia. Cada locação tem três partes:
 
-- **Nome do set e endereço.** Nota opcional ao lado.
-- **Estacionamento.** Um nome de estacionamento + campo de detalhe (onde os caminhões ficam, onde a equipe estaciona).
-- **Hospital.** Nome e endereço do hospital mais próximo — importante para logística de segurança/emergência.
+- **Set Location** (locação do set): nome, endereço e uma observação opcional.
+- **Parking** (estacionamento): um nome e detalhes (para onde vão os caminhões, onde a equipe estaciona).
+- **Nearest Hospital** (hospital mais próximo): nome e endereço, para a segurança e a logística de emergência.
 
-Adicione e edite via a sobreposição de locação. No desktop, você pode pressionar e segurar uma linha de locação e arrastar para reordenar; no celular, dê um toque duplo em uma linha para abrir a sobreposição de edição.
+No desktop, clique na locação do set, no estacionamento ou no hospital para editar essa parte em um pequeno cartão ao lado, depois **Save** (salvar). No celular, dê um toque duplo em uma locação para abrir um sheet com as três partes, que termina em **Cancel** (cancelar) e **Save**. No desktop você pode pressionar e segurar uma linha de locação e arrastar para reordenar.
 
-O **autocompletar do Google Places** está integrado no campo de endereço da locação (set). Comece a digitar e você verá lugares sugeridos; escolher um popula o endereço e armazena as coordenadas, para que a busca de clima (abaixo) tenha uma locação com a qual trabalhar.
+**As sugestões de endereço** aparecem conforme você digita no campo de endereço da locação do set. Escolher uma preenche o endereço e guarda onde ele fica, para que a consulta da previsão do tempo (abaixo) tenha um lugar com que trabalhar.
 
-Para ocultar toda a seção de locações da ordem do dia (ex.: quando a locação ainda não está fechada), use o toggle de visibilidade da seção nas configurações de exibição.
+Para ocultar da ordem do dia a seção Locations inteira (por exemplo, quando a locação ainda não está fechada), ou só o bloco Nearest Hospital, use as chaves em Display. Veja [Visibilidade das seções](#visibilidade-das-seções).
 
 ## Cronograma
 
-O cronograma é a visualização Produção filtrada para este dia. Ele lista cenas e banners — não planos individuais. As cenas e banners na ordem do dia são os **mesmos objetos** da visualização Produção — reordenar ou editá-los aqui é o mesmo que reordenar ou editá-los lá. A gramática de gestos é idêntica à de qualquer outro lugar do app.
+O cronograma é a visualização Produção filtrada para este dia. Ele lista cenas e banners, não planos individuais. As cenas e os banners da ordem do dia são os **mesmos objetos** da Produção: reordená-los ou editá-los aqui é o mesmo que reordená-los ou editá-los lá. A gramática de gestos é idêntica à de qualquer outro lugar do app.
 
-Três colunas: **hora de início** | **cena** | **duração estimada**.
+Três colunas: **Start** (início), **Details** (detalhes) e **Estimate** (estimativa). **EDIT**, no topo da seção, abre o dia na visualização Produção da decupagem.
 
 ### Banners
 
-Os banners são linhas que não são planos e que marcam intervalos para refeições, mudanças de locação, encerramentos ou outros marcadores de cronograma. Eles existem apenas na visualização Produção e no cronograma. Adicione um banner pela barra de ferramentas (ou `Cmd / Ctrl + N` na Produção); nomeie-o ("Almoço", "Mudança de locação"), defina sua duração.
+Os banners são linhas que não são planos e que marcam intervalos de refeição, mudanças de locação, fins de diária ou outros marcos do cronograma. Eles existem apenas na visualização Produção e no cronograma. O + no topo da seção Schedule (**Add Banner**, adicionar banner) adiciona um. Dê um nome a ele ("Lunch", "Company move") e defina a duração.
 
-Banners adicionados pelo cronograma ficam entre cenas inteiras, então não podem dividir uma cena aqui. Para dividir uma cena com um banner, solte-o entre os planos da cena na aba Produção — veja [Linear vs Produção](/pt/guides/shot-list/linear-vs-production) para o comportamento completo de divisão e mesclagem; o cronograma então mostra a divisão como linhas de cena separadas.
+Os banners adicionados pelo cronograma caem entre cenas inteiras, então aqui eles não conseguem dividir uma cena. Para dividir uma cena com um banner, solte-o entre os planos da cena na visualização Produção. Veja [Linear vs Produção](/pt/guides/shot-list/linear-vs-production) para o comportamento completo de divisão e junção. O cronograma então mostra a divisão como linhas de cena separadas.
 
-### A cascata de tempos
+### A cascata de horários
 
-Você não insere uma hora de início para cada linha. O cronograma tem um motor de tempos em cascata: ele lê a hora de apresentação geral, depois percorre a lista somando a duração estimada de cada linha para calcular a hora de início da próxima.
+Você não informa um horário de início para cada linha. O cronograma tem um motor de horários em cascata: ele lê a hora de apresentação geral e depois desce pela lista somando a duração estimada de cada linha para calcular o horário de início da linha seguinte.
 
-Uma cena à qual você não deu uma duração é estimada para você: o intervalo até o próximo horário de início fixado, quando existe; senão o que os planos da cena somam assim que tiverem tempos na coluna **Estimated Time** da Decupagem (desligada por padrão, ligada a partir de **Display**); senão uma hora.
+Uma cena para a qual você não deu duração é estimada para você: o intervalo até o próximo horário de início fixado, quando há um. Senão, o que os planos da cena somam assim que eles têm tempos na coluna **Estimated Time** (tempo estimado) da decupagem (desligada por padrão, ligada em **Display**). Senão, uma hora.
 
-Se a hora de início explícita de uma linha cai antes do que o relógio acumulado a colocaria (uma sobreposição), o horário é destacado em **vermelho**. Um destaque **amarelo** sinaliza uma linha com estimativa de duração zero. A própria estimativa é destacada em **vermelho** e mostra quanto os planos da cena somam quando isso é mais do que o intervalo até o próximo horário de início fixado deixa para eles; o PDF imprime a duração que cabe. É a duração estimada da própria linha que controla a hora de início da próxima.
+Se o horário de início explícito de uma linha cai antes de onde o relógio corrente o colocaria (uma sobreposição), o horário de início é destacado em **vermelho**. Um destaque **amarelo** sinaliza uma linha com estimativa de duração zero. A própria estimativa é destacada em **vermelho**, mostrando quanto os planos da cena somam, quando isso é mais do que o intervalo até o próximo horário de início fixado deixa para eles. O PDF imprime a duração que cabe. É a duração estimada da própria linha que controla o horário de início da linha seguinte.
 
-### Reordenando o cronograma
+### Reordenar o cronograma
 
-Desktop: pressione e segure um banner ou linha de cena e arraste. Celular: dê um toque duplo em uma linha para abrir a sobreposição de edição (sem arrastar inline). Reordenações persistem de volta à visualização Produção, já que esses são os mesmos objetos.
+Desktop: pressione e segure a linha de um banner ou de uma cena e arraste. Celular: dê um toque duplo em uma linha para abrir o sheet dela (tipo, título, horário de início, duração estimada, descrição da cena), que termina em **Cancel** e **Save**. Não há arrastar no celular. As reordenações voltam para a visualização Produção, já que são os mesmos objetos.
 
-A seção de cronograma não pode ser ocultada — é sempre exibida.
+A seção de cronograma não pode ser ocultada. Ela sempre aparece.
 
-## Clima
+## Previsão do tempo
 
-Se a ordem do dia tem uma locação com coordenadas, o CineLog busca o clima do dia automaticamente quando você abre a ordem do dia pela primeira vez. A exibição mostra:
+Se a ordem do dia tem uma locação escolhida entre as sugestões de endereço, o CineLog busca a previsão do dia automaticamente na primeira vez que você abre a folha. Toque no bloco da previsão para abrir o cartão completo.
 
-- Temperatura, com a máxima e a mínima do dia
-- Nascer e pôr do sol
-- Condições
+O cartão se divide em uma coluna **Day** (dia) e uma coluna **Night** (noite), e cada coluna traz as mesmas quatro leituras:
 
-A unidade de temperatura segue a configuração de exibição (°F / °C). Para sobrescrever ou inserir o clima manualmente (a previsão não foi buscada, ou você quer usar uma fonte diferente), toque no bloco de clima e edite. A substituição é armazenada na ordem do dia e reutilizada a cada recarga.
+- Temperatura, com a sensação térmica abaixo dela
+- As condições, com um ícone
+- Chance de precipitação, nomeada pelo tipo quando há um, como "Rain 40%"
+- Velocidade e direção do vento, com rajadas quando estão previstas, como "12 mph NW · gusts 24"
 
-## Seções de pessoal
+Abaixo das duas colunas ficam três leituras do dia como um todo: índice UV, cobertura de nuvens e umidade. Abaixo delas, **Sun** (sol) e **Moon** (lua), cada um com um horário de nascer e um de se pôr, e a fase da lua escrita abaixo dos horários dela.
 
-Cinco seções distintas, cada uma com sua própria função e layout. As pessoas vêm do [Elenco e Equipe](/pt/guides/managing-cast-crew) do projeto; a ordem do dia as referencia, não as copia.
+Todos esses horários seguem sua configuração de exibição 12h / 24h, então uma folha em 24 horas imprime o nascer do sol como 06:14 em vez de 6:14 AM. A unidade de temperatura também segue a configuração de exibição (°F / °C).
 
-### Equipe Principal (linha do cabeçalho)
+Não há entrada manual de previsão do tempo. O que o cartão mostra é o que a previsão devolveu, e o único controle nele é **Refresh Weather** (atualizar previsão), que busca de novo para a mesma locação e data. As previsões alcançam cerca de dez dias à frente, então uma folha com data além disso mostra uma nota em vez de números e se preenche sozinha quando a data entra no alcance.
 
-Uma lista de referência rápida na segunda linha do cabeçalho mostrando as funções-chave do dia (Diretor, DP, 1º AD, Produtor, etc.) com nomes e telefones. Até cerca de seis slots. Clique no botão de edição para escolher quais funções aparecem.
+## Seções de pessoas
 
-### Elenco
+Cinco seções distintas, cada uma com seu papel e seu layout. As pessoas vêm de [Elenco e Equipe](/pt/guides/managing-cast-crew) do projeto. A ordem do dia faz referência a elas, não as copia.
 
-Tabela de três colunas — **NAME**, **ROLE**, **CALL**. Uma nova ordem do dia preenche esta seção para você: ela lê qual elenco está nas cenas agendadas para aquele dia, em ordem de número de elenco. Essa é a ponta final do fluxo que começa na [Análise Técnica do Roteiro](/pt/breakdown) — marque o elenco uma vez, e a ordem do dia de cada dia chama exatamente as pessoas de que suas cenas precisam. Tire alguém de uma cena e ela sai da ordem do dia daquele dia.
+### Key Crew (linha do cabeçalho)
 
-Os números de elenco vêm da vaga em [Elenco e Equipe](/pt/castandcrew) e são lidos ao vivo, então renumerar o elenco atualiza todas as ordens do dia. Uma vaga sem ator escalado ainda imprime **TBD**, com o personagem que ela representa carregado na função, como "PRINCIPAL - JOHN".
+Uma lista de consulta rápida na segunda linha do cabeçalho, com as funções-chave do dia (Director, DP, 1st AD, Producer etc.), com nomes e telefones. Até cerca de seis vagas. Clique no botão de editar para escolher quais funções aparecem.
 
-Você ainda pode adicionar pessoas manualmente e, uma vez que a ordem do dia existe, a ordem dela é sua — o CineLog inicia novas ordens do dia em ordem de número de elenco, mas nunca reorganiza uma que você já tenha mexido. Clique em qualquer linha para adicionar notas, definir uma hora de apresentação ou definir um status. Pressione e segure uma linha para reordenar.
+### Talent
+
+Tabela de três colunas: **NAME**, **ROLE**, **CALL**. Uma ordem do dia nova preenche esta seção para você: ela lê qual elenco está nas cenas agendadas para aquele dia, em ordem de número de elenco. É a ponta final do processo que começa na [Análise Técnica do Roteiro](/pt/breakdown): marque o elenco uma vez, e a folha de cada dia chama exatamente as pessoas de que as cenas dela precisam. Tire alguém de uma cena e a pessoa sai da folha daquele dia.
+
+Os números de elenco vêm da vaga em [Elenco e Equipe](/pt/castandcrew) e são lidos ao vivo, então renumerar o elenco atualiza todas as folhas. Uma vaga ainda sem ator contratado imprime **TBD**, com o personagem que ela representa na função, como "PRINCIPAL - JOHN".
+
+Você ainda pode adicionar pessoas à mão, e depois que uma folha existe a ordem dela é sua. O CineLog preenche as folhas novas em ordem de número de elenco, mas nunca rearranja uma folha em que você mexeu. Clique em qualquer linha para adicionar notas, definir uma hora de apresentação ou definir um status. Pressione e segure uma linha para reordenar.
 
 ### Status por pessoa
 
-Cada pessoa pode carregar um status de trabalho, o mesmo vocabulário que um Day Out of Days usa. O elenco tem o conjunto completo: **Start, Work, Finish, Start/Work, Work/Finish, Hold, Day Off, Travel**. Equipe e clientes têm o conjunto reduzido: Start, Work, Finish, Start/Work, Work/Finish.
+Cada pessoa pode ter um status de trabalho, o mesmo vocabulário de um Day Out of Days. O elenco recebe o conjunto completo: **Start, Work, Finish, Start/Work, Work/Finish, Hold, Day Off, Travel**. A equipe e os clientes recebem o conjunto mais curto: Start, Work, Finish, Start/Work, Work/Finish.
 
-### Equipe
+### Crew
 
-A maior seção, agrupada por departamento. No desktop, uma grade com várias colunas; no celular, uma lista vertical de cards. Cada membro da equipe mostra avatar, nome, função e (se definido) hora de apresentação e telefone. Mesmo padrão de edição do Elenco.
+A maior seção, agrupada por departamento. No desktop, uma grade de várias colunas. No celular, uma lista vertical de cartões. Cada membro da equipe mostra avatar, nome, função e (se definidos) hora de apresentação e telefone. O mesmo padrão de edição de Talent.
 
-### Clientes / Agência
+### Clients / Agency
 
-Tabela de três colunas para representantes de clientes, produtores de agência, executivos — qualquer pessoa fora da equipe de produção que precisa estar na ordem do dia. Mesmo padrão de edição do Elenco.
+Tabela de três colunas para representantes do cliente, produtores de agência, executivos: qualquer pessoa de fora da equipe de produção que precisa estar na folha. O mesmo padrão de edição de Talent.
 
-### Figurantes / Background
+### Extras / Background
 
-Grade ou lista expansível de figurantes. Sem avatares nesta seção (intencional — mantém o layout enxuto quando há muitos figurantes).
+Grade ou lista expansível de figurantes. Sem avatares nesta seção, de propósito, o que mantém o layout compacto quando há muita figuração.
 
 ### Notas por pessoa
 
-Toda linha de pessoa em Elenco, Equipe ou Clientes pode carregar notas. Elas aparecem na ordem do dia e no PDF exportado e enviado por e-mail, visíveis a todos que recebem aquela ordem do dia — então use-as para instruções compartilhadas ("estacione na entrada lateral", "prova de figurino antes da apresentação"), não para mensagens privadas.
+Toda linha de pessoa em Talent, Crew ou Clients pode ter notas. Elas aparecem na ordem do dia e no PDF exportado e enviado por e-mail, visíveis para todos que recebem aquela folha. Use-as para instruções compartilhadas ("estacione na entrada lateral", "prova de figurino antes da apresentação"), não para mensagens privadas.
 
 ### Hora de apresentação por pessoa
 
-Cada pessoa também pode ter uma hora de apresentação pessoal que sobrescreve a hora geral. Quando você envia a ordem do dia, o e-mail e o PDF de cada destinatário destacam o horário pessoal. Pessoas sem horário pessoal recebem a hora de apresentação geral.
+Cada pessoa também pode ter uma hora de apresentação pessoal que substitui a hora de apresentação geral. Quando você envia a ordem do dia, o e-mail e o PDF de cada destinatário destacam o horário pessoal dele. Quem não tem horário pessoal recebe a hora de apresentação geral.
 
 ### Fotos de perfil
 
-Cada pessoa controla sua própria foto de perfil pela tela de Conta — o proprietário do projeto não pode subir uma em nome de um contato. Até que alguém suba sua própria foto, ela aparece com um avatar de iniciais codificado por cor (determinístico a partir do ID do usuário, então a mesma pessoa sempre recebe a mesma cor em todas as ordens do dia).
+Cada pessoa controla a própria foto de perfil na tela Account (conta). O proprietário do projeto não pode enviar uma em nome de um contato. Até alguém enviar a própria foto, a pessoa aparece com um avatar de iniciais colorido, e a mesma pessoa sempre recebe a mesma cor em todas as ordens do dia.
 
-Para contatos que ainda não entraram no CineLog (você os adicionou ao Elenco e Equipe mas eles não aceitaram o convite), o avatar de iniciais é a única opção. Quando entrarem e subirem sua própria foto, ela se propaga em todos os lugares onde estão referenciados — incluindo ordens do dia passadas em que apareceram.
+Na sua própria tela Account, tocar no seu avatar oferece **Change photo** (trocar foto), **Reposition** (reposicionar) e **Remove** (remover). Reposition reabre o recorte sobre a foto original que você enviou, não sobre a versão pequena que o app desenha, então você pode reenquadrar a mesma imagem quantas vezes quiser sem que ela perca nitidez a cada vez.
 
-Desative "Fotos de Perfil" nas configurações de exibição se quiser avatares de iniciais para todos, independentemente.
+Para contatos que ainda não entraram no CineLog (você os adicionou a Elenco e Equipe, mas eles não aceitaram o convite), o avatar de iniciais é a única opção. Quando eles entram e enviam a própria foto, ela aparece em todo lugar onde são citados, inclusive nas ordens do dia passadas em que estavam.
+
+Desligue **Profile Pictures** em Display se você quer avatares só de iniciais de qualquer forma.
 
 ### Visibilidade das seções
 
-Cada seção (Locações, Clientes, Elenco, Equipe, Figurantes) pode ser ocultada da ordem do dia via o popup de configurações de exibição. O toggle oculta a seção tanto da UI quanto do PDF exportado.
+Em **Sections**, no Display, cada seção (Locations, Clients, Talent, Crew, Extras) tem uma chave. Uma seção oculta some da folha, do PDF exportado e do PDF que sai por e-mail.
 
-## Notas de produção
-
-Um campo de rodapé para notas gerais da produção, lembretes de segurança, protocolos de COVID ou qualquer coisa que você queira no fim do PDF de cada destinatário. Aparece centralizado, em maiúsculas.
+**Nearest Hospital** fica abaixo de Locations e oculta só o bloco do hospital, na folha e nos dois PDFs. Set Location e Parking então dividem o espaço. Ele fica acinzentado enquanto Locations está desligado. Ocultá-lo não exclui nada: ligue de novo e o hospital continua lá.
 
 ## Distribuição
 
-Levar a ordem do dia pronta às pessoas que estão nela: a mensagem compartilhada que vai junto, a escolha dos destinatários, o envio em si e o rastreamento de entregas e confirmações. A edição do conteúdo da ordem do dia está coberta acima; esta é a parte de saída.
-
-### Mensagem para a equipe
-
-Um bloco rich-text para a mensagem que vai junto com o PDF da ordem do dia. Mesma mensagem para todos os destinatários — para instruções individuais use as notas por pessoa acima.
-
-A barra de ferramentas do editor suporta:
-
-- **Negrito, itálico, sublinhado.**
-- **Cor.** Oito amostras curadas (White, Gold, Copper, Rose, Lavender, Sea Glass, Sage, Parchment).
-- **Embed de imagem.** Clique no botão de imagem, escolha uma imagem. JPEG / PNG / WebP, até 1 MB — o app redimensiona imagens grandes automaticamente. A URL da imagem é incorporada na mensagem e aparece no corpo do e-mail.
-- **Limpar formatação.**
-
-O e-mail renderizado aplica a mesma formatação no lado do destinatário. O servidor sanitiza a mensagem antes do envio — somente as tags de formatação na lista de permissões passam.
+Levar a ordem do dia pronta às pessoas que estão nela: escolher os destinatários, a mensagem que vai junto, o envio em si, e acompanhar a entrega e as confirmações. A edição do conteúdo da folha está acima. Este é o lado de saída.
 
 ### Envio
 
-Quando a ordem do dia estiver pronta, **Send** na barra de menu superior abre o diálogo de envio. Duas etapas:
+Quando a ordem do dia está pronta, **Send** na barra (no menu ⋯ no celular) abre **Send Call Sheet** (enviar ordem do dia). Duas etapas:
 
-1. **Destinatários.** Uma lista agrupada por seção (Elenco, Equipe, Figurantes, Clientes), ordenada por departamento e função. Todos com uma hora de apresentação na ordem do dia ficam pré-selecionados por padrão. Toggles em massa permitem selecionar ou desselecionar uma seção inteira de uma vez.
-2. **Mensagem.** Mensagem adicional opcional específica deste envio, colocada sobre a mensagem para a equipe.
+1. **Recipients** (destinatários). Uma lista agrupada em Talent, Crew, Extras e Clients & Agency, ordenada por departamento e função. Cada linha mostra a função da pessoa e o horário dela, como "Call 7:00 AM", ou "General Call" para quem chega na hora de apresentação geral. O horário segue sua configuração 12h / 24h. Todo mundo que tem ao mesmo tempo uma hora de apresentação na folha e um e-mail vem marcado de início. Acima da lista, "N of M selected" com **Select All** (selecionar tudo) e **Unselect All** (desmarcar tudo), e uma caixa de seleção no cabeçalho de cada seção marca a seção inteira.
+
+   Antes de você enviar, o diálogo diz quem pode receber e-mail. Alguém sem e-mail em Elenco e Equipe aparece acinzentado com "No email" e não pode ser marcado, e uma linha abaixo da contagem diz quantos podem receber e-mail, como "2 of 3 can be emailed." Se ninguém na folha tem e-mail, o diálogo diz "Add an email in Cast & Crew to send them the call sheet." (adicione um e-mail em Cast & Crew para enviar a ordem do dia), com um link para Elenco e Equipe. **Next** (avançar) fica desligado até que pelo menos uma pessoa com e-mail esteja marcada.
+2. **Add a Message** (adicionar uma mensagem). Uma mensagem opcional para este envio, com **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** e **Clear Formatting** (negrito, itálico, sublinhado, cor do texto, inserir imagem e limpar formatação). Text Color oferece oito amostras: White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage e Parchment. Insert Image aceita uma imagem de até 1 MB, que aparece no corpo do e-mail. **Back** (voltar) retorna à lista, e **Send to N** envia.
+
+A mensagem é a mesma para todos os destinatários. Para instruções individuais, use as notas por pessoa acima.
+
+No plano gratuito, um projeto pode enviar ordens do dia três vezes. Cada clique em **Send to N** conta uma vez. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
 
 ### O que os destinatários recebem
 
 Cada destinatário recebe:
 
-- Um PDF personalizado com sua hora de apresentação destacada.
-- A mensagem para a equipe (rich text) mais qualquer mensagem opcional que você adicionou.
-- Quaisquer notas por pessoa na ordem do dia, que são impressas no próprio PDF da ordem do dia (fazem parte da ordem do dia que todos naquela hora de apresentação recebem).
-- Um **link de confirmação** — uma URL única protegida por token em `links.cinelog.com/confirm-call-sheet/<token>`. Abrir o link registra a confirmação automaticamente — sem precisar de conta, nada para tocar.
+- Um PDF personalizado com a hora de apresentação dele em destaque.
+- A mensagem que você escreveu, com a formatação.
+- As notas por pessoa da folha, que são impressas no próprio PDF da ordem do dia (elas fazem parte da folha que todos recebem).
+- Um **link de confirmação** próprio. Abrir o link registra a confirmação automaticamente, sem precisar de conta e sem nada para tocar.
 
-### Página de Confirmations
+### Página de confirmações
 
-Abra a página **Confirmations** pelo botão no menu superior da ordem do dia (ou navegue até `…/call-sheets/<day>/sendouts`) para ver quem recebeu a ordem do dia. Os destinatários são agrupados por **lote de envio** — cada pressão em Enviar cria um novo lote, então reenviar depois de edições preserva o histórico completo. Cada cabeçalho de lote mostra uma contagem "N / M confirmados".
+**Confirmations** na barra (no menu ⋯ no celular) abre a lista de quem recebeu a ordem do dia. Os destinatários são agrupados por **lote de envio**: cada envio cria um lote novo, então reenviar depois de edições mantém o histórico completo. O cabeçalho de cada lote mostra uma contagem "N / M confirmed".
 
 Cada linha de destinatário mostra:
 
-- **Status de entrega** — um dos seguintes:
-  - **queued** — entregue ao provedor de e-mail, ainda não enviado.
-  - **delivered** — aceito pelo servidor de e-mail do destinatário.
-  - **opened** — o cliente de e-mail do destinatário abriu a mensagem.
-  - **bounced** — o servidor de e-mail do destinatário rejeitou (endereço errado, caixa cheia).
-  - **failed** — o provedor de e-mail não conseguiu enviar.
-- **Carimbo de confirmação** — quando ela clica no link.
+- **Status de entrega**, um destes:
+  - **Queued**: entregue ao serviço de e-mail, ainda não enviado.
+  - **Delivered**: aceito pelo servidor de e-mail do destinatário.
+  - **Opened**: o app de e-mail do destinatário abriu a mensagem.
+  - **Bounced**: o servidor de e-mail do destinatário a rejeitou (endereço errado, caixa cheia).
+  - **Spam**: o destinatário a marcou como spam.
+  - **Failed**: o serviço de e-mail não conseguiu enviar.
+- **Horário da confirmação**, assim que a pessoa abre o link.
 
-Entrega e confirmação são independentes: um e-mail pode ser entregue sem ser confirmado (o destinatário ainda não abriu ou ainda não clicou), ou confirmado rapidamente (a pessoa estava no e-mail quando chegou).
+Entrega e confirmação são independentes: um e-mail pode ser entregue sem ser confirmado (o destinatário ainda não abriu ou ainda não clicou), ou confirmado rapidamente (a pessoa estava no e-mail quando ele chegou).
 
 ### Reenvios e edições
 
-Você pode reenviar a mesma ordem do dia depois de editá-la (uma mudança de roteiro, troca de equipe, nota de figurino). O novo envio cria um lote novo na página Confirmations; lotes anteriores ficam intactos para a trilha de auditoria.
+Você pode reenviar a mesma ordem do dia depois de editá-la (uma mudança no roteiro, uma troca na equipe, uma nota de figurino). O novo envio cria um lote novo na página Confirmations. Os lotes anteriores ficam intactos como registro.
 
 ## Exportação em PDF
 
-Duas formas de obter um PDF, dependendo do caso de uso:
+Duas formas de obter um PDF, dependendo do uso:
 
-### Exportação local pela barra de ferramentas
+### Exportar pela barra
 
-O botão **Export** no menu superior abre o diálogo de exportação — não há atalho de teclado aqui (a exportação com `Cmd / Ctrl + P` funciona nas telas de decupagem, Storyboard e Roteiro AV, não nas ordens do dia). Você pode definir as margens da página (topo, base, esquerda, direita em pontos) e exportar. A renderização é local — sem upload, sem renderização do lado do servidor — então funciona offline. Útil quando você quer um PDF para distribuir fora do fluxo de e-mail (Slack, WhatsApp, entrega pessoal).
+**Export** na barra abre **Export Call Sheet** (exportar ordem do dia). Não há atalho de teclado aqui (a exportação com `Cmd / Ctrl + P` funciona nas telas de Decupagem, Storyboard e Roteiro AV, não nas ordens do dia). Defina as **Page Margins** (margens da página: superior, inferior, esquerda e direita, em pontos) e exporte. O PDF é gerado no seu dispositivo, então a exportação funciona offline. Útil quando você quer um PDF para compartilhar fora do fluxo de e-mail (um app de mensagens, uma entrega em mãos).
 
 ### PDFs por destinatário no momento do envio
 
-Quando você pressiona Enviar, o servidor gera um PDF personalizado para cada destinatário com sua hora de apresentação destacada e suas notas pessoais anexadas. Você não dispara isso diretamente — é um efeito colateral do envio.
+Quando você envia, cada destinatário recebe seu próprio PDF com a hora de apresentação dele em destaque e as notas por pessoa. Você não gera esses PDFs. Eles saem com o envio.
 
-Ambos os caminhos de exportação respeitam as configurações de exibição: seções ocultas continuam ocultas, a unidade de temperatura e o formato de hora são aplicados. O PDF imprime o cronograma como linhas de texto com horários — não inclui mídia de planos, e elenco e equipe sempre aparecem com avatares de iniciais, nunca fotos.
+Os dois caminhos de exportação seguem o Display: as seções ocultas (e um Nearest Hospital oculto) continuam ocultas, e a unidade de temperatura e o formato de hora são aplicados. O PDF imprime o cronograma como linhas de texto com horários. Ele não inclui mídia dos planos, e elenco e equipe sempre aparecem com avatares de iniciais, nunca com fotos.
 
-Scripts internacionais (árabe, hebraico, devanágari, CJK, tailandês) renderizam corretamente via fallbacks de fonte.
+Escritas internacionais (árabe, hebraico, devanágari, CJK, tailandês) são renderizadas corretamente por meio de fontes alternativas.
 
 ## Permissões
 
-A edição e o envio de ordens do dia são controlados pelo recurso ACL `call_sheets` do projeto. Visualizadores podem ver ordens do dia às quais têm acesso; apenas funções com permissão de edição podem modificar o cronograma, as pessoas ou a mensagem; enviar requer a mesma permissão de edição.
+O que você pode fazer com as ordens do dia segue a sua função no projeto. Com acesso de visualização, você pode abrir ordens do dia, exportá-las e ver Confirmations. Com acesso de edição, você também pode alterar o cronograma, as pessoas e as locações, mudar o Display e enviar. Escolher uma empresa faz parte da edição. Criar ou editar uma empresa cabe ao proprietário. Veja [Funções e acesso](/pt/guides/roles-and-access).
 
 ## Comportamento offline
 
-Editar ordens do dia funciona offline — as alterações são salvas no banco local e sincronizam quando você reconecta, como tudo no CineLog. **Send** requer conectividade (é um fluxo de e-mail de saída). **Exportação local em PDF** funciona offline.
+Editar ordens do dia funciona offline. As alterações são salvas no dispositivo e sincronizam quando você se reconecta, como todo o resto no CineLog. **O envio** precisa de conexão (é um e-mail de saída). **A exportação** funciona offline.
 
 ## Se isso não estiver funcionando
 
-*"Minha nova ordem do dia veio pré-preenchida com coisas que eu não pedi."* Esse é o comportamento de smart-seeding. O CineLog copia de uma ordem do dia anterior compatível (mesma locação → mesma equipe + locações, ou então o dia imediatamente anterior) para você não começar do zero todo dia. Edite ou limpe o que não quiser.
+*"Minha nova ordem do dia veio preenchida com coisas que eu não pedi."* É o preenchimento inicial. O CineLog copia de uma ordem do dia anterior correspondente (mesma locação → mesma equipe + locações, senão o dia imediatamente anterior) para você não começar de uma folha em branco todo dia. Edite ou limpe o que você não quer, ou pressione **Undo**.
 
-*"A ordem do meu cronograma não bate com a visualização Produção."* Deveria — são os mesmos dados. Se diferem, o indicador de sincronização provavelmente tem alterações pendentes. Espere ele drenar.
+*"Não consigo adicionar um sexto dia."* O plano gratuito permite ordens do dia para cinco dias por projeto. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
 
-*"Como mudo a foto de perfil de um membro da equipe?"* Você não pode — as fotos de perfil são controladas por cada usuário na própria tela de Conta. Como proprietário do projeto você não pode subir uma em nome dele. Pessoas que ainda não entraram no CineLog aparecem com o avatar de iniciais; quando entrarem e subirem, a foto delas aparece em todas as ordens do dia em que estão.
+*"A ordem do meu cronograma não bate com a visualização Produção."* Deveria bater, já que são os mesmos dados. Se diferem, o indicador de sincronização provavelmente tem alterações pendentes. Espere ele limpar.
 
-*"A hora do cronograma está destacada em vermelho / amarelo."* Vermelho em um horário de início significa que a hora de início daquela linha cai antes de a linha anterior terminar (uma sobreposição). Amarelo sinaliza uma linha com estimativa de duração zero. Ajuste as durações ou a hora de início para reconciliar. Vermelho em uma estimativa é outra coisa: ela mostra quanto os planos da cena somam, e isso é mais tempo do que o cronograma deixa antes do próximo horário de início fixado. Mova o próximo horário de início para mais tarde, reduza os tempos dos planos ou fixe a estimativa que você realmente consegue dar à cena.
+*"Como eu mudo a foto de perfil de um membro da equipe?"* Você não muda. As fotos de perfil são controladas por cada usuário na própria tela Account, e como proprietário do projeto você não pode enviar uma em nome dele. Quem ainda não entrou no CineLog aparece com o avatar de iniciais. Quando a pessoa entra e envia a foto, ela aparece em todas as ordens do dia em que a pessoa está.
 
-*"O clima não carregou."* O auto-fetch precisa de uma locação com coordenadas. Defina uma locação via autocompletar do Google Places (para que o lat/lng seja capturado), depois recarregue a ordem do dia. Você também pode inserir o clima manualmente.
+*"O horário do cronograma está destacado em vermelho / amarelo."* Vermelho em um horário de início significa que o horário de início da linha cai antes de a linha anterior terminar (uma sobreposição). Amarelo sinaliza uma linha com estimativa de duração zero. Ajuste as durações ou o horário de início para resolver. Vermelho em uma estimativa é outra coisa: ela mostra quanto os planos da cena somam, e isso é mais tempo do que o cronograma deixa antes do próximo horário de início fixado. Leve o próximo horário de início para mais tarde, reduza os tempos dos planos, ou fixe a estimativa que você realmente pode dar à cena.
 
-*"Um membro da equipe disse que não recebeu a ordem do dia."* Abra a página Confirmations daquele dia e ache a linha dele. **delivered** ou **opened** significa que saiu do CineLog e foi aceito pelo provedor de e-mail dele — o problema é downstream (pasta de spam, regras de caixa, apagado por engano). **bounced** ou **failed** significa que o e-mail nunca chegou; verifique o endereço em Elenco e Equipe e reenvie. **queued** significa que ainda está a caminho; dê um minuto.
+*"A previsão do tempo não carregou."* A busca automática precisa saber onde fica a locação, então defina o endereço escolhendo uma das sugestões em vez de digitá-lo livremente. Depois reabra a ordem do dia. Se continuar em branco, toque no bloco da previsão e pressione **Refresh Weather**. Uma data a mais de cerca de dez dias à frente ainda não tem previsão, e o cartão diz isso em vez de deixar você na dúvida.
 
-*"A contagem de confirmados não está subindo."* A confirmação exige que o destinatário clique no link do e-mail. Só a entrega não basta.
+*"Alguém não está marcado em Send Call Sheet."* As pessoas só começam marcadas se têm uma hora de apresentação na folha e um e-mail. Uma linha acinzentada com "No email" não tem endereço em Elenco e Equipe. Adicione um lá e abra Send de novo.
 
-*"A imagem da mensagem para a equipe não subiu."* Verifique o arquivo: JPEG / PNG / WebP, até 1 MB (imagens grandes são redimensionadas automaticamente). Outros formatos são rejeitados.
+*"Um membro da equipe diz que não recebeu a ordem do dia."* Abra Confirmations daquele dia e encontre a linha da pessoa. **Delivered** ou **Opened** significa que o e-mail saiu do CineLog e foi aceito pelo provedor dela. O problema está do lado dela (pasta de spam, regras da caixa de entrada, excluído por engano). **Spam** significa que ela ou o app de e-mail dela o marcou como spam. **Bounced** ou **Failed** significa que o e-mail nunca chegou até ela. Confira o endereço em Elenco e Equipe e reenvie. **Queued** significa que ainda está a caminho. Dê um minuto.
+
+*"A contagem de confirmados não sobe."* A confirmação precisa que o destinatário abra o link do e-mail. A entrega sozinha não basta.
+
+*"A imagem da minha mensagem não foi enviada."* A imagem precisa ter 1 MB ou menos.
+
+*"O Display não está na barra da minha ordem do dia."* Display, Send e Undo aparecem apenas para quem pode editar ordens do dia.

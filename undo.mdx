@@ -1,0 +1,185 @@
+---
+title: Undo, Redo and Updates
+lastUpdated: 2026-12-08
+description: "Undo and Redo on every production page, what one step takes back, and the Updates page, where you can revert a single older change, restore it, or bring back a deleted file."
+---
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+CineLog keeps two kinds of history. Each production page remembers the changes you made on it during this session, so a wrong drag or a deleted shot is one press of **Undo** away. Behind that, the project's **Updates** page lists the changes everyone on the team made, and lets you take back a single one of them, however old it is.
+
+<CardGrid>
+<Card title="Undo on every page">
+  Undo and Redo are the first two buttons on the bar of the Shot List, Storyboard, AV Script, Schedule, Breakdown, Call Sheets, Cast & Crew and the Script Editor. `Cmd / Ctrl + Z` works too.
+</Card>
+
+<Card title="One action, one step">
+  Moving a shot renumbers the shots around it, and a shot list import can add hundreds of rows. Either one comes back with a single Undo.
+</Card>
+
+<Card title="Revert from Updates">
+  Pick one change from the project's history and take back that change alone. What happened after it stays as it is.
+</Card>
+
+<Card title="Deleted files come back">
+  A file deleted from a project can be restored from Updates for 30 days.
+</Card>
+</CardGrid>
+
+## Undo and Redo
+
+### Where they are
+
+On a computer or a tablet, **Undo** and **Redo** are the two arrow buttons at the left end of the page's bar, before everything else on it. On a phone they're the first two icons in the row of buttons at the top of the screen. You'll find them on these pages:
+
+- Shot List, in Linear view and on the production days
+- Storyboard
+- AV Script
+- Schedule
+- Breakdown
+- Call Sheets, on the list of call sheets and on each day's sheet
+- Cast & Crew
+- Script Editor
+
+A button is greyed out when there's nothing to undo or redo. If your role lets you view a page but not edit it, that page shows no Undo or Redo at all.
+
+The Pitch Deck has an Undo of its own, described [below](#pitch-deck).
+
+### Keys
+
+`Cmd / Ctrl + Z` undoes and `Cmd / Ctrl + Shift + Z` redoes. On Windows and Android, `Ctrl + Y` redoes as well. Hold the key down to keep stepping. Both keys can be changed in [Keyboard Shortcuts](/guides/keyboard-shortcuts).
+
+Hover over either button to see its name and its key. To see which change Undo would take back, open Keyboard Shortcuts with `Cmd / Ctrl + K`. Undo is listed there by the step it would take back, for example "Undo Move Shot 3B".
+
+While you're typing in a text field, `Cmd / Ctrl + Z` belongs to the field and undoes your typing there. Once you leave the field, the page's Undo takes back the whole edit. The Script Editor is the exception: there the keys always step through the script's own history.
+
+### What one step is
+
+One step is one thing you did, however many rows it changed. Dragging a shot into another scene renumbers the shots around it, and one Undo puts the shot and every number back. A whole shot list import is one step, and so is a run of **Populate Shot List**.
+
+Typing in a field is one step, from the moment you click into the field until you leave it, however often CineLog saved along the way.
+
+In the Script Editor, typing in one paragraph is one step until you move to another paragraph, make a different kind of edit, or stop typing for two seconds. Every other edit is a step of its own: a new paragraph, a paste, a cut, deleting paragraphs, a change of element type, bold, italic or underline. Undo puts the caret back where it was before the step, and Redo puts it where it was after.
+
+Steps are named the way the page names things, such as "Move Shot 3B", "Delete 3 Shots" or "Unschedule Scene 12". You'll see those names in Keyboard Shortcuts and in any message about the step.
+
+### Your own changes, for this session
+
+- Each page keeps its own history. Undo on the Schedule takes back the last change you made on the Schedule, never one you made in the Shot List. The Shot List's Linear view and its production days keep separate histories, and so do the list of call sheets and an open call sheet.
+- A page remembers your last 100 steps.
+- Undo only takes back changes you made on this device. A collaborator's changes are never in your history, and your Undo never takes back their work.
+- The history lasts for this session. Switching to another project, signing out or closing the app clears it.
+- Undo and Redo work offline too.
+
+### When someone changed it since
+
+If a collaborator changed something after your step, Undo keeps their change and puts back the rest. A step that moves, renumbers, adds or deletes rows is the exception: it comes back whole or not at all.
+
+Most undos happen at once and say nothing, because the change on screen is the answer. When part of a step stays, a message tells you, for example "Undid Move Shot 3B, except 2 fields changed later". When none of it can come back, the message reads "Couldn't undo Move Shot 3B because it was changed again".
+
+A large step, or one where something was changed since, asks first. The dialog is titled after the step, such as **Undo Move Shot 3B?**. Under **Will Change** it lists what Undo will do, and under **Kept** it lists what stays as it is now. If your step created something that others have edited since, an **Edited Since** note says so, because undoing removes it together with their edits. Press **Undo** to go ahead, or **Cancel** to leave everything as it is.
+
+### What Undo doesn't cover
+
+Some changes can't be undone. When you make one on a page that has Undo, that page's history is cleared first, so Undo never skips over it. These are:
+
+- Anything in the Media Explorer, and uploading files or pictures.
+- Anything changed in **Project Settings**.
+- In Cast & Crew: slots, people, roles, access and invitations. The order of the cast, cast numbers and character names can be undone.
+- In the Breakdown: tagging a new character, because that creates a cast slot, and merging or deleting a character that has one.
+- Sending a call sheet, and changes to the company profile.
+- Sending an AV Script for client review, and AV Script comments.
+- In the Script Editor: **Lock Scene Numbers**, **Lock Pages**, **New Revision**, omitting or restoring a scene, and importing a script. The import review is where you check an import before it's applied.
+
+Display settings, such as the time format or strip colours, aren't steps at all. Changing them leaves the history as it is.
+
+## The Updates page
+
+**Updates** is the first entry in the sidebar. On a phone it's in the **More** sheet. The project owner and everyone who has joined the project can open it.
+
+It lists what people did in the project, newest first, under day headings. Each row shows who did it, what they did and when. When one person makes the same kind of change several times in a row, the changes fold into one row with a count beside the time, like x3. The **All Time** and **All Users** chips at the top narrow the list to a date range or to one person.
+
+Updates needs a connection. Offline, the page says "Updates are available online only".
+
+Your own Undo and Redo show up here as well, as rows that start with "Reverted:" and "Restored:".
+
+### Who sees what
+
+Each person sees the changes in the parts of the project their role lets them view. Someone who can view only Call Sheets sees call sheet changes and not script edits. A few rules sit on top of that:
+
+- Changes to what a role can access are shown only to the owner and to people with **Full access**.
+- Pitch Deck changes are shown only to people whose role includes the Pitch Deck.
+- The owner sees everything.
+
+Roles are set in Cast & Crew. See [Roles and access](/guides/roles-and-access).
+
+## Revert one change
+
+Revert takes back a single change from any point in the project's history. It reaches further than Undo: the change can be days old, made on another device, or, for the owner, made by someone else.
+
+1. Open **Updates** and find the change.
+2. Open the **More** button at the end of its row and choose **Revert**.
+3. The **Revert Change?** dialog opens (on a phone, as a sheet from the bottom). It shows the change, then:
+   - **Will Change**: what the revert will do, such as "12 shots restored", "1 scene removed" or "3 fields set back".
+   - **Kept**: anything that will stay as it is now because someone changed or deleted it later, with who did it and when.
+   - **Edited Since**, when the change created something that others have edited since. Reverting removes it together with those edits.
+4. Press **Revert**.
+
+Revert takes back that one change and nothing else. A field someone changed afterwards keeps its newer value, and every later change stays where it is.
+
+A message confirms the result: "Change reverted", or "Change reverted, except 2 fields changed later" when part of it was kept. The list then reloads. The row you reverted carries a **Reverted** tag under it, or **Partly Reverted** if some of it was kept; hover over the tag to see who reverted it and when. The revert itself is a new row at the top of the list, starting with "Reverted:".
+
+When everything in a change was changed again later, there's nothing left to take back, and the dialog says "Everything in this change was changed again later, so there is nothing to revert".
+
+### Restore
+
+A row that starts with "Reverted:" has **Restore** in its menu instead of Revert. Restore brings the change back, through the same kind of dialog, titled **Restore Change?**. The new row starts with "Restored:", and its menu offers Revert again.
+
+### Bring back a deleted file
+
+When a file is deleted from inside a project with **Delete file everywhere**, the deletion appears in Updates as a **Deleted file** row. For 30 days you can choose **Revert** on that row, and the file comes back with its thumbnail and the places in the project where it was used. Restoring works for a file that no other project was using. A file deleted any other way, such as from the workspace library or while other projects used it too, can't be restored here.
+
+- If the file's folder was deleted in the meantime, the file comes back at the project's top level, and the message says "File restored to the project's top level".
+- If restoring it would take the workspace over its storage, it stays deleted, and the dialog says "Not enough storage to restore this file".
+- After 30 days the menu says "Deleted more than 30 days ago".
+
+A restored file can't be reverted from Updates. To undo it, delete the file again.
+
+### Who can revert
+
+The project owner can revert anyone's change. Everyone else can revert only their own. Reverting also needs edit access to whatever the revert would change; without it, the message reads "You don't have permission to revert this change".
+
+### When Revert is greyed out
+
+Revert stays in the menu even when you can't use it, and says why:
+
+| The menu says | What it means |
+|---|---|
+| Pitch Deck changes are undone in the deck | Use the deck's own Undo. See [Pitch Deck](#pitch-deck). |
+| Made before reverting was available | The change is older than this feature. |
+| Already reverted | Someone has already taken it back. Its "Reverted:" row can restore it. |
+| This change includes areas you can't view | Part of the change is in a part of the project your role can't see. |
+| Nothing to revert | The change didn't actually change anything. |
+| Changed again later | Everything it changed has been changed again since. |
+| Deleted more than 30 days ago | A deleted file is kept for 30 days. |
+| To undo a restored file, delete it again | Restoring a file can't itself be reverted. |
+| This kind of change can't be reverted | For example uploads, script locks and revisions, and changes to people, roles and access. |
+| Only the project owner can revert other people's changes | It isn't your change, and you aren't the owner. |
+| Connect to the internet to revert | Reverting needs a connection. |
+
+If something changes between opening the dialog and pressing Revert, you may see "Nothing was reverted because it was changed again", or "Couldn't revert this change" when someone else reverted it first. The list reloads so the row shows where things stand.
+
+## Pitch Deck
+
+The [Pitch Deck](/pitchdeck) keeps its own Undo and Redo inside the deck. They sit in the same place, at the left end of the deck's bar, and use the same keys, but they step through the deck's own history. Deck changes appear in Updates for people who can view the deck, and their Revert is greyed out with "Pitch Deck changes are undone in the deck".
+
+## If this isn't working
+
+*Undo is greyed out, but I just changed something.* Either the change was one Undo doesn't cover, which clears the page's history, or you made it on another page, which keeps its own history. Switching projects, signing out and restarting the app also clear it. For anything older, use Revert in Updates.
+
+*There are no Undo and Redo buttons on the page.* Your role lets you view this page but not edit it.
+
+*Undo brought back only part of my change.* Someone changed those fields after you did, and Undo keeps their work. The message says how many fields stayed.
+
+*I want to take back a collaborator's change.* Your Undo only covers your own changes. The project owner can revert anyone's change from Updates.
+
+*I can't find Updates on my phone.* It's in the **More** sheet.

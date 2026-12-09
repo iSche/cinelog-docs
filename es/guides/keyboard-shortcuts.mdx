@@ -1,0 +1,149 @@
+---
+title: Cambiar los atajos de teclado
+lastUpdated: 2026-12-08
+description: "Abre la lista Keyboard Shortcuts, busca en ella, ejecuta un comando desde ella, dale a cualquier atajo la tecla que tus manos ya conocen, y devuelve las teclas a sus valores por defecto. Tus teclas se guardan en tu cuenta."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Cada atajo de teclado de CineLog es un comando con una tecla, y puedes cambiar la tecla. Si vienes de otra herramienta de guion o de producción y tus dedos buscan sus teclas, puedes ajustar CineLog para que coincida. Las teclas que fijas se guardan en tu cuenta, así que el próximo ordenador en el que inicies sesión también las tiene.
+
+La tabla completa de teclas por defecto está en la página [Atajos de teclado](/es/keyboardshortcuts).
+
+## Abrir la lista
+
+Hay dos maneras de entrar, y las dos muestran la misma lista.
+
+- Pulsa `Cmd / Ctrl + K` en cualquier página. Un diálogo llamado **Keyboard Shortcuts** (atajos de teclado) se abre sobre la página. Pulsa `Cmd / Ctrl + K` otra vez, `Esc` o **Close** (cerrar) para salir.
+- Abre el menú **More** (más; el engranaje de la parte inferior de la barra lateral) y elige **Keyboard Shortcuts**. Esto abre la lista como una página propia.
+
+El diálogo tiene un interruptor arriba. **This Page** (esta página) muestra los atajos de la página en la que lo abriste, y después los de General, que funcionan en todas partes. **All Shortcuts** (todos los atajos) muestra todos los atajos, agrupados por página. La página Keyboard Shortcuts siempre los muestra todos.
+
+Cada fila tiene el nombre del atajo, una línea sobre lo que hace y sus teclas en el extremo derecho. Un atajo sin tecla muestra **None** (ninguna). En un Mac, las teclas se escriben con los símbolos de Mac: ⌘ para Cmd, ⇧ para Shift, ⌥ para Option y ⌃ para Control.
+
+## Encontrar un atajo
+
+El campo de búsqueda tiene el teclado en cuanto se abre el diálogo, así que simplemente empieza a escribir. La búsqueda coincide con las palabras del nombre de un atajo, de su descripción y de su página, así que "column" encuentra los comandos de columnas de la lista de planos y "scene" encuentra Scene Heading.
+
+También puedes buscar por teclas, para averiguar qué hace una tecla. Escribe las teclas como palabras o como símbolos, como `cmd shift p`, `ctrl+alt` o `⇧⌘G`. En Windows y Linux, `cmd` se lee como `Ctrl`.
+
+## Ejecutar un comando desde la lista
+
+El diálogo también funciona como un menú de comandos, lo que ayuda cuando no recuerdas una tecla.
+
+<Steps>
+
+1. Pulsa `Cmd / Ctrl + K` y escribe parte del nombre del comando.
+
+2. Ve a la fila con `↑` y `↓`, o haz clic en ella.
+
+3. Pulsa `Enter`, o haz doble clic en la fila. El diálogo se cierra y el comando se ejecuta en tu página.
+
+</Steps>
+
+Una fila que no se puede ejecutar ahora mismo en la página en la que estás aparece atenuada, y `Enter` no hace nada en ella. Aun así puedes cambiar su tecla. Nada se ejecuta desde la página Keyboard Shortcuts del menú More, porque no hay ninguna página debajo.
+
+## Cambiar una tecla
+
+<Steps>
+
+1. Abre la lista y busca el atajo.
+
+2. Pasa el cursor sobre su fila, o selecciónala con las teclas de flecha. Un pequeño botón con un lápiz, **Change Shortcut** (cambiar atajo), aparece junto a sus teclas. Haz clic en él.
+
+3. La fila espera ahora una tecla. Pulsa la tecla nueva junto con sus modificadores, por ejemplo `Cmd / Ctrl + Alt + N`.
+
+4. Si nada más usa esa tecla en esa página, se guarda al instante y la fila la muestra.
+
+</Steps>
+
+La tecla nueva reemplaza todas las teclas del atajo. Redo, por ejemplo, tiene dos teclas en Windows. Después de un cambio solo tiene la que pulsaste.
+
+Para echarte atrás mientras la fila espera, pulsa `Esc` o haz clic en cualquier sitio fuera de la fila. Pulsar una tecla que el atajo ya tiene no cambia nada.
+
+### Teclas que la lista no acepta
+
+Algunas teclas romperían la escritura o el movimiento por la app, así que la fila las rechaza y dice por qué bajo la fila. Pulsa otra combinación.
+
+- Un modificador solo, como `Shift` o `Cmd`.
+- Una letra, un dígito o una tecla de puntuación solos, porque escriben.
+- Las flechas, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Home`, `End`, `Page Up` y `Page Down` sin `Cmd / Ctrl` ni `Alt` (ni `Control` en un Mac).
+- Para un atajo que también funciona mientras escribes, como los del guion: `Shift` con una letra o un dígito, ya que eso escribe una mayúscula o un símbolo. En un Mac, `Option` con una letra también se rechaza para estos, porque escribe un carácter.
+
+Las teclas de función, de `F1` a `F12`, valen con o sin modificador.
+
+### Cuando otro atajo ya tiene la tecla
+
+Si la tecla que pulsas pertenece a otro atajo de la misma página, o a uno de General, la fila te avisa y lo nombra, por ejemplo "⌘B is already used by Bold (Script)." en un Mac o "Ctrl+B is already used by Bold (Script)." en Windows.
+
+- **Replace** (reemplazar) le quita la tecla al otro atajo y se la da a este. El otro atajo conserva las demás teclas que tenga. Si esta era su única tecla, ahora no tiene ninguna, así que quizá quieras darle una nueva a continuación.
+- **Cancel** (cancelar) lo deja todo como estaba, y la fila espera otra tecla.
+
+Algunos atajos no se pueden cambiar, y una tecla que tienen no se les puede quitar. El aviso lo dice entonces y ofrece solo **Cancel**.
+
+Los atajos de dos páginas distintas nunca se estorban. Por eso `Cmd / Ctrl + N` puede ser New Shot en la Lista de Planos y New Row en el Guion AV al mismo tiempo.
+
+### Teclas que se queda el navegador
+
+En el navegador, en app.cinelog.com, algunas teclas nunca llegan a la página porque el navegador las usa para sus propias ventanas y pestañas: `Cmd / Ctrl + N`, `T`, `W`, `Shift + N` y `Shift + T`, y `Cmd + Q` en un Mac. Si grabas una de estas en el navegador, la fila dice "Browsers keep this one. It works in the desktop app." **Save** (guardar) conserva la tecla de todos modos, para cuando trabajes en la app fuera del navegador, y **Cancel** te deja elegir otra.
+
+## Volver a poner las teclas antiguas del guion
+
+Antes de la 2.0.0 las teclas de elemento eran `1` Scene Heading, `2` Character, `3` Dialogue, `4` Action y `5` Parenthetical, con `Cmd / Ctrl` pulsado. Ahora siguen el orden de la página: `1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue. Para recuperar las antiguas, abre la lista desde el Editor de Guion y cambia cuatro filas bajo **Script**, en este orden:
+
+<Steps>
+
+1. **Character**: pulsa `Cmd / Ctrl + 2` y después **Replace**. Action pierde la tecla.
+
+2. **Dialogue**: pulsa `Cmd / Ctrl + 3`. Ahora está libre.
+
+3. **Action**: pulsa `Cmd / Ctrl + 4` y después **Replace**. Parenthetical pierde la tecla.
+
+4. **Parenthetical**: pulsa `Cmd / Ctrl + 5`. Ahora está libre.
+
+</Steps>
+
+Los botones de elemento que hay junto a la página conservan su orden, pero cada uno muestra la tecla que le diste.
+
+## Devolver las teclas a su valor por defecto
+
+- **Un atajo.** Una fila cuyas teclas difieren de las de por defecto muestra un segundo botón junto al lápiz cuando pasas el cursor sobre ella, **Reset to Default** (restablecer el valor por defecto). Haz clic en él y el atajo vuelve a tener sus teclas por defecto.
+- **Todo.** **Reset All to Defaults** (restablecer todos los valores por defecto) está junto a **Close** en la parte inferior del diálogo, y al final de la página Keyboard Shortcuts. Pregunta primero ("Reset All Shortcuts?") y dice cuántos atajos cambiarán. Haz clic en **Reset All** para confirmar. El botón aparece atenuado mientras todas las teclas son ya las de por defecto.
+
+<Aside type="tip">
+Si una tecla hace algo que no esperabas, busca en la lista la propia tecla. La fila que la tiene te dice qué hace, y Reset to Default está ahí mismo si la cambiaste por accidente.
+</Aside>
+
+## Tus teclas en tus otros ordenadores
+
+Un cambio funciona en el momento en que lo haces. CineLog lo guarda en el dispositivo que estás usando y lo envía a tu cuenta. Tus otros ordenadores y tablets recogen las teclas de la cuenta la próxima vez que inicias sesión o abres la app ahí.
+
+Si cambias una tecla mientras estás sin conexión, se conserva en el dispositivo y se envía la próxima vez que inicias sesión. Reset All también llega a tus otros dispositivos.
+
+Un solo juego de teclas sirve para todas las plataformas. Un atajo que pasas a `Cmd + Shift + D` en un Mac es `Ctrl + Shift + D` en Windows.
+
+## Ver la tecla de un botón
+
+No necesitas la lista para aprender una tecla. Deja el ratón sobre un botón que tiene atajo, como **Import** en el Editor de Guion o **Add row** en el Guion AV, y una pequeña insignia con su tecla sale del botón. Lo mismo ocurre cuando llegas al botón con `Tab`. Las filas de los menús muestran su tecla en el extremo derecho. Ambas muestran siempre tus teclas actuales, así que un cambio se ve al instante.
+
+Las insignias no aparecen en pantallas táctiles, y un botón desactivado no muestra ninguna.
+
+## Lo que no se puede cambiar
+
+- En el Pitch Deck, Bold, Italic y Underline dentro de una caja de texto, y las teclas del modo de presentación, aparecen en la lista para que las conozcas, pero no tienen botón Change Shortcut.
+- Las teclas que pertenecen a un solo control no son atajos y no están en la lista: `Shift + Return` para un salto de línea en el guion, `Tab` entre los campos de la portada, las flechas y `Enter` en la barra de búsqueda, y las teclas de número en el editor de etiquetas del desglose. La página [Atajos de teclado](/es/keyboardshortcuts#teclas-que-no-están-en-la-lista) las lista.
+
+## En una tablet o un teléfono
+
+En un iPad o una tablet Android con teclado físico, todo lo de esta página funciona igual. Un iPad usa `Cmd`.
+
+En un teléfono con teclado físico, los atajos funcionan y `Cmd / Ctrl + K` abre la lista, pero ahí la lista es solo para leer y ejecutar comandos: no tiene Change Shortcut, Reset to Default ni Reset All to Defaults. Lo mismo ocurre en cualquier ventana tan estrecha como un teléfono. Cambia tus teclas en un ordenador o una tablet, y el teléfono las recoge de tu cuenta.
+
+## Si esto no funciona
+
+*Un atajo no hace nada.* Comprueba que estás en la página correcta: los atajos de una página solo funcionan ahí, y Breakdown es una página propia. Después abre la lista con `Cmd / Ctrl + K` y mira la fila. Si aparece atenuada, el comando no tiene nada sobre lo que actuar aquí ahora mismo, por ejemplo Delete Selected sin nada seleccionado.
+
+*`Cmd / Ctrl + N` abre una ventana nueva del navegador.* El navegador se queda con esa tecla. Dale a New Shot, New Row o New Banner otra tecla en la lista, o usa el botón.
+
+*Cambié una tecla en mi portátil pero mi ordenador de sobremesa sigue teniendo la antigua.* El de sobremesa recoge tus teclas la próxima vez que abres la app o inicias sesión ahí.
+
+*No hay lápiz en una fila.* O estás en un teléfono, donde la lista es para leer, o esa tecla no se puede cambiar.

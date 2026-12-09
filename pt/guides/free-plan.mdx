@@ -1,0 +1,104 @@
+---
+title: O que o plano gratuito inclui
+lastUpdated: 2026-12-08
+description: "Cada limite do plano gratuito, o que o CineLog diz e faz quando você chega a cada um, o que acontece com o trabalho que já passou de um limite, as buscas gratuitas no /refs, como os planos pagos se comparam e onde fazer o upgrade."
+---
+import { Aside } from '@astrojs/starlight/components';
+
+Todas as ferramentas do CineLog funcionam no plano gratuito. O que o plano gratuito limita é o tamanho: um projeto, uma pequena quantidade de armazenamento de arquivos, duas pessoas com acesso ao app e um teto para quanto de certas coisas um projeto pode ter. Esta página lista cada limite e o que acontece quando você chega a ele.
+
+## Os limites
+
+| O quê | Plano gratuito |
+|---|---|
+| Projetos próprios | 1 |
+| Armazenamento para arquivos enviados | 50 MB |
+| Pessoas com acesso ao app | 2 |
+| Cenas por projeto | 25 |
+| Planos por projeto | 50 |
+| Ordens do dia por projeto | 5 |
+| Envios de ordens do dia por projeto | 3 |
+| Envios do Roteiro AV para revisão por projeto | 3 |
+| Pitch decks por projeto | 1 |
+| Buscas no /refs | 20, uma única vez por conta |
+
+Os planos pagos (Filmmaker, Production Company e Studio) não têm nenhum dos limites por projeto. Eles diferem só em projetos, armazenamento e pessoas com acesso ao app. Veja [Planos pagos](#planos-pagos).
+
+A partir de dois dias depois do seu cadastro, enquanto o seu próprio workspace está no plano gratuito, um aviso acima do botão **More** na parte de baixo da barra lateral diz "You're on the Free plan." (você está no plano gratuito) com **Upgrade**. No celular, é a primeira entrada do sheet More.
+
+## O que acontece em cada limite
+
+Quando o CineLog para você em um limite, a mensagem dá o nome do limite, e a maioria oferece **Upgrade**, que abre a página Subscription (assinatura).
+
+### Projetos
+
+O plano gratuito comporta um projeto próprio. Os projetos que outras pessoas compartilham com você não contam, e você pode trabalhar em quantos desses for convidado. Depois que você tem o seu único projeto, **New Project** (novo projeto) abre **Project Limit Reached** (limite de projetos atingido) em vez do formulário, com **Upgrade**. Se você fez o upgrade em outro lugar há um instante, pressione **Already upgraded? Refresh** (já fez o upgrade? atualize) no mesmo diálogo.
+
+### Armazenamento
+
+Os 50 MB cobrem todos os arquivos enviados ao seu workspace, em todos os projetos e por qualquer pessoa: imagens e vídeos no [Explorador de Mídia](/pt/mediaexplorer), frames de PreVis, logos e frames de referência. Roteiros, decupagens, cronogramas, contatos e o resto dos dados do seu projeto não contam. O botão **Storage** (armazenamento) no Explorador de Mídia mostra quanto está em uso. Um envio que passaria do limite não acontece, e o app diz "Your workspace's storage is full. Upgrade for more space." (o armazenamento do seu workspace está cheio, faça o upgrade para ter mais espaço).
+
+### Pessoas com acesso ao app
+
+Duas pessoas além de você podem ter acesso ao app em todo o seu workspace. Você pode adicionar quantas pessoas quiser ao seu Elenco e Equipe. O limite só conta quem pode abrir o projeto no app. Uma pessoa ocupa um assento só, não importa quantas funções ou projetos tenha, alguém convidado ocupa um assento antes de aceitar, e você, como proprietário, não ocupa nenhum.
+
+Quando os dois assentos estão ocupados, o diálogo de função da próxima pessoa diz "App access limit reached" (limite de acesso ao app atingido) e "Your plan includes app access for 2 people" (o seu plano inclui acesso ao app para 2 pessoas), com a chave desativada e **Upgrade** ao lado. Essa pessoa continua na sua lista e nas suas ordens do dia sem acesso ao app. Para liberar um assento, desligue o acesso de alguém no diálogo de função da pessoa ou na página Workspace Access. Veja [Funções e acesso](/pt/guides/roles-and-access#como-os-assentos-são-contados).
+
+### Cenas e planos
+
+A decupagem de um projeto comporta até 25 cenas e 50 planos. O seu roteiro em si não tem limite.
+
+- Acrescentar à mão um plano ou uma cena no limite não o acrescenta. O app diz, por exemplo, "Your free plan includes up to 50 shots per project. Upgrade to keep adding." (o seu plano gratuito inclui até 50 planos por projeto, faça o upgrade para continuar acrescentando).
+- [Populate Shot List](/pt/guides/shot-list/populate) mostra o limite no diálogo dele e acrescenta cenas em ordem de roteiro até que a próxima não caiba. Quando o roteiro tem mais, o diálogo diz que as cenas além do limite não serão acrescentadas.
+- [Importar uma decupagem](/pt/guides/shot-list/importing) diz quantos dos planos do arquivo cabem e oferece importar esses, por exemplo **Import First 10** (importar os 10 primeiros).
+
+### Ordens do dia
+
+Um projeto comporta ordens do dia para até 5 dias de filmagem. Criar uma sexta, por **New Call Sheet** (nova ordem do dia), pela grade ou por um dia da decupagem de produção, não acontece, e o app diz "Your free plan includes up to 5 call sheets per project. Upgrade to keep adding." Exclua uma e você pode criar outra.
+
+### Envios de ordens do dia
+
+Cada projeto pode enviar ordens do dia 3 vezes. Um envio conta uma vez, não importa para quantas pessoas ele vá. O quarto envio não sai, e o app avisa que o limite do plano gratuito foi atingido. Veja [Ordens do Dia](/pt/guides/generating-call-sheets).
+
+### Envios do Roteiro AV para revisão
+
+Cada projeto pode iniciar 3 rodadas de revisão do cliente. Cada toque em **Send for Review** (enviar para revisão) no diálogo de compartilhamento do Roteiro AV inicia uma rodada e conta, inclusive enviar o mesmo link de novo. **Send Link** (enviar link) em um link somente leitura e copiar o link nunca contam. No limite, o app avisa e oferece **Upgrade**. Veja [Aprovação do cliente do Roteiro AV](/pt/guides/av-script/client-review).
+
+### Pitch decks
+
+Cada projeto tem um pitch deck. **New Deck** (novo deck) para um segundo não o cria, e o app diz "Your free plan includes up to 1 pitch deck per project. Upgrade to keep adding." Os templates do CineLog são gratuitos como ponto de partida. Salvar um deck como template para o workspace inteiro, e exportar ou importar arquivos de template, exigem um plano pago. Veja [Pitch Deck](/pt/pitchdeck).
+
+### Buscas no /refs
+
+O [/refs](https://therefs.org) é uma biblioteca parceira de frames de filmes em que você pode buscar de dentro do CineLog e adicionar ao seu PreVis, ao seu pitch deck ou à sua biblioteca de mídia (veja [Frames de referência](/pt/referenceframes)). Todo plano pago inclui busca ilimitada. No plano gratuito, a sua conta tem 20 buscas gratuitas, uma única vez, divididas entre todos os workspaces gratuitos em que você trabalha.
+
+Uma busca conta quando traz um novo conjunto de resultados: palavras novas, um filtro alterado ou **More from This Title** (mais deste título). Avançar pelas páginas dos mesmos resultados, abrir um frame, os Similar Frames dele e adicionar frames não contam. Uma linha abaixo do campo de busca diz quantas restam, por exemplo "14 free searches left". Quando elas acabam, o navegador de frames mostra "You've used your 20 free searches." (você usou as suas 20 buscas gratuitas) com o caminho para o upgrade.
+
+## Trabalho que já passou de um limite
+
+Nada é escondido, bloqueado ou excluído por estar acima de um limite. Se um projeto tem mais planos, ordens do dia ou decks do que o plano gratuito permite (depois que um plano pago termina, por exemplo), cada um deles fica e continua editável. O que você não pode fazer é acrescentar mais até que o projeto volte a ficar abaixo do limite. As pessoas que já têm acesso ao app o mantêm, e os arquivos já enviados ficam.
+
+## Trabalhar no projeto de outra pessoa
+
+Os limites seguem o plano do workspace ao qual o projeto pertence, não o seu. Em um projeto que alguém compartilhou com você, o plano dessa pessoa decide, e só ela pode levantar um limite fazendo o upgrade. O seu próprio plano não muda isso em nenhum sentido.
+
+## Planos pagos
+
+| Plano | Projetos | Armazenamento | Pessoas com acesso ao app |
+|---|---|---|---|
+| Filmmaker | 3 | 3 GB | 20 |
+| Production Company | 10 | 20 GB | 50 |
+| Studio | 30 | 60 GB | 100 |
+
+Nenhum dos planos pagos tem os limites por projeto de cenas, planos, ordens do dia, envios ou pitch decks, e cada um inclui busca ilimitada no /refs. Os preços estão em [cinelog.com/pricing](https://cinelog.com/pt/pricing/).
+
+## Fazer o upgrade
+
+No desktop e no tablet, abra o menu **More** (a engrenagem na parte de baixo da barra lateral) e escolha **Subscription**. No celular, toque em **More** na barra inferior e escolha **Subscription** no sheet More. **Upgrade** em qualquer mensagem de limite, e no aviso do plano gratuito, abre a mesma página.
+
+- No iPhone, no iPad, no Mac e no Android, a página Subscription vende os planos pela App Store ou pelo Google Play.
+- No navegador em app.cinelog.com e no Windows, a página diz "Plans are managed on cinelog.com" (os planos são gerenciados em cinelog.com) e **See plans** (ver planos) abre os planos no site. O seu workspace passa para o novo plano assim que a compra é concluída. Veja [CineLog no navegador](/pt/guides/cinelog-in-the-browser#assinaturas-no-navegador).
+
+<Aside type="note">
+As pessoas que você convida não precisam de um plano pago para trabalhar no seu projeto. O acesso delas vem do seu plano.
+</Aside>

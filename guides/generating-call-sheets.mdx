@@ -1,16 +1,18 @@
 ---
 title: Call sheets
-lastUpdated: 2026-09-04
-description: "Daily call sheets in CineLog — header and call time, locations, schedule with time cascade, weather, auto-populated talent with statuses, rich-text crew message, sending and confirmation tracking, PDF export."
+lastUpdated: 2026-12-08
+description: "Daily call sheets in CineLog: header and call time, locations, schedule with time cascade, weather, auto-populated talent with statuses, sending with a message, confirmation tracking, PDF export."
 ---
 
-A call sheet in CineLog is the per-day production plan: the schedule, the location, the people, the weather, and the message that goes out with the email. It's tightly coupled to the rest of the project — the schedule is the same data as Production view for that day, and the personnel come straight from Cast & Crew.
+A call sheet in CineLog is the per-day production plan: the schedule, the location, the people, the weather, and the message that goes out with the email. It's tightly coupled to the rest of the project. The schedule is the same data as the Production view for that day, and the people come straight from Cast & Crew.
 
 This guide assumes [The basics](/guides/introduction) and [Linear vs Production](/guides/shot-list/linear-vs-production).
 
 ## Creating a call sheet
 
-Call sheets are day-based — one per Production Day. They appear automatically as sub-entries under **Call Sheets** in the sidebar; click a day to open its call sheet.
+Call sheets are day-based: one per production day. Each day with a call sheet appears as a sub-entry under **Call Sheets** in the sidebar; click a day to open its call sheet.
+
+The **Call Sheets** page shows a card per day. A production day from the Shot List that has no call sheet yet shows a **+ Create** card. **New Call Sheet** on the page's bar asks for a **Production Day Number**; on phone, the + in the top bar lists the days that have no call sheet yet, plus the next new day.
 
 When you create a new call sheet, CineLog seeds it from your previous days rather than starting blank:
 
@@ -21,6 +23,20 @@ When you create a new call sheet, CineLog seeds it from your previous days rathe
 
 You can change anything that was seeded; it's just a starting point.
 
+On the free plan, a project can have call sheets for up to five days; days you already have stay. See [What the free plan includes](/guides/free-plan).
+
+## The call sheet bar
+
+On desktop, the bar above a call sheet holds **Undo** and **Redo**, then **Export**, **Send** and **Confirmations**, with **Display** at the right end.
+
+On phone, the top bar reads "Day 3" with a back arrow, then **Undo**, **Redo**, **Export** and **Display Settings** as icons. The ⋯ menu holds **Send** and **Confirmations**. A small floating button near the bottom of the screen names the day you're on; tap it to pick another day.
+
+**Send**, **Display** and the Undo buttons appear only if your role lets you edit call sheets. With view access you can open a call sheet, export it and see Confirmations.
+
+### Undo
+
+**Undo** takes back changes to the sheet one step at a time: the call time and date, the key crew, locations, banners and schedule rows, people and their call times, statuses and notes, a weather refresh, and adding or deleting a call sheet. Sending can't be undone, and neither can changes to a company. See [Undo, Redo and Updates](/undo).
+
 ## The header
 
 The header runs across the top and carries the day's key information at a glance.
@@ -29,54 +45,59 @@ The header runs across the top and carries the day's key information at a glance
 
 The single most important field. Sets the base start time for the day (e.g., 08:00). Click it to edit. This time anchors the schedule's time cascade (below) and is the default time emailed to each recipient unless they have a personal call time set (see [Personnel](#personnel-sections)).
 
+Every time picker on a call sheet follows the 12-hour or 24-hour setting in Display.
+
 ### Date
 
-The production date. Optional — it's pulled from the shot list's Production Day, but you can set or override it manually. Shown in the header and on the exported PDF.
+The production date. Optional: it's pulled from the shot list's production day, but you can set or override it manually. Shown in the header and on the exported PDF.
 
-### Company branding
+### Company
 
-The left side of the header carries your company profile (name, address, phone) and logo. Upload the logo once at the workspace level through the company profile dialog and it appears in every call sheet's header and on emailed PDFs.
+One third of the header carries your company (name, address, phone) and logo. Click it to open **Companies**, the list of your workspace's companies. Pick one, or pick **No Company** to leave the company block empty. Only the owner can add a company with **New Company**, edit one, or set its logo. Anyone who can edit call sheets can pick one.
 
-A sheet with no company on it is a real sheet. If you haven't set one, that third of the header reads **Add company** rather than sitting there looking broken, and the exported PDF simply leaves the space empty. Clearing the company off a project does the same thing, so removing the wrong letterhead is a real option rather than something you have to work around.
+A sheet with no company on it is a real sheet. If you haven't picked one, that third of the header reads **ADD COMPANY** rather than sitting there looking broken, and the exported PDF simply leaves the space empty. So removing the wrong letterhead is a real option rather than something you have to work around.
 
 ### Project name
 
-Right side of the header. Pulled from the project entity — no separate edit here.
+Right side of the header. Pulled from the project, with no separate edit here.
 
-### Display settings (header behavior)
+### Display settings
 
-Open the display settings popup from the call sheet's top menu to toggle:
+**Display** on the call sheet's bar (**Display Settings** on phone) holds:
 
-- **Time format** — 12-hour (`8:00 AM`) or 24-hour (`08:00`).
-- **Temperature unit** — °F or °C.
+- **Temperature**: °F or °C.
+- **Time Format**: 12h (`8:00 AM`) or 24h (`08:00`).
+- **Date Format**: M/D/Y, D/M/Y or Y-M-D.
+- **Profile Pictures**: on or off.
+- **Sections**: which sections show. See [Section visibility](#section-visibility).
 
-Both choices are per-user and persist across sessions.
+These are settings for the project, so everyone on it sees the same sheet. Time Format and Date Format are the same switches as in the project's other Display menus, so changing them here changes them there too.
 
 ## Locations
 
-A reorderable list of named shooting locations for the day. Each location has these fields:
+A reorderable list of named shooting locations for the day. Each location has three parts:
 
-- **Set name and address.** Optional note alongside.
-- **Parking.** A parking name + detail field (where the trucks go, where the crew parks).
-- **Hospital.** Nearest hospital name and address — important for safety/emergency logistics.
+- **Set Location**: name, address, and an optional note.
+- **Parking**: a name and details (where the trucks go, where the crew parks).
+- **Nearest Hospital**: name and address, for safety and emergency logistics.
 
-Add and edit via the location overlay. On desktop you can long-press a location row and drag to reorder; on phone, double-tap a row to open the edit overlay.
+On desktop, click the set location, the parking or the hospital to edit that part in a small card next to it, then **Save**. On phone, double-tap a location to open a sheet with all three parts, which ends in **Cancel** and **Save**. On desktop you can long-press a location row and drag to reorder.
 
-**Google Places autocomplete** is wired into the set-location address field. Start typing and you'll see suggested places; picking one populates the address and stores the coordinates so the weather lookup (below) has a location to work with.
+**Address suggestions** come up as you type in the set location's address field. Picking one fills in the address and stores where it is, so the weather lookup (below) has a location to work with.
 
-To hide the whole locations section from the call sheet (e.g., when the location isn't locked yet), use the section visibility toggle in display settings.
+To hide the whole Locations section from the call sheet (e.g., when the location isn't locked yet), or just the Nearest Hospital block, use the switches in Display. See [Section visibility](#section-visibility).
 
 ## Schedule
 
-The schedule is the Production view filtered to this day. It lists scenes and banners — not individual shots. The scenes and banners on the call sheet are the **same objects** as in Production — reordering or editing them here is the same as reordering or editing them there. The gesture grammar is identical to anywhere else in the app.
+The schedule is the Production view filtered to this day. It lists scenes and banners, not individual shots. The scenes and banners on the call sheet are the **same objects** as in Production: reordering or editing them here is the same as reordering or editing them there. The gesture grammar is identical to anywhere else in the app.
 
-Three columns: **start time** | **scene** | **estimated duration**.
+Three columns: **Start**, **Details** and **Estimate**. **EDIT** at the top of the section opens the day in the Shot List's Production view.
 
 ### Banners
 
-Banners are non-shot rows that mark meal breaks, company moves, wraps, or other schedule markers. They exist only in Production view and on the schedule. Add a banner from the toolbar (or `Cmd / Ctrl + N` in Production); name it ("Lunch", "Company move"), set its duration.
+Banners are non-shot rows that mark meal breaks, company moves, wraps, or other schedule markers. They exist only in Production view and on the schedule. The + at the top of the Schedule section (**Add Banner**) adds one; name it ("Lunch", "Company move") and set its duration.
 
-Banners added from the schedule land between whole scenes, so they can't split a scene here. To split a scene with a banner, drop it between the scene's shots in the Production tab — see [Linear vs Production](/guides/shot-list/linear-vs-production) for the full split-and-merge behavior; the schedule then shows the split as separate scene rows.
+Banners added from the schedule land between whole scenes, so they can't split a scene here. To split a scene with a banner, drop it between the scene's shots in the Production view. See [Linear vs Production](/guides/shot-list/linear-vs-production) for the full split-and-merge behavior; the schedule then shows the split as separate scene rows.
 
 ### The time cascade
 
@@ -88,26 +109,26 @@ If a row's explicit start time lands earlier than the running clock would put it
 
 ### Reordering the schedule
 
-Desktop: long-press a banner or scene row and drag. Mobile: double-tap a row to open the edit overlay (no inline drag). Reorders persist back to the Production view, since these are the same objects.
+Desktop: long-press a banner or scene row and drag. Phone: double-tap a row to open its sheet (type, title, start time, estimated duration, scene description), which ends in **Cancel** and **Save**; there's no drag on phone. Reorders carry back to the Production view, since these are the same objects.
 
-The schedule section can't be hidden — it's always shown.
+The schedule section can't be hidden; it's always shown.
 
 ## Weather
 
-If the call sheet has a location with coordinates, CineLog fetches the day's forecast automatically the first time you open the sheet. Tap the weather block to open the full card.
+If the call sheet has a location picked from the address suggestions, CineLog fetches the day's forecast automatically the first time you open the sheet. Tap the weather block to open the full card.
 
-The card splits into a **DAY** column and a **NIGHT** column, and each column carries the same four readings:
+The card splits into a **Day** column and a **Night** column, and each column carries the same four readings:
 
 - Temperature, with the feels-like reading under it
 - The conditions, with an icon
 - Precipitation chance, named by type when there is one, like "Rain 40%"
 - Wind speed and direction, with gusts when they're forecast, like "12 mph NW · gusts 24"
 
-Under the two columns sit three readings for the day as a whole: UV index, cloud cover, and humidity. Below those, **SUN** and **MOON**, each with a rise time and a set time, and the moon's phase written under its times.
+Under the two columns sit three readings for the day as a whole: UV index, cloud cover, and humidity. Below those, **Sun** and **Moon**, each with a rise time and a set time, and the moon's phase written under its times.
 
 All of those times follow your 12h / 24h display setting, so a sheet set to 24-hour prints sunrise as 06:14 rather than 6:14 AM. The temperature unit follows the display setting too (°F / °C).
 
-There's no manual weather entry. What the card shows is what the forecast service returned, and the one control on it is **Refresh Weather**, which fetches again for the same location and date. Forecasts reach about ten days out, so a sheet dated further ahead than that shows a note instead of numbers and fills itself in once the date comes into range.
+There's no manual weather entry. What the card shows is what the forecast returned, and the one control on it is **Refresh Weather**, which fetches again for the same location and date. Forecasts reach about ten days out, so a sheet dated further ahead than that shows a note instead of numbers and fills itself in once the date comes into range.
 
 ## Personnel sections
 
@@ -119,11 +140,11 @@ A quick-reference list in the header's second row showing the day's key roles (D
 
 ### Talent
 
-Three-column table — **NAME**, **ROLE**, **CALL**. A new call sheet fills this section for you: it reads which cast are in the scenes scheduled that day, in cast-number order. That's the far end of the pipeline that starts in the [Script Breakdown](/breakdown) — tag the cast once, and each day's sheet calls exactly the people its scenes need. Take someone off a scene and they come off that day's sheet.
+Three-column table: **NAME**, **ROLE**, **CALL**. A new call sheet fills this section for you: it reads which cast are in the scenes scheduled that day, in cast-number order. That's the far end of the pipeline that starts in the [Script Breakdown](/breakdown): tag the cast once, and each day's sheet calls exactly the people its scenes need. Take someone off a scene and they come off that day's sheet.
 
 Cast numbers come from the slot in [Cast & Crew](/castandcrew) and are read live, so renumbering the cast updates every sheet. A slot with no actor booked yet prints **TBD**, with the character it stands for carried on the role, like "PRINCIPAL - JOHN".
 
-You can still add people by hand, and once a sheet exists its order is yours — CineLog seeds new sheets in cast-number order but never rearranges a sheet you've touched. Click any row to add notes, set a call time, or set a status. Long-press a row to reorder.
+You can still add people by hand, and once a sheet exists its order is yours. CineLog seeds new sheets in cast-number order but never rearranges a sheet you've touched. Click any row to add notes, set a call time, or set a status. Long-press a row to reorder.
 
 ### Per-person status
 
@@ -135,15 +156,15 @@ The largest section, grouped by department. On desktop, a multi-column grid; on 
 
 ### Clients / Agency
 
-Three-column table for client reps, agency producers, executives — anyone outside the production team who needs to be on the sheet. Same edit pattern as Talent.
+Three-column table for client reps, agency producers, executives: anyone outside the production team who needs to be on the sheet. Same edit pattern as Talent.
 
 ### Extras / Background
 
-Grid or expandable list of background performers. No avatars in this section (intentional — keeps the layout tight when there are many extras).
+Grid or expandable list of background performers. No avatars in this section, on purpose, which keeps the layout tight when there are many extras.
 
 ### Per-person notes
 
-Every person row in Talent, Crew, or Clients can carry notes. They show on the call sheet and on the exported and emailed PDF, visible to everyone who receives that sheet — so use them for shared instructions ("park at side entrance," "wardrobe fitting before call"), not private messages.
+Every person row in Talent, Crew, or Clients can carry notes. They show on the call sheet and on the exported and emailed PDF, visible to everyone who receives that sheet. Use them for shared instructions ("park at side entrance," "wardrobe fitting before call"), not private messages.
 
 ### Per-person call time
 
@@ -151,113 +172,111 @@ Each person can also have a personal call time that overrides the general call t
 
 ### Profile pictures
 
-Each person controls their own profile picture from their Account screen — the project owner can't upload one on behalf of a contact. Until someone uploads their own picture, they're shown with a color-coded initials avatar (deterministic from their user ID, so the same person always gets the same colour across every call sheet).
+Each person controls their own profile picture from their Account screen. The project owner can't upload one on behalf of a contact. Until someone uploads their own picture, they're shown with a color-coded initials avatar, and the same person always gets the same colour across every call sheet.
 
 On your own Account screen, tapping your avatar gives you **Change photo**, **Reposition** and **Remove**. Reposition reopens the cropper on the original photo you uploaded rather than on the small version the app draws, so you can reframe the same picture as many times as you like without it getting softer each pass.
 
-For contacts who haven't joined CineLog yet (you've added them to Cast & Crew but they haven't accepted the invite), the initials avatar is the only option. Once they sign in and upload their own picture, it propagates everywhere they're referenced — including past call sheets they were on.
+For contacts who haven't joined CineLog yet (you've added them to Cast & Crew but they haven't accepted the invite), the initials avatar is the only option. Once they sign in and upload their own picture, it shows everywhere they're referenced, including past call sheets they were on.
 
-Toggle "Profile Pictures" off in display settings if you want all-initials avatars regardless.
+Turn **Profile Pictures** off in Display if you want all-initials avatars regardless.
 
 ### Section visibility
 
-Each section (Locations, Clients, Talent, Crew, Extras) can be hidden from the call sheet via the display settings popup. The toggle hides the section from both the UI and the exported PDF.
+Under **Sections** in Display, each section (Locations, Clients, Talent, Crew, Extras) has a switch. A hidden section is gone from the sheet, from the exported PDF and from the PDF that goes out by email.
 
-## Production notes
-
-A footer field for production-wide notes, safety reminders, COVID protocols, or anything you want at the bottom of every recipient's PDF. Appears centered, uppercased.
+**Nearest Hospital** sits under Locations and hides just the hospital block, on the sheet and in both PDFs; Set Location and Parking then share the space. It's greyed out while Locations is off. Hiding it doesn't delete anything: turn it back on and the hospital is still there.
 
 ## Distribution
 
-Getting the finished call sheet to the people on it: the shared message that goes out with it, choosing recipients, the send itself, and tracking delivery and confirmations. Editing the sheet's content is covered above; this is the outbound side.
-
-### Crew message
-
-A rich-text block for the message that goes out alongside the call sheet PDF. Same message for all recipients — for individual instructions use per-person notes above.
-
-The editor toolbar supports:
-
-- **Bold, italic, underline.**
-- **Color.** Eight curated swatches (White, Gold, Copper, Rose, Lavender, Sea Glass, Sage, Parchment).
-- **Image embed.** Click the image button, pick an image. JPEG / PNG / WebP, up to 1 MB — the app resizes large images automatically. The image URL is embedded in the message and appears in the email body.
-- **Clear formatting.**
-
-The rendered email applies the same formatting on the recipient side. The server sanitizes the message before sending — only the allowlisted formatting tags pass through.
+Getting the finished call sheet to the people on it: choosing recipients, the message that goes out with it, the send itself, and tracking delivery and confirmations. Editing the sheet's content is covered above; this is the outbound side.
 
 ### Sending
 
-When the call sheet is ready, **Send** in the top menu bar opens the send dialog. Two steps:
+When the call sheet is ready, **Send** on the bar (in the ⋯ menu on phone) opens **Send Call Sheet**. Two steps:
 
-1. **Recipients.** A list grouped by section (Talent, Crew, Extras, Clients), sorted by department and role. Everyone with a call time on the sheet is preselected by default. Bulk toggles let you select or deselect a whole section at once.
-2. **Message.** Optional additional message specific to this send, layered on top of the crew message.
+1. **Recipients.** A list grouped into Talent, Crew, Extras and Clients & Agency, sorted by department and role. Each row shows the person's role and their time, like "Call 7:00 AM", or "General Call" for someone who comes at the general call time; the time follows your 12h / 24h setting. Everyone who has both a call time on the sheet and an email is ticked to start with. Above the list, "N of M selected" with **Select All** and **Unselect All**, and a tick box on each section header does the whole section.
+
+   Before you send, the dialog tells you who can be emailed. Someone with no email in Cast & Crew is listed greyed out with "No email" and can't be ticked, and a line under the count says how many can be emailed, like "2 of 3 can be emailed." If nobody on the sheet has an email, the dialog says "Add an email in Cast & Crew to send them the call sheet." with a link to Cast & Crew. **Next** stays off until at least one person with an email is ticked.
+2. **Add a Message.** An optional message for this send, with **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** and **Clear Formatting**. Text Color offers eight swatches: White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage and Parchment. Insert Image takes a picture up to 1 MB, which shows in the email body. **Back** returns to the list, and **Send to N** sends.
+
+The message is the same for every recipient; for individual instructions use per-person notes above.
+
+On the free plan, a project can send call sheets three times; each press of **Send to N** counts once. See [What the free plan includes](/guides/free-plan).
 
 ### What recipients receive
 
 Each recipient gets:
 
 - A personalised PDF with their call time highlighted.
-- The crew message (rich text) plus any optional message you added.
-- Any per-person notes on the sheet, which print on the call sheet PDF itself (they are part of the sheet everyone on that call time receives).
-- A **confirmation link** — a unique token-protected URL at `links.cinelog.com/confirm-call-sheet/<token>`. Opening the link records their confirmation automatically — no account required, nothing to tap.
+- The message you wrote, with its formatting.
+- Any per-person notes on the sheet, which print on the call sheet PDF itself (they are part of the sheet everyone receives).
+- A **confirmation link** of their own. Opening the link records their confirmation automatically, with no account required and nothing to tap.
 
 ### Confirmations page
 
-Open the **Confirmations** page with the button in the call sheet's top menu (or navigate to `…/call-sheets/<day>/sendouts`) to see who's been sent the call sheet. Recipients are grouped by **send batch** — each press of Send creates a new batch, so re-sending after edits preserves the full history. Each batch header shows an "N / M confirmed" tally.
+**Confirmations** on the bar (in the ⋯ menu on phone) opens the list of who's been sent the call sheet. Recipients are grouped by **send batch**: each send creates a new batch, so re-sending after edits keeps the full history. Each batch header shows an "N / M confirmed" tally.
 
 Each recipient row shows:
 
-- **Delivery status** — one of:
-  - **queued** — handed to the mail provider, not yet sent.
-  - **delivered** — accepted by the recipient's mail server.
-  - **opened** — the recipient's mail client opened the message.
-  - **bounced** — the recipient's mail server rejected it (bad address, full mailbox).
-  - **failed** — the mail provider couldn't send.
-- **Confirmation timestamp** — once they click their link.
+- **Delivery status**, one of:
+  - **Queued**: handed to the mail service, not yet sent.
+  - **Delivered**: accepted by the recipient's mail server.
+  - **Opened**: the recipient's mail app opened the message.
+  - **Bounced**: the recipient's mail server rejected it (bad address, full mailbox).
+  - **Spam**: the recipient marked it as spam.
+  - **Failed**: the mail service couldn't send.
+- **Confirmation time**, once they open their link.
 
 Delivery and confirmation are independent: an email can be delivered without being confirmed (the recipient hasn't opened or hasn't clicked yet), or confirmed quickly (they were on email when it arrived).
 
 ### Re-sends and edits
 
-You can re-send the same call sheet after editing it (a script change, a crew swap, a wardrobe note). The new send creates a fresh batch on the Confirmations page; previous batches stay intact for the audit trail.
+You can re-send the same call sheet after editing it (a script change, a crew swap, a wardrobe note). The new send creates a fresh batch on the Confirmations page; previous batches stay intact for the record.
 
 ## PDF export
 
 Two ways to get a PDF, depending on the use case:
 
-### Local export from the toolbar
+### Export from the bar
 
-The **Export** button in the top menu opens the export dialog — there's no keyboard shortcut here (`Cmd / Ctrl + P` export works on the shot list, Storyboard, and AV Script screens, not on call sheets). You can set page margins (top, bottom, left, right in points), then export. Rendering is local — no upload, no server-side render — so it works offline. Useful when you want a PDF to distribute outside the email flow (Slack, WhatsApp, hand-off in person).
+**Export** on the bar opens **Export Call Sheet**. There's no keyboard shortcut here (`Cmd / Ctrl + P` export works on the Shot List, Storyboard, and AV Script screens, not on call sheets). Set the **Page Margins** (top, bottom, left, right in points), then export. The PDF is made on your device, so export works offline. Useful when you want a PDF to share outside the email flow (a messaging app, a hand-off in person).
 
 ### Per-recipient PDFs at send time
 
-When you press Send, the server generates a personalised PDF for each recipient with their call time highlighted and their per-person notes attached. You don't trigger these directly — they're a side effect of sending.
+When you send, each recipient gets their own PDF with their call time highlighted and the per-person notes on it. You don't make these yourself; they go out with the send.
 
-Both export paths respect display settings: hidden sections stay hidden, the temperature unit and time format are applied. The PDF prints the schedule as text rows with times — it includes no shot media, and cast and crew always appear with initials avatars, never photos.
+Both export paths follow Display: hidden sections (and a hidden Nearest Hospital) stay hidden, and the temperature unit and time format are applied. The PDF prints the schedule as text rows with times. It includes no shot media, and cast and crew always appear with initials avatars, never photos.
 
 International scripts (Arabic, Hebrew, Devanagari, CJK, Thai) render correctly via font fallbacks.
 
 ## Permissions
 
-Editing and sending call sheets are gated by the project's `call_sheets` ACL resource. Viewers can see call sheets they have access to; only roles with edit permission can modify the schedule, people, or message; sending requires the same edit permission.
+What you can do with call sheets follows your role on the project. With view access you can open call sheets, export them and see Confirmations. With edit access you can also change the schedule, the people and the locations, change Display, and send. Picking a company is part of editing; creating or editing a company is the owner's. See [Roles and access](/guides/roles-and-access).
 
 ## Offline behavior
 
-Editing call sheets works offline — changes save to the local database and sync when you reconnect, like everything else in CineLog. **Sending** requires connectivity (it's an outbound email flow). **Local PDF export** works offline.
+Editing call sheets works offline. Changes save on the device and sync when you reconnect, like everything else in CineLog. **Sending** needs a connection (it's an outbound email). **Export** works offline.
 
 ## If this isn't working
 
-*"My new call sheet pre-filled itself with stuff I didn't ask for."* That's the smart-seeding behavior. CineLog copies from a matching previous call sheet (same location → same crew + locations, otherwise the immediately preceding day) so you don't start from a blank sheet every day. Edit or clear whatever you don't want.
+*"My new call sheet pre-filled itself with stuff I didn't ask for."* That's the seeding. CineLog copies from a matching previous call sheet (same location → same crew + locations, otherwise the immediately preceding day) so you don't start from a blank sheet every day. Edit or clear whatever you don't want, or press **Undo**.
 
-*"My schedule order doesn't match Production view."* It should — they're the same data. If they differ, the sync indicator probably has pending changes. Wait for it to flush.
+*"I can't add a sixth day."* The free plan allows call sheets for five days per project. See [What the free plan includes](/guides/free-plan).
 
-*"How do I change a crew member's profile photo?"* You can't — profile pictures are controlled by each user from their own Account screen. As a project owner you can't upload one on their behalf. People who haven't joined CineLog yet show the initials avatar; once they sign in and upload, their picture appears across every call sheet they're on.
+*"My schedule order doesn't match Production view."* It should, since they're the same data. If they differ, the sync indicator probably has pending changes. Wait for it to clear.
+
+*"How do I change a crew member's profile photo?"* You can't. Profile pictures are controlled by each user from their own Account screen, and as a project owner you can't upload one on their behalf. People who haven't joined CineLog yet show the initials avatar; once they sign in and upload, their picture appears across every call sheet they're on.
 
 *"The schedule time is highlighted red / yellow."* Red on a start time means the row's start time lands before the previous row finishes (an overlap). Yellow flags a row with a zero-length estimate. Adjust the durations or the start time to reconcile. Red on an estimate is a different thing: it shows what the scene's shots add up to, and that is more time than the schedule leaves before the next pinned start. Move the next start time later, trim the times on the shots, or pin the estimate you can actually give the scene.
 
-*"Weather didn't load."* The auto-fetch needs coordinates, so set the location through the address autocomplete rather than typing it in free-hand, because only the picked result carries a lat/lng. Then reopen the call sheet. If it's still blank, tap the weather block and press **Refresh Weather**. A date more than about ten days out has no forecast yet, and the card says so rather than leaving you guessing.
+*"Weather didn't load."* The auto-fetch needs to know where the location is, so set the address by picking one of the suggestions rather than typing it in free-hand. Then reopen the call sheet. If it's still blank, tap the weather block and press **Refresh Weather**. A date more than about ten days out has no forecast yet, and the card says so rather than leaving you guessing.
 
-*"A crew member says they didn't get the call sheet."* Open the Confirmations page for that day and find their row. **delivered** or **opened** means it left CineLog and was accepted by their mail provider — the issue is downstream (spam folder, mailbox rules, deleted by accident). **bounced** or **failed** means the email never reached them; check the address in Cast & Crew and re-send. **queued** means it's still on the way; give it a minute.
+*"Someone isn't ticked in Send Call Sheet."* People start ticked only if they have a call time on the sheet and an email. A greyed-out row with "No email" has no address in Cast & Crew; add one there and open Send again.
 
-*"The confirmed count isn't going up."* Confirmation requires the recipient to click the link in the email. Delivery alone isn't enough.
+*"A crew member says they didn't get the call sheet."* Open Confirmations for that day and find their row. **Delivered** or **Opened** means it left CineLog and was accepted by their mail provider; the issue is on their side (spam folder, mailbox rules, deleted by accident). **Spam** means they or their mail app marked it as spam. **Bounced** or **Failed** means the email never reached them; check the address in Cast & Crew and re-send. **Queued** means it's still on the way; give it a minute.
 
-*"My crew message image didn't upload."* Check the file: JPEG / PNG / WebP, up to 1 MB (large images are resized automatically). Other formats are rejected.
+*"The confirmed count isn't going up."* Confirmation needs the recipient to open the link in the email. Delivery alone isn't enough.
+
+*"My message image didn't upload."* The picture must be 1 MB or smaller.
+
+*"Display isn't on my call sheet bar."* Display, Send and Undo show only to people who can edit call sheets.

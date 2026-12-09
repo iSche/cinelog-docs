@@ -1,61 +1,233 @@
 ---
 title: Keyboard shortcuts
-lastUpdated: 2026-09-04
-description: "Every keyboard shortcut in CineLog, grouped by context. The in-app dialog (Cmd / Ctrl + K) is a separate, hand-maintained reference that can lag behind."
+lastUpdated: 2026-12-08
+description: "Every default keyboard shortcut in CineLog, grouped by page as the app's Keyboard Shortcuts list groups them. Every key can be changed, and your keys are saved to your account."
 ---
+import { Aside } from '@astrojs/starlight/components';
 
-Mac users see `Cmd`; Windows users substitute `Ctrl`. The in-app dialog opened with `Cmd / Ctrl + K` is a similar reference, maintained separately by hand, so it can lag behind this page.
+This page lists the keys CineLog ships with. You can change almost all of them, and the keys you set are saved to your account, so they follow you to your other computers. How to change one is in [Changing keyboard shortcuts](/guides/keyboard-shortcuts).
 
-Phone doesn't surface a hotkeys reference — there's no in-app dialog for phone, since phone usage doesn't typically involve keyboard shortcuts. Tablet users with a hardware keyboard can use every shortcut listed here.
+## Opening the list in the app
 
-## Global
+The app has the same list built in, and it always shows the keys you have now, including the ones you changed.
 
-- `[` — toggle the left sidebar (expanded ↔ collapsed)
-- `Cmd / Ctrl + K` — open the keyboard shortcuts dialog
-- `Cmd / Ctrl + Shift + M` — cycle the theme: light, then dark, then system, then back to light
+- Open the **More** menu (the gear at the bottom of the sidebar) and choose **Keyboard Shortcuts**. This opens a page with every shortcut, grouped by page.
+- Or press `Cmd / Ctrl + K` on any page, even while you're typing. A dialog opens with the shortcuts of the page you're on first. Press `Cmd / Ctrl + K` again or `Esc` to close it.
 
-## Shot list (Linear and Production)
+## How to read the keys
 
-- `Cmd / Ctrl + N` — add a shot (or a banner if in Production view)
-- `Shift + D` — toggle [Display Settings](/guides/shot-list/display-settings)
-- `Shift + L` — toggle column layout (fit ↔ scroll)
-- `Shift + M` — toggle compact ↔ expanded row height
-- `Shift + S` — toggle the script side panel. Linear view only, it does nothing in Production
-- `1` through `9` — toggle visibility of the first nine columns after the pinned Status / Shot / Day
-- `Esc` — clear current selection
-- `Delete` / `Backspace` — bulk delete selected items
+`Cmd / Ctrl` means `Cmd` on a Mac and an iPad, and `Ctrl` on Windows, Linux and Android. In the browser at app.cinelog.com it follows your computer, so a Mac browser uses `Cmd`. `Alt` is the Option key on a Mac.
 
-## Script editor
+A page's shortcuts work on that page only, and the General ones work everywhere. Breakdown counts as its own page, so the Script Editor's keys don't run there. A shortcut needs its exact keys: `Cmd / Ctrl + Shift + 1` won't set a Scene Heading.
 
-- `Cmd / Ctrl + 1` through `7` — set the current paragraph's type (1 scene heading, 2 character, 3 dialogue, 4 action, 5 parenthetical, 6 transition, 7 lyrics)
-- `Cmd / Ctrl + B` / `I` / `U` — bold / italic / underline
-- `Cmd / Ctrl + E` — set the current paragraph to the centred-text element type (not a general alignment toggle)
-- `Cmd / Ctrl + I` — with the caret on text, toggles italic. Otherwise it starts a script import (the file picker and the [import review](/guides/importing-scripts)) — same as the **Import** button, which carries the hotkey on its label
-- `Shift + Return` — line break inside the current element
-- `Shift + P` — Populate from Script (runs here in the Script Editor; inert on the shot list)
+"No key" means the shortcut ships without one. It's still in the list, and you can give it a key.
 
-### Zoom
+## General
 
-- `Cmd / Ctrl + =` / `Cmd / Ctrl + -` — zoom in / out (25% steps, 50–200%)
-- `Cmd / Ctrl + 0` — reset zoom to fit width
-- `Cmd / Ctrl + scroll` — zoom at the pointer (pinch works too)
+| Shortcut | Default key |
+|---|---|
+| Keyboard Shortcuts | `Cmd / Ctrl + K` |
+| Toggle Sidebar | `Cmd / Ctrl + \` |
+| Toggle Light / Dark | No key |
+| Clear Selection | `Esc` |
+| Delete Selected | `Delete` or `Backspace` |
+| Export | `Cmd / Ctrl + P` |
+| Undo | `Cmd / Ctrl + Z` |
+| Redo | `Cmd / Ctrl + Shift + Z`, and also `Ctrl + Y` on Windows, Linux and Android |
 
-### Title page
+**Export** saves the page as a PDF on the Shot List, the Production Shot List and the Storyboard. On the AV Script it opens the share dialog on its Export side. **Undo** and **Redo** act on the page you're on, the same as the two buttons at the left end of its bar. See [Undo, Redo and Updates](/undo). **Delete Selected** asks before it deletes.
 
-- `Tab` / `Shift + Tab` — next / previous title-page field, with the value pre-selected; `Tab` on the last field enters the script body
+## Projects
 
-## Breakdown tag editor
+| Shortcut | Default key |
+|---|---|
+| New Project | `Cmd / Ctrl + N` |
 
-- `1` through `9` — pick one of the first nine categories (while no field has focus)
-- `Tab` — jump to the Element field with the text selected
-- `Enter` — save the tag
-- `Esc` — close without saving
+## Pitch Deck
 
-## Exports
+| Shortcut | Default key |
+|---|---|
+| Duplicate | `Cmd / Ctrl + D` |
+| Copy | `Cmd / Ctrl + C` |
+| Cut | `Cmd / Ctrl + X` |
+| Paste | `Cmd / Ctrl + V` |
+| Select All | `Cmd / Ctrl + A` |
+| Bring Forward | `Cmd / Ctrl + ]` |
+| Send Backward | `Cmd / Ctrl + [` |
+| To Front | `Cmd / Ctrl + Shift + ]` |
+| To Back | `Cmd / Ctrl + Shift + [` |
+| Lock | `Cmd / Ctrl + L` |
+| Unlock | `Cmd / Ctrl + Alt + L` |
+| Copy Style | `Cmd / Ctrl + Alt + C` |
+| Paste Style | `Cmd / Ctrl + Alt + V` |
+| Flip Horizontal | No key |
+| Flip Vertical | No key |
+| Nudge Left, Right, Up, Down | The arrow keys |
+| Nudge Left, Right, Up, Down by 10 | `Shift` + the arrow keys |
+| Next Element | `Tab` |
+| Previous Element | `Shift + Tab` |
+| Edit Element | `Enter` (`Return` on a Mac) |
+| New Slide | `Cmd / Ctrl + N` |
+| Previous Slide | `Page Up` |
+| Next Slide | `Page Down` |
+| Zoom In | `Cmd / Ctrl + =` or `Cmd / Ctrl + Shift + =` |
+| Zoom Out | `Cmd / Ctrl + -` |
+| Actual Size | `Cmd / Ctrl + 0` |
+| Zoom to Fit | `Cmd / Ctrl + Alt + 0` |
+| Zoom to Selection | `Cmd / Ctrl + Shift + 0` |
+| Format Panel | `Cmd / Ctrl + Alt + I` |
+| Present | `Cmd / Ctrl + Alt + P` |
+| Present from the First Slide | `Cmd / Ctrl + Alt + Shift + P` |
+| Link | `Cmd / Ctrl + K` while you type in a text box |
 
-- `Cmd / Ctrl + P` — export the current view to PDF on the shot list and storyboard; on the AV Script it opens the share dialog in export mode. Not bound on call sheets — use the Export button in the call sheet's top menu bar instead.
+Duplicate, Select All and Delete Selected act on slides instead of elements while the slide list has the keyboard. Inside a text box, `Cmd / Ctrl + K` is Link, not the shortcut list.
 
-## Notes
+These Pitch Deck keys are in the list but can't be changed:
 
-- `Cmd / Ctrl + N` is context-sensitive: a shot in Linear view, a banner in Production. `Shift + S` only works in Linear. The list above notes both.
-- The in-app dialog (`Cmd / Ctrl + K`) shows most of these shortcuts, but not all — it has no AV Script section, and its list is maintained by hand, so it can lag behind this page.
+| Shortcut | Key |
+|---|---|
+| Bold, Italic, Underline in a text box | `Cmd / Ctrl + B`, `Cmd / Ctrl + I`, `Cmd / Ctrl + U` |
+| Presenting: Next Slide | `→`, `↓`, `Space`, `Enter` or `Page Down` |
+| Presenting: Previous Slide | `←`, `↑`, `Backspace` (`Delete` on a Mac) or `Page Up` |
+| Presenting: First Slide | `Home` |
+| Presenting: Last Slide | `End` |
+| Stop Presenting | `Esc` |
+| Presenting: Black Screen | `B` |
+| Presenting: White Screen | `W` |
+| Presenting: Keys | `/` or `?` |
+
+More on decks in [Pitch Deck](/pitchdeck).
+
+## Script
+
+These run on the Script Editor page, and all of them work while you're typing in the script.
+
+| Shortcut | Default key |
+|---|---|
+| Import Script | `Cmd / Ctrl + Shift + I` |
+| Populate Shot List | `Cmd / Ctrl + Shift + P` |
+| Scene Heading | `Cmd / Ctrl + 1` |
+| Action | `Cmd / Ctrl + 2` |
+| Character | `Cmd / Ctrl + 3` |
+| Parenthetical | `Cmd / Ctrl + 4` |
+| Dialogue | `Cmd / Ctrl + 5` |
+| Transition | `Cmd / Ctrl + 6` |
+| Lyrics | `Cmd / Ctrl + 7` |
+| Centered | `Cmd / Ctrl + E` |
+| Bold | `Cmd / Ctrl + B` |
+| Italic | `Cmd / Ctrl + I` |
+| Underline | `Cmd / Ctrl + U` |
+| Color Theming | `Cmd / Ctrl + Alt + T` |
+| Zoom In | `Cmd / Ctrl + =` or `Cmd / Ctrl + Shift + =` |
+| Zoom Out | `Cmd / Ctrl + -` |
+| Actual Size | `Cmd / Ctrl + 0` |
+| Fit Width | `Cmd / Ctrl + Alt + 0` |
+| Find | `Cmd / Ctrl + F` |
+| Find Next | `Cmd / Ctrl + G` |
+| Find Previous | `Cmd / Ctrl + Shift + G` |
+
+<Aside type="note" title="The element keys changed in 2.0.0">
+The element keys now follow the order a script runs in: `1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, with `Cmd / Ctrl` held. The element buttons beside the page are in the same order. If your hands know the old keys, you can set them back in the list. See [Changing keyboard shortcuts](/guides/keyboard-shortcuts).
+</Aside>
+
+**Color Theming** shows or hides the element colors on the page. **Actual Size** shows the page at 100%, and **Fit Width** fits it to the window, the same as clicking the zoom percentage in the bar. On a phone the script has no zoom and no find bar, so those keys do nothing there.
+
+## Breakdown
+
+| Shortcut | Default key |
+|---|---|
+| Find | `Cmd / Ctrl + F` |
+| Find Next | `Cmd / Ctrl + G` |
+| Find Previous | `Cmd / Ctrl + Shift + G` |
+
+## AV Script
+
+| Shortcut | Default key |
+|---|---|
+| New Row | `Cmd / Ctrl + N` |
+
+## Shot List
+
+| Shortcut | Default key |
+|---|---|
+| New Shot | `Cmd / Ctrl + N` |
+| Script Panel | `Shift + S` |
+| Import | No key |
+| Display Settings | `Shift + D` |
+| Columns Layout | `Shift + L` |
+| Display Mode | `Shift + M` |
+| Column 1 to Column 9 | No key |
+
+**Columns Layout** switches between scrolling the columns and fitting them in, and **Display Mode** between compact and expanded rows. **Column 1** to **Column 9** show or hide the list's columns in order. They used to be the bare digit keys; now they have no key until you give them one.
+
+## Production Shot List
+
+| Shortcut | Default key |
+|---|---|
+| New Banner | `Cmd / Ctrl + N` |
+| Display Settings | `Shift + D` |
+| Columns Layout | `Shift + L` |
+| Display Mode | `Shift + M` |
+| Column 1 to Column 9 | No key |
+
+## Storyboard
+
+| Shortcut | Default key |
+|---|---|
+| New Shot | `Cmd / Ctrl + N` |
+| Display Settings | `Shift + D` |
+
+## Cast & Crew
+
+| Shortcut | Default key |
+|---|---|
+| Display Settings | `Shift + D` |
+
+## Media
+
+These work in the Media Explorer. All but Rename Folder need the grid to have the keyboard: click in the grid to give it the keyboard.
+
+| Shortcut | Default key |
+|---|---|
+| Rename Folder | `F2` |
+| Select Left, Right, Up, Down | The arrow keys |
+| Extend Selection Left, Right, Up, Down | `Shift` + the arrow keys |
+| Select All | `Cmd / Ctrl + A` |
+| Open | `Enter` (`Return` on a Mac) or `Space` |
+
+## Keys that aren't in the list
+
+A few keys belong to one control. They aren't shortcuts, so they're not in the list and can't be changed.
+
+**In the script**
+
+- `Shift + Return`: a line break inside the same element.
+- `Tab` and `Shift + Tab` on the title page: the next and the previous field, with its text selected. `Tab` on the last field goes into the script.
+- `Cmd / Ctrl` + scroll, or a pinch: zoom the page.
+
+**In the find bar** (Script Editor and Breakdown)
+
+- `↓` or `Enter`: the next match.
+- `↑` or `Shift + Enter`: the previous match.
+- `Esc`: close the bar and go back to where you were in the script.
+
+**In the breakdown's tag editor**
+
+- `1` to `9`: pick one of the first nine categories, while no field has the keyboard.
+- `Tab`: go to the Element field with its text selected.
+- `Enter`: tag.
+- `Esc`: close without tagging.
+
+**In a Pitch Deck comment box**
+
+- `Cmd / Ctrl + Enter`: send the comment. `Enter` alone starts a new line.
+
+## In the browser
+
+A browser keeps a few keys for itself and never hands them to the page: new window, new tab, close tab and reopen tab (`Cmd / Ctrl + N`, `T`, `W`, `Shift + N` and `Shift + T`), and on a Mac also `Cmd + Q`. In the browser, the New Shot, New Banner, New Row, New Project and New Slide keys open a browser window instead. They work in the desktop and mobile apps. If you work in the browser, give those shortcuts another key in the list, or use the buttons. More in [CineLog in the browser](/guides/cinelog-in-the-browser).
+
+## On a phone or a tablet
+
+With a hardware keyboard, an iPad or an Android tablet uses every shortcut on this page. An iPad uses `Cmd`.
+
+On a phone with a hardware keyboard, the page keys work, and `Cmd / Ctrl + K` opens the list, but on a phone the list is for reading and running commands only: keys are changed on a computer or a tablet. The phone's More sheet has no Keyboard Shortcuts row.

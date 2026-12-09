@@ -1,7 +1,7 @@
 ---
 title: Qu'est-ce que CineLog ?
-lastUpdated: 2026-08-08
-description: "CineLog est une application de préproduction cinématographique pour macOS, Windows, iOS, Android et le navigateur sur app.cinelog.com. Documentation pour les découpages techniques, le logiciel de scénario, le dépouillement, le plan de travail, les scripts AV, les storyboards, les feuilles de service, le casting et l'équipe, et la gestion des médias."
+lastUpdated: 2026-12-08
+description: "CineLog est une application de préproduction cinématographique pour macOS, Windows, iOS, Android et le navigateur sur app.cinelog.com. Documentation pour le logiciel de scénario, le dépouillement, les scripts AV, les découpages techniques, les storyboards, les pitch decks, le plan de travail, les feuilles de service, le casting et l'équipe, les médias et les images de référence."
 ---
 import { Card, CardGrid, Steps, Aside, LinkCard } from '@astrojs/starlight/components';
 
@@ -11,7 +11,7 @@ CineLog est une application moderne de gestion de préproduction cinématographi
 
 ## Obtenir CineLog
 
-Visite notre site principal pour télécharger CineLog sur **macOS**, **Windows**, **iOS** et **Android**. Tous les liens de téléchargement et les informations spécifiques à chaque plateforme sont disponibles sur la page d'accueil. Tu peux aussi utiliser CineLog dans le navigateur sur [app.cinelog.com](https://app.cinelog.com) — voir [CineLog dans le navigateur](/fr/guides/cinelog-in-the-browser).
+Visite notre site principal pour télécharger CineLog sur **macOS**, **Windows**, **iOS** et **Android**. Tous les liens de téléchargement et les informations spécifiques à chaque plateforme sont disponibles sur la page d'accueil. Tu peux aussi utiliser CineLog dans le navigateur sur [app.cinelog.com](https://app.cinelog.com), avec les mêmes outils que les applications installées. Voir [CineLog dans le navigateur](/fr/guides/cinelog-in-the-browser).
 
 <a href="https://cinelog.com" target="_blank" rel="noopener noreferrer">Visiter cinelog.com &rarr;</a>
 
@@ -49,6 +49,12 @@ Visite notre site principal pour télécharger CineLog sur **macOS**, **Windows*
 />
 
 <LinkCard 
+  title="Pitch Deck" 
+  href="/fr/pitchdeck" 
+  description="Construis le deck de ton film dans le projet : des diapositives à partir de modèles, tes vignettes de storyboard et les informations du projet, puis présente-le, exporte un PDF ou partage un lien." 
+/>
+
+<LinkCard 
   title="Plan de Travail" 
   href="/fr/schedule" 
   description="Dispose le tournage sous forme de tableau à bandes : fais glisser les bandes de scène entre les jours de tournage, découpe les scènes en parties et exporte le tableau en PDF." 
@@ -69,18 +75,24 @@ Visite notre site principal pour télécharger CineLog sur **macOS**, **Windows*
 <LinkCard 
   title="Raccourcis clavier" 
   href="/fr/keyboardshortcuts" 
-  description="Maîtrise CineLog avec des raccourcis clavier pour la navigation, l'édition, la gestion des plans, et plus encore." 
+  description="Tous les raccourcis clavier de CineLog, et comment remplacer n'importe lequel par les touches que tu utilises déjà." 
 />
 
 <LinkCard 
   title="Explorateur de Médias" 
   href="/fr/mediaexplorer" 
-  description="Téléverse, organise et gère les images de prévisualisation et les médias de référence pour les plans de ta production." 
+  description="La bibliothèque de médias de ton espace de travail : téléverse, range dans des dossiers et choisis les fichiers que chaque projet utilise." 
 />
 
 <LinkCard 
-  title="Feuille de route du projet" 
-  href="https://roadmap.cinelog.com" 
-  description="Consulte la feuille de route interactive du développement avec une visualisation chronologique des fonctionnalités, des jalons et de l'avancement du projet." 
+  title="Images de Référence" 
+  href="/fr/referenceframes" 
+  description="Cherche dans une bibliothèque partenaire d'images de films depuis le PreVis d'un plan, un pitch deck ou l'Explorateur de Médias, et ajoute les images que tu choisis à ta bibliothèque de médias." 
+/>
+
+<LinkCard 
+  title="Annuler et Mises à jour" 
+  href="/fr/undo" 
+  description="Reviens sur tes dernières actions sur toute page que tu peux modifier, ou reviens sur une seule modification plus ancienne depuis les Updates du projet." 
 />
 </CardGrid>

@@ -1,88 +1,93 @@
 ---
 title: Fondamenti dello Script AV
-lastUpdated: 2026-07-10
-description: "La tabella dello Script AV riga per riga — da dove vengono le righe, scrivere audio e GFX, il rich text, le durate rispetto a un target, le impostazioni di visualizzazione, il layout su telefono, l'esportazione PDF e il comportamento offline."
+lastUpdated: 2026-12-08
+description: "La tabella dello Script AV riga per riga: da dove vengono le righe, scrivere audio e GFX, testo formattato, durate rispetto a un target, Undo e Redo, impostazioni di visualizzazione, il layout su telefono, esportazione PDF e comportamento offline."
 ---
 
-Lo Script AV è lo script a due colonne per spot pubblicitari e altri formati a tempo: ciò che il pubblico sente a sinistra, ciò che vede a destra, una riga per inquadratura, con un totale progressivo rispetto alla durata target. Questa guida copre la meccanica quotidiana per costruirne uno. Per la panoramica della funzionalità vedi [Script AV](/it/avscript); per i round di revisione con un cliente vedi [Revisione cliente](/it/guides/av-script/client-review).
+Lo Script AV è lo script a due colonne per gli spot pubblicitari e altri filmati a durata fissa: ciò che il pubblico sente a sinistra, ciò che vede a destra, una riga per inquadratura, con un totale progressivo rispetto alla durata target. Questa guida copre la meccanica quotidiana di come se ne costruisce uno. Per la panoramica della funzionalità vedi [Script AV](/it/avscript). Per i round di revisione con un cliente vedi [Revisione cliente](/it/guides/av-script/client-review).
 
-Questa guida assume [Le basi](/it/guides/introduction). Il vocabolario click-tap-drag è lo stesso di ogni altra parte dell'app.
+Questa guida presuppone [Le basi](/it/guides/introduction). Il vocabolario di clic, tocco e trascinamento è lo stesso del resto dell'app.
 
 ## Da dove vengono le righe
 
-Crea le righe direttamente nello Script AV con **Add row** (aggiungi riga), oppure pianifica le inquadrature nella Lista delle Inquadrature Lineare — in entrambi i casi ottieni le stesse righe: lo Script AV e la Lista delle Inquadrature Lineare restano sincronizzati, nello stesso ordine. Le intestazioni di scena non vengono renderizzate come righe; la tabella è una sequenza piatta di inquadrature. Le inquadrature che esistono solo su una board a griglia non appaiono mai come righe AV — lo Script AV legge esclusivamente la lista Lineare (vedi [Lineare vs Produzione](/it/guides/shot-list/linear-vs-production) per la distinzione).
+Crea le righe direttamente nello Script AV con **Add row** (aggiungi riga) sulla barra (o `Cmd / Ctrl + N`), oppure pianifica le inquadrature nella Lista delle Inquadrature Lineare. In entrambi i casi ottieni le stesse righe: lo Script AV e la Lista delle Inquadrature Lineare restano sincronizzati, nello stesso ordine. Le intestazioni di scena non compaiono come righe: la tabella è una sequenza piatta di inquadrature. Le inquadrature che esistono solo su una board a griglia non compaiono nello Script AV, perché questo segue la lista Lineare (vedi [Lineare vs Produzione](/it/guides/shot-list/linear-vs-production) per la distinzione).
 
-Poiché i due strumenti restano sincronizzati, le modifiche si propagano in entrambe le direzioni:
+Poiché i due restano sincronizzati, le modifiche passano in entrambe le direzioni:
 
-- **Add row** (aggiungi riga) su una tabella vuota crea direttamente una prima inquadratura nella scena 1. Su una tabella con righe, apre la finestra Add New Shot della Lista delle Inquadrature così scegli tu la scena.
-- **Trascina una riga per riordinare** — il nuovo ordine viene salvato come ordine lineare della Lista delle Inquadrature.
-- **Eliminare righe elimina inquadrature.** Seleziona le righe e premi **Delete selected**; la conferma ti avvisa: *"This removes the shots from the Shot List too."* (rimuove le inquadrature anche dalla Lista delle Inquadrature). Non esiste un'eliminazione solo-AV.
+- **Add row** su una tabella vuota crea direttamente una prima inquadratura nella scena 1. Su una tabella con righe, apre la finestra di dialogo **Add New Shot** della Lista delle Inquadrature, così scegli la scena.
+- **Trascina le righe per riordinarle.** Seleziona le righe con `Cmd / Ctrl`-clic (`Shift`-clic per un intervallo) o con una pressione prolungata, poi trascinale. Il nuovo ordine diventa l'ordine lineare della Lista delle Inquadrature.
+- **Eliminare righe elimina inquadrature.** Con delle righe selezionate, la barra diventa una barra di selezione. Premi **Delete Selected** (mostra il conteggio, come **Delete Selected (3)**). La conferma ti avvisa: *"This removes the shots from the Shot List too."* Non esiste un'eliminazione solo AV. `Esc` annulla la selezione.
 
-Una tabella vuota lo dice da sé: *"No shots yet. Use “Add row”, or add shots in the Shot List — they appear here automatically."* Se hai già costruito una lista delle inquadrature, il tuo Script AV è pre-popolato dal momento in cui lo apri. Vedi [Le basi della lista delle inquadrature](/it/guides/shot-list/essentials) per i mattoni a livello di inquadratura.
+Una tabella vuota dice *"Start by adding a new shot."*, e cliccando **new shot** si aggiunge la prima riga. Se hai già costruito una lista delle inquadrature, il tuo Script AV è già popolato nel momento in cui lo apri. Vedi [Fondamenti della lista delle inquadrature](/it/guides/shot-list/essentials) per gli elementi di base a livello di inquadratura.
 
 ## La tabella
 
 Cinque colonne:
 
-- **Row** — il numero di inquadratura sopra una pillola di durata `MM:SS`. Clicca il numero per spostare l'inquadratura in un'altra scena; clicca la pillola per impostare la durata della riga.
-- **Audio** — una riga per ogni tag audio abilitato che contiene testo (`VO: …`, `SFX: …`), renderizzata come rich text.
-- **Visual** — una riga meta di chip (INT/EXT · tipo di inquadratura · movimento di camera, ognuno cliccabile indipendentemente), la descrizione dell'inquadratura, le eventuali righe GFX e una miniatura PreVis sulla destra quando Show PreVis è attivo.
-- **Status** — lo stato di revisione della riga: Draft, Review, Approved o Rewrite. Puoi sovrascriverlo manualmente dal menu di stato (una conferma ti avvisa che stai forzando lo stato), ma normalmente gli stati sono guidati dai round di revisione — vedi [Revisione cliente](/it/guides/av-script/client-review).
-- **Comments** — una colonna laterale che mostra l'ultimo commento di ogni riga e il conteggio; cliccala per aprire il pannello del thread della riga.
+- **Row** (riga): il numero dell'inquadratura sopra una pillola con la durata `MM:SS`. Clicca il numero per spostare l'inquadratura in un'altra scena. Clicca la pillola per impostare la durata della riga.
+- **Audio**: una riga per ogni voce audio attiva che ha del testo (`VO: …`, `SFX: …`), mostrata come testo formattato.
+- **Visual**: una riga di chip con i metadati (INT/EXT · tipo di inquadratura · movimento di macchina, ognuno cliccabile per conto suo), la descrizione dell'inquadratura, le eventuali righe GFX e una miniatura PreVis a destra quando **Show PreVis** è attivo.
+- **Status** (stato): lo stato di revisione della riga, DRAFT, REVIEW, APPROVED o REWRITE. Puoi impostarlo a mano dal menu dello stato, dopo una conferma **Set Status?**, ma normalmente gli stati vengono dai round di revisione, e modificare una riga approvata la riporta a REWRITE. Vedi [Revisione cliente](/it/guides/av-script/client-review).
+- **Comments** (commenti): una colonna laterale che mostra l'ultimo commento e il conteggio di ogni riga. Cliccala per aprire il pannello della discussione della riga.
 
-Due campi meritano un'etichetta di avvertenza. **INT/EXT è a livello di scena** — cambiarlo dal chip di una riga lo cambia per ogni inquadratura di quella scena, qui e nella Lista delle Inquadrature. E la **descrizione è la descrizione condivisa dell'inquadratura** — lo stesso campo che mostra la Lista delle Inquadrature, quindi riformularla qui la riformula ovunque.
+Due campi meritano un'avvertenza. **INT/EXT è a livello di scena**: cambiarlo dal chip di una riga lo cambia per ogni inquadratura di quella scena, qui e nella Lista delle Inquadrature. E la **descrizione è la descrizione condivisa dell'inquadratura**, lo stesso campo che mostra la Lista delle Inquadrature, quindi riscriverla qui la riscrive ovunque.
 
 ## Scrivere l'audio
 
-Clicca la cella Audio di una riga per aprire l'editor. Quattro chip toggle — **VO**, **SFX**, **MX**, **DIALOGUE** — stanno in alto, e ogni tag possiede il proprio rich text. Comportamento dei chip:
+Clicca la cella Audio di una riga per aprire l'editor. In alto ci sono quattro chip, **VO**, **SFX**, **MX** e **DIALOGUE**, e ognuno ha il proprio testo formattato. Con nessuno attivo, l'editor dice *"Turn on a type (VO, SFX, …) to write its audio."* Come si comportano i chip:
 
-- Tocca un chip **disabilitato** per abilitare il tag e iniziare a scriverci.
-- Tocca un chip **abilitato ma inattivo** per passare al testo di quel tag.
-- Tocca il chip **attivo** per disabilitare il tag. Il suo testo viene nascosto, non eliminato — riabilita il chip e torna.
+- Tocca un chip **spento** per accenderlo e iniziare a scriverci.
+- Tocca un chip **acceso ma diverso da quello in cui stai scrivendo** per passare al suo testo.
+- Tocca il chip **attivo** per spegnerlo. Il suo testo viene nascosto, non eliminato: riaccendi il chip ed è lì.
 
-La cella in sola lettura mostra una riga per ogni tag abilitato che contiene testo; i tag abilitati ma vuoti non mostrano nulla. Una singola riga può portarli tutti e quattro — una battuta di voice-over sopra un attacco musicale sopra una nota di effetti.
+La cella mostra una riga per ogni chip acceso che ha del testo, con un'etichetta come `DIALOGUE:`. Un chip acceso ma vuoto non mostra nulla. Una sola riga può contenerli tutti e quattro: una battuta di voice-over sopra un brano musicale sopra una nota per gli effetti.
 
 ## Overlay GFX
 
-Le grafiche vivono nell'editor Visual. Aprilo, premi **+ GFX** e scegli un tipo: **Lower Third**, **Super**, **Full Screen**, **Bug** o **End Card**. Ogni voce riceve il proprio chip e il proprio rich text, una riga può contenere più voci (compresi duplicati dello stesso tipo), e le voci vengono mostrate sotto la descrizione come righe etichettate (`SUPER: 30% off this week`). Per rimuoverne una, rendi attivo il suo chip e premi la ✕ che vi appare sopra.
+Le grafiche stanno nell'editor Visual. Aprilo e vedrai un chip **Description** per la descrizione dell'inquadratura, poi un link **GFX** con un segno più. Premilo e scegli un tipo: **Lower Third**, **Super**, **Full Screen**, **Bug** o **End Card** (sul telefono compaiono in uno sheet **Add Graphic**). Ogni voce riceve il proprio chip e il proprio testo formattato, una riga può contenere più voci (anche due dello stesso tipo), e le voci compaiono sotto la descrizione come righe con etichetta (`SUPER: 30% off this week`). Per rimuoverne una, rendi attivo il suo chip e premi la ✕ su di esso, **Remove Graphic**.
 
-## Rich text
+## Testo formattato
 
-Il testo Audio e GFX supporta esattamente tre formati: **grassetto**, *corsivo* e link. Per aggiungere un link, seleziona il testo e usa il pulsante link della toolbar — la finestra **Add link** accetta un URL (`https://example.com`). Con il cursore su un link esistente, la stessa finestra si apre come **Edit link**, precompilata — applica lì un URL vuoto per rimuovere il link. Quando qualcuno clicca un link nella tabella, l'app chiede *"Open this link?"* prima di lanciare il browser.
+Il testo di Audio e GFX supporta esattamente tre formati: **grassetto**, *corsivo* e link. Per aggiungere un link, seleziona del testo e premi il pulsante del link nella barra degli strumenti. La finestra di dialogo **Add Link** accetta un URL nel suo campo **Link** (`https://example.com`). Premi **Apply** (applica). Con il cursore su un link esistente, la stessa finestra si apre come **Edit Link**, già compilata, con **Remove Link** per togliere il link. Quando qualcuno clicca un link nella tabella, l'app chiede **Open Link?** prima di aprire il browser.
 
-L'azione **clear** della toolbar (l'icona backspace) cancella completamente il testo attivo — è un pulsante tabula rasa, non un pulsante rimuovi-formattazione.
+Il pulsante **Clear** della barra degli strumenti (l'icona del backspace, all'estremità destra) cancella del tutto il testo attivo. È un pulsante per ripartire da zero, non per togliere la formattazione.
 
 ## Cronometrare lo spot
 
-Ogni riga porta la propria durata `MM:SS` — clicca la pillola sotto il numero di inquadratura per impostarla. Il badge in alto al centro mostra il totale di tutte le righe.
+Ogni riga ha la propria durata. Clicca la pillola sotto il numero dell'inquadratura e scrivila nei campi **Minutes** e **Seconds**. I secondi da 60 in su passano nei minuti, quindi 1 minuto e 90 secondi diventa 2:30, e una durata arriva al massimo a 99:59. L'indicatore al centro della barra mostra il totale di tutte le righe.
 
-Clicca il badge per impostare un target: **No target** (nessun target), un preset (15s, 30s, 45s, 60s, 90s) o **Custom…** per un `MM:SS` esatto. Con un target impostato, il badge mostra `totale / target`, e il totale diventa rosso nel momento in cui la somma delle righe supera il target — il tuo segnale per tagliare.
+Clicca l'indicatore per impostare un target: **No Target** (nessun target), un valore preimpostato (15s, 30s, 45s, 60s, 90s), o **Custom** per una durata esatta in minuti e secondi. Con un target impostato, l'indicatore mostra `total / target`, e il totale diventa rosso nel momento in cui la somma delle righe supera il target. È il segnale che devi tagliare.
 
-## Impostazioni di Visualizzazione
+## Impostazioni di visualizzazione
 
-Il popup **Display** (desktop) e il bottom sheet delle impostazioni di visualizzazione (telefono) espongono le stesse tre opzioni:
+Il popup **Display** su computer e lo sheet **Display Settings** sul telefono offrono le stesse quattro opzioni:
 
-- **Show PreVis** — attiva/disattiva le miniature PreVis nella colonna Visual.
-- **PreVis aspect ratio** — la forma del frame a cui vengono ritagliate le miniature; mostrata solo quando PreVis è attivo.
-- **Shot numbers** — US (`1A, 1B, 1C`), EU (`1.1, 1.2, 2.1`) o UK (`1, 2, 3`).
+- **Shot Numbers** (numeri delle inquadrature): US (`1A, 1B, 1C`), EU (`1.1, 1.2, 2.1`) o UK (`1, 2, 3`).
+- **Show PreVis**: mostra o nasconde le miniature PreVis nella colonna Visual.
+- **Date Format** (formato data): l'ordine in cui si scrivono le date, la stessa impostazione condivisa da ogni pagina.
+- **PreVis Aspect Ratio** (proporzioni del PreVis): la forma del riquadro a cui vengono ritagliate le miniature. Compare solo quando il PreVis è attivo.
 
-Il rapporto d'aspetto e il formato di numerazione delle inquadrature sono **condivisi con la Lista delle Inquadrature** — cambiarne uno in uno dei due strumenti lo cambia in entrambi. Vedi [Impostazioni di Visualizzazione](/it/guides/shot-list/display-settings) per il lato lista delle inquadrature di queste impostazioni.
+Il formato e la numerazione delle inquadrature sono **condivisi con la Lista delle Inquadrature**: cambiare uno dei due in uno dei due strumenti lo cambia in entrambi. Vedi [Impostazioni di visualizzazione](/it/guides/shot-list/display-settings) per il lato lista delle inquadrature di queste impostazioni.
 
 ## Sul telefono
 
-Il layout su telefono è una card per riga — scorri orizzontalmente per muoverti tra le righe, come sfogliare gli [Storyboard](/it/storyboards). Su ogni card:
+Il layout su telefono è una scheda per riga. Scorri di lato per passare da una riga all'altra, come quando sfogli gli [Storyboard](/it/storyboards). La barra superiore contiene **Undo** e **Redo**, poi **Export**, **Add Row** e **Display Settings**, come icone. **Add Row** apre la finestra di dialogo **Add New Shot** sulla scena che stai guardando, e passa alla nuova riga una volta aggiunta. Su ogni scheda:
 
-- **Doppio tap su qualsiasi blocco per modificarlo** — il numero di scena, la durata, lo stato, il blocco AUDIO, il blocco VISUAL, INT/EXT, il tipo di inquadratura, il movimento di camera. Ognuno apre un editor bottom-sheet con la stessa semantica del desktop.
-- La pillola flottante **Scene N** (mostrata quando il progetto ha più di una scena) salta direttamente alla prima riga di una scena.
-- Il **pulsante commenti** apre il thread della riga come bottom sheet. Sul telefono puoi leggere il thread e aggiungere nuovi commenti di primo livello; tieni premuto un tuo commento per eliminarlo.
-- Lo slot PreVis della card funge anche da uploader — tocca il segnaposto per aggiungere un'immagine a un'inquadratura che non ne ha.
+- **Tocca due volte un blocco qualsiasi per modificarlo**: il numero dell'inquadratura, la durata, lo stato, il blocco AUDIO, il blocco VISUAL, INT/EXT, il tipo di inquadratura, il movimento di macchina. Ognuno apre uno sheet con le stesse scelte che hai su computer. Uno sheet termina con **Cancel** e **Save**, e solo **Save** conserva la modifica. **Cancel**, uno scorrimento verso il basso o un tocco sopra lo sheet la scartano. Il numero dell'inquadratura è l'eccezione: toccandolo due volte si apre uno sheet con il nome dell'inquadratura, come **Move Shot 1A**, dove scrivi un altro **Scene Number** e premi **Move** (sposta).
+- La pillola flottante **Scene N** (visibile quando il progetto ha più di una scena) apre **Select Scene**, che porta direttamente alla prima riga di una scena.
+- Il **pulsante dei commenti** apre la discussione della riga come sheet dal basso. Sul telefono puoi leggere la discussione e aggiungere nuovi commenti di primo livello. Tieni premuto uno dei tuoi commenti per eliminarlo.
+- Lo spazio PreVis della scheda serve anche per caricare: tocca il segnaposto per aggiungere un'immagine a un'inquadratura che non ne ha.
 
 ## Esportare un PDF
 
-Apri **Share** — la finestra si apre sulla scheda **Export** (anche `Cmd / Ctrl + P` ti porta lì) — e premi **Export PDF**. Il risultato è un documento A4 verticale: nome del progetto e durata totale (con il target, se impostato) nell'intestazione, poi la tabella con le colonne **Row**, **Audio**, **Visual** e **PreVis**. Grassetto, corsivo e link sopravvivono all'esportazione — i link sono cliccabili nel PDF.
+Premi **Share** (condividi) sulla barra (sul telefono, l'icona **Export**). La finestra di dialogo si apre su **Export**, e ci arrivi anche con `Cmd / Ctrl + P`. Premi **Export PDF**. Il risultato è un documento A4 verticale: nome del progetto e durata totale (con il target, se impostato) nell'intestazione, poi la tabella con le colonne **Row**, **Audio**, **Visual** e **PreVis**. Grassetto, corsivo e link sopravvivono all'esportazione, e i link sono cliccabili nel PDF.
 
-Stati e commenti deliberatamente **non** sono nel PDF. È una lettura pulita dello script, non un verbale di revisione — per il feedback, invia invece un link di revisione ([Revisione cliente](/it/guides/av-script/client-review)).
+Stati e commenti **non** sono nel PDF, per scelta. È una lettura pulita dello script, non un verbale di revisione. Per il feedback, invia invece un link di revisione ([Revisione cliente](/it/guides/av-script/client-review)).
+
+## Undo e Redo
+
+**Undo** (annulla) e **Redo** (ripeti) sono le prime due icone all'estremità sinistra della barra, e le prime due nella barra superiore del telefono. `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fanno la stessa cosa. Chiudere l'editor di una cella è un solo passo, per quanto tu ci abbia scritto, e lo è anche impostare il target. Eliminare un commento è l'eccezione: la conferma dice che non si può annullare. Vedi [Annulla e Aggiornamenti](/it/undo).
 
 ## Comportamento offline
 
-La modifica funziona completamente offline — righe, durate, audio, GFX, stati e commenti si salvano tutti localmente e si sincronizzano quando ti riconnetti, come tutto il resto in CineLog. Cosa richiede una connessione: creare, inviare o revocare i link di revisione (sono operazioni server), e il sito di revisione stesso.
+Le modifiche funzionano offline. Righe, durate, audio, GFX, stati e commenti si salvano tutti sul dispositivo e si sincronizzano quando ti riconnetti, come tutto il resto in CineLog. Ciò che richiede una connessione: creare, inviare o revocare i link di revisione (sono operazioni del server), e il sito di revisione stesso.

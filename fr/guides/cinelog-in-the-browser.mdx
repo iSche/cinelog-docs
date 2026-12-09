@@ -1,42 +1,55 @@
 ---
 title: CineLog dans le navigateur
-lastUpdated: 2026-08-08
-description: "Utilise CineLog sur app.cinelog.com — même compte, mêmes projets, même synchronisation. Ce que signifie la règle du seul onglet, ce que disent les avertissements de stockage et comment fonctionnent les abonnements en dehors des app stores."
+lastUpdated: 2026-12-08
+description: "Utilise CineLog sur app.cinelog.com : même compte, mêmes projets, même synchronisation. Ce que veut dire la règle de l'onglet unique, ce que disent les avertissements de stockage, ce qui change dans un navigateur et comment fonctionnent les abonnements en dehors des boutiques d'applications."
 ---
 
 Ce guide suppose [Les bases](/fr/guides/introduction).
 
-CineLog tourne dans le navigateur, sur [app.cinelog.com](https://app.cinelog.com). C'est la même application que celle que tu installes sur bureau et mobile, avec le même compte, les mêmes projets et le même moteur de synchronisation. Les modifications que tu fais dans un navigateur arrivent sur tes autres appareils comme des modifications faites n'importe où ailleurs. Le hors-ligne fonctionne aussi : le navigateur garde une copie locale de tes projets, exactement comme le font les applications natives.
+CineLog fonctionne dans le navigateur sur [app.cinelog.com](https://app.cinelog.com). C'est la même application que celle que tu installes sur macOS, Windows, iOS et Android, connectée avec le même compte, avec les mêmes projets, synchronisée de la même façon. Tous les outils y sont, y compris le [Pitch Deck](/fr/pitchdeck). Les modifications que tu fais dans un navigateur arrivent sur tes autres appareils comme celles faites n'importe où ailleurs. Le hors ligne fonctionne aussi : le navigateur garde une copie de tes projets, comme le font les applications installées.
 
-Utilise-le sur une machine où tu ne peux rien installer, comme un poste de travail loué ou l'ordinateur d'un client. Quelques réalités propres au navigateur méritent d'être connues.
+Utilise-le sur une machine où tu ne peux rien installer, comme un poste de travail de location ou le bureau d'un client. Quelques réalités des navigateurs valent la peine d'être connues.
 
 ## Un seul onglet à la fois
 
-CineLog ne tourne que dans un seul onglet. Si tu en ouvres un deuxième, il affiche à la place un écran sobre : « CineLog est déjà ouvert dans un autre onglet. » Les deux onglets partageraient la même base de données hors-ligne, donc en faire tourner deux les laisserait écraser mutuellement leurs modifications.
+CineLog fonctionne dans un seul onglet. Ouvres-en un deuxième et il affiche un écran simple à la place : "CineLog is already open in another tab" (CineLog est déjà ouvert dans un autre onglet). Un seul onglet peut synchroniser à la fois. Les deux onglets partageraient la même copie hors ligne de tes projets, donc en faire tourner deux les laisserait écraser les modifications l'un de l'autre.
 
-Le bouton **Use CineLog here** (utiliser CineLog ici) transfère la session au nouvel onglet, et l'autre onglet s'efface de lui-même. Si l'autre onglet est en plein travail, il peut refuser sur le moment, et l'écran t'explique pourquoi : il est encore en train de téléverser un fichier, d'enregistrer une modification, ou il retient des modifications qu'il ne pourrait pas conserver au rechargement. Laisse-lui un instant et réessaie.
+Le bouton **Use CineLog Here** (utiliser CineLog ici) déplace CineLog dans le nouvel onglet, et l'autre onglet s'efface de lui-même. Si l'autre onglet est en plein travail, il peut refuser pour le moment, et l'écran te dit pourquoi : il est encore en train de téléverser un fichier, d'enregistrer une modification, ou il détient des modifications qui ne survivraient pas à un rechargement. L'onglet qui a gardé CineLog affiche un avis qui le dit, et que tu peux fermer. Laisse-lui un instant et réessaie.
 
-## Fermer l'onglet pendant une sauvegarde
+## Fermer l'onglet pendant un enregistrement
 
-Si tu fermes ou recharges l'onglet alors que des modifications sont encore en cours de synchronisation ou qu'un fichier est en cours de téléversement, le navigateur te demande si tu veux vraiment quitter. Prends cette invite au sérieux pour les téléversements : sur le web, les octets d'un téléversement vivent dans l'onglet, donc un rechargement en plein téléversement ne peut pas être repris. Les modifications coûtent moins cher, parce que tout ce qui est déjà synchronisé est à l'abri sur le serveur.
+Si tu fermes ou recharges l'onglet pendant que des modifications sont encore en cours de synchronisation ou qu'un fichier est en cours de téléversement, le navigateur te demande si tu veux vraiment partir. Prends cette question au sérieux pour les téléversements : dans un navigateur, un fichier en cours de téléversement vit dans l'onglet, donc un rechargement en plein téléversement ne peut pas être repris. Les modifications coûtent moins cher, parce que tout ce qui est déjà synchronisé est en sécurité sur le serveur.
 
 ## Avertissements de stockage
 
-Certaines situations de navigateur ne permettent pas de stocker les données de façon fiable, et CineLog te le dit plutôt que de faire semblant. Il existe deux bandeaux :
+Dans certaines situations, un navigateur ne peut pas stocker des données de façon fiable, et CineLog te le dit au lieu de faire comme si de rien n'était. Deux bandeaux existent :
 
-- Un rouge : « Les modifications faites dans ce navigateur seront perdues à la fermeture de l'onglet. » Le navigateur a totalement refusé le stockage local, ce qui veut généralement dire une fenêtre privée ou de navigation incognito. Tout ne vit que dans l'onglet, donc garde-le ouvert jusqu'à la fin de la synchronisation.
-- Un orange : « Le stockage de ce navigateur n'est pas fiable. » CineLog peut enregistrer des données, mais le navigateur peut les effacer à tout moment. Le travail synchronisé est à l'abri sur le serveur, les modifications qui attendent de se synchroniser ne le sont pas.
+- Un rouge : "Changes in this browser are lost when you close the tab: keep it open until syncing finishes, and use Chrome, Edge or Firefox outside a private window for offline work." (les modifications faites dans ce navigateur sont perdues à la fermeture de l'onglet). Le navigateur a refusé de stocker quoi que ce soit, ce qui veut généralement dire une fenêtre de navigation privée. Tout vit uniquement dans l'onglet.
+- Un ambre : "Storage in this browser is unreliable: edits waiting to sync can be lost, so use Chrome, Edge or Firefox outside a private window for offline work." (le stockage de ce navigateur n'est pas fiable). CineLog peut enregistrer des données, mais le navigateur peut les effacer, et un deuxième onglet pourrait les endommager. Le travail synchronisé est en sécurité sur le serveur. Les modifications en attente de synchronisation ne le sont pas.
 
-Si tu vois l'un ou l'autre, la solution est la même : utilise Chrome, Edge ou Firefox en dehors d'une fenêtre privée. Dans un navigateur en bonne santé, il n'y a aucun bandeau.
+Aucun des deux bandeaux ne peut être fermé, parce que la situation dure aussi longtemps que l'onglet. Dans un navigateur sain, il n'y a aucun bandeau.
+
+Safari en dehors d'une fenêtre privée n'affiche aucun bandeau. Là, CineLog enregistre chaque modification dans le stockage du navigateur au moment où tu la fais, donc les modifications en attente de synchronisation survivent à la fermeture de l'onglet.
+
+## Ce qui change dans un navigateur
+
+- **Raccourcis clavier.** Le navigateur garde quelques touches pour lui : nouvelle fenêtre, nouvel onglet, fermer l'onglet, rouvrir l'onglet et, sur un Mac, quitter. Tu peux quand même donner l'une d'elles à une commande CineLog. L'enregistreur de touches note "Browsers keep this one. It works in the desktop app." (les navigateurs gardent celle-ci, elle fonctionne dans l'application de bureau). Les autres raccourcis `Cmd / Ctrl` qu'une page n'utilise pas s'arrêtent à CineLog, donc ils ne déclenchent plus l'action propre au navigateur, comme sa boîte de dialogue d'impression. Voir [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts).
+- **Explorateur de Médias.** Les téléchargements se font un fichier à la fois, depuis la visionneuse ou le menu d'un fichier. Un téléchargement qui prend plus d'un instant affiche une boîte de dialogue de progression **Downloading** (téléchargement en cours) que tu peux annuler. **Upload Folder** (téléverser un dossier) n'est pas proposé dans le navigateur. Téléverse plutôt des fichiers.
+- **Vidéo du Pitch Deck.** Une vidéo sur une diapositive se lit sur la diapositive dans Chrome, Edge et Safari. Firefox ouvre la vidéo dans un nouvel onglet à la place.
+- **Nouvelles versions.** Quand une version plus récente de CineLog est sortie, un bandeau en haut la nomme et indique "Reload to update." avec un bouton **Reload** (recharger). Si des modifications sont encore en cours de synchronisation ou qu'un fichier est en cours de téléversement, le navigateur demande avant de recharger, comme il le fait quand tu fermes l'onglet.
 
 ## Les abonnements dans le navigateur
 
-L'application dans le navigateur ne vend pas d'abonnements. La page Abonnement affiche « Les offres sont gérées sur cinelog.com » avec un bouton **See plans** (voir les offres) qui t'emmène sur [cinelog.com/pricing](https://cinelog.com/pricing/). Ton espace de travail bascule sur la nouvelle offre dès que l'achat est finalisé. Un abonnement acheté sur le web se gère aussi sur le web, via **Manage on Web** (gérer sur le Web) sur la même page. Il en va de même pour les applications Windows et Linux, qui n'ont pas d'app store non plus.
+L'application dans le navigateur ne vend pas d'abonnements. La page d'abonnement affiche "Plans are managed on cinelog.com" (les forfaits se gèrent sur cinelog.com) avec un bouton **See plans** (voir les forfaits) qui t'emmène sur [cinelog.com/pricing](https://cinelog.com/fr/pricing/). Ton espace de travail passe au nouveau forfait dès que l'achat est terminé. Un abonnement acheté sur le web se gère aussi sur le web, via **Manage on Web** (gérer sur le web) sur la même page. Il en va de même pour l'application Windows, qui n'a pas non plus de boutique d'applications.
 
 ## Si ça ne marche pas
 
-*Les deux onglets prétendent que l'autre est ouvert.* L'un des deux est en pleine sauvegarde. Attends quelques secondes et appuie de nouveau sur **Use CineLog here** dans l'onglet que tu veux garder.
+*Les deux onglets affirment que l'autre est ouvert.* L'un d'eux est en plein enregistrement. Attends quelques secondes et appuie de nouveau sur **Use CineLog Here** dans l'onglet que tu veux.
 
-*J'ai travaillé hors-ligne dans une fenêtre privée et mes modifications ont disparu.* C'est exactement ce contre quoi le bandeau rouge met en garde : une fenêtre privée ne conserve rien une fois l'onglet fermé. Les modifications qui ont atteint le serveur avant que tu la fermes sont à l'abri.
+*J'ai travaillé hors ligne dans une fenêtre privée et mes modifications ont disparu.* C'est ce dont le bandeau rouge avertit : une fenêtre privée ne garde rien après la fermeture de l'onglet. Les modifications qui ont atteint le serveur avant que tu le fermes sont en sécurité.
 
-*Quels navigateurs puis-je utiliser sans risque ?* Chrome, Edge et Firefox, en dehors d'une fenêtre privée. C'est la combinaison que CineLog recommande lui-même dans ses avertissements de stockage. D'autres navigateurs peuvent très bien fonctionner, mais ces trois-là sont ceux dont le stockage hors-ligne est fiable.
+*Quels navigateurs sont sûrs ?* Chrome, Edge et Firefox, en dehors d'une fenêtre privée, sont ceux que CineLog nomme dans ses avertissements de stockage. Safari en dehors d'une fenêtre privée garde aussi ta copie hors ligne. D'autres navigateurs peuvent très bien fonctionner. Si l'un d'eux affiche le bandeau ambre, ne compte pas sur lui pour le travail hors ligne.
+
+*Un raccourci fonctionne dans l'application de bureau mais pas dans le navigateur.* Le navigateur garde cette touche. Donne une autre touche à la commande dans Keyboard Shortcuts.
+
+*Une vidéo de diapositive s'est ouverte dans un nouvel onglet.* C'est Firefox. Présente depuis Chrome, Edge ou Safari pour la lire sur la diapositive.

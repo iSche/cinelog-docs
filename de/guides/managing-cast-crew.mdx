@@ -1,76 +1,100 @@
 ---
 title: Cast & Crew verwalten
-lastUpdated: 2026-08-10
-description: "Rollen und Abteilungen hinzufügen, eigene Rollen anlegen, deinen Cast nummerieren und mit Figuren verknüpfen, Workspace-Kontakte verwalten und Zugriff mit Intent-Toggles steuern. Crew-Daten fließen direkt in CineLog-Dispositionen."
+lastUpdated: 2026-12-08
+description: "Füge Rollen und Abteilungen hinzu, erstelle eigene Rollen, ändere die Rolle eines Slots, nummeriere deinen Cast und verknüpfe ihn mit Figuren, verwalte Workspace-Kontakte und gib Personen App-Zugriff. Crew-Daten fließen direkt in die Dispositionen von CineLog."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Das Cast & Crew-Modul von CineLog dient sowohl als dein Produktionsverzeichnis als auch als dein Sicherheits-Gateway. Es trennt globale Kontakte strikt von aktiven Projektmitgliedern, um eine robuste Zugriffskontrolle zu gewährleisten.
+Das Modul Cast & Crew von CineLog ist zugleich dein Produktionsverzeichnis und der Ort, an dem du entscheidest, wer ins Projekt kommt. Es hält deine Kontakte getrennt von den Personen, die an diesem Projekt arbeiten. Jemanden in dein Adressbuch aufzunehmen gibt ihm also nie von selbst Zugriff.
 
 ## 1. Die einheitliche Verzeichnisstruktur
 
-CineLog verwaltet dein Team in zwei verschiedenen Schichten:
-- **Workspace-Kontakte:** Das ist dein Master-Rolodex. Jeder, den du irgendwann zu irgendeinem Projekt hinzufügst, wird hier automatisch gespeichert.
-- **Projekt-Cast & Crew:** Das ist die Liste für dein *aktuelles* Projekt. Sie verknüpft Personen aus deinen Workspace-Kontakten mit spezifischen Job-Rollen in diesem Projekt.
+CineLog verwaltet dein Team in zwei getrennten Ebenen:
+- **Workspace-Kontakte:** Das ist dein Haupt-Rolodex. Jede Person, die du jemals einem Projekt hinzufügst, wird hier automatisch gespeichert.
+- **Cast & Crew des Projekts:** Das ist die Teamliste deines *aktuellen* Projekts. Sie verbindet Personen aus deinen Workspace-Kontakten mit bestimmten Rollen in diesem Projekt.
 
 ## 2. Team-Mitglieder hinzufügen
 
-Du kannst neue Mitglieder einfach direkt zu deinem Projekt hinzufügen. CineLog verwendet einen einheitlichen Dialog, der das Erstellen des Kontakts und das Zuweisen der Rolle in einem nahtlosen Schritt erledigt.
+Du fügst eine Rolle und die Person, die sie besetzt, in einem Dialog hinzu, oder du fügst die Rolle allein hinzu und besetzt sie später.
 
 <Steps>
-1. **Cast & Crew öffnen:** Navigiere über die linke Seitenleiste zum Cast & Crew-Modul. Das Modul hat zwei Ansichten – **Cast & Crew**, die Besetzung dieses Projekts, und **Contacts**, dein workspaceweites Adressbuch (in der Seitenleiste ein Unterpunkt unter Cast & Crew, auf dem Handy ein Pill-Umschalter). Stelle sicher, dass du auf **Cast & Crew** bist.
-2. **Rolle hinzufügen:** Klicke auf den **"+ Rolle hinzufügen"**-Button.
-3. **Auswählen oder erstellen:** Der einheitliche Dialog öffnet sich. Du kannst entweder eine bestehende Person aus deinen Workspace-Kontakten suchen und auswählen oder einfach einen neuen Namen eintippen, um sofort einen neuen Kontakt zu erstellen.
-4. **Rolle wählen:** Durchsuche die Rollenliste und wähle eine aus (z.B. *1st Assistant Director*, *Gaffer*, *Lead Actor*).
-5. **Kontaktdetails:** Gib die E-Mail und Telefonnummer der Person ein. Auch wenn optional, sind sie sehr empfehlenswert, wenn du planst, ihnen Dispositionen zu schicken oder sie in die App einzuladen.
+1. **Cast & Crew öffnen:** Gehe über die Seitenleiste zum Modul Cast & Crew. Das Modul hat zwei Ansichten: **Cast & Crew**, die Teamliste dieses Projekts, und **Contacts** (Kontakte), dein Adressbuch für den ganzen Workspace. Auf Computer oder Tablet ist Contacts ein Unterpunkt unter Cast & Crew in der Seitenleiste. Auf dem Smartphone wechselst du mit dem Umschalter **Cast & Crew** | **Contacts** am unteren Bildschirmrand zwischen beiden. Achte darauf, dass du auf **Cast & Crew** bist.
+2. **Eine Rolle hinzufügen:** Klicke auf **Add Role** (Rolle hinzufügen) in der oberen Leiste. Auf dem Smartphone ist es das Symbol einer Person mit Plus in der oberen Leiste.
+3. **Eine Rolle wählen:** Durchsuche die Rollenliste und wähle eine (z. B. *1st Assistant Director*, *Gaffer*, *Principal*).
+4. **Die Person wählen:** Durchsuche deine Workspace-Kontakte und wähle jemanden. Für eine neue Person wähle **Add Contact** (Kontakt hinzufügen) am Ende der Liste (dort steht **Add "Jane Doe"**, sobald du einen Namen getippt hast, den es noch nicht gibt) und trage Name, E-Mail und Telefon ein. E-Mail und Telefon sind optional, aber Dispositionen und Einladungen gehen per E-Mail.
+5. **Send Invite:** Dieser Schalter (Einladung senden), standardmäßig an, schickt der Person per E-Mail eine Einladung ins Projekt. Schalte ihn aus, um sie ohne App-Zugriff auf der Teamliste und den Dispositionen zu führen. Bei einem Kontakt ohne E-Mail-Adresse bleibt er aus.
+6. **Bestätigen:** Drücke **Add Role**. Ist niemand gewählt, kommt die Rolle als freier Slot aufs Board, den du später per Klick besetzen kannst.
 </Steps>
 
-Du kannst einer einzelnen Person mehrere Rollen zuweisen, falls sie in deiner Produktion mehrere Hüte trägt!
+Du kannst einer einzelnen Person mehrere Rollen zuweisen, wenn sie in deiner Produktion viele Aufgaben übernimmt!
+
+### Ein Kontakt pro E-Mail-Adresse
+
+Jede E-Mail-Adresse gehört zu einem Kontakt in deinem Workspace. Gehört die E-Mail, die du für eine neue Person tippst, schon zu einem Kontakt, fragt CineLog **Assign Existing Contact?** (Bestehenden Kontakt zuweisen?), nennt den Kontakt, der sie hat, und bietet **Assign Existing** an, damit dieselbe Person nicht zweimal auf deiner Teamliste landet. Das Formular **Add Contact** in Contacts tut dasselbe mit **Open Existing Contact?** und **Open Existing**.
+
+### Standardrollen
+
+Die Rollenliste folgt der Art, wie Produktionen besetzen: Gruppen wie Production, Camera, Grip & Electric und Cast, darin Abteilungen und darin Rollen. Die Abteilung Grip hat zum Beispiel Key Grip, Best Boy Grip, Grip und Dolly Grip. Cast-Slots nutzen die Talent-Rollen (Principal, Supporting, Day Player) und die Background-Rollen (Extra, Stand-in).
 
 ### Eigene Rollen
 
-Wenn deine Produktion einen Job hat, den die Standardliste nicht kennt, leg deinen eigenen an. Tippe den Namen in das Rollen-Suchfeld, und wenn nichts passt, bekommst du die Option **Create "…" as a custom role**. Ein paar Dinge dazu:
+Hat deine Produktion eine Aufgabe, die die Standardliste nicht kennt, lege deine eigene an. Tippe den Namen ins Rollensuchfeld, und wenn nichts passt, bekommst du die Option **Create "Unit Medic" as a custom role** (Mit deinem eigenen Namen in den Anführungszeichen). Ein paar Dinge, die du wissen solltest:
 
-- Eigene Rollen gehören zum **Workspace**, nicht zum Projekt – jedes Projekt in deinem Workspace kann sie von da an nutzen.
-- Sie leben alle in einer Abteilung namens **Custom**, die auf dem Board nach den Standardabteilungen einsortiert wird.
-- Namen müssen eindeutig sein. Wenn der Name bereits als Standard- oder eigene Rolle existiert, sagt CineLog dir, welche das ist, und du wählst stattdessen die bestehende.
-- Die Anlegen-Option erscheint auf dem Hauptweg **+ Rolle hinzufügen**. Fügst du über den eigenen **+**-Button einer bestimmten Abteilung hinzu, werden nur die Rollen dieser Abteilung angeboten, denn eine eigene Rolle kann dort nicht leben.
-- Ein Umbenennen oder Löschen eigener Rollen gibt es in der App noch nicht. Benenne sie so, wie die Disposition sie drucken soll.
+- Eigene Rollen gehören zum **Workspace**, nicht zum Projekt. Jedes Projekt in deinem Workspace kann sie also von da an nutzen.
+- Sie stehen alle in einer Abteilung namens **Custom**, die auf dem Board hinter den Standardabteilungen einsortiert wird.
+- Namen müssen eindeutig sein. Gibt es den Namen schon als Standardrolle oder eigene Rolle, sagt dir CineLog, als welche, und du wählst stattdessen die bestehende.
+- Die Option zum Erstellen erscheint, wenn du über **Add Role** in der oberen Leiste hinzufügst. Fügst du über den eigenen **+**-Button einer bestimmten Abteilung hinzu, werden nur die Rollen dieser Abteilung angeboten, weil eine eigene Rolle dort nicht stehen kann.
+- Umbenennen oder Löschen eigener Rollen gibt es in der App noch nicht. Benenne sie so, wie die Disposition sie drucken soll.
+
+### Die Rolle eines Slots ändern
+
+Die Rolle eines Slots lässt sich ändern, nachdem er angelegt wurde, frei oder besetzt, ohne den Slot zu entfernen. Am nützlichsten ist das für Cast-Slots, die der [Drehbuchauszug](/de/breakdown) angelegt hat. Ihre Rolle (Principal, Supporting oder Day Player) ist eine Schätzung danach, in wie vielen Szenen die Figur vorkommt.
+
+- Bei einem besetzten Slot öffnest du seinen Rollendialog und drückst **Change** (Ändern) in der Zeile **Role**.
+- Bei einem freien Slot fährst du mit der Maus über die Karte und drückst das Tausch-Symbol (**Change Role**).
+- Auf dem Smartphone öffnest du das Menü **⋯** der Karte und wählst **Change Role**.
+
+Wähle die neue Rolle und drücke **Change Role**. Ein Talent-Slot wechselt nur zu einer anderen Talent-Rolle und jeder andere Slot (auch Background) nur zu einer Rolle außerhalb von Talent. Die Person im Slot bleibt, und der Slot behält seine Cast-Nummer und seine Figuren-Verknüpfung. Hat die Person App-Zugriff, kommt ihr Zugriff jetzt aus der neuen Rolle. Mehr in [Rollen & Zugriff](/de/guides/roles-and-access#die-rolle-einer-person-ändern).
 
 ### Cast-Nummern und Figuren
 
 Slots der Cast-Gruppe (Talent und Background) tragen zwei Dinge, die Crew-Slots nicht haben: eine **Cast-Nummer** und eine **Figur**.
 
-- Die Nummer ist das, was Dispositionen und der Day Out of Days neben dem Darsteller drucken. Tippe auf den Nummern-Chip im **Character**-Bereich eines Slots, um sie von Hand zu setzen. Nummern sind eindeutig – wenn die 3 vergeben ist, sagt CineLog dir, wer sie hat.
-- **Link…** verbindet den Slot mit einer Figur aus dem [Drehbuchauszug](/de/breakdown), und der Slot liest sich dann wie ein Besetzungsblatt: "Jane Doe as MARIA", darunter "1 · MARIA — Lead". Wenn es noch keine Figuren zum Verknüpfen gibt, tagge den Cast zuerst im Drehbuchauszug.
-- Den ersten Durchgang macht der Drehbuchauszug meist für dich: Er legt pro erkannter Figur einen freien, nummerierten Talent-Slot mit einer geratenen Rolle an, die du ändern kannst. Siehe [Drehbuchauszug](/de/breakdown).
-- Um den Cast umzuordnen, drücke lange auf eine Cast-Zeile und ziehe sie. Die ganze Cast-Gruppe nummeriert sich auf die neue Reihenfolge um, Talent zuerst, dann Background, sodass das Board von oben immer 1 bis N liest.
+- Die Nummer ist das, was Dispositionen und der Day Out of Days neben den Schauspieler drucken. Sie erscheint als kleines Badge am Ende der Karte des Slots.
+- Der [Drehbuchauszug](/de/breakdown) erledigt meist den ersten Durchgang für dich: Er legt pro erkannter Figur einen freien, nummerierten Talent-Slot an, mit einer geschätzten Rolle, die du ändern kannst.
+- Um den Cast umzuordnen, drücke lange auf eine Cast-Zeile und ziehe sie. Die ganze Cast-Gruppe wird nach der neuen Reihenfolge neu nummeriert, erst Talent, dann Background, sodass das Board von oben immer 1 bis N liest.
+- **Link** (Verknüpfen) in der Zeile **Character** des Rollendialogs verbindet den Slot mit einer Figur aus dem Drehbuchauszug. Die zweite Zeile der Karte liest sich dann wie eine Besetzungsliste: "MARIA — Principal". Nach dem Verknüpfen bietet die Zeile **Change** und **Unlink** (Verknüpfung lösen). Gibt es noch keine Figuren zum Verknüpfen, tagge zuerst den Cast im Drehbuchauszug.
 
 ---
 
 ## 3. Zugriffskontrolle & Einladungen
 
-Einem Kontakt eine Projektrolle zuzuweisen, setzt seinen Zugriff automatisch auf **ausstehend** und sendet ihm eine Einladungs-E-Mail. Er wird zum aktiven Mitarbeiter, sobald er annimmt – oder sofort, falls er bereits an einem anderen Projekt in deinem Workspace mitarbeitet.
+Weist du einen Kontakt zu und **Send Invite** ist an, bekommt er eine Einladungs-E-Mail. Er wird aktiver Mitarbeiter, sobald er sie annimmt, oder sofort, wenn er schon eine Einladung zu einem anderen Projekt in deinem Workspace angenommen hat.
 
-Wenn jemand nur Kontakt bleiben soll – auf deiner Liste und deinen Dispositionen, aber ohne App-Zugriff –, lass seinen Rollen-Slot leer oder schalte seinen Zugriff mit dem Intent-Toggle unten aus.
+Um jemanden nur als Kontakt zu führen, auf deiner Teamliste und den Dispositionen, aber ohne App-Zugriff, lass seinen Rollen-Slot frei, weise ihn mit ausgeschaltetem **Send Invite** zu oder schalte seinen Zugriff im Rollendialog aus.
 
-### Der "Intent-Toggle"
+### Der Rollendialog
 
-Klicke auf die Rolle einer beliebigen Person in der Projekt-Cast & Crew-Liste, um ihren **Rollendetails-Dialog** zu öffnen. Darin findest du das **Zugriffskontroll-Formular**.
+Klicke auf eine besetzte Karte, um ihren Rollendialog zu öffnen. Links steht die Person: **Role** mit **Change**, **Character** bei einem Cast-Slot, **Email** mit **Edit** und **Phone**. Rechts steht ihr Zugriff. Unten nimmt **Unassign** (Zuweisung aufheben) die Person aus der Rolle, und **Remove Role** (Rolle entfernen) entfernt den Slot. Beide fragen vorher nach. Auf dem Smartphone öffnen sich dieselben Teile als Sheet: zuerst die Person, dann ihr Zugriff, mit **Unassign** und **Remove Role** als letzten Zeilen.
 
-Oben in diesem Formular ist der **Zugriffs-Intent-Toggle**.
+Oben auf der Zugriffsseite steht **App Access** (App-Zugriff), der Status der Person in Worten und ein Schalter:
 
-- **ON (Gewährt/Ausstehend):** Der Standard in dem Moment, in dem du einem Kontakt eine Rolle zuweist. CineLog sendet ihm eine Einladungs-E-Mail, und er tritt bei, sobald er annimmt; falls er bereits an einem anderen Projekt in deinem Workspace mitarbeitet, wird er sofort aufgenommen.
-- **OFF (Nicht erlaubt):** Die Person bleibt auf deiner Liste und deinen Dispositionen, kann sich aber nicht ins Projekt einloggen. Schalte ihn für Kontakte aus, die keinen App-Zugriff haben sollen.
+- **On:** Die Einladung geht hinaus ("Invitation will be sent", dann "Invited, not accepted yet", mit **Resend**), und sobald die Person annimmt, steht in der Zeile "Has access".
+- **Off:** "No app access". Die Person bleibt auf deiner Teamliste und den Dispositionen, kann das Projekt aber nicht öffnen.
+- Hat sie abgelehnt, steht in der Zeile "Declined the invitation", und **Invite Again** (Erneut einladen) schickt eine neue.
+
+Die vollständige Liste der Status steht in [Rollen & Zugriff](/de/guides/roles-and-access#jemandem-app-zugriff-geben).
 
 <Aside type="note">
-**Team-Management:** Jeder, der **Edit**-Berechtigung für das Cast & Crew-Modul hat, kann Zugriffs-Intents umschalten und die ACL für andere Teammitglieder ändern. So kannst du Onboarding- und Sicherheitsaufgaben an deine Produktionsleiter oder Koordinatoren delegieren!
+**Team-Verwaltung:** Wer in seiner Rolle **Edit** auf **Cast & Crew** hat, kann den Zugriff von Personen ein- und ausschalten und ändern, was jede Rolle tun kann. So kannst du das Onboarding an deine Produktionsleitung oder Koordination abgeben. Der Zugriff auf Pitch Deck bleibt beim Projektinhaber.
 </Aside>
 
-### Rollenbasierte Zugriffskontrolle (RBAC)
+### Was jede Rolle tun kann
 
-Wenn du einem Nutzer Zugriff auf dein Projekt gewährst, was kann er tatsächlich *tun*?
+Unter App Access steht das **Zugriffsraster** der Rolle, betitelt mit dem Namen der Rolle ("Principal Access") und der Zahl der Personen, die es erreicht. Jedes Werkzeug hat einen **View**-Haken und einen **Edit**-Haken, und **Full access** (Voller Zugriff) schaltet alles ein außer /refs und Pitch Deck. Änderungen werden beim Klicken gespeichert und gelten für alle mit dieser Rolle in diesem Projekt.
 
-CineLog verwendet **rollenbasierte Zugriffskontrolle (RBAC)**. Die Berechtigungen eines Nutzers werden von der Branchen-Rolle beeinflusst, die du ihm zugewiesen hast, mit sinnvollen Standardwerten basierend auf seiner Abteilung und Position in der Hierarchie.
+Der Zugriff kommt aus der Rolle, nicht von der Person: Zwei Personen in derselben Rolle bekommen denselben Zugriff, und jemand mit mehreren Rollen bekommt alles, was eine davon erlaubt. Jede Abteilung beginnt mit sinnvollen Voreinstellungen, und **Reset** setzt eine Rolle, die du geändert hast, darauf zurück. Ein Mitglied, dessen Rolle ein Werkzeug nur ansehen kann, bekommt dort eine schreibgeschützte Seite. In [Rollen & Zugriff](/de/guides/roles-and-access) steht jeder Haken und was ein Mitglied mit reinem Ansichtszugriff sieht.
 
-Als Projekteigentümer kannst du die Standard-Berechtigungen im Rollendetails-Dialog überschreiben und den Anzeigen/Bearbeiten-Zugriff für einzelne Module für diese spezifische Person anpassen.
+### Wer in deinem Workspace Zugriff hat
+
+Als Workspace-Inhaber öffnest du mit **Access** in der oberen Leiste von Cast & Crew (auf dem Smartphone ein Symbol in der oberen Leiste) **Workspace Access**: alle mit App-Zugriff in jedem Projekt deines Workspace, mit einem Schalter pro Person pro Projekt und der Zahl der Plätze, die dein Tarif nutzt. Eine Person belegt einen Platz, egal in wie vielen Projekten sie ist, und du belegst keinen. Im kostenlosen Tarif können zwei Personen außer dir App-Zugriff haben. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).

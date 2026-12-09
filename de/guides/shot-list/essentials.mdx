@@ -1,65 +1,87 @@
 ---
-title: Einstellungslisten-Grundlagen
-lastUpdated: 2026-08-08
-description: "Eine Einstellungsliste von Grund auf aufbauen – drei Wege, Einstellungen hinzuzufügen, wie die Nummerierung funktioniert, wie man umordnet und was gelöscht wird, wenn du eine Einstellung oder eine Szene entfernst."
+title: Grundlagen der Einstellungsliste
+lastUpdated: 2026-12-08
+description: "Eine Einstellungsliste aufbauen: Einstellungen von Hand hinzufügen, eine Tabelle importieren oder aus dem Drehbuch befüllen. Wie die Nummerierung funktioniert, wie du umordnest und bearbeitest, was gelöscht wird, wenn du eine Einstellung oder eine Szene entfernst, und Undo."
 ---
 
-Die Einstellungsliste ist, wo die Vorproduktion lebt: jede Einstellung im Drehbuch, in der Reihenfolge, in der du sie drehen willst. Dieser Artikel behandelt die Bausteine – Einstellungen hinzufügen, das Nummerierungsschema, Umordnen und was passiert, wenn du Dinge löschst.
+In der Einstellungsliste lebt die Vorproduktion: jede Einstellung des Drehbuchs, in der Reihenfolge, in der du sie drehen willst. Dieser Artikel behandelt die Bausteine: Einstellungen hinzufügen, das Nummerierungsschema, Umordnen, Bearbeiten und was beim Löschen passiert.
 
-Dieser Guide setzt [Die Grundlagen](/de/guides/introduction) voraus. Das Klick-Tipp-Drag-Vokabular in der Einstellungsliste ist dasselbe wie in jeder anderen Liste der App.
+Diese Anleitung setzt [Die Grundlagen](/de/guides/introduction) voraus. Das Vokabular aus Klicken, Tippen und Ziehen ist in der Einstellungsliste dasselbe wie in jeder anderen Liste der App.
 
-## Drei Wege zur Befüllung
+## Drei Wege, die Liste zu füllen
 
 Ein neues Projekt gibt dir eine leere Einstellungsliste. Es gibt drei Wege, sie zu füllen:
 
-- **Manuell, eine Einstellung nach der anderen.** Klicke auf den `New Shot`-Button rechts in der oberen Menüleiste (Desktop) oder den `+`-Button in der oberen App-Leiste (Smartphone). Beide öffnen einen Dialog, der fragt, zu welcher Szenennummer die Einstellung hinzugefügt werden soll.
-- **Hotkey.** `Cmd / Ctrl + N` öffnet denselben Szenennummer-Dialog, vorausgefüllt mit der höchsten Szenennummer. Bei einer leeren Liste überspringt er den Dialog und erstellt die erste Einstellung in Szene 1.
-- **Populate from Script.** (aus Drehbuch befüllen) Öffne den Drehbuch-Editor und drücke `Shift + P` (oder nutze seinen Populate-Button – der Hotkey tut auf dem Einstellungslisten-Screen nichts). Er scannt die Szenenüberschriften des Drehbuchs (Zeilen wie `INT. KITCHEN - DAY`) und zeigt eine Vorschau, bevor sich etwas ändert: Merge fügt nur Szenen hinzu, die noch nicht in deiner Liste sind, Replace leert die Liste und baut sie aus dem Drehbuch neu auf. Standardmäßig erstellt er mehrere vorgeschlagene Einstellungen pro Szene mit Beschreibungen und Einstellungstypen; wähle "scenes only" für stattdessen eine Platzhalter-Einstellung pro Szene. Ortsnamen aus den Überschriften werden auf die Szenen übertragen. Im Free-Tier stoppt die Befüllung beim Projektlimit von 25 Szenen / 50 Einstellungen. Das Ergebnis ist nur so sauber wie dein Drehbuch – fehlerhafte Überschriften ergeben fehlerhafte Szenen.
+- **Von Hand, eine Einstellung nach der anderen.** Klicke in der linearen Ansicht auf **New Shot** (Neue Einstellung) rechts in der oberen Leiste (Desktop und Tablet) oder auf das `+` (**Add New Shot**) in der App-Leiste (Smartphone). Beides öffnet **Add New Shot**. Der Dialog fragt nach der **Scene Number** (Szenennummer), die zunächst mit deiner höchsten Szenennummer ausgefüllt ist. Tippe eine Nummer, die es noch nicht gibt, um eine neue Szene zu beginnen. Schalte **Shift Scenes** (Szenen verschieben) ein, um eine neue Szene an dieser Nummer einzufügen und die Szenen danach neu zu nummerieren. Klicke dann auf **Add Shot**. Das Tastenkürzel ist `Cmd / Ctrl + N`. In einer leeren Liste überspringt es den Dialog und erstellt die erste Einstellung in Szene 1.
+- **Eine Tabelle importieren.** **Import** in derselben Leiste liest eine Einstellungsliste aus Excel, CSV, TSV oder JSON. Siehe [Eine Einstellungsliste importieren](/de/guides/shot-list/importing).
+- **Aus dem Drehbuch befüllen.** **Populate Shot List** (Einstellungsliste befüllen), auf der Seite Drehbuchauszug, baut einen ersten Entwurf aus den Szenen deines Drehbuchs: einen Master, die Einstellungen, die das Drehbuch verlangt, Coverage für die Figuren, die sprechen. Siehe [Einstellungsliste automatisch befüllen](/de/guides/shot-list/populate). Das Kürzel dafür, `Cmd / Ctrl + Shift + P`, funktioniert im Drehbuch-Editor.
 
-Die meisten Projekte starten mit Populate from Script als grobe erste Runde und verfeinern dann manuell.
+Die meisten Projekte beginnen mit einem Import oder einem Befüllen als grobem ersten Entwurf und werden dann von Hand verfeinert.
 
-## Einstellungs-Nummerierung
+Vorsicht in der Produktionsansicht: Dort heißt der Button in der Leiste **New Banner**, auf dem Smartphone wie auf dem Desktop, und auch `Cmd / Ctrl + N` fügt ein Banner hinzu. Ein Drehtag ist ein Zeitplan, und was du einem Zeitplan hinzufügst, ist ein Ereignis. Um eine neue Einstellung auf einen Tag zu legen, füge sie in der linearen Ansicht hinzu und weise ihr dann den Tag zu.
 
-Einstellungen werden automatisch nummeriert. Drei Formate sind in den [Anzeige-Einstellungen](/de/guides/shot-list/display-settings) verfügbar:
+Im kostenlosen Tarif fasst ein Projekt bis zu 50 Einstellungen und 25 Szenen. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
 
-- **US** — `1A`, `1B`, `2A`. Szenennummer + Buchstabe pro Einstellung innerhalb der Szene. Standard.
-- **EU** — `1.1`, `1.2`, `2.1`.
-- **UK** — `1`, `2`, `3`, `47`. Kontinuierlich durch das Projekt.
+## Nummerierung der Einstellungen
 
-Nummern und Buchstaben aktualisieren sich beim Umordnen. Wenn du `1C` an den Anfang seiner Szene verschiebst, liest die Liste kurz C, A, B, bevor sie auf A, B, C neuberechnet. Schreib nicht den Buchstaben einer Einstellung auf und erwarte, dass er über Verschiebungen hinweg stabil bleibt.
+Einstellungen werden automatisch nummeriert. Unter **Shot Numbers** in den [Anzeigeeinstellungen](/de/guides/shot-list/display-settings) stehen drei Formate zur Wahl:
 
-Das Ändern des Formats ändert nur, wie die Nummern dargestellt werden – es verändert die zugrunde liegenden Einstellungen nicht, und du kannst jederzeit wieder zurückwechseln.
+- **US**: `1A`, `1B`, `2A`. Szenennummer + Buchstabe pro Einstellung innerhalb der Szene. Standard.
+- **EU**: `1.1`, `1.2`, `2.1`.
+- **UK**: `1`, `2`, `3`, `47`. Fortlaufend durch das Projekt.
+
+Nummern und Buchstaben aktualisieren sich beim Umordnen. Wenn du `1C` an den Anfang ihrer Szene ziehst, steht in der Liste kurz C, A, B, bevor sie zu A, B, C neu berechnet wird. Notiere dir nicht den Buchstaben einer Einstellung in der Erwartung, dass er Verschiebungen übersteht.
+
+Ein Formatwechsel ändert nur, wie die Nummern angezeigt werden. Die Einstellungen selbst bleiben unverändert, und du kannst jederzeit zurückwechseln.
 
 ## Einstellungen umordnen
 
-Ziehe eine beliebige Einstellung, um sie zu verschieben. Die Geste ist das universelle Drag aus [Die Grundlagen](/de/guides/introduction#4-dragging-to-reorder):
+Ziehe eine beliebige Einstellung, um sie zu verschieben. Die Geste ist das universelle Ziehen aus [Die Grundlagen](/de/guides/introduction#4-durch-ziehen-umordnen):
 
-- **Innerhalb einer Szene** — nach oben oder unten ziehen. Buchstaben werden neu kompaktiert.
-- **Über Szenen hinweg** — über eine Szenengrenze ziehen. Die Szenennummer der Einstellung ändert sich passend zum Ziel; Buchstaben werden in Quell- und Zielszene neu kompaktiert.
-- **In den Zwischenraum zwischen zwei Szenen** — die Einstellung schließt sich dem Ende der Szene darüber an. Ziehen erstellt nie eine neue Szene; um eine zu erstellen, nutze den New-Shot-Dialog und tippe eine Szenennummer, die noch nicht existiert, oder nutze Populate from Script.
+- **Innerhalb einer Szene:** nach oben oder unten ziehen. Die Buchstaben rücken auf.
+- **Über Szenen hinweg:** über eine Szenengrenze ziehen. Die Szenennummer der Einstellung passt sich dem Ziel an. Die Buchstaben rücken in der Quell- und in der Zielszene auf.
+- **In die Lücke zwischen zwei Szenen:** Die Einstellung kommt ans Ende der Szene darüber. Ziehen erstellt nie eine neue Szene. Dafür nutzt du **Add New Shot** und tippst eine Szenennummer, die es noch nicht gibt, oder du befüllst aus dem Drehbuch.
 
-Die Drehtage-Ansicht ergänzt eine Szenen-Scope-Regel für Mehrfachauswahlen; siehe [Linear vs Drehtage](/de/guides/shot-list/linear-vs-production).
+Die Produktionsansicht fügt für Mehrfachauswahlen eine Regel hinzu, die sie auf eine Szene begrenzt. Siehe [Linear vs Produktion](/de/guides/shot-list/linear-vs-production).
 
-## Einstellungs-Felder bearbeiten
+## Einstellungsfelder bearbeiten
 
-Klicke in eine Zelle (Desktop) oder tippe, um die Zeile auszuklappen, und tippe auf ein Feld (Mobil). Felder sind feldbewusst: Die Einstellungsnummer öffnet ein Texteingabefeld, Tag und Objektiv sind Dropdowns, Status und Previs sind Toggles oder Picker-Buttons. Alle Bearbeitungen werden automatisch gespeichert – kein Speichern-Button. Siehe [Die Grundlagen](/de/guides/introduction#2-editing-fields) für die Tastenkürzel im Editor und die Auto-Save-Vorbehalte.
+**Desktop und Tablet.** Klicke in eine Zelle, und ihr Editor öffnet sich daneben. Der Editor passt zum Feld:
 
-Benutzerdefinierte Spalten, die du in den [Anzeige-Einstellungen](/de/guides/shot-list/display-settings) hinzufügst, erscheinen automatisch neben den integrierten.
+- Day und Szenennummer sind Zahlenfelder mit einem Button **Confirm** (Bestätigen). Im Day-Editor bestätigt auch `Return`, 0 nimmt die Einstellung von ihrem Tag, und wenn die Szene mehr als eine Einstellung hat, gibt **Apply to All Shots in Scene** (Auf alle Einstellungen der Szene anwenden) allen denselben Tag.
+- Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate und Aspect Ratio öffnen eine Liste, die du durchsuchen kannst. Tippe in **Search or add**, um sie zu filtern oder das Getippte als neue Option hinzuzufügen. Deine eigenen Optionen stehen unter **Custom**, jede mit einem Löschen-Button. Klicke erneut auf die angehakte Option, um die Zelle zu leeren.
+- Description, Notes und benutzerdefinierte Spalten sind Text. Im Description-Editor schließt `Esc` ihn und stellt den Text wieder her, mit dem er geöffnet wurde.
+- Cast & Crew listet die Personen des Projekts als Checkboxen, nach Abteilung gruppiert.
+- Status, Sound und VFX schaltest du mit einem Klick ein und aus.
+
+Die anderen Editoren speichern laufend. Es gibt keinen Save-Button. Auf dem Desktop liegen unter jedem Zellen-Editor ein Streifen mit Farben für die Zelle und ein Löschen-Button für die Einstellung.
+
+**Smartphone.** Tippe auf eine Einstellung, um sie auszuklappen und alle ihre Werte zu sehen, und tippe dann doppelt auf einen Wert, um ihn in einem Sheet zu bearbeiten. Eine Auswahl aus einer Liste speichert und schließt das Sheet sofort. Ein Sheet, in das du tippst, endet mit **Cancel** (Abbrechen) und **Save** (Speichern), und nur Save schreibt. Cancel, das Sheet nach unten wischen oder daneben tippen verwirft, was du getippt hast. Du kannst die Einstellung auch nach links wischen und auf den Stift tippen: Das öffnet **Edit Shot** mit allen Feldern auf einer Seite.
+
+Benutzerdefinierte Spalten, die du in den [Anzeigeeinstellungen](/de/guides/shot-list/display-settings) hinzufügst, erscheinen neben den integrierten, auf dem Desktop und in der ausgeklappten Einstellung auf dem Smartphone.
 
 ## Löschen
 
-Auf dem Desktop öffne den Bearbeitungsdialog der Einstellung und nutze den `Delete Shot`-Button, oder wähle die Zeile(n) aus und drücke `Delete` / `Backspace` – ein `Delete Selected`-Button erscheint zudem in der Auswahlleiste. Auf dem Smartphone swipe die Einstellungs-Zeile, um die Löschaktion freizulegen. Die Kaskade hängt davon ab, was du wo löschst:
+Auf dem Desktop klickst du in eine beliebige Zelle der Einstellung und nutzt den Löschen-Button unten in ihrem Editor. Auf Desktop und Tablet kannst du auch die Zeilen auswählen und `Delete` / `Backspace` drücken. Solange Zeilen ausgewählt sind, wird die obere Leiste zu einer Auswahlleiste mit **Delete Selected** (mit der Anzahl), **Select All** (Alle auswählen) und **Unselect All** (Auswahl aufheben). `Esc` hebt die Auswahl auf. Auf dem Smartphone wischst du die Einstellung nach links und tippst auf den Papierkorb, oder du wählst Zeilen mit einem langen Druck aus und nutzt **Delete Selected** in der Leiste, die die App-Leiste ersetzt. Auch **Edit Shot** hat unten einen Löschen-Button.
 
-- **Eine einzelne Einstellung in der linearen Ansicht** — entfernt sie aus dem Projekt. Wenn es die letzte Einstellung in ihrer Szene war, geht die Szene auch (es gibt keinen Leere-Szene-Zustand).
-- **Eine einzelne Einstellung in der Drehtage-Ansicht** — entfernt sie nur aus dem Plan für diesen Tag. Die Einstellung existiert noch in der linearen Ansicht und kann neu eingeplant werden.
-- **Eine Szene in der linearen Ansicht** — entfernt die Szene und jede Einstellung darin, überall. Eine Szene von einem Drehtag zu löschen, entfernt sie nur aus dem Plan dieses Tages.
+Was mitgelöscht wird, hängt davon ab, was du löschst und wo:
 
-Der Bestätigungsdialog buchstabiert immer aus, was im Begriff ist zu verschwinden, bevor du dich festlegst. Vollständige Lösch-Semantik über die Ansichten findest du in [Linear vs Drehtage](/de/guides/shot-list/linear-vs-production).
+- **Eine einzelne Einstellung in der linearen Ansicht** entfernt sie aus dem Projekt. War sie die letzte Einstellung ihrer Szene, verschwindet auch die Szene (leere Szenen gibt es nicht).
+- **Eine einzelne Einstellung in der Produktionsansicht** entfernt sie nur aus dem Plan dieses Tages. Die Einstellung existiert weiter in der linearen Ansicht und kann neu eingeplant werden.
+- **Eine Szene in der linearen Ansicht** entfernt die Szene und jede Einstellung darin, überall. Eine Szene aus einem Drehtag zu entfernen nimmt sie nur aus dem Plan dieses Tages.
 
-## Falls das nicht funktioniert
+Der Bestätigungsdialog nennt immer genau, was verschwinden wird, bevor du bestätigst. Die vollständigen Löschregeln über beide Ansichten stehen in [Linear vs Produktion](/de/guides/shot-list/linear-vs-production).
 
-*"Meine Einstellungs-Buchstaben haben sich nach dem Ziehen geändert."* Erwartet – Buchstaben werden nach jedem Umordnen neu berechnet, damit sie in Anzeigereihenfolge bleiben.
+## Rückgängig und Wiederholen
 
-*"Populate from Script hat mir ein Chaos an Szenen geliefert."* Öffne das Drehbuch und räume die Szenenüberschriften auf (`INT. / EXT. LOCATION - TIME`), dann lass es erneut laufen.
+**Undo** (Rückgängig) und **Redo** (Wiederholen) sind die beiden Pfeil-Buttons am linken Ende der Leiste auf Desktop und Tablet und die ersten beiden Symbole in der App-Leiste des Smartphones. Sie sind für alle da, die die Einstellungsliste bearbeiten dürfen, und ausgegraut, wenn es nichts rückgängig zu machen oder zu wiederholen gibt. Die Tasten sind `Cmd / Ctrl + Z` und `Cmd / Ctrl + Shift + Z` (unter Windows, Linux und Android funktioniert auch `Ctrl + Y`). Hinzufügen, Löschen, Verschieben und Bearbeiten von Einstellungen sind alles Schritte, die du rückgängig machen kannst, ebenso ein ganzer Import. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
 
-*"Ich habe die letzte Einstellung in einer Szene gelöscht und die ganze Szene ist verschwunden."* Auch erwartet – es gibt keinen Leere-Szene-Zustand. Um die Szene zu erhalten, lass einen Platzhalter-Shot darin.
+## Wenn das nicht funktioniert
+
+*"Die Buchstaben meiner Einstellungen haben sich nach dem Ziehen geändert."* Erwartet: Die Buchstaben werden nach jedem Umordnen neu berechnet, damit sie in der angezeigten Reihenfolge bleiben.
+
+*"Populate hat mir ein Durcheinander von Szenen geliefert."* Öffne das Drehbuch, räume die Szenenüberschriften auf (`INT. / EXT. LOCATION - TIME`) und führe es erneut aus. Siehe [Einstellungsliste automatisch befüllen](/de/guides/shot-list/populate).
+
+*"Ich habe die letzte Einstellung einer Szene gelöscht, und die ganze Szene ist verschwunden."* Ebenfalls erwartet: Leere Szenen gibt es nicht. Um die Szene zu behalten, lass eine Platzhalter-Einstellung darin oder nutze Undo.
+
+*"Meine Bearbeitung auf dem Smartphone wurde nicht übernommen."* Ein Sheet, in das du tippst, schreibt nur, wenn du auf **Save** tippst. Wegwischen verwirft die Änderung.

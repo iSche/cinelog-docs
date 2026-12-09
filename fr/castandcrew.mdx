@@ -1,40 +1,40 @@
 ---
 title: "Casting et Équipe"
-lastUpdated: 2026-08-08
-description: "Gère ton équipe de production cinématographique avec rôles, départements, rôles personnalisés, numéros de casting, liens vers les personnages, contacts d'espace de travail et contrôle d'accès basé sur les rôles. S'intègre directement aux feuilles de service."
+lastUpdated: 2026-12-08
+description: "Gère ton équipe de production avec rôles, départements, rôles personnalisés, numéros de casting, liens vers les personnages, contacts de l'espace de travail et accès View et Edit par rôle. S'intègre directement aux feuilles de service."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-La fonctionnalité Casting et Équipe de CineLog est conçue pour gérer la collaboration d'équipe en toute sécurité. Organise ton équipe selon la hiérarchie aux normes de l'industrie, ajoute tes propres rôles personnalisés quand la liste standard ne suffit pas, numérote ton casting pour les feuilles de service et contrôle qui a accès aux données de ton projet.
+La fonctionnalité Casting et Équipe de CineLog est l'endroit où tu constitues l'équipe d'une production et où tu décides qui peut l'ouvrir. Organise ton équipe selon la hiérarchie standard de la profession, ajoute tes propres rôles personnalisés quand la liste standard ne suffit pas, numérote ton casting pour les feuilles de service et règle ce que chaque rôle peut voir et modifier dans ton projet.
 
 ## Fonctionnalités principales
 
 <CardGrid>
-<Card title="Hiérarchie aux normes de l'industrie">
-  Organise tous les membres en une structure à 3 niveaux (**Groupe → Département → Rôle**) qui reflète la façon dont les productions recrutent réellement. Quand la liste standard ne contient pas le rôle dont tu as besoin, crée-en un personnalisé — il devient disponible dans tout ton espace de travail.
+<Card title="Hiérarchie standard de la profession">
+  Organise tous les membres en une structure à 3 niveaux (**Groupe → Département → Rôle**) qui reflète la façon dont les vraies productions se constituent, de Producer à Key Grip, Grip et Dolly Grip. Quand la liste standard ne contient pas le rôle dont tu as besoin, crée-en un personnalisé ; il devient disponible dans tout ton espace de travail.
 </Card>
 
-<Card title="Planification intelligente des rôles">
-  Commence à déléguer des **emplacements vacants** non assignés pendant la préproduction sans avoir besoin de savoir exactement qui tu embauches. Le [Dépouillement du Scénario](/fr/breakdown) peut créer automatiquement des emplacements Talent numérotés pour tes personnages.
+<Card title="Planification des rôles">
+  Ajoute des rôles sous forme de **Vacant Slots** (emplacements vacants) pendant la préproduction, avant de savoir qui tu engages. Le [Dépouillement du Scénario](/fr/breakdown) peut créer automatiquement des emplacements Talent numérotés pour tes personnages, et **Change Role** (changer de rôle) corrige plus tard le rôle d'un emplacement sans perdre ce qui y est attaché.
 </Card>
 
 <Card title="Numéros de casting et personnages">
-  Chaque emplacement Talent porte un numéro de casting et peut être relié à un personnage issu du dépouillement. Les numéros s'impriment sur les feuilles de service, et faire glisser les lignes du casting renumérote l'ensemble du casting dans l'ordre.
+  Chaque emplacement Talent porte un numéro de casting et peut être relié à un personnage issu du dépouillement. Les numéros s'impriment sur les feuilles de service, et faire glisser les lignes du casting renumérote tout le casting dans l'ordre.
 </Card>
 
-<Card title="Contrôle d'accès basé sur les rôles">
-  Partage ta vision en toute sécurité. Contrôle ce que chaque rôle est autorisé à voir dans ton projet, garantissant que les bonnes personnes voient les bonnes informations.
+<Card title="Accès par rôle">
+  Chaque rôle a une coche View et une coche Edit par outil, réglées une fois par projet et partagées par toutes les personnes de ce rôle. Une personne n'entre que lorsque tu lui donnes l'accès à l'application et qu'elle accepte l'invitation.
 </Card>
 
-<Card title="Deux perspectives">
-  Trie rapidement ton réseau via le tableau Kanban visuel par département, ou parcours ton rolodex unifié global de Contacts.
+<Card title="Deux vues">
+  Le tableau **Cast & Crew** montre les départements et les emplacements de ce projet. **Contacts** est la simple liste de toutes les personnes du carnet d'adresses de ton espace de travail.
 </Card>
 </CardGrid>
 
 ## Utilisation détaillée et flux de travail
 
 <Aside type="tip">
-Gérer une équipe en croissance est chaotique. En établissant une source de vérité pour les Rôles et les Contacts, toutes les autres fonctionnalités de CineLog deviennent automatisées.
+Mets en place tes rôles et tes contacts une fois et le reste de CineLog s'en sert : les feuilles de service, le casting du plan de travail et les personnages du dépouillement puisent tous dans cette liste.
 </Aside>
 
 <Steps>
@@ -42,32 +42,43 @@ Gérer une équipe en croissance est chaotique. En établissant une source de v�
 
 <li>
 
-**Planifier ton équipe (emplacements vacants)**
+**Planifier ton équipe (Vacant Slots)**
 
-Tu n'as pas besoin d'un seul contact dans ton rolodex pour commencer le recrutement. Ajoute des rôles standard de l'industrie (par exemple « Key Grip ») pour créer un **emplacement vacant**. Une fois que tu embauches quelqu'un, il suffit d'assigner un contact existant ou nouvellement invité à l'emplacement. Le rôle que tu as assigné est alors mémorisé sur ce contact pour les projets futurs.
+Tu n'as pas besoin d'un seul contact dans ton carnet d'adresses pour commencer à constituer l'équipe. Ajoute des rôles standard de la profession (par exemple "Key Grip") pour créer un **Vacant Slot**. Une fois que tu as engagé quelqu'un, clique sur l'emplacement et attribue-lui un contact existant ou nouveau. Le rôle attribué est ensuite mémorisé sur ce contact pour les projets futurs.
 
-Si le rôle dont tu as besoin n'est pas dans la liste, tape-le dans le champ de recherche de rôle et choisis **Create "…" as a custom role**. Les rôles personnalisés appartiennent à ton espace de travail : tous les projets qu'il contient peuvent donc les utiliser, et ils se regroupent dans leur propre département **Custom** à la fin du tableau. Voir [Gérer casting et équipe](/fr/guides/managing-cast-crew) pour les détails.
+Si le rôle dont tu as besoin n'est pas dans la liste, tape-le dans le champ de recherche de rôle et choisis **Create "Unit Medic" as a custom role** (avec ton propre nom entre les guillemets). Les rôles personnalisés appartiennent à ton espace de travail, donc tous ses projets peuvent les utiliser, et ils se regroupent dans leur propre département **Custom** à la fin du tableau. Voir [Gérer casting et équipe](/fr/guides/managing-cast-crew) pour les détails.
+
+Si tu ajoutes un contact avec une adresse e-mail que ton espace de travail a déjà, CineLog propose le contact existant au lieu d'en créer un second.
+
+</li>
+<li>
+
+**Changer un rôle**
+
+Le rôle d'un emplacement peut changer après sa création, qu'il soit vacant ou occupé. Utilise **Change** (changer) sur la ligne Role de la boîte de dialogue du rôle, l'icône d'échange sur une carte vacante, ou **Change Role** dans le menu **⋯** d'une carte sur téléphone. La personne dans l'emplacement, le numéro de casting et le lien vers le personnage restent ; un emplacement Talent ne passe que d'un rôle Talent à un autre.
 
 </li>
 <li>
 
 **Numéros de casting et personnages**
 
-Les emplacements Talent portent un **numéro de casting** — celui qu'utilisent la feuille de service et le Day Out of Days (le tableau de présence des comédiens). Le [Dépouillement du Scénario](/fr/breakdown) crée automatiquement des emplacements numérotés pour tes personnages, ou tu définis les numéros à la main dans la section Character de l'emplacement, ce qui relie aussi l'emplacement à un personnage (« Jane Doe as MARIA »). Appuie longuement sur une ligne du casting et fais-la glisser pour la réorganiser — tout le casting se renumérote selon le nouvel ordre, Talent d'abord, puis Background.
+Les emplacements Talent portent un **numéro de casting**, le numéro qu'utilisent la feuille de service et le Day Out of Days, affiché en badge sur la carte de l'emplacement. Le [Dépouillement du Scénario](/fr/breakdown) crée automatiquement des emplacements numérotés pour tes personnages, et **Link** (lier), sur la ligne Character de la boîte de dialogue du rôle, relie un emplacement à un personnage, de sorte que la carte indique "MARIA — Principal" sous le nom du comédien. Maintiens l'appui sur une ligne du casting et fais-la glisser pour réordonner : tout le casting se renumérote selon le nouvel ordre, Talent d'abord, puis Background.
 
 </li>
 <li>
 
 **Deux vues des contacts**
 
-Tu travailles sur un téléphone ou un grand écran ? Choisis ta vue. La **vue Casting et Équipe** te donne un tableau de type Kanban représentant les emplacements de département (par exemple, Camera -> Grip -> Key Grip). La **vue Contacts** agit comme un rolodex plat et simple de tes contacts, nativement étendu à tout ton espace de travail.
+La vue **Cast & Crew** montre tes départements sous forme de colonnes d'emplacements de rôle, groupés comme le font les productions (par exemple Grip & Electric → Grip → Key Grip). **Display** (affichage) fait passer son **Layout** (disposition) des colonnes **Horizontal** à un tableau **Vertical**. Sur téléphone, les départements se suivent dans une seule liste, et le menu **⋯** de chaque carte contient **Change Role** et **Remove Role** (retirer le rôle). La vue **Contacts** est une liste à plat de tes contacts dans tout ton espace de travail. Sur ordinateur ou tablette, elle se trouve sous Cast & Crew dans la barre latérale ; sur téléphone, bascule avec le sélecteur **Cast & Crew** | **Contacts** en bas de l'écran.
 
 </li>
 <li>
 
-**Accès au projet granulaire et invitations**
+**Accès au projet et invitations**
 
-Assigner un contact à un rôle de projet lui envoie automatiquement une invitation par e-mail, réglant son accès sur pending jusqu'à ce qu'il accepte. Il n'obtient que les permissions accordées par son rôle, et CineLog résout intelligemment les remplacements individuels par rapport aux valeurs par défaut du département afin que tu puisses ajuster en toute confiance la portée d'un individu. Utilise l'**Intent Toggle** (bouton d'intention d'accès) pour désactiver l'accès des contacts qui ne doivent rester que sur les feuilles de service.
+Attribuer un contact à un rôle avec **Send Invite** (envoyer une invitation) activé lui envoie une invitation par e-mail, et il rejoint le projet une fois qu'il accepte. Clique sur une carte occupée pour ouvrir la boîte de dialogue de son rôle : **App Access** (accès à l'application) montre où en est la personne, avec un interrupteur pour activer ou désactiver son accès, et la **grille d'accès** du rôle, en dessous, règle ce que toutes les personnes de ce rôle peuvent voir et modifier, outil par outil. Toute personne dont le rôle a Edit sur Cast & Crew peut la modifier ; l'accès au Pitch Deck reste au propriétaire du projet. Désactive l'accès, ou attribue avec Send Invite désactivé, pour les contacts qui doivent rester sur les feuilles de service uniquement. Voir [Rôles et accès](/fr/guides/roles-and-access).
+
+En tant que propriétaire de l'espace de travail, **Access** dans la barre supérieure ouvre **Workspace Access** (accès à l'espace de travail) : toutes les personnes qui ont accès à l'application dans tes projets, un interrupteur par personne et par projet, et le nombre de licences de ton forfait qu'elles occupent. Avec le forfait gratuit, deux personnes en plus de toi peuvent avoir accès à l'application ; voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
 
 </li>
 
@@ -77,11 +88,11 @@ Assigner un contact à un rôle de projet lui envoie automatiquement une invitat
 ## Écosystème de données intégré
 
 <Aside type="tip">
-Les Contacts que tu ajoutes et les Rôles que tu organises agissent comme le système nerveux central pour la planification de tes jours de production.
+Les contacts que tu ajoutes et les rôles que tu organises alimentent directement la planification et le déroulement de tes jours de production.
 </Aside>
 
-<Aside type="tip" title="Avantages du routage de données">
--   **Automatisation des Feuilles de Service** : Les feuilles de service puisent dans ton Casting et Équipe ainsi que dans les personnes rattachées aux plans planifiés de chaque jour, et elles reportent ton équipe récurrente des jours précédents — pour que tu n'aies pas à ressaisir la même liste chaque jour.
--   **Portée de compte unifiée** : Ton rolodex de Contacts couvre tout l'espace de travail. Modifier l'e-mail ou le numéro de téléphone d'un contact s'applique globalement à chaque projet dans lequel tu l'as inclus, éliminant les duplications frustrantes.
--   **Sélection par lot** : Utilise les actions de sélection pour exécuter des modifications groupées rapides et simultanées sur toute ton équipe au lieu de répéter de simples changements encore et encore.
+<Aside type="tip" title="Ce que les données alimentent">
+-   **Automatisation des feuilles de service** : Les feuilles de service puisent dans ton Casting et Équipe et dans les personnes rattachées aux plans planifiés de chaque jour, et elles reportent ton équipe récurrente depuis les jours précédents, donc tu ne retapes pas la même liste chaque jour.
+-   **Portée unifiée du compte** : Ton carnet de contacts couvre tout l'espace de travail. Modifier l'e-mail ou le numéro de téléphone d'un contact s'applique à tous les projets où tu l'as engagé, et chaque adresse e-mail appartient à un seul contact, donc la même personne n'est pas enregistrée deux fois.
+-   **Sélection par lot** : Sélectionne plusieurs emplacements et utilise **Unassign Selected** (désattribuer la sélection) ou **Delete Selected** (supprimer la sélection) pour modifier ton équipe en une fois au lieu de répéter le même changement encore et encore.
 </Aside>

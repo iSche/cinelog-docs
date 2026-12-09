@@ -1,0 +1,93 @@
+---
+title: Die Mediathek
+lastUpdated: 2026-12-08
+description: "Lade eine Datei einmal hoch und nutze sie in einem zweiten Projekt, halte die Medienbibliothek in Ordnern, räume auf, ohne eine Einstellung oder eine Folie zu beschädigen, und teile einen Ordner mit deiner Crew."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Deine Dateien gehören deinem Workspace, und jedes Projekt nutzt die, die es braucht. Ein Motivfoto, das du für einen Film aufgenommen hast, kann ohne zweiten Upload in den nächsten, und dasselbe Bild kann gleichzeitig an einer Einstellung, in einem Pitch Deck und in einem zweiten Projekt sitzen. Diese Anleitung geht durch vier Aufgaben: eine Datei in einem anderen Projekt wiederverwenden, die Medienbibliothek mit Ordnern ordnen, sicher aufräumen und einen Ordner teilen. Jedes Bedienelement ist auf der Seite [Medien-Explorer](/de/mediaexplorer) beschrieben.
+
+## Einmal hochladen
+
+Öffne das Projekt, für das die Datei gedacht ist, und öffne dann **Media Explorer** (Medien-Explorer) über das **More**-Menü (auf einem Smartphone über das **More**-Sheet). Der Explorer öffnet sich in seiner Ansicht **Project**, mit den Dateien, die dieses Projekt nutzt.
+
+Drücke **Upload** und wähle **Upload Files** (Dateien hochladen), oder **Upload Folder** (Ordner hochladen), um einen ganzen Ordner von deinem Computer hereinzuholen. Auf einem Smartphone bietet der Upload-Button **Files** und **Photo Library** (Fotomediathek). Beide Menüs können außerdem mit **Find on /refs** enden, das stattdessen Filmbilder aus der Bibliothek [/refs](https://therefs.org) hinzufügt. Es erscheint, wenn deine Rolle /refs umfasst (siehe [Referenzbilder](/de/referenceframes)). Die Dateien landen in dem Ordner, den du geöffnet hast, und werden im Hintergrund hochgeladen, während du weiterarbeitest.
+
+Das ist der einzige Upload. Von jetzt an liegt die Datei in der Bibliothek des Workspace, bereit für jedes Projekt.
+
+## Die Datei in einem zweiten Projekt nutzen
+
+Wechsle in das zweite Projekt. Du kannst die Datei von der Stelle aus hereinholen, an der du sie brauchst, oder über den Medien-Explorer.
+
+**Von der Stelle aus, an der du sie brauchst.** Angenommen, das Foto soll das PreVis einer Einstellung sein.
+
+<Steps>
+
+1. Tippe auf den leeren PreVis-Slot der Einstellung in der Einstellungsliste, im Storyboard oder im AV-Skript und wähle **Choose from Media Library** (Aus der Medienbibliothek wählen).
+
+2. Der PreVis-Dialog der Einstellung öffnet sich auf seinem Tab **Library**, der die ganze Bibliothek zeigt, beginnend beim Ordner dieses Projekts. Öffne in den Ordnern links (auf einem Smartphone tippst du auf den Pfad oben) **Projects**, dann den Ordner des ersten Projekts.
+
+3. Wähle das Foto aus und drücke **Choose** (Auswählen).
+
+</Steps>
+
+Das Foto ist jetzt an der Einstellung, und das zweite Projekt führt es unter seinen Dateien. Es ist weiter eine Datei, die in zwei Projekten verwendet wird.
+
+Ein Pitch Deck funktioniert genauso: **Choose from Media Library** öffnet eine Dateiauswahl mit einem Schalter **Project** / **Workspace** über ihren Ordnern. Wechsle zu **Workspace**, suche die Datei und drücke **Choose**.
+
+**Über den Medien-Explorer.** Wechsle im Medien-Explorer des zweiten Projekts zu **Workspace**, suche die Datei und ziehe sie auf den Ordner des zweiten Projekts unter **Projects**. Die Datei wird diesem Projekt hinzugefügt und bleibt im ersten. Der Workspace-Inhaber kann Dateien auf dem Ordner jedes Projekts ablegen. Andere Mitglieder können sie auf dem Projekt ablegen, das sie geöffnet haben.
+
+## Mit Ordnern ordnen
+
+Ordner funktionieren in beiden Ansichten gleich, mit einer Regel dazu, wo sie liegen.
+
+- Ein Ordner, den du im Ordner eines Projekts anlegst, gehört zu diesem Projekt. Er ist der Platz für die Motivbesichtigungen, Kostümproben oder Lookbook-Bilder dieses Films.
+- Ein Ordner, den du ganz oben in der Ansicht **Workspace** anlegst, liegt außerhalb jedes Projekts. Er ist der Platz für Dinge, die du über Filme hinweg wiederverwendest: Logos, Porträts der Crew, eine Bibliothek mit Texturen.
+
+Um einen anzulegen, öffne den Ordner, in den er soll, und drücke **New Folder** (Neuer Ordner). Um Dateien zu verschieben, ziehe sie mit einer Maus oder einem Trackpad auf einen Ordner, oder wähle sie aus und drücke **Move to folder** in der Auswahlleiste. Eine Auswahl bewegt sich gemeinsam. Ordner bleiben auf ihrer Seite: Der Ordner eines Projekts bleibt in seinem Projekt, und ein Workspace-Ordner bleibt außerhalb der Projekte.
+
+Das Löschen eines Ordners löscht nie seine Dateien. Sie wandern auf die oberste Ebene des Projekts oder des Workspace und bleiben in der Bibliothek.
+
+## Sicher aufräumen
+
+Eine Datei kann in einem Projekt an einer Einstellung und in einem anderen auf einer Folie sitzen. Schau also hin, bevor du löschst.
+
+<Steps>
+
+1. Öffne **Display** (Anzeige) und nutze den Filter **Used In**. **Unattached** zeigt Dateien, die an keiner Einstellung, Folie oder einem anderen Element hängen, weder in diesem Projekt noch in einem anderen. **This project only** und **Also elsewhere** teilen den Rest auf.
+
+2. Prüfe eine Datei, bei der du unsicher bist. Dateien, die in zwei oder mehr Projekten verwendet werden, tragen ein Tag wie **Used in 3 projects**. Öffne eine Datei und drücke **Info**, um jedes Projekt zu sehen, das sie verwendet, und was sie dort verwendet.
+
+3. Wähle aus, was weg soll, und drücke **Delete Selected (N)**.
+
+4. Wähle, was du meinst. **Remove from this project** (Aus diesem Projekt entfernen) nimmt die Dateien nur aus diesem Projekt heraus. Sie bleiben in der Bibliothek und überall sonst, wo sie verwendet werden. **Delete files everywhere** (Dateien überall löschen) löscht sie aus jedem Projekt, Objekt und jeder Folie. Der Workspace-Inhaber sieht unter **Used In** außerdem, wo jede Datei verwendet wird, bevor er den Button drückt.
+
+</Steps>
+
+Wenn du innerhalb eines Projekts die falsche Datei gelöscht hast und nur dieses Projekt sie verwendet hat, hast du 30 Tage, um sie über die Seite **Updates** des Projekts zurückzuholen, wo du das Löschen zurücknehmen kannst. Undo holt keine Dateien zurück. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
+
+<Aside type="tip">
+Im Zweifel entferne, statt zu löschen. Eine entfernte Datei ist weiter in der Bibliothek. Du kannst sie dem Projekt also jederzeit wieder hinzufügen.
+</Aside>
+
+## Einen Ordner teilen
+
+Deine Crew sieht die Dateien eines Projekts über ihre Rollen in diesem Projekt. Um jemandem Dateien von außerhalb seiner Projekte zu geben, teilt der Workspace-Inhaber einen Workspace-Ordner mit ihm.
+
+<Steps>
+
+1. Wechsle im Medien-Explorer zu **Workspace** und öffne den Ordner, den du teilen willst. Er muss auf Workspace-Ebene liegen, außerhalb von **Projects**. Ganz oben in der Workspace-Ansicht teilen dieselben Schritte die ganze Bibliothek.
+
+2. Drücke **Share** (Teilen) in der Werkzeugleiste, oder klicke den Ordner mit der rechten Maustaste an und wähle **Share**.
+
+3. Wähle **View** (Ansehen) oder **Edit** (Bearbeiten). Mit View können sie die Dateien sehen. Mit Edit können sie sie auch ändern und löschen.
+
+4. Tippe unter **Add People or Roles** einen Namen, eine E-Mail oder eine Rolle ein und wähle das Ergebnis.
+
+</Steps>
+
+Das Teilen mit einer Rolle erreicht alle, die diese Rolle in irgendeinem deiner Projekte haben, solange sie sie haben. Ein mit einer Rolle geteilter Ordner erreicht also auch, wer diese Rolle später bekommt. Änderungen werden gespeichert, sobald du sie machst. Um den Zugriff zurückzunehmen, öffne das Panel noch einmal und drücke **Remove Access** (Zugriff entfernen) neben der Person oder Rolle. Mehr zu Rollen: [Rollen & Zugriff](/de/guides/roles-and-access).
+
+## Dein Speicher
+
+Jede Datei zählt einmal zum Speicher deines Workspace, egal wie viele Projekte sie verwenden. Im kostenlosen Tarif sind das 50 MB. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan). Der Button **Storage** (Speicher) im Medien-Explorer zeigt, wie viel belegt ist.

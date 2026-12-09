@@ -1,0 +1,152 @@
+---
+title: Eine Einstellungsliste importieren
+lastUpdated: 2026-12-08
+description: "Hole eine Einstellungsliste aus einer Tabelle in CineLog: Excel, CSV, TSV oder JSON. Ordne deine Spalten zu, prüfe, wie Szenen und Einstellungen gelesen wurden, ergänze deine Liste oder ersetze sie, und lege die Tagesblätter einer Arbeitsmappe auf ihre Drehtage."
+---
+
+Diese Anleitung setzt [Die Grundlagen](/de/guides/introduction) und [Grundlagen der Einstellungsliste](/de/guides/shot-list/essentials) voraus.
+
+Viele Einstellungslisten beginnen in einer Tabellenkalkulation. Der Import der Einstellungsliste liest diese Datei, zeigt dir, wie er sie verstanden hat, und lässt dich korrigieren, was er falsch gelesen hat, bevor irgendetwas geschrieben wird. In deinem Projekt ändert sich nichts bis zum letzten Button. Brich bei einem beliebigen Schritt ab, und das Projekt bleibt, wie es war.
+
+## Einen Import starten
+
+Auf Desktop und Tablet klickst du auf **Import** in der oberen Leiste der Linear Shot List, zwischen Export und den Buttons rechts. Auf einem Smartphone ist es das Import-Symbol in der App-Leiste, direkt nach Export. In einer leeren Einstellungsliste hat auch der Satz in der Mitte der Seite einen Link: "Start by adding a new shot or **import a shot list**."
+
+Import steht nicht in der Leiste eines Drehtags. Importierte Einstellungen kommen in die lineare Liste, und du wählst, ob sie auch auf einen Drehtag kommen (siehe [Drehtage](#drehtage) weiter unten).
+
+Nur Mitglieder, die die Einstellungsliste bearbeiten dürfen, sehen Import. Ab Werk hat es kein Tastenkürzel. Es steht in **Keyboard Shortcuts** (`Cmd / Ctrl + K`) als **Import**, wo du es ausführen oder ihm eine eigene Taste geben kannst. Siehe [Tastenkürzel ändern](/de/guides/keyboard-shortcuts).
+
+Zuerst öffnet sich die Dateiauswahl deines Systems. Wähle die Datei, und der Importdialog, **Import Shot List**, öffnet sich mit seinem ersten Schritt. Auf einem Smartphone ist der Dialog ein hohes Sheet mit denselben Schritten.
+
+## Dateien, die er liest
+
+| Datei | Wie sie gelesen wird |
+|---|---|
+| Excel-Arbeitsmappe (`.xlsx`) | Aus Excel oder aus dem Excel-Export einer beliebigen Tabellen-App. Eine Arbeitsmappe mit mehreren Blättern bekommt einen zusätzlichen ersten Schritt, [Choose Sheets](#arbeitsmappen-mit-mehreren-blättern). |
+| CSV (`.csv`, `.txt`) | Komma, Semikolon, Tab oder senkrechter Strich zwischen den Werten. CineLog findet heraus, welches Zeichen die Datei nutzt. |
+| TSV (`.tsv`) | Tab zwischen den Werten. |
+| JSON (`.json`) | Eine Liste von Objekten, eines pro Einstellung, jedes mit denselben Schlüsseln. Verschachtelte Werte werden auch gelesen. |
+
+CineLog erkennt die Art der Datei an ihrem Inhalt, nicht an ihrem Namen. Eine Arbeitsmappe, die jemand in `.csv` umbenannt hat, wird also weiter als Arbeitsmappe gelesen.
+
+Manche Dateien werden abgelehnt, jede mit einer Meldung, die sagt, was zu tun ist:
+
+- Eine alte Excel-Datei (`.xls`): Speichere sie als `.xlsx` oder CSV und importiere sie dann.
+- Eine mit Passwort gespeicherte Arbeitsmappe: Speichere eine Kopie ohne Passwort.
+- Alles andere, etwa eine `.numbers`-Datei oder ein Dokument: Speichere es zuerst als `.xlsx` oder CSV.
+
+### Grenzen, an die du stoßen könntest
+
+- **2.000 Zeilen** in einem Import. Bei einer Arbeitsmappe sind das alle angehakten Blätter zusammengezählt.
+- **60 Spalten** und **20 Blätter**.
+- **5 MB** für eine CSV-, TSV- oder JSON-Datei. Eine Arbeitsmappe kann viel größer sein, bis zu 200 MB, weil Bilder darin nie gelesen werden.
+- **2.000 Zeichen** in einer Zelle. Ein längerer Wert wird ausgelassen, und die Summary zählt ihn.
+- **15 neue Spalten** in einem Import (mehr zu neuen Spalten weiter unten).
+
+### Die Kopfzeile
+
+CineLog sucht deine Kopfzeile unter den ersten zehn Zeilen der Datei: die Zeile, deren Zellen Spalten benennen, wie "Scene", "Shot", "Description". Titelzeilen darüber, etwa der Projektname oder ein Datum, werden übersprungen. Hat die Datei gar keine Kopfzeile, kommen ihre Spalten als "Column 1", "Column 2" und so weiter herein, und der erste Schritt bietet einen Schalter, **First Row Is a Header** (Erste Zeile ist eine Kopfzeile), falls CineLog falsch geraten hat.
+
+## Arbeitsmappen mit mehreren Blättern
+
+Viele Einstellungslisten führen ein Blatt pro Drehtag. Hat eine Arbeitsmappe mehr als ein Blatt mit Zeilen, ist der erste Schritt **Choose Sheets** (Blätter wählen): eine Zeile pro Blatt, mit einer Checkbox, den Spaltennamen des Blatts und der Anzahl seiner Zeilen.
+
+CineLog hakt die Blätter an, die sich als Einstellungslisten lesen. Eine Requisitenliste oder eine Besetzungsliste daneben bleibt ohne Haken, und du kannst sie von Hand anhaken. Ein Blatt, das die Einstellungen eines früheren Blatts wiederholt, bleibt ebenfalls ohne Haken und sagt das unter seinem Namen, zum Beispiel "Same shots as DAY 1". **Select All** (Alle auswählen) und **Unselect All** (Auswahl aufheben) stehen über der Liste.
+
+Jedes Blatt, das du anhakst, ist Teil eines einzigen Imports. Du ordnest die Spalten einmal für alle zu und prüfst dann Szenen und Einstellungen Blatt für Blatt: Der Name des Schritts sagt, welches, etwa "Scenes and Shots · Day 2 (2 of 4)". Der ganze Import, mit jedem Blatt, wird zusammen rückgängig gemacht.
+
+## Schritt 1: Match Columns
+
+Jede Spalte deiner Datei bekommt eine Zeile. Links, unter **In Your File** (In deiner Datei), ihre Überschrift und ihre ersten Werte. Rechts, unter **In CineLog**, die Spalte, in die sie geht. CineLog wählt für jede eine Zuordnung, bevor du anfängst, nach dem Namen der Überschrift oder nach den Werten selbst: Eine Spalte mit `CU`, `MS`, `WS` wird Shot Type zugeordnet, egal wie sie heißt.
+
+Öffne die Auswahl in einer beliebigen Zeile, um sie zu ändern. Die Möglichkeiten kommen in drei Gruppen:
+
+- **Shot:** Scene and Shot (eine Zelle wie "12A"), Shot, Description, Notes, Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate, Aspect Ratio, Estimated Time, Sound, VFX, Status.
+- **Scene:** Scene (die Nummer), Scene Heading (wie "INT. KITCHEN - DAY"), Location, INT/EXT, Time of Day.
+- **Custom:** die benutzerdefinierten Spalten deines Projekts.
+
+**Skip** (Überspringen) ganz oben lässt eine Spalte aus. Die meisten CineLog-Spalten nehmen eine Spalte deiner Datei auf. Wählst du eine, die schon vergeben ist, wandert sie, und die Auswahl sagt, welche Spalte sie hatte ("Used by Size"). Description, Notes und benutzerdefinierte Spalten können mehrere deiner Spalten zugleich aufnehmen. Ihre Werte werden auf getrennten Zeilen zusammengefügt, und in Notes behält jeder Teil seine Überschrift davor, wie "Gear: Dolly".
+
+### Spalten, die CineLog nicht hat
+
+Eine Spalte von dir, die zu nichts passt, aber Werte enthält, wie "Talent" oder "Props", beginnt auf **New column "Talent"**. Der Import fügt deiner Einstellungsliste dann eine Textspalte mit diesem Namen hinzu, damit nichts verloren geht, was du geschrieben hast. Ist der Name schon vergeben, bekommt die neue Spalte eine Zahl dahinter. Stelle die Zeile auf **Skip**, wenn du die Spalte lieber auslassen willst. Ein Import kann bis zu 15 neue Spalten hinzufügen.
+
+Unter der Liste zählt eine Zeile, was zugeordnet ist, etwa "124 rows · 9 of 12 columns matched". **Next** (Weiter) bleibt aus, bis mindestens eine Spalte zugeordnet ist. **Choose Another File** (Andere Datei wählen) beginnt mit einer anderen Datei von vorn.
+
+### Hinzufügen oder ersetzen
+
+Hat das Projekt schon eine Einstellungsliste, sitzt über den Spalten ein Schalter: **Add to Shot List** (Zur Einstellungsliste hinzufügen) oder **Replace Shot List** (Einstellungsliste ersetzen). Zu Beginn ist Add ausgewählt. Was jede Option tut, steht unter [Hinzufügen oder ersetzen](#hinzufügen-oder-ersetzen) weiter unten.
+
+## Schritt 2: Scenes and Shots
+
+Dieser Schritt zeigt jede Zeile deiner Datei so, wie der Import sie gelesen hat: als Szene, als Einstellung oder als ausgelassene Zeile. Jede Zeile hat ein kleines Menü mit **Scene**, **Shot** und **Leave Out** (Auslassen), sodass du ändern kannst, wie eine Zeile gelesen wird. Änderst du eine Zeile, aktualisieren sich die Zeilen darunter sofort.
+
+- **Szenenzeilen** sind die Zeilen zwischen Einstellungen, die eine Szene beginnen, wie `SCENE 5`, `5. INT. KITCHEN - DAY` oder eine alleinstehende Überschrift. Eine Szenenzeile zeigt ihre Nummer in einem Feld, das du ändern kannst, die Überschrift, die die Szene bekommt (wie "INT. KITCHEN · Day"), und eine Marke: **New** für eine Szene, die der Import erstellt, **Exists** für eine Szene, die deine Einstellungsliste schon hat (die Einstellungen kommen dazu), oder **No Shots**, wenn nichts darunter steht, sodass nichts erstellt wird.
+- **Einstellungszeilen** zeigen den Namen der Einstellung in der Datei, den Anfang ihrer Beschreibung und in einem Feld den Namen, den sie in CineLog haben wird, wie `12A`. Der Buchstabe einer Einstellung bleibt erhalten (`12C` bleibt `12C`), eine Zahl wird zum Buchstaben an dieser Stelle (`3.2` wird `3B`), und eine Einstellung ohne brauchbaren Namen bekommt den nächsten freien Buchstaben. Ist der Name schon vergeben, wird der nächste freie Buchstabe genutzt, und die Zeile sagt das, zum Beispiel "3A is taken." Du kannst jeden Namen selbst eintippen.
+- **Ausgelassene Zeilen** tragen ihren Grund: Empty, Header again (eine wiederholte Kopfzeile nach einem Seitenumbruch), Total, Day break (Zeilen wie `LUNCH` oder `COMPANY MOVE` oder eine Planzeile mit einer Uhrzeit) oder Note. Eine ausgelassene Zeile lässt sich in eine Einstellung oder eine Szene umwandeln.
+
+Über den Zeilen steht eine Zählung wie "118 shots · 12 scenes · 9 rows left out" und ein Filter: **All**, **Unsure** (Unsicher), **Renamed** (Umbenannt), **Left Out** (Ausgelassen). War sich der Import bei manchen Zeilen nicht sicher, öffnet sich der Schritt auf Unsure und sagt dir, wie viele anzusehen sind.
+
+Einige Einstellungen erscheinen über den Zeilen, wenn deine Datei sie braucht:
+
+- **Scene for Shots With No Scene:** wohin Einstellungen kommen, wenn die Datei nie sagt, in welcher Szene sie sind.
+- **New Scene When Location Changes:** für eine Datei mit einer Location-Spalte, aber ohne Szenennummern. Standardmäßig an, beginnt es jedes Mal eine neue Szene, wenn der Drehort von einer Einstellung zur nächsten wechselt, und ein Drehort, zu dem die Datei zurückkehrt, geht zurück in seine Szene.
+- **Continue Scene Numbers Across Sheets:** für eine Arbeitsmappe, deren Tagesblätter ihre Szenen jeweils bei 1 beginnen. An: Die Szenen jedes Blatts werden nach denen der Blätter davor nummeriert. Aus: Dieselbe Nummer bedeutet dieselbe Szene.
+
+### Drehtage
+
+Der Schritt jedes Blatts hat ein Menü **Shooting Day** (Drehtag). Es beginnt auf **No Day** (Kein Tag), was die Einstellungen nur in die lineare Liste setzt. Wähle einen Tag ("Day 1", "Day 2" und so weiter), und die Einstellungen dieses Blatts kommen auch auf diesen Tag des Plans, in der Zeilenreihenfolge des Blatts, hinter allem, was der Tag schon enthält. Ein Tag, der schon Einstellungen hat, zeigt daneben, wie viele. Wählst du einen Tag, den das Projekt noch nicht hat, wird er erstellt.
+
+So landet eine Arbeitsmappe mit einem Blatt pro Drehtag in einem Zug auf ihren Tagen: Lege den Shooting Day jedes Blatts fest, während du sie durchgehst. Eine einfache CSV bekommt dasselbe Menü.
+
+Planzeilen im Blatt, wie `CREW CALL` oder `LUNCH`, bleiben ausgelassen. Sie werden nicht zu Bannern.
+
+## Schritt 3: Check Values
+
+Dieser Schritt erscheint nur, wenn manche Werte nicht gelesen werden konnten, zum Beispiel eine Einstellungsgröße, die als `HERO` geschrieben ist, oder eine Bewegung, die als `STATIC / WHIP PAN` geschrieben ist. Jeder unterschiedliche Wert bekommt eine Zeile, nach Spalte gruppiert, mit der Anzahl der Einstellungen, die ihn tragen.
+
+Wähle für jeden Wert eine von CineLogs Optionen, einen Vorschlag, **Skip** (die Zelle bleibt leer, und die Einstellung wird trotzdem importiert) oder **Add**, um ihn als neue Option dieser Spalte anzulegen, wie **Add "Tracking-ish"**. **Skip All** und **Add All as New** beantworten jede Zeile auf einmal. Neue Optionen kommen in die Liste der Spalte, als hättest du sie in eine Zelle getippt.
+
+## Schritt 4: Summary
+
+Die Summary (Zusammenfassung) sagt in einfachen Zeilen, was der Import tun wird: wie viele Einstellungen in wie viele Szenen, welche Blätter, welche Drehtage, neue Optionen und neue Spalten, leer gelassene Werte und ausgelassene Zeilen. Unter Replace sagt die erste Zeile, was wegfällt.
+
+Klicke auf **Import**, um zu schreiben. Unter Replace heißt der Button **Replace and Import**, und CineLog fragt noch einmal, **Replace Shot List?**, bevor es beginnt. Ein Fortschrittsbalken läuft, während der Import schreibt. Ist er fertig, schließt sich der Dialog, eine Meldung sagt, wie viele Einstellungen hereingekommen sind, wie "Imported 124 shots.", und die Liste scrollt zur ersten.
+
+## Hinzufügen oder ersetzen
+
+- **Add to Shot List** behält alles, was du hast. Neue Szenen werden erstellt. Einstellungen für eine Szene, die du schon hast, kommen hinter ihrer letzten Einstellung dazu, und die Überschrift dieser Szene wird nicht geändert.
+- **Replace Shot List** leert zuerst die Einstellungsliste: jede Einstellung, jede Szene und jedes Banner. Die Einstellungen nehmen ihre Storyboard-Frames mit (die Bilder bleiben in deiner Medienbibliothek), ihre AV-Skript-Zeilen und ihre Plätze an den Drehtagen. Dispositionen bleiben, verlieren aber ihren Zeitplan, und die Summary sagt dir, wie viele. Dein Drehbuch, sein Drehbuchauszug, deine Spalten und ihre Optionen und Cast & Crew werden nicht angerührt.
+
+## Rückgängig
+
+Der ganze Import ist ein Schritt im **Undo** der Einstellungsliste, egal wie viele Blätter er gelesen hat, auch mit Replace. Undo stellt die alte Liste wieder her, mit den Einstellungen, die sie auf Drehtagen hatte. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
+
+Ein sehr großer Import, mit mehr als 5.000 Änderungen, lässt sich nicht rückgängig machen. In dem Fall enden die Summary und die Replace-Frage beide mit "This cannot be undone."
+
+## Im kostenlosen Tarif
+
+Der kostenlose Tarif umfasst bis zu 50 Einstellungen und 25 Szenen pro Projekt, und der Import zählt auf beides (siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan)). Würde ein Import eine Grenze überschreiten, sagt die Summary, wie viele passen, zum Beispiel "Your free plan includes up to 50 shots per project. The first 10 of 124 shots fit.", und bietet **Import First 10** und **Upgrade** an. Import First behält die ersten Einstellungen in Dateireihenfolge, die in beide Grenzen passen.
+
+## Was nicht importiert wird
+
+- Eine Day-Spalte. Lege stattdessen ganze Blätter mit [Shooting Day](#drehtage) auf einen Tag.
+- Cast & Crew und PreVis-Bilder. Füge sie danach in der Einstellungsliste hinzu.
+- Die eigenen Einstellungsnamen deiner Datei. Einstellungen bekommen CineLog-Namen, wie in Schritt 2 gezeigt.
+- Tagesunterbrechungen und Planzeilen. Sie werden ausgelassen, nicht in Banner verwandelt.
+
+## Wenn das nicht funktioniert
+
+*"This file has no rows to import."* Die Datei oder das Blatt ist leer, oder alles darin ist leer. Prüfe, ob du die richtige Datei gewählt hast.
+
+*"Old Excel files (.xls) cannot be read."* Öffne die Datei in deiner Tabellen-App und speichere sie als `.xlsx` oder CSV.
+
+*"This file has 2,431 rows."* Ein Import nimmt bis zu 2.000 Zeilen. Teile die Datei, oder nimm bei einigen Blättern den Haken weg und importiere sie getrennt.
+
+*Next ist in Match Columns ausgegraut.* Noch ist keine Spalte zugeordnet. Ordne mindestens eine zu, meist Description oder Scene and Shot.
+
+*Next ist in Scenes and Shots ausgegraut.* Ein Einstellungsname muss korrigiert werden ("2 names need fixing."), oder noch ist keine Zeile eine Einstellung. Nutze den Filter Renamed und tippe dann eine Szenennummer und einen Buchstaben, wie `3B`.
+
+*Alles ist in Szene 1 gelandet.* Deine Datei sagt nie, in welcher Szene eine Einstellung ist. Lege **Scene for Shots With No Scene** fest, markiere die Szenenzeilen als Scene, oder schalte, wenn die Datei Drehorte hat, **New Scene When Location Changes** ein.
+
+*"The shot list changed while the import was open."* Jemand hat die Einstellungsliste auf einem anderen Gerät geändert, während du importiert hast. Prüfe die Summary noch einmal und importiere.

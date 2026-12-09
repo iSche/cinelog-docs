@@ -1,63 +1,83 @@
 ---
 title: Drehbücher importieren
-lastUpdated: 2026-08-08
-description: "Importiere FDX-, Fountain-, PDF-, TXT- und RTF-Dateien über einen Review-Screen: sieh jede Änderung nebeneinander, nimm sie einzeln an oder ab, löse Konflikte mit gesperrtem Material und übernimm Szenennummern."
+lastUpdated: 2026-12-08
+description: "Importiere FDX-, Fountain-, PDF-, TXT- und RTF-Dateien über einen Prüfbildschirm: Sieh jede Änderung nebeneinander, nimm jede einzeln an oder lehne sie ab, löse Konflikte mit gesperrtem Material und übernimm Szenennummern. Auch Fountain-Abschnitte und Titelseiten in sechs Sprachen werden gelesen."
 ---
 
 Dieser Guide setzt [Die Grundlagen](/de/guides/introduction) voraus.
 
-CineLog wendet einen Import nie blind an. Es parst die Datei im Speicher, vergleicht sie mit dem Drehbuch, das du geöffnet hast, und zeigt dir jeden Unterschied, bevor sich etwas ändert. Du entscheidest, was landet – wenn du willst, Zeile für Zeile. Das zählt am meisten bei einem Drehbuch, das bereits gesperrt und verteilt ist, aber es ist auch einfach die angenehmere Art, eine Überarbeitung hereinzuholen.
+CineLog wendet einen Import nie blind an. Es liest die Datei im Speicher ein, vergleicht sie mit dem geöffneten Drehbuch und zeigt dir jeden Unterschied, bevor sich irgendetwas ändert. Du entscheidest, was übernommen wird, auf Wunsch Zeile für Zeile. Am wichtigsten ist das bei einem Drehbuch, das schon gesperrt und verteilt ist, aber es ist auch einfach der angenehmere Weg, eine Überarbeitung hereinzuholen.
 
 ## Einen Import starten
 
-Klicke auf **Import** in der oberen Menüleiste des Drehbuch-Editors. Er trägt das Kürzel `Cmd / Ctrl + I`, das immer dann einen Import startet, wenn das Kürzel nicht gerade ausgewählten Text kursiv setzt. Auf dem Smartphone ist es das Import-Symbol in der App-Leiste. Die unterstützten Formate sind **FDX, Fountain, PDF, TXT und RTF**. Eine PDF bekommt vorher einen zusätzlichen Schritt: einen kleinen Dialog dazu, wie der Text herausgezogen wird.
+Klicke in der oberen Menüleiste des Drehbuch-Editors auf **Import** oder drücke `Cmd / Ctrl + Shift + I`. Die Taste funktioniert auch, während du im Drehbuch tippst. Auf dem Smartphone ist es das Import-Symbol in der App-Leiste. Die unterstützten Formate sind **FDX, Fountain, PDF, TXT, and RTF**. Ein PDF bekommt vorher einen zusätzlichen Schritt, einen kleinen Dialog dafür, wie der Text übernommen wird.
 
-## In ein frisches Projekt importieren
+Vor 2.0.0 war die Taste `Cmd / Ctrl + I`. Diese Taste ist jetzt Italic (Kursiv).
 
-Wenn das Projekt noch das unangetastete Start-Drehbuch enthält, spart CineLog sich die Zeremonie und zeigt einen Dialog mit Titel und Größe der Datei, etwa "46 scenes · 512 lines". **Import** ersetzt das Start-Drehbuch in einem Zug. **Review first** (erst reviewen) bringt dich trotzdem auf den Review-Screen, wo jede Szene zu einer Zeile mit einer **Skip / Include**-Wahl zusammenklappt – falls du einige Szenen zurücklassen willst.
+Teammitglieder, die das Drehbuch nur ansehen können, bekommen weder den Import-Button noch die Taste.
 
-In dem Moment, in dem du ein einziges Zeichen in das Start-Drehbuch getippt hast, zählt es nicht mehr als unangetastet, und jeder Import läuft durch das vollständige Review.
+## Import in ein frisches Projekt
 
-## Der Review-Screen
+Wenn das Projekt noch das unberührte Startdrehbuch enthält, spart sich CineLog die Zeremonie und zeigt einen einzigen Dialog mit Titel und Umfang der Datei, etwa "46 scenes · 512 lines". **Import** ersetzt das Startdrehbuch in einem Zug. **Review First** (Zuerst prüfen) bringt dich trotzdem zum Prüfbildschirm, wo jede Szene auf eine Zeile mit der Wahl **Skip / Include** (Überspringen / einschließen) zusammenklappt, falls du einige Szenen weglassen willst.
 
-Der Review-Screen listet jeden Unterschied zwischen der Datei und deinem aktuellen Drehbuch, gruppiert mit angehefteten Headern und einem laufenden Zähler oben, etwa "58 changes · 4 conflicts · 2 unresolved".
+Sobald du ein einziges Zeichen in das Startdrehbuch getippt hast, gilt es nicht mehr als unberührt, und jeder Import läuft durch die vollständige Prüfung.
 
-In einem breiten Fenster zeigt jede Zeile drei Spalten: den Elementtyp, **In the file** (in der Datei) und **In the editor** (im Editor). Wenn beide Seiten eine einzelne Zeile sind, werden die geänderten Wörter selbst hervorgehoben – grün für das, was die Datei hinzufügt, rot für das, was der Editor verliert. In schmalen Fenstern stapeln sich die beiden Seiten.
+## Was eine Fountain-Datei mitbringt
 
-Jede Zeile trägt ein **Accept / Reject**-Steuerelement. Bei einem nicht gesperrten Drehbuch startet jede Zeile angenommen, und ein **Accept all**-Button sitzt in der oberen Leiste. Zeilen, die nur melden, dass eine Szene an einer anderen Position sitzt, sind rein informativ, denn Positionsänderungen werden nicht automatisch angewendet.
+Fountain-Dateien enthalten oft mehr als die Drehbuchelemente, und der Import liest einige dieser Extras.
 
-**Back to editor** bricht das ganze Staging ab. Es wurde noch nichts angewendet.
+- **Abschnitte.** Eine Abschnittszeile (eine, die mit `#` beginnt), die eine Szenenüberschrift enthält, wird zu dieser Szenenüberschrift, und eine Zahl davor wird zur Szenennummer. `# 66 INT. KITCHEN - DAY` kommt also als Szene 66, INT. KITCHEN - DAY, herein. Jeder andere Abschnitt, etwa `# ACT TWO`, kommt als Action-Zeile ohne das `#` herein.
+- **Titelseiten in sechs Sprachen.** Die Schlüssel der Titelseite werden auf Englisch, Italienisch, Spanisch, Französisch, Deutsch und Portugiesisch gelesen, in jeder Schreibweise und mit oder ohne Akzente. `Titolo:`, `Título:`, `Titre:` und `Titel:` füllen alle das Feld Title, und dasselbe gilt für Credit, Autor, Quelle, Kontakt, Copyright, Fassungsdatum und Notizen. Ein Schlüssel, den CineLog nicht kennt, landet in Notes.
+- **Hervorhebung.** Zeichen für Fett, Kursiv und Unterstrichen kommen als Formatierung herein.
+
+## Der Prüfbildschirm
+
+Der Prüfbildschirm listet jeden Unterschied zwischen der Datei und deinem aktuellen Drehbuch auf, gruppiert unter angehefteten Überschriften und mit einem laufenden Zähler oben, etwa "58 changes · 4 conflicts · 2 unresolved".
+
+In einem breiten Fenster zeigt jede Zeile drei Spalten: den Elementtyp, **In the file** (In der Datei) und **In the editor** (Im Editor). Wenn beide Seiten aus einer einzelnen Zeile bestehen, werden die geänderten Wörter selbst hervorgehoben, grün für das, was die Datei hinzufügt, und rot für das, was der Editor verliert. In schmalen Fenstern stehen die beiden Seiten übereinander.
+
+Jede Zeile hat ein Steuerelement **Accept / Reject** (Annehmen / ablehnen). In einem ungesperrten Drehbuch beginnt jede Zeile als angenommen, und in der oberen Leiste sitzt ein Button **Accept All** (Alle annehmen). Zeilen, die nur melden, dass eine Szene an anderer Position steht, dienen der Information, denn Positionsänderungen werden nicht automatisch angewendet. Neue Szenen zeigen die Nummer, die sie beim Anwenden bekommen.
+
+**Back to Editor** (Zurück zum Editor) bricht den ganzen Vorgang ab. Noch ist nichts angewendet.
+
+Auf dem Smartphone ist die Prüfung eine eigene Seite. Die App-Leiste hat den Zurück-Pfeil, den Dateinamen und ein Menü `⋯` mit **Accept All**. Jede Änderung nimmt die volle Breite ein, mit **Accept | Reject** darunter, und der Button zum Anwenden sitzt in einer Leiste am unteren Rand.
 
 ## Wenn das Drehbuch gesperrt ist
 
-Zeilen, die gesperrtes Material berühren, starten mit **nichts ausgewählt**, und der Anwenden-Button liest sich als **Resolve N**, bis jede einzelne davon eine Entscheidung hat. Genau darum geht es bei der Sperre: Änderungen an ausgegebenem Material brauchen ein menschliches Ja.
+Zeilen, die gesperrtes Material berühren, beginnen mit **nichts ausgewählt**, und der Anwenden-Button lautet **Resolve N** (N klären), bis jede von ihnen eine Entscheidung hat. Das ist der Sinn der Sperre: Änderungen an ausgegebenem Material brauchen das Ja eines Menschen.
 
-Ein Druck auf **Resolve N** bietet drei Auswege: **Review** scrollt dich zur ersten offenen Zeile, oder du nimmst mit **Accept all remaining** / **Reject all remaining** die restlichen in einem Zug an oder ab.
+Ein Druck auf **Resolve N** bietet drei Auswege: **Review** scrollt dich zur ersten ungeklärten Zeile, oder du wählst **Accept all remaining** (Alle übrigen annehmen) / **Reject all remaining** (Alle übrigen ablehnen) in einem Zug.
 
-Gesperrte Konflikte tragen ein Vorhängeschloss und einen Hinweis auf die Konsequenz – zum Beispiel, dass das Annehmen einer Löschung die Szene als OMITTED markiert, statt sie zu entfernen. Omittieren ist die Art, wie ein gesperrtes Drehbuch Szenen abwirft, damit die Nummern halten. Siehe [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
+Konflikte mit gesperrtem Material tragen ein Vorhängeschloss und einen Hinweis auf die Folge, zum Beispiel, dass das Annehmen einer Löschung die Szene als OMITTED markiert, statt sie zu entfernen. Über das Omittieren wird ein gesperrtes Drehbuch Szenen los, damit die Nummern halten. Siehe [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
 
-### In eine Revision importieren
+### Import in eine Revision
 
-Bei einem seitengesperrten Drehbuch ergänzt die obere Leiste ein Revisionsziel: Starte mit den Änderungen eine **neue** Revisionsrunde oder **führe** sie in die aktuelle ein. Das Einführen in eine bereits ausgegebene Runde bekommt vorher eine Warnung, denn die verteilten Seiten würden nicht mehr zu dem passen, was rausgeschickt wurde. Du kannst auch zu einer späteren Farbe springen, falls diese Produktion Farben anderswo verbraucht hat.
+In einem Drehbuch mit gesperrten Seiten kommt in der oberen Leiste ein Revisionsziel hinzu: Starte mit den Änderungen eine neue Revisionsrunde (zum Beispiel **New: Blue**) oder führe sie in die aktuelle zusammen (**Merge Into White**). Vor dem Zusammenführen in eine ausgegebene Runde kommt eine Warnung, weil die verteilten Seiten dann nicht mehr dem entsprechen, was verschickt wurde. Du kannst auch zu einer späteren Farbe vorspringen, falls diese Produktion anderswo schon Farben verbraucht hat.
 
 ## Die Szenennummern der Datei übernehmen
 
-Wenn deine Szenen gesperrt sind und die Datei echte Produktionsnummerierung trägt (Buchstaben, Lücken, Löcher statt einem schlichten 1, 2, 3), bietet die obere Leiste einen Schalter an: **Use the file's scene numbers** (Szenennummern der Datei verwenden). Banner-Zeilen zeigen das Ergebnis in der Vorschau, etwa "Scene 12 will be renumbered to 14".
+Wenn deine Szenen gesperrt sind und die Datei eine echte Produktionsnummerierung mitbringt (Buchstaben, Sprünge, Lücken statt einer schlichten 1, 2, 3), bietet die obere Leiste einen Schalter: **Use the File's Scene Numbers** (Szenennummern der Datei verwenden). Bannerzeilen zeigen das Ergebnis vorab, etwa "Scene 12 will be renumbered to 14".
 
-Weil das Umnummerieren eines gesperrten Drehbuchs jede Disposition und jeden Drehplan bricht, der sich auf die alten Nummern bezogen hat, bestätigt CineLog das separat und in klaren Worten. Keine Szene wird gelöscht, omittierte Szenen behalten ihre Grabsteine, nur die Nummern ändern sich. Das ist außerdem der vorgesehene Weg, ein gesperrtes Drehbuch umzunummerieren, denn ein Entsperren gibt es nicht.
+Weil das Umnummerieren eines gesperrten Drehbuchs jede Disposition und jeden Drehplan bricht, der auf die alten Nummern verwiesen hat, lässt CineLog es dich gesondert und in klaren Worten bestätigen. Keine Szene wird gelöscht, omittierte Szenen behalten ihre Platzhalter, nur die Nummern ändern sich. Das ist auch der vorgesehene Weg, ein gesperrtes Drehbuch umzunummerieren, denn ein Entsperren gibt es nicht.
 
 ## Anwenden
 
-Der Hauptbutton wendet deine Entscheidungen an: **Import** bei einem frischen Projekt, sonst **Apply**. Du bekommst eine schlichte Ergebnismeldung, etwa "Import applied — 12 changes", oder "Nothing applied — every change was rejected", wenn du alles abgelehnt hast.
+Der Hauptbutton wendet deine Entscheidungen an: **Import** in einem frischen Projekt, sonst **Apply** (Anwenden). Du bekommst eine schlichte Ergebnismeldung, etwa "Import applied — 12 change(s).", oder "Nothing applied — every change was rejected.", wenn du alles abgelehnt hast.
 
-Importe laufen über die eigene Bearbeitungs-Pipeline des Editors, sodass Auszugs-Tags, gesperrte Seiten und Szenenhistorie einen Import überleben, statt von ihm verwaist zu werden.
+Neue Szenen und Zeilen landen in der Reihenfolge, die sie in der Datei haben, zwischen den Szenen, die du schon hast.
 
-## Falls das nicht funktioniert
+Importe laufen über die eigene Bearbeitungsstrecke des Editors. Auszugs-Tags, gesperrte Seiten und der Szenenverlauf überstehen einen Import also, statt durch ihn verwaist zurückzubleiben.
 
-*"Cannot import" mit einer Formatliste.* Die Endung der Datei ist keines der fünf unterstützten Formate. Exportiere im anderen Werkzeug nach FDX oder Fountain und versuch es erneut.
+## Wenn das nicht funktioniert
 
-*"This file is identical to the current script."* Es gibt nichts zu reviewen. Das ist die ganze Meldung.
+*"Cannot import" mit einer Formatliste.* Die Dateiendung gehört nicht zu den fünf unterstützten Formaten. Exportiere aus dem anderen Werkzeug nach FDX oder Fountain und versuche es noch einmal.
 
-*Der Apply-Button hängt auf "Resolve N".* N Zeilen, die gesperrtes Material berühren, haben weder Accept noch Reject. Nutze **Resolve N** → **Review**, um zur ersten zu springen.
+*"This file is identical to the current script."* Es gibt nichts zu prüfen. Mehr sagt die Meldung nicht.
 
-*Ich sehe "Use the file's scene numbers" nicht.* Es erscheint nur, wenn deine Szenen gesperrt sind und die Datei produktionsübliche Nummerierung trägt. Eine Datei, die schlicht von 1 bis n durchnummeriert ist, hat nichts zu übernehmen.
+*Der Apply-Button hängt auf "Resolve N".* N Zeilen, die gesperrtes Material berühren, haben noch weder Accept noch Reject. Springe mit **Resolve N** → **Review** zur ersten.
+
+*Ich sehe "Use the File's Scene Numbers" nicht.* Der Schalter erscheint nur, wenn deine Szenen gesperrt sind und die Datei eine Nummerierung im Produktionsstil mitbringt. Eine Datei, die schlicht von 1 bis n durchnummeriert ist, hat nichts zu übernehmen.
+
+*`Cmd / Ctrl + I` hat meinen Text kursiv gemacht, statt zu importieren.* Der Import ist in 2.0.0 auf `Cmd / Ctrl + Shift + I` umgezogen.
+
+*Meine Fountain-Titelseite ist komplett in Notes gelandet.* CineLog liest die Schlüssel der Titelseite in sechs Sprachen, aber ein Schlüssel, den es nicht kennt, geht nach Notes. Benenne den Schlüssel in der Datei in einen der üblichen um (Title, Credit, Author, Source, Contact, Copyright, Draft date, Notes oder dieselben Wörter auf Italienisch, Spanisch, Französisch, Deutsch oder Portugiesisch) und importiere noch einmal.

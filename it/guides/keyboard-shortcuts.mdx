@@ -1,0 +1,149 @@
+---
+title: Modificare le scorciatoie da tastiera
+lastUpdated: 2026-12-08
+description: "Apri l'elenco Keyboard Shortcuts, cerca al suo interno, esegui un comando da lì, dai a qualsiasi scorciatoia il tasto che le tue mani conoscono già, e riporta i tasti ai valori predefiniti. I tuoi tasti vengono salvati nel tuo account."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Ogni scorciatoia da tastiera di CineLog è un comando con un tasto, e il tasto lo puoi cambiare. Se arrivi da un altro strumento di sceneggiatura o di produzione e le tue dita cercano i suoi tasti, puoi impostare CineLog allo stesso modo. I tasti che imposti vengono salvati nel tuo account, quindi li avrà anche il prossimo computer su cui accedi.
+
+La tabella completa dei tasti predefiniti è nella pagina [Scorciatoie da tastiera](/it/keyboardshortcuts).
+
+## Aprire l'elenco
+
+Ci sono due modi per entrare, ed entrambi mostrano lo stesso elenco.
+
+- Premi `Cmd / Ctrl + K` in qualsiasi pagina. Una finestra chiamata **Keyboard Shortcuts** (scorciatoie da tastiera) si apre sopra la pagina. Premi di nuovo `Cmd / Ctrl + K`, `Esc` o **Close** per uscirne.
+- Apri il menu **More** (l'ingranaggio in fondo alla sidebar) e scegli **Keyboard Shortcuts**. Questo apre l'elenco come pagina a sé.
+
+La finestra ha un interruttore in alto. **This Page** (questa pagina) mostra le scorciatoie della pagina da cui l'hai aperta, poi quelle General che funzionano ovunque. **All Shortcuts** (tutte le scorciatoie) mostra ogni scorciatoia, raggruppata per pagina. La pagina Keyboard Shortcuts le mostra sempre tutte.
+
+Ogni riga ha il nome della scorciatoia, una riga su ciò che fa, e i suoi tasti all'estremità destra. Una scorciatoia senza tasto mostra **None**. Su Mac, i tasti sono scritti con i simboli del Mac: ⌘ per Cmd, ⇧ per Shift, ⌥ per Option e ⌃ per Control.
+
+## Trovare una scorciatoia
+
+Il campo di ricerca ha la tastiera appena la finestra si apre, quindi comincia semplicemente a scrivere. La ricerca trova le parole del nome di una scorciatoia, della sua descrizione e della sua pagina, quindi "column" trova i comandi delle colonne della lista delle inquadrature e "scene" trova Scene Heading.
+
+Puoi anche cercare per tasti, per scoprire cosa fa un tasto. Scrivi i tasti come parole o simboli, come `cmd shift p`, `ctrl+alt` o `⇧⌘G`. Su Windows e Linux, `cmd` viene letto come `Ctrl`.
+
+## Eseguire un comando dall'elenco
+
+La finestra funziona anche come menu dei comandi, cosa utile quando non ricordi un tasto.
+
+<Steps>
+
+1. Premi `Cmd / Ctrl + K` e scrivi una parte del nome del comando.
+
+2. Spostati sulla riga con `↑` e `↓`, oppure cliccala.
+
+3. Premi `Enter`, oppure fai doppio clic sulla riga. La finestra si chiude e il comando viene eseguito sulla tua pagina.
+
+</Steps>
+
+Una riga che in questo momento non può essere eseguita nella pagina in cui ti trovi è attenuata, e su di essa `Enter` non fa nulla. Puoi comunque cambiarne il tasto. Dalla pagina Keyboard Shortcuts del menu More non si esegue nulla, perché sotto non c'è nessuna pagina.
+
+## Cambiare un tasto
+
+<Steps>
+
+1. Apri l'elenco e trova la scorciatoia.
+
+2. Passa il puntatore sulla sua riga, o selezionala con i tasti freccia. Accanto ai suoi tasti compare un piccolo pulsante a matita, **Change Shortcut** (cambia scorciatoia). Cliccalo.
+
+3. La riga ora aspetta un tasto. Premi il nuovo tasto insieme ai suoi modificatori, per esempio `Cmd / Ctrl + Alt + N`.
+
+4. Se nient'altro in quella pagina usa il tasto, viene salvato subito e la riga lo mostra.
+
+</Steps>
+
+Il nuovo tasto sostituisce tutti i tasti della scorciatoia. Redo, per esempio, ha due tasti su Windows. Dopo una modifica ha solo quello che hai premuto.
+
+Per tirarti indietro mentre la riga aspetta, premi `Esc` o clicca in qualsiasi punto fuori dalla riga. Premere un tasto che la scorciatoia ha già non cambia nulla.
+
+### Tasti che l'elenco non accetta
+
+Alcuni tasti romperebbero la scrittura o gli spostamenti, quindi la riga li rifiuta e dice perché sotto la riga. Premi una combinazione diversa.
+
+- Un modificatore da solo, come `Shift` o `Cmd`.
+- Una lettera, una cifra o un tasto di punteggiatura da solo, perché scrive.
+- Le frecce, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Home`, `End`, `Page Up` e `Page Down` senza `Cmd / Ctrl` o `Alt` (o `Control` su Mac).
+- Per una scorciatoia che funziona anche mentre scrivi, come quelle della sceneggiatura: `Shift` con una lettera o una cifra, dato che scrive una maiuscola o un simbolo. Su Mac, anche `Option` con una lettera viene rifiutato per queste, perché scrive un carattere.
+
+I tasti funzione, da `F1` a `F12`, vanno bene con o senza un modificatore.
+
+### Quando un'altra scorciatoia ha già il tasto
+
+Se il tasto che premi appartiene a un'altra scorciatoia nella stessa pagina, o a una General, la riga ti avvisa e la nomina, per esempio "⌘B is already used by Bold (Script)." su Mac o "Ctrl+B is already used by Bold (Script)." su Windows.
+
+- **Replace** (sostituisci) toglie il tasto all'altra scorciatoia e lo dà a questa. L'altra scorciatoia conserva gli eventuali altri tasti che ha. Se questo era il suo unico tasto, ora non ne ha nessuno, quindi potresti volerle dare subito dopo un tasto nuovo.
+- **Cancel** lascia tutto com'era, e la riga aspetta un altro tasto.
+
+Alcune scorciatoie non si possono cambiare, e un tasto che detengono non si può prendere. L'avviso allora lo dice e offre solo **Cancel**.
+
+Le scorciatoie di due pagine diverse non si intralciano mai. Ecco perché `Cmd / Ctrl + N` può essere New Shot nella Lista delle Inquadrature e New Row nello Script AV allo stesso tempo.
+
+### Tasti che un browser tiene per sé
+
+Nel browser su app.cinelog.com, alcuni tasti non raggiungono mai la pagina perché il browser li usa per le proprie finestre e schede: `Cmd / Ctrl + N`, `T`, `W`, `Shift + N` e `Shift + T`, e `Cmd + Q` su Mac. Se registri uno di questi nel browser, la riga dice "Browsers keep this one. It works in the desktop app." **Save** conserva comunque il tasto, per quando lavori nell'app fuori dal browser, e **Cancel** ti lascia sceglierne un altro.
+
+## Rimettere i vecchi tasti della sceneggiatura
+
+Prima della 2.0.0 i tasti degli elementi erano `1` Scene Heading, `2` Character, `3` Dialogue, `4` Action e `5` Parenthetical, tenendo premuto `Cmd / Ctrl`. Ora seguono l'ordine della pagina: `1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue. Per riavere quelli vecchi, apri l'elenco dall'Editor di Sceneggiatura e cambia quattro righe sotto **Script**, in quest'ordine:
+
+<Steps>
+
+1. **Character**: premi `Cmd / Ctrl + 2`, poi **Replace**. Action perde il tasto.
+
+2. **Dialogue**: premi `Cmd / Ctrl + 3`. Ora è libero.
+
+3. **Action**: premi `Cmd / Ctrl + 4`, poi **Replace**. Parenthetical perde il tasto.
+
+4. **Parenthetical**: premi `Cmd / Ctrl + 5`. Ora è libero.
+
+</Steps>
+
+I pulsanti degli elementi accanto alla pagina mantengono il loro ordine, ma ognuno mostra il tasto che gli hai dato.
+
+## Ripristinare i tasti
+
+- **Una scorciatoia.** Una riga i cui tasti differiscono da quelli predefiniti mostra, quando ci passi sopra, un secondo pulsante accanto alla matita, **Reset to Default** (ripristina il predefinito). Cliccalo e la scorciatoia ha di nuovo i suoi tasti predefiniti.
+- **Tutto.** **Reset All to Defaults** (ripristina tutti i predefiniti) sta accanto a **Close** in fondo alla finestra, e alla fine della pagina Keyboard Shortcuts. Chiede prima conferma ("Reset All Shortcuts?") e dice quante scorciatoie cambieranno. Clicca **Reset All** per confermare. Il pulsante è in grigio finché ogni tasto è già quello predefinito.
+
+<Aside type="tip">
+Se un tasto fa qualcosa che non ti aspettavi, cerca nell'elenco il tasto stesso. La riga che lo detiene ti dice cosa fa, e Reset to Default è proprio lì se l'hai cambiato per sbaglio.
+</Aside>
+
+## I tuoi tasti sugli altri tuoi computer
+
+Una modifica funziona nel momento in cui la fai. CineLog la salva sul dispositivo che stai usando e la invia al tuo account. Gli altri tuoi computer e tablet raccolgono i tasti dell'account la prossima volta che accedi o apri l'app lì.
+
+Se cambi un tasto mentre sei offline, viene tenuto sul dispositivo e inviato la prossima volta che accedi. Anche Reset All raggiunge gli altri tuoi dispositivi.
+
+Un solo insieme di tasti serve ogni piattaforma. Una scorciatoia che sposti su `Cmd + Shift + D` su Mac è `Ctrl + Shift + D` su Windows.
+
+## Vedere il tasto di un pulsante
+
+Non ti serve l'elenco per imparare un tasto. Ferma il mouse su un pulsante che ha una scorciatoia, come **Import** nell'Editor di Sceneggiatura o **Add row** nello Script AV, e dal pulsante spunta un piccolo badge con il suo tasto. Lo stesso succede quando arrivi al pulsante con `Tab`. Le righe dei menu mostrano il loro tasto all'estremità destra. Entrambi mostrano sempre i tuoi tasti correnti, quindi una modifica si vede subito.
+
+I badge non compaiono sugli schermi touch, e un pulsante disattivato non ne mostra.
+
+## Cosa non si può cambiare
+
+- Nel Pitch Deck, Bold, Italic e Underline dentro un riquadro di testo, e i tasti della modalità di presentazione, sono elencati perché tu li conosca, ma non hanno il pulsante Change Shortcut.
+- I tasti che appartengono a un solo controllo non sono scorciatoie e non sono nell'elenco: `Shift + Return` per un'interruzione di riga nella sceneggiatura, `Tab` tra i campi della pagina del titolo, le frecce ed `Enter` nella barra di ricerca, e i tasti numerici nell'editor dei tag dello spoglio. La pagina [Scorciatoie da tastiera](/it/keyboardshortcuts#tasti-che-non-sono-nellelenco) li elenca.
+
+## Su tablet o telefono
+
+Su un iPad o un tablet Android con una tastiera hardware, tutto ciò che è in questa pagina funziona allo stesso modo. Un iPad usa `Cmd`.
+
+Su un telefono con una tastiera hardware, le scorciatoie funzionano e `Cmd / Ctrl + K` apre l'elenco, ma lì l'elenco serve solo a leggere e a eseguire comandi: non ha Change Shortcut, Reset to Default né Reset All to Defaults. Lo stesso vale in qualsiasi finestra stretta quanto un telefono. Cambia i tuoi tasti su un computer o un tablet, e il telefono li raccoglie dal tuo account.
+
+## Se non funziona
+
+*Una scorciatoia non fa nulla.* Controlla di essere nella pagina giusta: le scorciatoie di una pagina funzionano solo lì, e lo Spoglio è una pagina a sé. Poi apri l'elenco con `Cmd / Ctrl + K` e guarda la riga. Se è attenuata, in questo momento il comando non ha nulla su cui agire qui, per esempio Delete Selected senza nulla di selezionato.
+
+*`Cmd / Ctrl + N` apre una nuova finestra del browser.* Il browser tiene quel tasto per sé. Dai a New Shot, New Row o New Banner un altro tasto nell'elenco, oppure usa il pulsante.
+
+*Ho cambiato un tasto sul portatile ma il mio desktop ha ancora quello vecchio.* Il desktop raccoglie i tuoi tasti la prossima volta che apri l'app o accedi lì.
+
+*Non c'è la matita su una riga.* O sei su un telefono, dove l'elenco serve a leggere, oppure quel tasto non si può cambiare.

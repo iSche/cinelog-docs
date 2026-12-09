@@ -1,40 +1,40 @@
 ---
 title: "Cast & Crew"
-lastUpdated: 2026-08-08
-description: "Verwalte dein Filmproduktions-Team mit Rollen, Abteilungen, eigenen Rollen, Cast-Nummern, Figuren-Verknüpfungen, Workspace-Kontakten und rollenbasierter Zugriffskontrolle. Integriert sich direkt mit Dispositionen (Dispo)."
+lastUpdated: 2026-12-08
+description: "Verwalte das Team deiner Filmproduktion mit Rollen, Abteilungen, eigenen Rollen, Cast-Nummern, Figuren-Verknüpfungen, Workspace-Kontakten und Ansichts- und Bearbeitungszugriff pro Rolle. Direkt mit den Dispositionen verbunden."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Die Cast & Crew-Funktion von CineLog ist darauf ausgelegt, Team-Zusammenarbeit sicher zu verwalten. Organisiere dein Team in der branchenüblichen Hierarchie, ergänze eigene Rollen, wo die Standardliste nicht reicht, nummeriere deinen Cast für die Dispositionen und steuere, wer Zugriff auf deine Projektdaten hat.
+In Cast & Crew von CineLog besetzt du eine Produktion und entscheidest, wer sie öffnen kann. Organisiere deine Teamliste in der branchenüblichen Hierarchie, ergänze eigene Rollen, wo die Standardliste nicht reicht, nummeriere deinen Cast für die Dispositionen und lege fest, was jede Rolle in deinem Projekt sehen und ändern kann.
 
 ## Kernfunktionen
 
 <CardGrid>
 <Card title="Branchenübliche Hierarchie">
-  Organisiert alle Mitglieder in einer 3-stufigen Struktur (**Gruppe → Abteilung → Rolle**), die abbildet, wie echte Produktionen besetzt werden. Wenn die Standardliste die Rolle nicht hat, die du brauchst, erstelle eine eigene – sie steht dann in deinem gesamten Workspace zur Verfügung.
+  Organisiert alle Mitglieder in einer 3-stufigen Struktur (**Gruppe → Abteilung → Rolle**), die abbildet, wie echte Produktionen besetzt werden, von Producer bis Key Grip, Grip und Dolly Grip. Hat die Standardliste die Rolle nicht, die du brauchst, erstelle eine eigene. Sie steht dann in deinem ganzen Workspace zur Verfügung.
 </Card>
 
-<Card title="Intelligente Rollenplanung">
-  Beginne damit, **offene Slots** während der Vorproduktion zu delegieren, ohne genau zu wissen, wen du am Ende einstellst. Der [Drehbuchauszug](/de/breakdown) kann nummerierte Talent-Slots für deine Figuren automatisch anlegen.
+<Card title="Rollenplanung">
+  Füge Rollen in der Vorproduktion als **Vacant Slots** (Freie Slots) hinzu, bevor du weißt, wen du engagierst. Der [Drehbuchauszug](/de/breakdown) kann nummerierte Talent-Slots für deine Figuren automatisch anlegen, und **Change Role** (Rolle ändern) korrigiert die Rolle eines Slots später, ohne zu verlieren, was daran hängt.
 </Card>
 
 <Card title="Cast-Nummern & Figuren">
-  Jeder Talent-Slot trägt eine Cast-Nummer und lässt sich mit einer Figur aus dem Drehbuchauszug verknüpfen. Die Nummern werden auf die Dispositionen gedruckt, und das Ziehen von Cast-Zeilen nummeriert den gesamten Cast der Reihe nach neu.
+  Jeder Talent-Slot trägt eine Cast-Nummer und lässt sich mit einer Figur aus dem Drehbuchauszug verknüpfen. Die Nummern werden auf die Dispositionen gedruckt, und das Ziehen von Cast-Zeilen nummeriert den ganzen Cast der Reihe nach neu.
 </Card>
 
-<Card title="Rollenbasierte Zugriffskontrolle">
-  Teile deine Vision sicher. Steuere, was jede Rolle in deinem Projekt sehen darf, damit die richtigen Leute die richtigen Informationen bekommen.
+<Card title="Zugriff nach Rolle">
+  Jede Rolle hat pro Werkzeug einen View- und einen Edit-Haken, einmal pro Projekt gesetzt und von allen in dieser Rolle geteilt. Eine Person kommt nur hinein, wenn du ihr App-Zugriff gibst und sie die Einladung annimmt.
 </Card>
 
-<Card title="Duale Perspektiven">
-  Sortiere dein Netzwerk schnell über das visuelle Abteilungs-Kanban-Board oder gehe deinen globalen, einheitlichen Kontakt-Rolodex durch.
+<Card title="Zwei Ansichten">
+  Das Board **Cast & Crew** zeigt die Abteilungen und Slots dieses Projekts. **Contacts** (Kontakte) ist die einfache Liste aller Personen im Adressbuch deines Workspace.
 </Card>
 </CardGrid>
 
 ## Detaillierte Nutzung & Workflows
 
 <Aside type="tip">
-Eine wachsende Crew zu verwalten ist chaotisch. Indem du eine zentrale Wahrheit für Rollen und Kontakte etablierst, automatisieren sich alle anderen Funktionen in CineLog von selbst.
+Richte deine Rollen und Kontakte einmal ein, und der Rest von CineLog nutzt sie: Dispositionen, der Cast des Drehplans und die Figuren des Drehbuchauszugs greifen alle auf diese Teamliste zu.
 </Aside>
 
 <Steps>
@@ -42,32 +42,43 @@ Eine wachsende Crew zu verwalten ist chaotisch. Indem du eine zentrale Wahrheit 
 
 <li>
 
-**Crew-Planung (offene Slots)**
+**Deine Crew planen (Vacant Slots)**
 
-Du brauchst keinen einzigen Kontakt in deinem Rolodex, um mit der Besetzung zu beginnen. Füge branchenübliche Rollen hinzu (z.B. "Key Grip"), um einen **offenen Slot** zu erstellen. Sobald du jemanden eingestellt hast, weise einfach einen bestehenden oder neu eingeladenen Kontakt dem Slot zu. Die Rolle, die du zugewiesen hast, wird dann für künftige Projekte auf diesem Kontakt gemerkt.
+Du brauchst keinen einzigen Kontakt in deinem Rolodex, um mit der Besetzung zu beginnen. Füge branchenübliche Rollen hinzu (z. B. "Key Grip"), um einen **Vacant Slot** anzulegen. Sobald du jemanden engagierst, klicke auf den Slot und weise einen bestehenden oder neuen Kontakt zu. Die zugewiesene Rolle wird dann für künftige Projekte an diesem Kontakt gemerkt.
 
-Wenn die Rolle, die du brauchst, nicht in der Liste steht, tippe sie in das Rollen-Suchfeld und wähle **Create "…" as a custom role**. Eigene Rollen gehören zu deinem Workspace, jedes Projekt darin kann sie also nutzen, und sie sammeln sich in ihrer eigenen Abteilung **Custom** am Ende des Boards. Details in [Cast & Crew verwalten](/de/guides/managing-cast-crew).
+Steht die Rolle, die du brauchst, nicht in der Liste, tippe sie ins Rollensuchfeld und wähle **Create "Unit Medic" as a custom role** (Mit deinem eigenen Namen in den Anführungszeichen). Eigene Rollen gehören zu deinem Workspace, jedes Projekt darin kann sie also nutzen, und sie sammeln sich in einer eigenen Abteilung **Custom** am Ende des Boards. Die Einzelheiten stehen in [Cast & Crew verwalten](/de/guides/managing-cast-crew).
+
+Fügst du einen Kontakt mit einer E-Mail-Adresse hinzu, die dein Workspace schon hat, bietet CineLog den bestehenden Kontakt an, statt einen zweiten anzulegen.
+
+</li>
+<li>
+
+**Eine Rolle ändern**
+
+Die Rolle eines Slots kann sich ändern, nachdem er angelegt wurde, frei oder besetzt. Nutze **Change** in der Zeile Role des Rollendialogs, das Tausch-Symbol auf einer freien Karte oder **Change Role** im Menü **⋯** einer Karte auf dem Smartphone. Die Person im Slot, die Cast-Nummer und die Figuren-Verknüpfung bleiben. Ein Talent-Slot wechselt nur zwischen Talent-Rollen.
 
 </li>
 <li>
 
 **Cast-Nummern & Figuren**
 
-Talent-Slots tragen eine **Cast-Nummer** – die Nummer, die die Disposition und der Day Out of Days verwenden. Der [Drehbuchauszug](/de/breakdown) legt nummerierte Slots für deine Figuren automatisch an, oder du setzt die Nummern von Hand im Character-Bereich des Slots, der den Slot zugleich mit einer Figur verknüpft ("Jane Doe as MARIA"). Drücke lange auf eine Cast-Zeile und ziehe sie, um umzuordnen – der ganze Cast nummeriert sich passend zur neuen Reihenfolge neu, Talent zuerst, dann Background.
+Talent-Slots tragen eine **Cast-Nummer**, die Nummer, die die Disposition und der Day Out of Days nutzen, als Badge auf der Karte des Slots. Der [Drehbuchauszug](/de/breakdown) legt nummerierte Slots für deine Figuren automatisch an, und **Link** (Verknüpfen) in der Zeile Character des Rollendialogs verbindet einen Slot mit einer Figur, sodass auf der Karte unter dem Namen des Schauspielers "MARIA — Principal" steht. Drücke lange auf eine Cast-Zeile und ziehe sie, um umzuordnen: Der ganze Cast wird passend zur neuen Reihenfolge neu nummeriert, erst Talent, dann Background.
 
 </li>
 <li>
 
-**Duale Kontakt-Ansichten**
+**Zwei Ansichten der Kontakte**
 
-Arbeitest du auf einem Handy oder einem großen Monitor? Such dir deine Ansicht aus. Die **Cast & Crew-Ansicht** gibt dir ein Kanban-Style-Board mit Abteilungs-Slots (z.B. Kamera -> Grip -> Key Grip). Die **Kontakte-Ansicht** ist ein flacher, einfacher Rolodex deiner Kontakte, der nativ über deinen gesamten Workspace verteilt ist.
+Die Ansicht **Cast & Crew** zeigt deine Abteilungen als Spalten von Rollen-Slots, gruppiert, wie Produktionen sie gruppieren (z. B. Grip & Electric → Grip → Key Grip). **Display** schaltet ihr **Layout** zwischen **Horizontal** (Spalten) und **Vertical** (einer Tabelle) um. Auf dem Smartphone laufen die Abteilungen in einer Liste nach unten, und das Menü **⋯** jeder Karte enthält **Change Role** und **Remove Role** (Rolle entfernen). Die Ansicht **Contacts** ist eine flache Liste deiner Kontakte über deinen ganzen Workspace. Auf Computer oder Tablet sitzt sie in der Seitenleiste unter Cast & Crew. Auf dem Smartphone wechselst du mit dem Umschalter **Cast & Crew** | **Contacts** am unteren Bildschirmrand.
 
 </li>
 <li>
 
-**Granularer Projektzugriff & Einladungen**
+**Projektzugriff & Einladungen**
 
-Einem Kontakt eine Projektrolle zuzuweisen, sendet ihm automatisch eine E-Mail-Einladung und setzt seinen Zugriff auf ausstehend, bis er annimmt. Er erhält nur die Rechte, die seine Rolle gewährt, und CineLog löst individuelle Overrides intelligent gegen abteilungsbezogene Voreinstellungen auf, sodass du den Zugriffsumfang einer Einzelperson sicher anpassen kannst. Nutze den **Intent-Toggle**, um den Zugriff für Kontakte auszuschalten, die nur auf den Dispositionen bleiben sollen.
+Weist du einen Kontakt einer Rolle zu und **Send Invite** (Einladung senden) ist an, bekommt er eine Einladung per E-Mail und tritt bei, sobald er sie annimmt. Klicke auf eine besetzte Karte, um ihren Rollendialog zu öffnen: **App Access** (App-Zugriff) zeigt, wo die Person steht, mit einem Schalter, der ihren Zugriff ein- oder ausschaltet, und das **Zugriffsraster** der Rolle darunter legt fest, was alle in dieser Rolle ansehen und bearbeiten können, Werkzeug für Werkzeug. Wer in seiner Rolle Edit auf Cast & Crew hat, kann es ändern. Der Zugriff auf Pitch Deck bleibt beim Projektinhaber. Schalte den Zugriff aus oder weise mit ausgeschaltetem Send Invite zu, wenn Kontakte nur auf Dispositionen stehen sollen. Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
+
+Als Workspace-Inhaber öffnest du mit **Access** in der oberen Leiste **Workspace Access**: alle mit App-Zugriff über deine Projekte hinweg, ein Schalter pro Person pro Projekt, und wie viele Plätze deines Tarifs sie belegen. Im kostenlosen Tarif können zwei Personen außer dir App-Zugriff haben. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
 
 </li>
 
@@ -77,11 +88,11 @@ Einem Kontakt eine Projektrolle zuzuweisen, sendet ihm automatisch eine E-Mail-E
 ## Integriertes Daten-Ökosystem
 
 <Aside type="tip">
-Die Kontakte, die du hinzufügst, und die Rollen, die du organisierst, fungieren als zentrales Nervensystem für die Planung deiner Drehtage.
+Die Kontakte, die du hinzufügst, und die Rollen, die du organisierst, fließen direkt in die Planung und Durchführung deiner Drehtage.
 </Aside>
 
-<Aside type="tip" title="Vorteile der Daten-Routing">
--   **Disposition-Automatisierung**: Dispositionen ziehen aus deiner Cast & Crew und aus den Personen, die an den geplanten Einstellungen des jeweiligen Tages hängen, und übernehmen deine wiederkehrende Crew aus vorherigen Tagen – so musst du nicht jeden Tag dieselbe Liste neu eintippen.
--   **Vereinheitlichter Konto-Scope**: Dein Kontakt-Rolodex umspannt den gesamten Workspace. Bearbeitest du E-Mail oder Telefonnummer eines Kontakts, gilt das global für jedes Projekt, in dem du ihn besetzt hast – frustrierende Duplikate entfallen.
--   **Massenauswahl**: Nutze Selektions-Aktionen, um schnelle, gleichzeitige Bulk-Edits über deine gesamte Liste auszuführen, statt einfache Änderungen immer wieder zu wiederholen.
+<Aside type="tip" title="Vorteile des Datenflusses">
+-   **Automatisierung der Dispositionen**: Dispositionen greifen auf Cast & Crew und auf die Personen zu, die an den geplanten Einstellungen jedes Tages hängen, und sie übernehmen deine wiederkehrende Crew von den Vortagen. So tippst du nicht jeden Tag dieselbe Liste neu ab.
+-   **Ein Geltungsbereich für das ganze Konto**: Dein Kontakt-Rolodex umfasst den ganzen Workspace. Die Änderung der E-Mail oder Telefonnummer eines Kontakts gilt in jedem Projekt, in dem du ihn besetzt hast, und jede E-Mail-Adresse gehört zu einem Kontakt, sodass dieselbe Person nicht zweimal gespeichert wird.
+-   **Mehrfachauswahl**: Wähle mehrere Slots aus und nutze **Unassign Selected** (Zuweisung der Auswahl aufheben) oder **Delete Selected** (Auswahl löschen), um deine Teamliste in einem Zug zu ändern, statt dieselbe Änderung immer wieder zu machen.
 </Aside>

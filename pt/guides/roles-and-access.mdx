@@ -1,0 +1,135 @@
+---
+title: Funções e acesso
+lastUpdated: 2026-12-08
+description: "Quem pode abrir um projeto e o que pode alterar: acesso ao app por pessoa, a grade View e Edit por função, o que um membro somente leitura vê, Change Role, a página Workspace Access e como os assentos são contados."
+---
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Este guia assume [O básico](/pt/guides/introduction) e [Gerenciar elenco e equipe](/pt/guides/managing-cast-crew).
+
+Todo mundo que trabalha em um projeto com você entra por uma função no quadro de [Elenco e Equipe](/pt/castandcrew). Duas coisas decidem o que a pessoa pode fazer ali. A primeira é se ela tem **acesso ao app**: alguém pode estar na sua lista e nas suas ordens do dia sem nunca abrir o app. A segunda é a **grade de acesso** da função, que diz o que qualquer pessoa com aquela função pode ver e editar neste projeto.
+
+O acesso pertence à função, não à pessoa. Se dois atores são ambos Principal, eles veem e fazem as mesmas coisas, e mudar o acesso de Principal muda para os dois. Uma pessoa com várias funções em um projeto recebe tudo o que qualquer uma das funções dela permite. O proprietário do projeto sempre tem tudo.
+
+## Dar acesso ao app a alguém
+
+Abra o diálogo da função da pessoa: no quadro Cast & Crew, clique no cartão dela (no celular, toque nele). O diálogo tem a pessoa à esquerda e o acesso dela à direita. No topo do lado direito fica **App Access** (acesso ao app): uma linha que diz a situação dela, e uma chave.
+
+| A linha de situação diz | O que significa |
+|---|---|
+| No app access | A pessoa está só na lista. Ligue a chave para convidá-la. |
+| Invitation will be sent | A chave está ligada e o e-mail de convite está a caminho. |
+| Invited, not accepted yet | O e-mail foi enviado. **Resend** (reenviar) o envia de novo. |
+| Has access | A pessoa aceitou e está trabalhando no projeto. |
+| Declined the invitation | A pessoa recusou. **Invite Again** (convidar de novo), ou a chave, envia um novo convite. |
+| Needs an email address to be invited | O contato não tem e-mail. Use **Edit** (editar) na linha Email para adicionar um. |
+| App access limit reached | Todos os assentos do seu plano estão ocupados. Veja [Como os assentos são contados](#como-os-assentos-são-contados). |
+| Owner, full access | O proprietário do projeto. Não há chave. |
+
+Desligar a chave tira o acesso da pessoa na hora. Ela continua na lista e nas ordens do dia. Alguém que já aceitou um convite para outro projeto do seu workspace entra na hora, sem um novo e-mail.
+
+Depois de **Resend** ou **Invite Again**, o app diz "Invitation sent to" e o nome da pessoa, e o botão descansa por um minuto, para que um clique duplo envie um único e-mail. O CineLog envia no máximo um convite por minuto, e dez ao todo, para a mesma pessoa no mesmo projeto. Além disso, o app diz por que não enviou.
+
+## A grade de acesso
+
+Abaixo de App Access fica a parte do diálogo que é da própria função. O título dela nomeia a função, por exemplo **Principal Access**, e a linha abaixo diz quantas pessoas ela alcança: "Applies to 2 people with this role" (vale para 2 pessoas com esta função). Abaixo disso fica a grade: uma linha por ferramenta, com uma marcação **View** (ver) e uma marcação **Edit**.
+
+As linhas, de cima para baixo: **Full access**, **Shot List**, **Storyboard**, **AV Script**, **Schedule**, **Script**, **Call Sheets**, **Cast & Crew**, **Media Explorer**, **/refs** (a biblioteca de frames de filmes [/refs](https://therefs.org)) e **Pitch Deck**.
+
+Uma marcação vale no momento em que você clica. Não há botão Save, e a grade sempre mostra o que está guardado, então, se outra pessoa muda a função enquanto você a tem aberta, as marcações se movem.
+
+Como as marcações funcionam juntas:
+
+- **Edit inclui View.** Marcar Edit marca View e o prende. Desmarcar Edit deixa View marcado.
+- **Shot List, Storyboard e AV Script compartilham um único Edit**, desenhado como uma caixa alta ao lado das três linhas, porque os três editam os mesmos planos.
+- **O View de Shot List inclui Storyboard, AV Script e Schedule.** Sem ele, cada um desses três pode ser marcado sozinho. É assim que você dá a um revisor do cliente o Roteiro AV e nada mais.
+- **Schedule tem seu próprio Edit.** Ele deixa a função rearranjar o [Cronograma](/pt/schedule): a ordem das tiras, as quebras de dia, os banners, os horários de início, as estimativas e as cores do quadro. Uma função com Edit em Shot List ainda pode mudar o dia de um plano ou o elenco de uma cena pela decupagem.
+- **O Edit de Media Explorer** inclui adicionar arquivos, além de movê-los, renomeá-los e excluí-los.
+- **/refs** tem uma única marcação, seu View: "Search and add reference frames" (buscar e adicionar frames de referência, veja [Frames de referência](/pt/referenceframes)). Sem ela, toda entrada de /refs no projeto fica oculta para aquela pessoa. Ela vem ligada por padrão para os departamentos Production e Creative, o Writer, o Director of Photography e o Cinematographer.
+- **Pitch Deck** é o proprietário do projeto quem define. Para qualquer outra pessoa, a linha fica esmaecida e diz "Set by the project owner" (definido pelo proprietário do projeto). View deixa a pessoa abrir, apresentar e comentar o [Pitch Deck](/pt/pitchdeck). Edit deixa alterá-lo, exportá-lo e compartilhá-lo.
+- **Full access** é a primeira linha, uma chave em vez de marcações: "Everything except /refs and Pitch Deck" (tudo, exceto /refs e Pitch Deck). Com ela ligada, toda marcação que ela cobre fica ligada e presa. Desligue-a e todas elas continuam marcadas em Edit, então você não perde nada e pode baixar marcações uma a uma a partir daí.
+
+Quando o acesso de uma função neste projeto difere do padrão dela, **Reset** (restaurar) aparece ao lado do título e o devolve ao padrão.
+
+### Quem pode mudar o acesso
+
+Qualquer pessoa cuja função tenha **Edit** em **Cast & Crew** pode mudar a lista e o acesso de todas as funções, não só o proprietário. Isso permite passar a entrada de novas pessoas para um coordenador de produção. Algumas coisas ficam com o proprietário do projeto, seja qual for a função:
+
+- O acesso ao Pitch Deck, e colocar alguém em uma função que tem acesso ao Pitch Deck.
+- Os perfis de empresa das ordens do dia (criar, editar, e os logos deles).
+- A página [Workspace Access](#workspace-access).
+
+Você não pode tirar de si mesmo o direito de gerenciar o acesso. Se uma alteração deixaria todas as suas funções sem Edit em Cast & Crew, a marcação fica onde estava e o app diz "You would lose the right to manage access" (você perderia o direito de gerenciar o acesso). O proprietário nunca é impedido.
+
+Alguém cuja função pode ver Cast & Crew mas não editá-lo vê o mesmo diálogo com todas as chaves e marcações desativadas.
+
+## O que um membro somente leitura vê
+
+Um membro cuja função dá a uma ferramenta View mas não Edit pode abrir essa ferramenta e ler tudo o que há nela. Nada na página grava:
+
+- Os botões que adicionam, excluem ou movem coisas somem: **New Shot**, **New Banner**, **New Call Sheet**, **Send**, **Import**, **Add Role**, **Add Contact**, **Import CSV**, e Undo e Redo. **Display** também some na Decupagem, no Storyboard, nas Ordens do Dia e em Elenco e Equipe. O Editor de Roteiro, a Análise Técnica do Roteiro, o Roteiro AV e o Cronograma o mantêm.
+- Linhas e células não abrem para edição, nada pode ser selecionado ou arrastado, e os atalhos de teclado que editam não fazem nada.
+- No roteiro, o cursor se move e o texto pode ser selecionado e copiado, mas digitar não muda nada. Os botões de elemento e de formato e o menu de cena somem.
+- Nas Ordens do Dia, só aparecem os dias que já têm uma ordem do dia, e abrir uma não cria nada.
+- Export, Print, Find e o zoom ficam.
+
+Uma ferramenta que a função não pode ver de jeito nenhum fica fechada para a pessoa. **AV Script** e **Schedule** saem da navegação. As outras ferramentas abrem em **Access Restricted** (acesso restrito), "You don't have permission to view Shot List." (com o nome da ferramenta), e uma lista abaixo de "You have access to" com links para as ferramentas que ela pode abrir.
+
+## Mudar a função de alguém
+
+A função de uma vaga pode mudar depois que ela é criada, esteja em aberto ou com alguém nela. O caso comum é uma vaga de elenco que a [Análise Técnica do Roteiro](/pt/breakdown) criou: ela estima Principal, Supporting ou Day Player por quantas cenas o personagem tem, e o palpite nem sempre está certo.
+
+<Steps>
+1. Comece a mudança de onde a vaga estiver. No diálogo da função, pressione **Change** (mudar) na linha **Role**. Em um cartão em aberto, passe o mouse e pressione o ícone de troca (a dica dele é **Change Role**, mudar função). No celular, abra o menu **⋯** do cartão e escolha **Change Role**.
+2. Escolha a nova função na lista. Uma vaga de Talent (Principal, Supporting, Day Player) só oferece outras funções de Talent. Qualquer outra vaga, Background inclusive, só oferece funções fora de Talent.
+3. Pressione **Change Role**.
+</Steps>
+
+A vaga mantém a pessoa que está nela, seu número de elenco e seu vínculo com o personagem no Breakdown. Rodar de novo a marcação automática de elenco não a muda de volta. O cartão vai para o departamento da nova função e, se a pessoa tem acesso ao app, o acesso dela agora vem da grade da nova função. Mudar uma função exige Edit em Cast & Crew.
+
+## Workspace Access
+
+O proprietário do workspace tem uma página que lista todos com acesso ao app, em todos os projetos do workspace. Abra-a por **More** → **Workspace Access**, ou com **Access** (acesso) na barra de Cast & Crew. No celular, ela está no sheet More, e **Access** é um ícone na barra do app de Cast & Crew. Quem não é o proprietário do workspace lê ali "Only the workspace owner can manage access" (só o proprietário do workspace pode gerenciar o acesso).
+
+O topo da página conta os assentos em uso, por exemplo "2 of 2 seats used", com a regra abaixo: "One person takes one seat, in any number of projects. The owner takes none." (uma pessoa ocupa um assento, em qualquer número de projetos, e o proprietário não ocupa nenhum). Quando todos os assentos estão ocupados, **Upgrade** aparece.
+
+Abaixo, cada projeto em que alguém tem acesso ganha uma seção, com o projeto aberto primeiro. Cada pessoa mostra seu e-mail, suas funções e uma linha de situação. Alguém que trabalha em vários projetos lê "Same seat in" (mesmo assento em) e o outro projeto, porque continua ocupando um único assento. Os projetos em que ninguém tem acesso ficam de fora.
+
+Cada pessoa tem uma chave por projeto. Desligá-la remove o acesso dela naquele projeto, para todas as funções dela ali de uma vez, e libera o assento se ela não tem nenhum em outro lugar. A linha fica na página, esmaecida e marcada como "Access removed" (acesso removido), até você sair, para que você possa ligá-la de novo. Religar uma pessoa que já tinha aceitado devolve o acesso a ela sem um novo e-mail de convite.
+
+### Como os assentos são contados
+
+- Uma pessoa ocupa um assento, não importa quantas funções e projetos tenha.
+- O proprietário não ocupa nenhum.
+- Uma pessoa ocupa um assento assim que é convidada, antes de aceitar.
+- Desligar o acesso dela, ou ela recusar o convite, libera o assento.
+
+O plano gratuito tem 2 assentos, o Filmmaker 20, o Production Company 50 e o Studio 100. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
+
+Quando todos os assentos estão ocupados, o diálogo da função de alguém sem acesso mostra "App access limit reached" e "Your plan includes app access for 2 people" (com o número do seu plano). A chave fica desativada, **Upgrade** abre a página Subscription, e o proprietário do workspace também recebe um link **See who has access** (ver quem tem acesso) para esta página. A pessoa continua na sua lista e nas suas ordens do dia. Quem já tem acesso continua com a chave funcionando.
+
+## Desfazer e reverter alterações
+
+Undo e Redo só desfazem o que você fez neste dispositivo. A página **Updates** (atualizações) lista as alterações recentes do projeto, e todo membro pode abri-la. Cada pessoa vê as alterações das ferramentas que a função dela pode ver.
+
+Em Updates, o proprietário do projeto pode reverter a alteração de qualquer pessoa. Um membro só pode reverter as próprias. Na linha de outra pessoa, a opção fica desativada com "Only the project owner can revert other people's changes" (só o proprietário do projeto pode reverter alterações de outras pessoas). Veja [Desfazer e Atualizações](/pt/undo).
+
+## Compartilhar mídia
+
+Os arquivos da biblioteca de mídia do workspace seguem um compartilhamento próprio, separado da grade de funções. O proprietário do workspace pode compartilhar a biblioteca, uma das pastas dela ou um único arquivo com uma pessoa ou com uma função, em View ou Edit. Veja [Explorador de Mídia](/pt/mediaexplorer).
+
+## Se isso não estiver funcionando
+
+*Não consigo marcar Pitch Deck.* Só o proprietário do projeto define o acesso ao Pitch Deck.
+
+*Minha marcação voltou e o app disse "You would lose the right to manage access".* A alteração deixaria você sem Edit em Cast & Crew. Peça ao proprietário para fazê-la.
+
+*A chave está acinzentada e diz "Needs an email address to be invited".* Pressione **Edit** na linha Email, adicione o endereço, e a chave volta a funcionar.
+
+*O app disse "Access for this role was changed elsewhere. Try again."* Outra pessoa mudou a mesma função em outro dispositivo antes. O diálogo agora mostra a versão dela. Faça sua alteração de novo.
+
+*Alguém aceitou o convite, mas vê Access Restricted.* A função da pessoa não tem View naquela ferramenta. Marque-o na grade da função.
+
+<Aside type="note">
+O acesso é definido por projeto. Mudar o que Principal pode fazer em um projeto deixa todos os outros projetos como estavam.
+</Aside>

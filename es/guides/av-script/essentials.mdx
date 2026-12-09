@@ -1,88 +1,93 @@
 ---
 title: Fundamentos del Guion AV
-lastUpdated: 2026-07-10
-description: "La tabla del Guion AV fila por fila — de dónde salen las filas, escribir audio y GFX, texto enriquecido, cronometrar frente a un objetivo, ajustes de visualización, el diseño en el teléfono, la exportación a PDF y el comportamiento sin conexión."
+lastUpdated: 2026-12-08
+description: "La tabla del Guion AV fila por fila: de dónde salen las filas, escribir audio y GFX, texto enriquecido, cronometrar frente a un objetivo, Deshacer y Rehacer, ajustes de visualización, la disposición en el teléfono, la exportación a PDF y el comportamiento sin conexión."
 ---
 
-El Guion AV es el guion a dos columnas para comerciales y otros spots cronometrados: lo que el público oye a la izquierda, lo que ve a la derecha, una fila por plano, con un total acumulado frente a tu duración objetivo. Esta guía cubre la mecánica del día a día para construir uno. Para el resumen de la funcionalidad, ver [Guion AV](/es/avscript); para las rondas de revisión con un cliente, ver [Revisión del cliente](/es/guides/av-script/client-review).
+El Guion AV es el guion a dos columnas para anuncios y otros spots cronometrados: lo que el público oye a la izquierda, lo que ve a la derecha, una fila por plano, con un total acumulado frente a tu duración objetivo. Esta guía cubre la mecánica del día a día para construir uno. Para el resumen de la función, consulta [Guion AV](/es/avscript). Para las rondas de revisión con un cliente, consulta [Revisión del cliente](/es/guides/av-script/client-review).
 
-Esta guía da por supuesto [Lo básico](/es/guides/introduction). El vocabulario click-tap-drag es el mismo que en el resto de la app.
+Esta guía da por supuesto [Conceptos básicos](/es/guides/introduction). El vocabulario de clic, toque y arrastre es el mismo que en el resto de la app.
 
 ## De dónde salen las filas
 
-Crea filas directamente en el Guion AV con **Add row**, o planifica los planos en la Lista de Planos Lineal — de cualquiera de las dos maneras acabas con las mismas filas: el Guion AV y la Lista de Planos Lineal se mantienen sincronizados, en el mismo orden. Los encabezados de escena no se renderizan como filas; la tabla es una sucesión plana de planos. Los planos que existen solo en un tablero de cuadrícula no aparecen en el Guion AV — este sigue la lista Lineal (ver [Lineal vs Producción](/es/guides/shot-list/linear-vs-production) para la distinción).
+Crea filas directamente en el Guion AV con **Add row** (añadir fila) en la barra (o `Cmd / Ctrl + N`), o planifica los planos en la Lista de Planos Lineal. De cualquiera de las dos maneras acabas con las mismas filas: el Guion AV y la Lista de Planos Lineal se mantienen sincronizados, en el mismo orden. Los encabezados de escena no se muestran como filas. La tabla es una serie continua de planos. Los planos que existen solo en un tablero de cuadrícula no aparecen en el Guion AV, porque este sigue la lista Lineal (consulta [Lineal vs Producción](/es/guides/shot-list/linear-vs-production) para la diferencia).
 
 Como los dos se mantienen sincronizados, las ediciones se escriben en ambas direcciones:
 
-- **Add row** en una tabla vacía crea un primer plano directamente en la escena 1. En una tabla con filas, abre el diálogo Add New Shot de la Lista de Planos para que elijas la escena.
-- **Arrastra una fila para reordenar** — el nuevo orden persiste como el orden lineal de la Lista de Planos.
-- **Eliminar filas elimina planos.** Selecciona filas y pulsa **Delete selected**; la confirmación te avisa: *"This removes the shots from the Shot List too."* (esto elimina los planos también de la Lista de Planos). No existe un borrado solo del AV.
+- **Add row** en una tabla vacía crea directamente un primer plano en la escena 1. En una tabla con filas, abre el diálogo **Add New Shot** de la Lista de Planos para que elijas la escena.
+- **Arrastra filas para reordenar.** Selecciona filas con `Cmd / Ctrl` y clic (`Shift` y clic para un rango) o con una pulsación larga, y arrástralas. El nuevo orden pasa a ser el orden lineal de la Lista de Planos.
+- **Eliminar filas elimina planos.** Con filas seleccionadas, la barra se convierte en una barra de selección. Pulsa **Delete Selected** (eliminar lo seleccionado), que muestra el recuento, como **Delete Selected (3)**. La confirmación te avisa: *"This removes the shots from the Shot List too."* No existe una eliminación solo del AV. `Esc` quita la selección.
 
-Una tabla vacía lo dice ella misma: *"No shots yet. Use “Add row”, or add shots in the Shot List — they appear here automatically."* — aún no hay planos; usa Add row o añade planos en la Lista de Planos y aparecerán aquí automáticamente. Si ya construiste una lista de planos, tu Guion AV está pre-poblado en el momento en que lo abres. Ver [Lo esencial de la lista de planos](/es/guides/shot-list/essentials) para los bloques básicos a nivel de plano.
+Una tabla vacía dice *"Start by adding a new shot."*, y hacer clic en **new shot** añade la primera fila. Si ya has creado una lista de planos, tu Guion AV ya está rellenado en el momento en que lo abres. Consulta [Fundamentos de la lista de planos](/es/guides/shot-list/essentials) para las piezas básicas a nivel de plano.
 
 ## La tabla
 
 Cinco columnas:
 
-- **Row** — el número de plano encima de una píldora de duración `MM:SS`. Haz clic en el número para mover el plano a otra escena; haz clic en la píldora para fijar la duración de la fila.
-- **Audio** — una línea por cada etiqueta de audio activada que tenga texto (`VO: …`, `SFX: …`), renderizada como texto enriquecido.
-- **Visual** — una línea de metadatos con chips (INT/EXT · tipo de plano · movimiento de cámara, cada uno clicable de forma independiente), la descripción del plano, las líneas de GFX que haya, y una miniatura PreVis a la derecha cuando Show PreVis está activado.
-- **Status** — el estado de revisión de la fila: Draft, Review, Approved o Rewrite. Puedes sobrescribirlo manualmente desde el menú de estado (una confirmación te avisa de que lo estás sobrescribiendo), pero normalmente los estados los dirigen las rondas de revisión — ver [Revisión del cliente](/es/guides/av-script/client-review).
-- **Comments** — un margen que muestra el último comentario y el recuento de cada fila; haz clic en él para abrir el panel del hilo de la fila.
+- **Row**: el número de plano sobre una píldora de duración `MM:SS`. Haz clic en el número para mover el plano a otra escena. Haz clic en la píldora para fijar la duración de la fila.
+- **Audio**: una línea por cada entrada de audio activada que tiene texto (`VO: …`, `SFX: …`), mostrada como texto enriquecido.
+- **Visual**: una línea de chips de metadatos (INT/EXT · tipo de plano · movimiento de cámara, cada uno clicable por separado), la descripción del plano, las líneas de GFX que haya y una miniatura de PreVis a la derecha cuando **Show PreVis** (mostrar PreVis) está activado.
+- **Status**: el estado de revisión de la fila, DRAFT, REVIEW, APPROVED o REWRITE. Puedes fijarlo a mano desde el menú de estado, tras una confirmación **Set Status?**, pero los estados normalmente vienen de las rondas de revisión, y editar una fila aprobada la devuelve a REWRITE. Consulta [Revisión del cliente](/es/guides/av-script/client-review).
+- **Comments**: un margen que muestra el último comentario de cada fila y el recuento. Haz clic en él para abrir el panel del hilo de la fila.
 
-Dos campos merecen una etiqueta de advertencia. **INT/EXT es a nivel de escena** — cambiarlo desde el chip de una fila lo cambia para todos los planos de esa escena, aquí y en la Lista de Planos. Y la **descripción es la descripción de plano compartida** — el mismo campo que muestra la Lista de Planos, así que reescribirla aquí la reescribe en todas partes.
+Dos campos merecen una etiqueta de advertencia. **INT/EXT es de la escena**: cambiarlo desde el chip de una fila lo cambia para todos los planos de esa escena, aquí y en la Lista de Planos. Y la **descripción es la descripción compartida del plano**, el mismo campo que muestra la Lista de Planos, así que cambiar su texto aquí lo cambia en todas partes.
 
-## Escribir el audio
+## Escribir audio
 
-Haz clic en la celda Audio de una fila para abrir el editor. Cuatro chips conmutables — **VO**, **SFX**, **MX**, **DIALOGUE** — se sitúan en la parte superior, y cada etiqueta tiene su propio texto enriquecido. Comportamiento de los chips:
+Haz clic en la celda Audio de una fila para abrir el editor. Hay cuatro chips arriba, **VO**, **SFX**, **MX** y **DIALOGUE**, y cada uno tiene su propio texto enriquecido. Sin ninguno activado, el editor dice *"Turn on a type (VO, SFX, …) to write its audio."* Comportamiento de los chips:
 
-- Toca un chip **desactivado** para activar la etiqueta y empezar a escribir en ella.
-- Toca un chip **activado pero inactivo** para cambiar al texto de esa etiqueta.
-- Toca el chip **activo** para desactivar la etiqueta. Su texto se oculta, no se elimina — reactiva el chip y estará de vuelta.
+- Toca un chip que está **desactivado** para activarlo y empezar a escribir en él.
+- Toca un chip que está **activado pero no es en el que estás escribiendo** para cambiar a su texto.
+- Toca el chip **activo** para desactivarlo. Su texto se oculta, no se borra: vuelve a activar el chip y ahí está.
 
-La celda de solo lectura renderiza una línea por cada etiqueta activada que tenga texto; las etiquetas activadas pero vacías no renderizan nada. Una sola fila puede llevar las cuatro — una línea de voz en off sobre una entrada musical sobre una nota de efectos.
+La celda muestra una línea por cada chip que está activado y tiene texto, con una etiqueta como `DIALOGUE:`. Un chip que está activado pero vacío no muestra nada. Una sola fila puede llevar los cuatro: una línea de voz en off sobre una entrada de música sobre una nota de efectos.
 
 ## Superposiciones GFX
 
-Los gráficos viven en el editor Visual. Ábrelo, pulsa **+ GFX** y elige un tipo: **Lower Third**, **Super**, **Full Screen**, **Bug** o **End Card**. Cada entrada recibe su propio chip y su propio texto enriquecido, una fila puede llevar varias entradas (incluidos duplicados del mismo tipo), y las entradas se renderizan bajo la descripción como líneas etiquetadas (`SUPER: 30% off this week`). Para eliminar una, haz activo su chip y pulsa la ✕ que aparece en él.
+Los gráficos están en el editor Visual. Ábrelo y verás un chip **Description** para la descripción del plano, y después un enlace **GFX** con un signo más. Púlsalo y elige un tipo: **Lower Third**, **Super**, **Full Screen**, **Bug** o **End Card** (en el teléfono, aparecen en un panel **Add Graphic**). Cada entrada recibe su propio chip y su propio texto enriquecido, una fila puede llevar varias entradas (incluso dos del mismo tipo), y las entradas se muestran bajo la descripción como líneas etiquetadas (`SUPER: 30% off this week`). Para quitar una, activa su chip y pulsa la ✕ que lleva, **Remove Graphic**.
 
 ## Texto enriquecido
 
-El texto de Audio y GFX admite exactamente tres formatos: **negrita**, *cursiva* y enlaces. Para añadir un enlace, selecciona texto y usa el botón de enlace de la barra de herramientas — el diálogo **Add link** pide una URL (`https://example.com`). Con el cursor sobre un enlace existente, el mismo diálogo se abre como **Edit link**, pre-rellenado — aplica ahí una URL vacía para eliminar el enlace. Cuando alguien hace clic en un enlace en la tabla, la app pregunta *"Open this link?"* (¿abrir este enlace?) antes de lanzar el navegador.
+El texto de Audio y de GFX admite exactamente tres formatos: **negrita**, *cursiva* y enlaces. Para añadir un enlace, selecciona texto y pulsa el botón de enlace de la barra de herramientas. El diálogo **Add Link** acepta una URL en su campo **Link** (`https://example.com`). Pulsa **Apply** (aplicar). Con el cursor sobre un enlace existente, el mismo diálogo se abre como **Edit Link**, ya rellenado, con **Remove Link** para quitar el enlace. Cuando alguien hace clic en un enlace de la tabla, la app pregunta **Open Link?** antes de abrir el navegador.
 
-La acción de **borrado** de la barra de herramientas (el icono de retroceso) vacía por completo el texto activo — es un botón de borrón y cuenta nueva, no un botón de quitar formato.
+El botón **Clear** (borrar) de la barra de herramientas (el icono de retroceso, en el extremo derecho) borra por completo el texto activo. Es un botón para empezar de cero, no para quitar el formato.
 
 ## Cronometrar el spot
 
-Cada fila lleva su propia duración `MM:SS` — haz clic en la píldora bajo el número de plano para fijarla. La insignia en la parte superior central muestra el total de todas las filas.
+Cada fila lleva su propia duración. Haz clic en la píldora bajo el número de plano y escríbela en los campos **Minutes** y **Seconds**. Los segundos a partir de 60 pasan a minutos, así que 1 minuto y 90 segundos se convierte en 2:30, y una duración llega como máximo a 99:59. El indicador del centro de la barra muestra el total de todas las filas.
 
-Haz clic en la insignia para fijar un objetivo: **No target** (sin objetivo), un preajuste (15s, 30s, 45s, 60s, 90s) o **Custom…** para un `MM:SS` exacto. Con un objetivo fijado, la insignia muestra `total / objetivo`, y el total se pone en rojo en el momento en que las filas suman más que el objetivo — tu señal para recortar.
+Haz clic en el indicador para fijar un objetivo: **No Target** (sin objetivo), un valor predefinido (15s, 30s, 45s, 60s, 90s) o **Custom** (personalizado) para una duración exacta en minutos y segundos. Con un objetivo fijado, el indicador muestra `total / objetivo`, y el total se pone en rojo en el momento en que las filas suman más que el objetivo. Esa es tu señal para recortar.
 
 ## Ajustes de visualización
 
-El popup **Display** (escritorio) y la hoja inferior de ajustes de visualización (teléfono) exponen las mismas tres opciones:
+El menú emergente **Display** en un ordenador y el panel **Display Settings** en el teléfono ofrecen las mismas cuatro opciones:
 
-- **Show PreVis** — alterna las miniaturas PreVis en la columna Visual.
-- **PreVis aspect ratio** — la forma de encuadre a la que se recortan las miniaturas; solo se muestra mientras PreVis está activado.
-- **Shot numbers** — US (`1A, 1B, 1C`), EU (`1.1, 1.2, 2.1`) o UK (`1, 2, 3`).
+- **Shot Numbers**: US (`1A, 1B, 1C`), EU (`1.1, 1.2, 2.1`) o UK (`1, 2, 3`).
+- **Show PreVis**: muestra u oculta las miniaturas de PreVis en la columna Visual.
+- **Date Format**: el orden en que se escriben las fechas, el mismo ajuste que comparten todas las páginas.
+- **PreVis Aspect Ratio**: la forma del encuadre a la que se recortan las miniaturas. Solo se muestra mientras PreVis está activado.
 
-La relación de aspecto y el formato de numeración de planos se **comparten con la Lista de Planos** — cambiar cualquiera de los dos en cualquiera de las dos herramientas lo cambia en ambas. Ver [Ajustes de Visualización](/es/guides/shot-list/display-settings) para el lado de la lista de planos de esos ajustes.
+La relación de aspecto y el formato de los números de plano se **comparten con la Lista de Planos**: cambiar cualquiera de los dos en cualquiera de las dos herramientas lo cambia en ambas. Consulta [Ajustes de visualización](/es/guides/shot-list/display-settings) para el lado de la lista de planos de esos ajustes.
 
 ## En el teléfono
 
-El diseño de teléfono es una tarjeta por fila — desliza horizontalmente para moverte entre filas, como al hojear los [Storyboards](/es/storyboards). En cada tarjeta:
+La disposición del teléfono es una tarjeta por fila. Desliza de lado para pasar de una fila a otra, como al hojear los [Storyboards](/es/storyboards). La barra superior contiene **Undo** (deshacer) y **Redo** (rehacer), y después **Export**, **Add Row** y **Display Settings**, como iconos. **Add Row** abre el diálogo **Add New Shot** en la escena que estás mirando, y pasa a la fila nueva una vez añadida. En cada tarjeta:
 
-- **Doble toque en cualquier bloque para editarlo** — el número de escena, la duración, el estado, el bloque AUDIO, el bloque VISUAL, INT/EXT, el tipo de plano, el movimiento de cámara. Cada uno abre un editor en hoja inferior con la misma semántica que en escritorio.
-- La píldora flotante **Scene N** (visible cuando el proyecto tiene más de una escena) salta directamente a la primera fila de una escena.
-- El **botón de comentarios** abre el hilo de la fila como una hoja inferior. En el teléfono puedes leer el hilo y añadir nuevos comentarios de primer nivel; mantén pulsado uno de tus propios comentarios para eliminarlo.
-- El hueco PreVis de la tarjeta funciona también como cargador — toca el marcador de posición para añadir una imagen a un plano que no tenga.
+- **Toca dos veces cualquier bloque para editarlo**: el número de plano, la duración, el estado, el bloque AUDIO, el bloque VISUAL, INT/EXT, el tipo de plano, el movimiento de cámara. Cada uno abre un panel con las mismas opciones que en un ordenador. Un panel termina en **Cancel** y **Save**, y solo **Save** conserva la edición. **Cancel**, deslizar hacia abajo o tocar por encima del panel la descarta. El número de plano es la excepción: tocarlo dos veces abre un panel con el nombre del plano, como **Move Shot 1A**, donde escribes otro **Scene Number** y pulsas **Move** (mover).
+- La píldora flotante **Scene N** (se muestra cuando el proyecto tiene más de una escena) abre **Select Scene**, que salta directamente a la primera fila de una escena.
+- El **botón de comentarios** abre el hilo de la fila como un panel desde abajo. En el teléfono puedes leer el hilo y añadir comentarios nuevos de primer nivel. Mantén pulsado uno de tus propios comentarios para eliminarlo.
+- El hueco de PreVis de la tarjeta sirve también para subir imágenes: toca el marcador de posición para añadir una imagen a un plano que no tiene ninguna.
 
 ## Exportar un PDF
 
-Abre **Share** — el diálogo se abre en la pestaña **Export** (`Cmd / Ctrl + P` también te lleva allí) — y pulsa **Export PDF**. La salida es un documento A4 vertical: el nombre del proyecto y la duración total (con el objetivo, si está fijado) en el encabezado, y luego la tabla con las columnas **Row**, **Audio**, **Visual** y **PreVis**. La negrita, la cursiva y los enlaces sobreviven a la exportación — los enlaces son clicables en el PDF.
+Pulsa **Share** (compartir) en la barra (en el teléfono, el icono **Export**). El diálogo se abre en **Export**, y `Cmd / Ctrl + P` también te lleva ahí. Pulsa **Export PDF**. El resultado es un documento A4 vertical: el nombre del proyecto y la duración total (con el objetivo, si está fijado) en la cabecera, y después la tabla con las columnas **Row**, **Audio**, **Visual** y **PreVis**. La negrita, la cursiva y los enlaces sobreviven a la exportación, y los enlaces son clicables en el PDF.
 
-Los estados y los comentarios quedan deliberadamente **fuera** del PDF. Es una lectura limpia del guion, no un registro de revisión — para el feedback, envía un enlace de revisión ([Revisión del cliente](/es/guides/av-script/client-review)).
+Los estados y los comentarios **no** están en el PDF, a propósito. Es una lectura limpia del guion, no un registro de la revisión. Para recibir comentarios, envía un enlace de revisión ([Revisión del cliente](/es/guides/av-script/client-review)).
+
+## Deshacer y Rehacer
+
+**Undo** y **Redo** son los dos primeros iconos del extremo izquierdo de la barra, y los dos primeros de la barra superior del teléfono. `Cmd / Ctrl + Z` y `Cmd / Ctrl + Shift + Z` hacen lo mismo. Cerrar un editor de celda es un solo paso, por mucho que hayas escrito en él, y fijar el objetivo también. Eliminar un comentario es la excepción: la confirmación dice que no se puede deshacer. Consulta [Deshacer y Actualizaciones](/es/undo).
 
 ## Comportamiento sin conexión
 
-La edición funciona completamente sin conexión — filas, duraciones, audio, GFX, estados y comentarios se guardan localmente y se sincronizan al reconectar, como todo lo demás en CineLog. Lo que necesita conexión: crear, enviar o revocar enlaces de revisión (son operaciones de servidor), y el propio sitio web de revisión.
+La edición funciona sin conexión. Las filas, las duraciones, el audio, los GFX, los estados y los comentarios se guardan en el dispositivo y se sincronizan cuando vuelves a conectarte, como todo lo demás en CineLog. Lo que necesita conexión: crear, enviar o revocar enlaces de revisión (son operaciones del servidor), y el propio sitio web de revisión.

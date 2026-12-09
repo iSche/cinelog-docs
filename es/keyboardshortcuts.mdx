@@ -1,61 +1,233 @@
 ---
 title: Atajos de teclado
-lastUpdated: 2026-09-04
-description: "Todos los atajos de teclado en CineLog, agrupados por contexto. El diálogo dentro de la app (Cmd / Ctrl + K) es una referencia separada, mantenida a mano, que puede quedarse desactualizada."
+lastUpdated: 2026-12-08
+description: "Todos los atajos de teclado por defecto de CineLog, agrupados por página como los agrupa la lista Keyboard Shortcuts de la app. Todas las teclas se pueden cambiar, y tus teclas se guardan en tu cuenta."
 ---
+import { Aside } from '@astrojs/starlight/components';
 
-Los usuarios de Mac ven `Cmd`; los usuarios de Windows sustituyen por `Ctrl`. El diálogo dentro de la app que se abre con `Cmd / Ctrl + K` es una referencia similar, mantenida por separado a mano, así que puede quedarse desactualizada respecto a esta página.
+Esta página lista las teclas con las que viene CineLog. Puedes cambiar casi todas, y las teclas que fijas se guardan en tu cuenta, así que te siguen a tus otros ordenadores. Cómo cambiar una está en [Cambiar los atajos de teclado](/es/guides/keyboard-shortcuts).
 
-El teléfono no muestra una referencia de atajos: no hay un diálogo dentro de la app para el teléfono, ya que el uso en teléfono no suele involucrar atajos de teclado. Los usuarios de tablet con un teclado de hardware pueden usar todos los atajos listados aquí.
+## Abrir la lista en la app
 
-## Global
+La app lleva integrada la misma lista, y siempre muestra las teclas que tienes ahora, incluidas las que has cambiado.
 
-- `[` — alternar la barra lateral izquierda (expandida ↔ colapsada)
-- `Cmd / Ctrl + K` — abrir el diálogo de atajos de teclado
-- `Cmd / Ctrl + Shift + M` — alternar tema (claro / oscuro)
+- Abre el menú **More** (más; el engranaje de la parte inferior de la barra lateral) y elige **Keyboard Shortcuts** (atajos de teclado). Esto abre una página con todos los atajos, agrupados por página.
+- O pulsa `Cmd / Ctrl + K` en cualquier página, incluso mientras escribes. Se abre un diálogo con los atajos de la página en la que estás en primer lugar. Pulsa `Cmd / Ctrl + K` otra vez o `Esc` para cerrarlo.
 
-## Lista de planos (Lineal y Producción)
+## Cómo leer las teclas
 
-- `Cmd / Ctrl + N` — añadir un plano (o un banner si estás en la vista Producción)
-- `Shift + D` — alternar [Ajustes de Visualización](/es/guides/shot-list/display-settings)
-- `Shift + L` — alternar diseño de columna (ajustado ↔ desplazamiento)
-- `Shift + M` — alternar altura de fila compacta ↔ expandida
-- `Shift + S` — alternar el panel lateral del guion. Solo en la vista Lineal, en Producción no hace nada
-- `1` a `9` — alternar visibilidad de las primeras nueve columnas después de las columnas fijas Estado / Plano / Día
-- `Esc` — limpiar la selección actual
-- `Delete` / `Backspace` — eliminar por lotes los elementos seleccionados
+`Cmd / Ctrl` significa `Cmd` en un Mac y un iPad, y `Ctrl` en Windows, Linux y Android. En el navegador, en app.cinelog.com, sigue a tu ordenador, así que un navegador en Mac usa `Cmd`. `Alt` es la tecla Option en un Mac.
 
-## Editor de guion
+Los atajos de una página funcionan solo en esa página, y los de General funcionan en todas partes. Breakdown cuenta como una página propia, así que las teclas del Script Editor no funcionan ahí. Un atajo necesita sus teclas exactas: `Cmd / Ctrl + Shift + 1` no pone un Scene Heading.
 
-- `Cmd / Ctrl + 1` a `7` — establecer el tipo del párrafo actual (1 encabezado de escena, 2 personaje, 3 diálogo, 4 acción, 5 acotación, 6 transición, 7 letra de canción)
-- `Cmd / Ctrl + B` / `I` / `U` — negrita / cursiva / subrayado
-- `Cmd / Ctrl + E` — establecer el párrafo actual al tipo de elemento de texto centrado (no un alternador de alineación general)
-- `Cmd / Ctrl + I` — con el cursor sobre texto, alterna la cursiva. En caso contrario, inicia una importación de guion (el selector de archivos y la [revisión de importación](/es/guides/importing-scripts)) — igual que el botón **Import**, que lleva el atajo en su etiqueta
-- `Shift + Return` — salto de línea dentro del elemento actual
-- `Shift + P` — Poblar desde el Guion (se ejecuta aquí en el Editor de Guion; inerte en la lista de planos)
+"No key" significa que el atajo viene sin tecla. Sigue estando en la lista, y puedes darle una.
 
-### Zoom
+## General
 
-- `Cmd / Ctrl + =` / `Cmd / Ctrl + -` — acercar / alejar (pasos del 25 %, del 50 al 200 %)
-- `Cmd / Ctrl + 0` — restablecer el zoom para ajustar al ancho
-- `Cmd / Ctrl + scroll` — zoom sobre el puntero (el pellizco también funciona)
+| Atajo | Tecla por defecto |
+|---|---|
+| Keyboard Shortcuts (atajos de teclado) | `Cmd / Ctrl + K` |
+| Toggle Sidebar (mostrar u ocultar la barra lateral) | `Cmd / Ctrl + \` |
+| Toggle Light / Dark (tema claro u oscuro) | No key |
+| Clear Selection (limpiar la selección) | `Esc` |
+| Delete Selected (eliminar lo seleccionado) | `Delete` o `Backspace` |
+| Export (exportar) | `Cmd / Ctrl + P` |
+| Undo (deshacer) | `Cmd / Ctrl + Z` |
+| Redo (rehacer) | `Cmd / Ctrl + Shift + Z`, y también `Ctrl + Y` en Windows, Linux y Android |
 
-### Portada
+**Export** guarda la página en PDF en la Lista de Planos, la Lista de Planos de Producción y el Storyboard. En el Guion AV abre el diálogo de compartir por su lado Export. **Undo** y **Redo** actúan sobre la página en la que estás, igual que los dos botones del extremo izquierdo de su barra. Consulta [Deshacer y Actualizaciones](/es/undo). **Delete Selected** pregunta antes de eliminar.
 
-- `Tab` / `Shift + Tab` — campo siguiente / anterior de la portada, con el valor preseleccionado; `Tab` en el último campo entra en el cuerpo del guion
+## Projects
 
-## Editor de etiquetas del desglose
+| Atajo | Tecla por defecto |
+|---|---|
+| New Project (nuevo proyecto) | `Cmd / Ctrl + N` |
 
-- `1` a `9` — elegir una de las primeras nueve categorías (mientras ningún campo tiene el foco)
-- `Tab` — saltar al campo Element con el texto seleccionado
-- `Enter` — guardar la etiqueta
-- `Esc` — cerrar sin guardar
+## Pitch Deck
 
-## Exportaciones
+| Atajo | Tecla por defecto |
+|---|---|
+| Duplicate (duplicar) | `Cmd / Ctrl + D` |
+| Copy (copiar) | `Cmd / Ctrl + C` |
+| Cut (cortar) | `Cmd / Ctrl + X` |
+| Paste (pegar) | `Cmd / Ctrl + V` |
+| Select All (seleccionar todo) | `Cmd / Ctrl + A` |
+| Bring Forward (traer adelante) | `Cmd / Ctrl + ]` |
+| Send Backward (enviar atrás) | `Cmd / Ctrl + [` |
+| To Front (al frente) | `Cmd / Ctrl + Shift + ]` |
+| To Back (al fondo) | `Cmd / Ctrl + Shift + [` |
+| Lock (bloquear) | `Cmd / Ctrl + L` |
+| Unlock (desbloquear) | `Cmd / Ctrl + Alt + L` |
+| Copy Style (copiar estilo) | `Cmd / Ctrl + Alt + C` |
+| Paste Style (pegar estilo) | `Cmd / Ctrl + Alt + V` |
+| Flip Horizontal (voltear en horizontal) | No key |
+| Flip Vertical (voltear en vertical) | No key |
+| Nudge Left, Right, Up, Down (desplazar un poco a la izquierda, derecha, arriba, abajo) | Las teclas de flecha |
+| Nudge Left, Right, Up, Down by 10 (desplazar de 10 en 10) | `Shift` + las teclas de flecha |
+| Next Element (elemento siguiente) | `Tab` |
+| Previous Element (elemento anterior) | `Shift + Tab` |
+| Edit Element (editar elemento) | `Enter` (`Return` en un Mac) |
+| New Slide (nueva diapositiva) | `Cmd / Ctrl + N` |
+| Previous Slide (diapositiva anterior) | `Page Up` |
+| Next Slide (diapositiva siguiente) | `Page Down` |
+| Zoom In (acercar) | `Cmd / Ctrl + =` o `Cmd / Ctrl + Shift + =` |
+| Zoom Out (alejar) | `Cmd / Ctrl + -` |
+| Actual Size (tamaño real) | `Cmd / Ctrl + 0` |
+| Zoom to Fit (ajustar a la ventana) | `Cmd / Ctrl + Alt + 0` |
+| Zoom to Selection (ajustar a la selección) | `Cmd / Ctrl + Shift + 0` |
+| Format Panel (panel de formato) | `Cmd / Ctrl + Alt + I` |
+| Present (presentar) | `Cmd / Ctrl + Alt + P` |
+| Present from the First Slide (presentar desde la primera diapositiva) | `Cmd / Ctrl + Alt + Shift + P` |
+| Link (enlace) | `Cmd / Ctrl + K` mientras escribes en una caja de texto |
 
-- `Cmd / Ctrl + P` — exportar la vista actual a PDF en la lista de planos y el storyboard; en el Guion AV abre el diálogo de compartir en modo exportación. No está asignado en las órdenes de rodaje — usa el botón Exportar en la barra de menú superior de la orden de rodaje en su lugar.
+Duplicate, Select All y Delete Selected actúan sobre diapositivas en lugar de sobre elementos mientras la lista de diapositivas tiene el teclado. Dentro de una caja de texto, `Cmd / Ctrl + K` es Link, no la lista de atajos.
 
-## Notas
+Estas teclas del Pitch Deck están en la lista pero no se pueden cambiar:
 
-- `Cmd / Ctrl + N` es sensible al contexto: un plano en la vista Lineal, un banner en Producción. `Shift + S` solo funciona en Lineal. La lista anterior indica ambos.
-- El diálogo dentro de la app (`Cmd / Ctrl + K`) muestra la mayoría de estos atajos, pero no todos — no tiene sección de Guion AV, y su lista se mantiene a mano, así que puede quedarse desactualizada respecto a esta página.
+| Atajo | Tecla |
+|---|---|
+| Bold, Italic, Underline (negrita, cursiva, subrayado) en una caja de texto | `Cmd / Ctrl + B`, `Cmd / Ctrl + I`, `Cmd / Ctrl + U` |
+| Presenting: Next Slide (al presentar: diapositiva siguiente) | `→`, `↓`, `Space`, `Enter` o `Page Down` |
+| Presenting: Previous Slide (diapositiva anterior) | `←`, `↑`, `Backspace` (`Delete` en un Mac) o `Page Up` |
+| Presenting: First Slide (primera diapositiva) | `Home` |
+| Presenting: Last Slide (última diapositiva) | `End` |
+| Stop Presenting (dejar de presentar) | `Esc` |
+| Presenting: Black Screen (pantalla en negro) | `B` |
+| Presenting: White Screen (pantalla en blanco) | `W` |
+| Presenting: Keys (teclas) | `/` o `?` |
+
+Más sobre los decks en [Pitch Deck](/es/pitchdeck).
+
+## Script
+
+Estos funcionan en la página del Script Editor (Editor de Guion), y todos funcionan mientras escribes en el guion.
+
+| Atajo | Tecla por defecto |
+|---|---|
+| Import Script (importar guion) | `Cmd / Ctrl + Shift + I` |
+| Populate Shot List (rellenar la lista de planos) | `Cmd / Ctrl + Shift + P` |
+| Scene Heading (encabezado de escena) | `Cmd / Ctrl + 1` |
+| Action (acción) | `Cmd / Ctrl + 2` |
+| Character (personaje) | `Cmd / Ctrl + 3` |
+| Parenthetical (acotación) | `Cmd / Ctrl + 4` |
+| Dialogue (diálogo) | `Cmd / Ctrl + 5` |
+| Transition (transición) | `Cmd / Ctrl + 6` |
+| Lyrics (letra de canción) | `Cmd / Ctrl + 7` |
+| Centered (centrado) | `Cmd / Ctrl + E` |
+| Bold (negrita) | `Cmd / Ctrl + B` |
+| Italic (cursiva) | `Cmd / Ctrl + I` |
+| Underline (subrayado) | `Cmd / Ctrl + U` |
+| Color Theming (colores por elemento) | `Cmd / Ctrl + Alt + T` |
+| Zoom In | `Cmd / Ctrl + =` o `Cmd / Ctrl + Shift + =` |
+| Zoom Out | `Cmd / Ctrl + -` |
+| Actual Size | `Cmd / Ctrl + 0` |
+| Fit Width (ajustar al ancho) | `Cmd / Ctrl + Alt + 0` |
+| Find (buscar) | `Cmd / Ctrl + F` |
+| Find Next (buscar siguiente) | `Cmd / Ctrl + G` |
+| Find Previous (buscar anterior) | `Cmd / Ctrl + Shift + G` |
+
+<Aside type="note" title="Las teclas de elemento cambiaron en la 2.0.0">
+Las teclas de elemento siguen ahora el orden en que avanza un guion: `1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, con `Cmd / Ctrl` pulsado. Los botones de elemento que hay junto a la página están en el mismo orden. Si tus manos conocen las teclas antiguas, puedes volver a ponerlas en la lista. Consulta [Cambiar los atajos de teclado](/es/guides/keyboard-shortcuts).
+</Aside>
+
+**Color Theming** muestra u oculta los colores de los elementos en la página. **Actual Size** muestra la página al 100%, y **Fit Width** la ajusta a la ventana, igual que hacer clic en el porcentaje de zoom de la barra. En un teléfono el guion no tiene zoom ni barra de búsqueda, así que esas teclas no hacen nada ahí.
+
+## Breakdown
+
+| Atajo | Tecla por defecto |
+|---|---|
+| Find | `Cmd / Ctrl + F` |
+| Find Next | `Cmd / Ctrl + G` |
+| Find Previous | `Cmd / Ctrl + Shift + G` |
+
+## AV Script
+
+| Atajo | Tecla por defecto |
+|---|---|
+| New Row (nueva fila) | `Cmd / Ctrl + N` |
+
+## Shot List
+
+| Atajo | Tecla por defecto |
+|---|---|
+| New Shot (nuevo plano) | `Cmd / Ctrl + N` |
+| Script Panel (panel del guion) | `Shift + S` |
+| Import (importar) | No key |
+| Display Settings (ajustes de visualización) | `Shift + D` |
+| Columns Layout (disposición de columnas) | `Shift + L` |
+| Display Mode (modo de visualización) | `Shift + M` |
+| Column 1 to Column 9 (columna 1 a columna 9) | No key |
+
+**Columns Layout** cambia entre desplazar las columnas y encajarlas, y **Display Mode** entre filas compactas y expandidas. De **Column 1** a **Column 9** muestran u ocultan las columnas de la lista por orden. Antes eran las teclas de dígito sin más. Ahora no tienen tecla hasta que les das una.
+
+## Production Shot List
+
+| Atajo | Tecla por defecto |
+|---|---|
+| New Banner (nuevo banner) | `Cmd / Ctrl + N` |
+| Display Settings | `Shift + D` |
+| Columns Layout | `Shift + L` |
+| Display Mode | `Shift + M` |
+| Column 1 to Column 9 | No key |
+
+## Storyboard
+
+| Atajo | Tecla por defecto |
+|---|---|
+| New Shot | `Cmd / Ctrl + N` |
+| Display Settings | `Shift + D` |
+
+## Cast & Crew
+
+| Atajo | Tecla por defecto |
+|---|---|
+| Display Settings | `Shift + D` |
+
+## Media
+
+Estos funcionan en el Explorador de Medios. Todos menos Rename Folder necesitan que la cuadrícula tenga el teclado: haz clic en la cuadrícula para dárselo.
+
+| Atajo | Tecla por defecto |
+|---|---|
+| Rename Folder (renombrar carpeta) | `F2` |
+| Select Left, Right, Up, Down (seleccionar a la izquierda, derecha, arriba, abajo) | Las teclas de flecha |
+| Extend Selection Left, Right, Up, Down (ampliar la selección) | `Shift` + las teclas de flecha |
+| Select All | `Cmd / Ctrl + A` |
+| Open (abrir) | `Enter` (`Return` en un Mac) o `Space` |
+
+## Teclas que no están en la lista
+
+Algunas teclas pertenecen a un solo control. No son atajos, así que no están en la lista y no se pueden cambiar.
+
+**En el guion**
+
+- `Shift + Return`: un salto de línea dentro del mismo elemento.
+- `Tab` y `Shift + Tab` en la portada: el campo siguiente y el anterior, con su texto seleccionado. `Tab` en el último campo entra en el guion.
+- `Cmd / Ctrl` + desplazamiento, o un pellizco: zoom de la página.
+
+**En la barra de búsqueda** (Script Editor y Breakdown)
+
+- `↓` o `Enter`: la coincidencia siguiente.
+- `↑` o `Shift + Enter`: la coincidencia anterior.
+- `Esc`: cierra la barra y vuelve a donde estabas en el guion.
+
+**En el editor de etiquetas del desglose**
+
+- `1` a `9`: elige una de las nueve primeras categorías, mientras ningún campo tiene el teclado.
+- `Tab`: va al campo Element con su texto seleccionado.
+- `Enter`: etiqueta.
+- `Esc`: cierra sin etiquetar.
+
+**En una caja de comentarios del Pitch Deck**
+
+- `Cmd / Ctrl + Enter`: envía el comentario. `Enter` solo empieza una línea nueva.
+
+## En el navegador
+
+Un navegador se queda con algunas teclas y nunca se las pasa a la página: ventana nueva, pestaña nueva, cerrar pestaña y reabrir pestaña (`Cmd / Ctrl + N`, `T`, `W`, `Shift + N` y `Shift + T`), y en un Mac también `Cmd + Q`. En el navegador, las teclas de New Shot, New Banner, New Row, New Project y New Slide abren una ventana del navegador. Funcionan en las apps de escritorio y móviles. Si trabajas en el navegador, dales a esos atajos otra tecla en la lista, o usa los botones. Más en [CineLog en el navegador](/es/guides/cinelog-in-the-browser).
+
+## En un teléfono o una tablet
+
+Con un teclado físico, un iPad o una tablet Android usan todos los atajos de esta página. Un iPad usa `Cmd`.
+
+En un teléfono con teclado físico, las teclas de página funcionan, y `Cmd / Ctrl + K` abre la lista, pero en un teléfono la lista es solo para leer y ejecutar comandos: las teclas se cambian en un ordenador o una tablet. El panel More del teléfono no tiene fila Keyboard Shortcuts.

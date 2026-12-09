@@ -1,44 +1,48 @@
 ---
 title: Storyboard
-lastUpdated: 2026-07-11
-description: "Pianificazione visiva dell'intero progetto, raggruppata per scena — frame di pre-visualizzazione per inquadratura, layout lineare o a griglia, esportazione in PDF. Riordinare uno storyboard riordina le inquadrature sottostanti."
+lastUpdated: 2026-12-08
+description: "Pianificazione visiva per l'intero progetto, raggruppata per scena: frame PreVis per ogni inquadratura, layout lineare o a griglia, esportazione in PDF. Riordinare uno storyboard riordina le inquadrature sottostanti."
 ---
 
-Uno storyboard in CineLog è una vista visiva delle inquadrature dell'intero progetto, raggruppate per scena, con frame di pre-visualizzazione allegati. Non è una copia separata dei dati — si sovrappone alla lista delle inquadrature, quindi riordinare uno storyboard riordina le inquadrature sottostanti.
+Uno storyboard in CineLog è una vista visiva delle inquadrature di tutto il tuo progetto, raggruppate per scena, con i frame PreVis allegati. Non è una copia separata dei dati: sta sopra la lista delle inquadrature, quindi riordinare uno storyboard riordina le inquadrature sottostanti.
 
-Questa guida assume [Le basi](/it/guides/introduction).
+Questa guida presuppone [Le basi](/it/guides/introduction).
 
 ## Cos'è uno storyboard
 
-Una vista delle inquadrature dell'intero progetto, raggruppate per scena, che mostra frame di pre-visualizzazione e i principali campi dell'inquadratura. Entrambi i layout scorrono attraverso ogni scena in un'unica vista continua, con marcatori di scena tra le scene — il selettore di scena nella toolbar salta a una scena invece di filtrarla. Non duplica le inquadrature; è uno strato sopra la lista delle inquadrature.
+Una vista delle inquadrature di tutto il tuo progetto, raggruppate per scena, che mostra i frame PreVis e i campi principali dell'inquadratura. Entrambi i layout scorrono attraverso tutte le scene in un'unica vista continua, con marcatori tra una scena e l'altra. Il selettore di scena nella barra degli strumenti porta a una scena, non filtra su di essa. Non duplica le inquadrature: è uno strato sopra la lista delle inquadrature.
 
 ## Layout
 
 Due modalità di visualizzazione:
 
-- **Lineare** — una striscia orizzontale di pannelli di inquadratura affiancati su desktop e tablet; su telefono, un carosello a schermo intero che mostra un'inquadratura alla volta. Buono per le presentazioni di revisione.
-- **Griglia** — più inquadrature affiancate in una griglia ridimensionabile. Buono per il riferimento a colpo d'occhio.
+- **Linear** (lineare): una striscia orizzontale di pannelli di inquadratura affiancati su desktop e tablet. Su telefono, un carosello a schermo intero che mostra un'inquadratura alla volta. Adatta alle presentazioni di revisione.
+- **Grid** (griglia): più inquadrature affiancate in una griglia ridimensionabile. Adatta alla consultazione a colpo d'occhio.
 
-Cambia dalla voce Storyboard nella sidebar su desktop (Lineare è quella predefinita; scegli "Grid View" per passare all'altra). Su telefono, usa la pillola Lineare/Griglia in fondo allo schermo.
+Cambia dalla voce Storyboard nella sidebar su desktop (Linear è la modalità predefinita, scegli "Grid View" per cambiare). Su telefono, usa la pillola Linear/Grid in fondo allo schermo.
 
-## Aggiungere frame di pre-visualizzazione
+## Aggiungere frame PreVis
 
-Tocca una cella di pre-visualizzazione vuota di un'inquadratura. Si apre il selettore di immagini del tuo dispositivo — galleria fotografica su telefono, browser dei file su desktop. Le immagini che selezioni vengono caricate direttamente su quell'inquadratura, e appaiono nella media library del progetto sotto di essa.
+Tocca una cella PreVis vuota di un'inquadratura. CineLog chiede da dove viene l'immagine:
 
-I frame appartengono alla loro inquadratura — un frame non è mai condiviso tra più inquadrature, quindi modificare i frame di un'inquadratura non influisce mai su un'altra. Per aggiungere, sostituire o rimuovere frame su un'inquadratura che ha già una pre-visualizzazione, usa la finestra Manage PreVis Files dall'overlay di pre-visualizzazione della lista delle inquadrature.
+- **Choose from Media Library** (scegli dalla libreria media) apre la finestra di dialogo PreVis dell'inquadratura sulla scheda **Library**, che mostra l'intera libreria del tuo workspace. Scegli immagini da qualsiasi progetto o cartella e premi **Choose**.
+- **Upload from Computer** (carica dal computer, dice Phone, Tablet o Device in base a ciò che stai usando) apre il selettore del tuo dispositivo. Le immagini vengono caricate su quell'inquadratura e compaiono in [Esplora Media](/it/mediaexplorer) del progetto.
+- **Find on /refs** (trova su /refs) cerca nella libreria di fotogrammi di film [/refs](https://therefs.org), e i fotogrammi che aggiungi diventano il PreVis dell'inquadratura. Vedi [Frame di Riferimento](/it/referenceframes).
+
+Un frame è un solo file nella tua libreria, allegato alle inquadrature che lo usano. La stessa immagine può stare su due inquadrature, o in due progetti, senza un secondo caricamento, e toglierla da un'inquadratura la lascia sulle altre. Per aggiungere, riordinare o togliere frame da un'inquadratura che ha già un PreVis, apri la sua finestra di dialogo PreVis: **Manage PreVis Files** nell'overlay PreVis della lista delle inquadrature, o **Manage PreVis** nella vista espansa dello storyboard. Lì, **Unassign Selected (N)** toglie i frame dall'inquadratura e li conserva nella libreria. **Delete Selected (N)** chiede se rimuovere i file dal progetto o eliminarli ovunque.
 
 ## Riordinare i frame
 
-Nel layout a Griglia, trascina le inquadrature per riordinarle — la vista Lineare e il carosello su telefono non supportano il riordino tramite trascinamento. Il riordino si applica alle inquadrature sottostanti — non c'è un "ordine storyboard" separato che diverga dall'ordine delle inquadrature. Le lettere delle inquadrature si aggiornano di conseguenza.
+Nel layout Grid, trascina le inquadrature per riordinarle. Linear e il carosello su telefono non supportano il riordino con trascinamento. Il riordino si applica alle inquadrature sottostanti: non esiste un "ordine dello storyboard" separato che diverge dall'ordine delle inquadrature. Le lettere delle inquadrature si aggiornano di conseguenza.
 
 ## Impostazioni di visualizzazione (per storyboard)
 
-Colonne della griglia, spaziatura, rapporto d'aspetto (Flessibile per impostazione predefinita — le proporzioni native di ciascun frame — o un rapporto fisso come 16:9, 4:3 o 2.35:1). Regola dalla toolbar.
+Colonne della griglia, spaziatura, formato (Flexible per impostazione predefinita, cioè le proporzioni native di ogni frame, oppure un rapporto fisso come 16:9, 4:3 o 2.35:1). Regolale dalla barra degli strumenti.
 
 ## Esportazione
 
-`Cmd / Ctrl + P` esporta lo storyboard in PDF, renderizzato localmente.
+**Export** (esporta) sulla barra apre **Export Storyboard**, che salva lo storyboard come PDF creato sul tuo dispositivo. Lo apre anche `Cmd / Ctrl + P`.
 
 ## Se non funziona
 
-*"Ho riordinato il mio storyboard e ora le mie lettere delle inquadrature sono cambiate."* È atteso. Riordinare uno storyboard riordina le inquadrature sottostanti; non c'è un ordine storyboard separato.
+*"Ho riordinato il mio storyboard e ora le lettere delle mie inquadrature sono cambiate."* È previsto. Riordinare uno storyboard riordina le inquadrature sottostanti. Non esiste un ordine dello storyboard separato.

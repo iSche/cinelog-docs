@@ -1,76 +1,135 @@
 ---
 title: Explorateur de Médias
-lastUpdated: 2026-06-22
-description: "Téléverse, organise et gère les images de prévisualisation et les médias de référence pour les plans de ta production."
+lastUpdated: 2026-12-08
+description: "La bibliothèque de médias de ton espace de travail : les fichiers appartiennent à l'espace de travail et chaque projet utilise ce dont il a besoin. Dossiers, sélection, visionneuse, où un fichier est utilisé, suppression, restauration et partage."
 ---
-import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 
-Gérer des gigaoctets de photos de lieux, vidéos de référence et images de storyboard est crucial pour la production cinématographique. L'Explorateur de Médias de CineLog offre des capacités complètes de gestion de fichiers, propulsées par un moteur de téléversement intelligent conçu pour te permettre de continuer à travailler en douceur même lorsque ta connexion Internet est mauvaise.
+L'Explorateur de Médias contient les fichiers de ta production : photos de repérage, images de référence, images de PreVis et de storyboard, PDF, audio et vidéo. Les fichiers appartiennent à ton espace de travail, pas à un seul projet. Chaque projet utilise les fichiers dont il a besoin, donc une photo que tu as téléversée pour un film peut aller dans le suivant sans second téléversement.
 
-## Capacités principales
+Ouvre-le depuis le menu **More** quand un projet est ouvert. Sur un téléphone, il est dans le panneau **More**.
 
-<CardGrid>
-<Card title="Approche à deux écrans">
-  Accède à tes médias soit via l'Explorateur de Médias complet à l'échelle du projet, soit via l'écran simplifié des médias contextuel d'une fonctionnalité.
-</Card>
+## Project et Workspace
 
-<Card title="Traitement local instantané">
-  Avant d'envoyer quoi que ce soit vers le cloud, les images sont magnifiquement miniaturisées localement sur ton appareil, garantissant que tu as une référence visuelle immédiate sans attendre la fin des téléversements.
-</Card>
+Un interrupteur **Project** / **Workspace** (projet / espace de travail) en haut du panneau des dossiers choisit ce que tu vois.
 
-<Card title="Téléversements résilients en arrière-plan">
-  Les transferts de fichiers se déroulent entièrement en arrière-plan. Si tu perds ta connexion en cours de téléversement, le fichier est remis en file d'attente et un service en arrière-plan le téléverse à nouveau pour toi — la prochaine fois que tu te reconnectes ou que tu rouvres l'application.
-</Card>
+- **Project** montre les fichiers que le projet ouvert utilise, dans les dossiers de ce projet. L'explorateur s'ouvre ici.
+- **Workspace** montre toute la bibliothèque à laquelle tu as accès. Son dossier **Projects** contient un dossier par projet, et **Companies** (sociétés) et les dossiers que tu crées à ce niveau se trouvent à côté. Les fichiers au niveau supérieur de la vue Workspace ne sont encore dans aucun projet.
 
-<Card title="Analyses de stockage">
-  Calcul en temps réel de l'espace de stockage utilisé par projet avec des répartitions par fonctionnalité et type de fichier.
-</Card>
-</CardGrid>
+Le propriétaire de l'espace de travail voit toute la bibliothèque. Les autres membres voient les fichiers de leurs projets et tout ce que le propriétaire a partagé avec eux (voir [Partage](#partage)).
 
-## Utilisation détaillée et flux de travail
+Sur un ordinateur ou une tablette, les dossiers sont un panneau à gauche. **Folders** (dossiers) sur la barre d'outils l'affiche ou le masque, et le chemin à côté ouvre n'importe quel dossier au-dessus de celui dans lequel tu es. Sur un téléphone, touche le nom en haut de l'écran (il affiche **All Files** au niveau supérieur) pour ouvrir les dossiers sous forme de panneau du bas, avec le même interrupteur en haut.
 
-### Téléversements intelligents de fichiers
+## Téléverser
 
-Disponibilité instantanée (prévisualisations)
+**Upload** (téléverser) sur la barre d'outils ouvre un menu :
 
-Parce que CineLog favorise ton appareil local, l'application génère instantanément une miniature locale optimisée afin que tu puisses continuer à trier, visualiser et organiser tes plans immédiatement. Tu n'as jamais à attendre qu'un téléversement soit terminé pour continuer à travailler.
+- **Upload Files** choisit des fichiers sur ton appareil.
+- **Upload Folder** choisit un dossier et téléverse chaque image, vidéo, fichier audio et PDF qu'il contient, sous-dossiers compris. Tout le reste est ignoré. Il n'est pas proposé dans le navigateur.
+- **Find on /refs** cherche dans la bibliothèque d'images de films [/refs](https://therefs.org) et ajoute celles que tu choisis. Voir [Images de Référence](/fr/referenceframes).
 
-Synchronisation en arrière-plan
+Sur un téléphone, le bouton de téléversement demande **Files**, **Photo Library** (photothèque) ou **Find on /refs**. **Photo Library** fait entrer les photos à la taille où l'appareil photo les a prises.
 
-L'application diffuse en toute sécurité le fichier original lourd directement vers le stockage cloud en arrière-plan.
+Les nouveaux fichiers arrivent dans le dossier que tu as ouvert. Si tu ne peux pas ajouter de fichiers à ce dossier, Upload est grisé et son infobulle dit pourquoi.
 
-Récupération
+Les téléversements tournent en arrière-plan, donc tu peux continuer à travailler pendant qu'ils se font. Un fichier dont le téléversement a été coupé par une perte de connexion repart la prochaine fois que tu es en ligne ou que tu ouvres l'application. Chaque fichier porte deux petites marques dans son coin : l'une est claire quand le fichier est sur cet appareil (**Available offline**), l'autre quand il est stocké dans le cloud (**Synced to cloud**).
 
-Si tu perds la connexion en cours de téléversement, CineLog met le fichier en file d'attente. Un service en arrière-plan spécialisé récupère automatiquement les transferts bloqués silencieusement entre les sessions.
+Le bouton **Storage** (stockage) de la barre d'outils montre combien contient le dossier à l'écran et, pour le propriétaire de l'espace de travail, quelle part du stockage de l'espace de travail est utilisée. Chaque fichier compte dans le stockage de l'espace de travail, qui est de 50 Mo avec le forfait gratuit et de 3 Go, 20 Go ou 60 Go avec les forfaits Filmmaker, Production Company et Studio, et une fois qu'il est plein les nouveaux téléversements sont refusés jusqu'à ce que tu libères de l'espace ou changes de forfait (voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan)).
 
-### Utiliser les interfaces
+## Dossiers
 
-#### Explorateur de Médias complet
+**New Folder** (nouveau dossier) sur la barre d'outils crée un dossier dans celui que tu as ouvert. Sur un téléphone, c'est le petit bouton au bout du titre du panneau des dossiers.
 
-Accessible via le menu « PLUS » dans la navigation principale du projet. C'est ton interface complète de gestion de fichiers à l'échelle du projet. Il inclut un filtrage global (par fonctionnalité ou statut), des opérations groupées (suppression multi-sélection) et des limites d'analyse de stockage globales.
+Fais un clic droit sur un dossier, dans le panneau ou sous forme de tuile dans la grille, pour son menu : **New Folder**, **Rename** (renommer), **Move To** (déplacer vers), **Share** (partager ; le propriétaire, sur les dossiers de l'espace de travail) et **Delete** (supprimer). Sur un écran tactile, fais un appui long sur un dossier dans le panneau. Sur un téléphone, chaque tuile de dossier a un bouton **Folder Actions**. `F2` renomme le dossier sélectionné, ou celui dans lequel tu es.
 
-#### Écran simplifié des médias d'une fonctionnalité
+Les dossiers restent de leur côté de la bibliothèque. Un dossier à l'intérieur du dossier d'un projet appartient à ce projet et reste dedans, un dossier au niveau de l'espace de travail reste en dehors des projets, et **Projects** et **Companies** restent où ils sont.
 
-Accessible directement depuis des fonctionnalités individuelles (par exemple, en cliquant sur le bouton de prévisualisation d'un plan). C'est une vue légère et concentrée, pré-filtrée sur cet élément spécifique. Tu peux téléverser, réorganiser ou supprimer des fichiers spécifiquement associés à cet élément sans perdre le contexte.
+Supprimer un dossier ne supprime pas ses fichiers. Ils restent dans la bibliothèque et passent au niveau supérieur du projet du dossier, ou de l'espace de travail. Ses sous-dossiers sont supprimés avec lui, et la confirmation dit combien.
 
-## États visuels et conscience hors-ligne
+### Déplacer des fichiers
 
-Chaque miniature média affiche toujours un badge de statut dans le coin inférieur droit avec deux icônes qui indiquent la disponibilité :
+Avec une souris ou un trackpad, fais glisser un fichier sur une tuile de dossier ou sur un dossier du panneau. Une sélection se déplace ensemble quand tu fais glisser n'importe lequel de ses fichiers. Un dossier qui ne peut pas recevoir ce que tu fais glisser n'accepte pas le dépôt.
 
-#### Épingle hors-ligne
+Sur un écran tactile, sélectionne les fichiers et appuie sur **Move to folder** (déplacer vers un dossier) dans la barre de sélection (**Move to Folder** sur un téléphone). Une liste de dossiers s'ouvre. Ceux qui ne peuvent pas recevoir les fichiers sont atténués, avec la raison au survol. Choisis-en un et appuie sur **Move** (déplacer). Les dossiers se déplacent de la même façon.
 
-Toujours visible dans le badge en bas à droite. Apparaît en clair lorsque le fichier est disponible sur ton appareil, atténuée lorsqu'il n'est pas stocké localement.
+Déposer un fichier sur le dossier d'un autre projet l'ajoute à ce projet et le laisse où il était : un fichier n'est jamais sorti d'un projet, seulement ajouté à d'autres. Le propriétaire de l'espace de travail peut le faire pour n'importe quel projet. Les autres membres peuvent le faire pour le projet qu'ils ont ouvert.
 
-#### Cloud terminé
+## Sélectionner
 
-Toujours visible dans le badge en bas à droite, à côté de l'épingle hors-ligne. Apparaît en clair lorsque synchronisé vers le CDN cloud, atténuée lorsque pas encore téléversé.
+La façon dont un appui se comporte dépend de ce avec quoi tu appuies, pas de l'appareil.
 
-## Astuces de pro et spécificités de plateforme
+**Avec une souris ou un trackpad :**
 
-### Repérage hors-ligne
+- Un clic sélectionne un fichier ou un dossier. Un clic avec `Cmd / Ctrl` ajoute un élément ou le retire. Un clic avec `Shift` sélectionne tout depuis l'élément sur lequel tu as cliqué en dernier.
+- Un double clic ouvre : un fichier dans la visionneuse, un dossier en y entrant.
+- Appuyer sur l'espace vide entre les tuiles et faire glisser dessine un cadre. Tout ce qu'il touche est sélectionné. Maintiens `Shift` pour ajouter à ce qui est déjà sélectionné, ou `Cmd / Ctrl` pour inverser chaque tuile qu'il touche. Près du bord supérieur ou inférieur, la grille défile, et `Esc` pendant le glissement remet la sélection comme elle était.
+- Un clic sur l'espace vide efface la sélection.
 
-Si tu prends des photos de repérage de lieux sans connexion Internet, tu peux les téléverser entièrement dans CineLog. L'application les stocke localement, les lie à tes scènes et mettra automatiquement le téléversement en file d'attente en arrière-plan une fois que tu arrives dans une zone avec du service cellulaire.
+**Avec un doigt :**
 
-### Filtrage multi-sélection
+- Un tap ouvre. Un appui long commence la sélection, et à partir de là un tap ajoute ou retire.
+- **Select** (l'icône de case à cocher) commence la sélection sans rien de choisi. Il est toujours sur la barre d'un téléphone, et sur la barre d'outils d'une tablette tant que tu utilises le tactile. La barre du téléphone affiche alors **Select Items**.
+- Pendant la sélection, fais glisser latéralement sur les tuiles pour balayer : chaque tuile de la première à celle qui est sous ton doigt est sélectionnée. Commence sur une tuile sélectionnée et le balayage retire les tuiles à la place. Reviens en arrière pour défaire une partie d'un balayage. Un glissement vers le haut ou le bas fait toujours défiler.
+- **Cancel**, **Unselect All** ou **Clear Selection** y met fin.
 
-Lors de la gestion d'un grand nombre d'éléments rejetés dans l'Explorateur de Médias complet, utilise la capacité multi-sélection pour supprimer par lot les fichiers inutilisés en un seul balayage pour libérer ton quota de stockage.
+**Avec le clavier**, une fois que tu as cliqué dans la grille : les touches fléchées sélectionnent le fichier ou le dossier suivant, `Shift` avec une flèche agrandit la sélection, `Cmd / Ctrl + A` sélectionne tout dans le dossier, `Enter` ou `Space` ouvre, et `Esc` efface. Ces touches peuvent être changées : voir [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts).
+
+Quand quelque chose est sélectionné, la barre d'outils devient la barre de sélection : **Delete Selected (N)** (supprimer la sélection), **Remove from project (N)** (retirer du projet), **Move to folder (N)**, **Share (1)** pour un fichier de la bibliothèque (le propriétaire, dans la vue Workspace), **Download Selected (N)** (télécharger la sélection), **Select All** et **Unselect All**. Chacun ne s'affiche que là où tu as le droit de le faire. Un clic droit sur un fichier ouvre les mêmes actions sous forme de menu : **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** et **Delete**.
+
+**Download** enregistre les fichiers sur un ordinateur et ouvre le panneau de partage sur un téléphone ou une tablette. Dans le navigateur, télécharge un fichier à la fois.
+
+## La visionneuse
+
+Ouvrir un fichier l'affiche en plein écran, avec le reste du dossier autour. **Previous** et **Next** sur les côtés, ou les touches fléchées, passent de l'un à l'autre. **Close**, `Esc` ou un tap en dehors de l'image quitte. Les vidéos, les fichiers audio et les PDF affichent l'icône de leur type et ne sont pas lus ici.
+
+Les boutons du coin supérieur droit agissent sur le fichier à l'écran : **Info**, **Share**, **Download**, **Move to Folder**, puis **Delete** un peu à l'écart. Chacun ne s'affiche que là où tu as le droit de t'en servir.
+
+**Info** liste le nom du fichier, **Type**, **Size** (taille), **Dimensions**, quand il a été **Uploaded** (téléversé), **Uploaded By** (téléversé par) et **Used In** (utilisé dans) : chaque projet qui utilise le fichier et ce qui l'y utilise, comme "Rooftop: 2 shots, 1 pitch deck". Sur une fenêtre large, c'est un panneau à côté de l'image qui reste ouvert quand tu passes d'un fichier à l'autre. Sur un téléphone, c'est un panneau du bas.
+
+## Où un fichier est utilisé
+
+Avant de faire le ménage, vérifie ce que fait un fichier.
+
+- Un fichier utilisé dans deux projets ou plus porte une étiquette sur son coin, comme **Used in 3 projects**.
+- **Info** dans la visionneuse liste chaque projet et ce qui y utilise le fichier.
+- **Display** (affichage), puis le filtre **Used In**, réduit la grille : **This project only** (ce projet seulement), **Also elsewhere** (aussi ailleurs), ou **Unattached** (non rattaché) pour les fichiers qui ne sont sur aucun plan, aucune diapositive ni aucun autre élément dans aucun projet.
+
+**Display** contient aussi le tri (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), les filtres **Type** et **Status**, **Include Subfolders** (inclure les sous-dossiers), l'**Aspect Ratio** des tuiles et le **Date Format**. Sur un téléphone, Display est un bouton sur la barre.
+
+## Supprimer
+
+Sélectionne les fichiers et appuie sur **Delete Selected (N)**, ou appuie sur `Delete`. À l'intérieur d'un projet, CineLog demande ce que tu veux dire :
+
+- **Remove from this project** (retirer de ce projet) sort les fichiers de ce projet. Ils restent dans la bibliothèque et partout ailleurs où ils sont utilisés.
+- **Delete file everywhere** (supprimer le fichier partout ; ou **Delete files everywhere**) les supprime de chaque projet, objet et diapositive où ils sont utilisés.
+
+Pour le propriétaire de l'espace de travail, et pour toute personne qui a l'accès en modification à la bibliothèque, la boîte de dialogue liste aussi sous **Used In** où chaque fichier est utilisé, pour que tu voies ce qu'une suppression enlèverait avant d'appuyer. **Remove from project (N)** dans la barre de sélection ouvre la même boîte de dialogue avec Remove déjà choisi.
+
+Les autres membres ne peuvent supprimer un fichier partout que tant qu'aucun autre projet ne l'utilise et qu'il n'est pas rangé dans un dossier de l'espace de travail. Sinon, le choix est grisé avec la raison, comme "used in 1 other project", et **Remove from this project** est la solution. Dans la vue Workspace, en dehors de tout projet, il n'y a pas de projet d'où retirer, donc une suppression y est toujours une suppression partout.
+
+### Récupérer un fichier
+
+Un fichier supprimé depuis l'intérieur d'un projet et que seul ce projet utilisait peut être récupéré pendant 30 jours. Ouvre la page **Updates** du projet, trouve la suppression et reviens dessus : le fichier revient dans le projet et sur les plans où il se trouvait. Undo (`Cmd / Ctrl + Z`) ne ramène pas les fichiers. Voir [Annuler et Mises à jour](/fr/undo).
+
+Un fichier que tu as retiré d'un projet est toujours dans la bibliothèque, donc tu peux l'ajouter à nouveau depuis là. Un fichier supprimé dans la vue Workspace, ou supprimé partout alors qu'un autre projet l'utilisait aussi, ne peut pas être récupéré.
+
+## Partage
+
+Le propriétaire de l'espace de travail peut partager des parties de la bibliothèque avec des personnes qui ne l'ont pas par leurs projets.
+
+Dans la vue **Workspace**, ouvre un dossier au niveau de l'espace de travail (en dehors de **Projects**) et appuie sur **Share** sur la barre d'outils, ou fais un clic droit sur le dossier et choisis **Share**. Tout en haut de la vue Workspace, **Share** partage toute la bibliothèque. Pour partager un seul fichier, sélectionne-le et appuie sur **Share (1)**, ou utilise **Share** dans la visionneuse.
+
+Dans le panneau, choisis **View** (lecture) ou **Edit** (modification), tape un nom, un e-mail ou un rôle sous **Add People or Roles** (ajouter des personnes ou des rôles), et choisis le résultat. **View** leur permet de voir les fichiers. **Edit** leur permet aussi de les modifier et de les supprimer. Partager avec un rôle atteint tous ceux qui tiennent ce rôle dans n'importe lequel des projets de l'espace de travail, aussi longtemps qu'ils le tiennent. Chaque personne ou rôle que tu as ajouté a son propre interrupteur View / Edit et un bouton **Remove Access** (retirer l'accès), et chaque changement s'enregistre au moment où tu le fais.
+
+Les dossiers de projet ne se partagent pas d'ici. Qui voit les fichiers d'un projet est réglé par les rôles de ce projet : voir [Rôles et accès](/fr/guides/roles-and-access).
+
+## La même bibliothèque dans les sélecteurs
+
+Tu n'as pas besoin d'avoir l'Explorateur de Médias ouvert pour réutiliser un fichier.
+
+- **Choose from Media Library** (choisir dans la bibliothèque de médias) sur un emplacement PreVis vide ouvre la boîte de dialogue PreVis du plan sur son onglet **Library**. Il montre toute la bibliothèque, en commençant par le dossier du projet. Choisis des fichiers dans n'importe quel dossier et appuie sur **Choose** (choisir) : ils vont sur le plan, et un fichier venant de l'extérieur du projet est ajouté au projet en même temps.
+- Le sélecteur de fichiers qui s'ouvre quand tu choisis une image dans un [pitch deck](/fr/pitchdeck) a le même interrupteur **Project** / **Workspace** au-dessus de ses dossiers. Choisis dans l'une ou l'autre vue et appuie sur **Choose**. Un fichier venant d'ailleurs est ajouté au projet au moment où tu le choisis.
+
+<Aside type="tip">
+Un pas-à-pas sur la réutilisation d'un fichier, l'organisation des dossiers, le ménage et le partage se trouve dans [La médiathèque](/fr/guides/media-library).
+</Aside>

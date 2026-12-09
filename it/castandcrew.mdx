@@ -1,40 +1,40 @@
 ---
 title: "Cast & Troupe"
-lastUpdated: 2026-08-08
-description: "Gestisci il tuo team di produzione cinematografica con ruoli, dipartimenti, ruoli personalizzati, numeri di cast, collegamenti ai personaggi, contatti del workspace e controllo degli accessi basato sui ruoli. Si integra direttamente con gli ordini del giorno."
+lastUpdated: 2026-12-08
+description: "Gestisci il team della tua produzione cinematografica con ruoli, reparti, ruoli personalizzati, numeri di cast, collegamenti ai personaggi, contatti del workspace e accesso View ed Edit per ruolo. Si integra direttamente con gli ordini del giorno."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-La funzionalità Cast & Troupe di CineLog è progettata per gestire la collaborazione del team in modo sicuro. Organizza il tuo roster nella gerarchia standard del settore, aggiungi ruoli personalizzati tuoi dove la lista standard non basta, numera il tuo cast per gli ordini del giorno e controlla chi ha accesso al tuo progetto.
+La funzionalità Cast & Troupe di CineLog è il posto in cui componi la squadra di una produzione e decidi chi può aprirla. Organizza il tuo roster nella gerarchia standard del settore, aggiungi ruoli personalizzati dove la lista standard non basta, numera il tuo cast per gli ordini del giorno e imposta cosa ogni ruolo può vedere e modificare nel tuo progetto.
 
 ## Funzionalità principali
 
 <CardGrid>
 <Card title="Gerarchia standard del settore">
-  Organizza tutti i membri in una struttura a 3 livelli (**Gruppo → Dipartimento → Ruolo**) che riflette il modo in cui le produzioni vere compongono la troupe. Quando la lista standard non ha il ruolo che ti serve, creane uno personalizzato — diventa disponibile in tutto il tuo workspace.
+  Organizza tutti i membri in una struttura a 3 livelli (**Gruppo → Reparto → Ruolo**) che riflette il modo in cui le produzioni vere compongono la troupe, da Producer a Key Grip, Grip e Dolly Grip. Quando la lista standard non ha il ruolo che ti serve, creane uno personalizzato: diventa disponibile in tutto il tuo workspace.
 </Card>
 
-<Card title="Pianificazione intelligente dei ruoli">
-  Inizia a delegare **slot vacanti** non assegnati durante la pre-produzione senza dover sapere esattamente chi assumerai. Lo [Spoglio della Sceneggiatura](/it/breakdown) può creare automaticamente slot Talent numerati per i tuoi personaggi.
+<Card title="Pianificazione dei ruoli">
+  Aggiungi i ruoli come **Vacant Slots** (slot vacanti) durante la pre-produzione, prima di sapere chi assumerai. Lo [Spoglio della Sceneggiatura](/it/breakdown) può creare automaticamente slot Talent numerati per i tuoi personaggi, e **Change Role** (cambia ruolo) corregge più tardi il ruolo di uno slot senza perdere ciò che vi è collegato.
 </Card>
 
-<Card title="Numeri di cast & personaggi">
-  Ogni slot Talent porta un numero di cast e può essere collegato a un personaggio dello spoglio. I numeri vengono stampati sugli ordini del giorno, e trascinando le righe del cast si rinumera l'intero cast in ordine.
+<Card title="Numeri di cast e personaggi">
+  Ogni slot Talent porta un numero di cast e può essere collegato a un personaggio dello spoglio. I numeri vengono stampati sugli ordini del giorno, e trascinare le righe del cast rinumera l'intero cast in ordine.
 </Card>
 
-<Card title="Controllo accessi basato sui ruoli">
-  Condividi la tua visione in modo sicuro. Controlla cosa ogni ruolo può accedere all'interno del tuo progetto, assicurandoti che le persone giuste vedano le informazioni giuste.
+<Card title="Accesso per ruolo">
+  Ogni ruolo ha una spunta View e una spunta Edit per strumento, impostate una volta per progetto e condivise da tutti quelli che hanno quel ruolo. Una persona entra solo quando le dai l'accesso all'app e accetta l'invito.
 </Card>
 
-<Card title="Doppia prospettiva">
-  Ordina rapidamente la tua rete attraverso la board Kanban visiva dei dipartimenti, o scorri la tua rolodex globale unificata di Contatti.
+<Card title="Due viste">
+  Il tabellone **Cast & Crew** mostra i reparti e gli slot di questo progetto. **Contacts** è il semplice elenco di tutte le persone nella rubrica del tuo workspace.
 </Card>
 </CardGrid>
 
 ## Utilizzo dettagliato e flussi di lavoro
 
 <Aside type="tip">
-Gestire una troupe in crescita è caotico. Stabilendo una fonte di verità per Ruoli e Contatti, ogni altra funzionalità di CineLog diventa automatizzata.
+Imposta ruoli e contatti una volta sola e il resto di CineLog li usa: gli ordini del giorno, il cast del piano di lavorazione e i personaggi dello spoglio attingono tutti a questo roster.
 </Aside>
 
 <Steps>
@@ -42,46 +42,57 @@ Gestire una troupe in crescita è caotico. Stabilendo una fonte di verità per R
 
 <li>
 
-**Pianifica la tua troupe (slot vacanti)**
+**Pianificare la troupe (Vacant Slots)**
 
-Non ti serve nemmeno un contatto nella rolodex per iniziare a fare casting. Aggiungi ruoli standard del settore (es. "Key Grip") per creare uno **slot vacante**. Una volta che assumi qualcuno, basta assegnare un contatto esistente o appena invitato allo slot. Il ruolo che hai assegnato viene quindi memorizzato su quel contatto per i progetti futuri.
+Non ti serve nemmeno un contatto in rubrica per cominciare a comporre la squadra. Aggiungi ruoli standard del settore (per esempio "Key Grip") per creare un **Vacant Slot**. Quando assumi qualcuno, clicca sullo slot e assegna un contatto esistente o nuovo. Il ruolo che hai assegnato viene poi ricordato su quel contatto per i progetti futuri.
 
-Se il ruolo che ti serve non è nella lista, digitalo nel campo di ricerca dei ruoli e scegli **Create "…" as a custom role**. I ruoli personalizzati appartengono al tuo workspace, quindi ogni progetto al suo interno può usarli, e si raccolgono in un dipartimento **Custom** tutto loro in fondo alla board. Vedi [Gestione di Cast e Troupe](/it/guides/managing-cast-crew) per i dettagli.
+Se il ruolo che ti serve non è nell'elenco, digitalo nel campo di ricerca dei ruoli e scegli **Create "Unit Medic" as a custom role** (con il tuo nome tra le virgolette). I ruoli personalizzati appartengono al tuo workspace, quindi ogni suo progetto può usarli, e si raccolgono in un proprio reparto **Custom** alla fine del tabellone. Vedi [Gestione di Cast e Troupe](/it/guides/managing-cast-crew) per i dettagli.
 
-</li>
-<li>
-
-**Numeri di cast & personaggi**
-
-Gli slot Talent portano un **numero di cast** — il numero che usano l'ordine del giorno e il Day Out of Days. Lo [Spoglio della Sceneggiatura](/it/breakdown) crea automaticamente slot numerati per i tuoi personaggi, oppure imposti i numeri a mano nella sezione Character dello slot, che collega anche lo slot a un personaggio ("Jane Doe as MARIA"). Tieni premuta una riga del cast e trascinala per riordinare — l'intero cast si rinumera secondo il nuovo ordine, prima Talent, poi Background.
+Se aggiungi un contatto con un indirizzo email che il tuo workspace ha già, CineLog propone il contatto esistente invece di crearne un secondo.
 
 </li>
 <li>
 
-**Doppia visualizzazione dei contatti**
+**Cambiare un ruolo**
 
-Stai lavorando da telefono o da monitor grande? Scegli la tua vista. La **Vista Cast & Troupe** ti offre una board in stile Kanban che rappresenta gli slot dipartimentali (es. Camera -> Grip -> Key Grip). La **Vista Contatti** funziona come una rolodex semplice e piatta dei tuoi contatti, nativamente raggruppati su tutto il workspace.
+Il ruolo di uno slot può cambiare dopo la creazione, che lo slot sia vacante o occupato. Usa **Change** nella riga Role della finestra del ruolo, l'icona di scambio su una scheda vacante, oppure **Change Role** nel menu **⋯** di una scheda su un telefono. La persona nello slot, il numero di cast e il collegamento al personaggio restano. Uno slot Talent si sposta solo tra ruoli Talent.
 
 </li>
 <li>
 
-**Accesso granulare al progetto e inviti**
+**Numeri di cast e personaggi**
 
-Assegnare un contatto a un ruolo del progetto gli invia automaticamente un invito via email, impostando il suo accesso a in sospeso finché non accetta. Ottiene solo i permessi che il suo ruolo concede, e CineLog risolve in modo intelligente gli override individuali rispetto ai default dipartimentali, così puoi regolare con sicurezza il raggio d'azione di un singolo individuo. Usa l'**Intent Toggle** per disattivare l'accesso ai contatti che devono restare solo negli ordini del giorno.
+Gli slot Talent portano un **numero di cast**, il numero usato dall'ordine del giorno e dal Day Out of Days, mostrato come badge sulla scheda dello slot. Lo [Spoglio della Sceneggiatura](/it/breakdown) crea automaticamente slot numerati per i tuoi personaggi, e **Link** nella riga Character della finestra del ruolo collega uno slot a un personaggio, così la scheda riporta "MARIA — Principal" sotto il nome dell'attore. Tieni premuta una riga del cast e trascinala per riordinare: l'intero cast si rinumera secondo il nuovo ordine, prima Talent, poi Background.
+
+</li>
+<li>
+
+**Due viste dei contatti**
+
+La vista **Cast & Crew** mostra i tuoi reparti come colonne di slot di ruolo, raggruppati come li raggruppano le produzioni (per esempio Grip & Electric → Grip → Key Grip). **Display** fa passare il suo **Layout** dalle colonne **Horizontal** a una tabella **Vertical**. Su un telefono i reparti scorrono in un'unica lista, e il menu **⋯** di ogni scheda contiene **Change Role** e **Remove Role** (rimuovi ruolo). La vista **Contacts** è un elenco piatto dei tuoi contatti in tutto il workspace. Su computer o tablet si trova sotto Cast & Crew nella sidebar. Su un telefono, cambia vista con il selettore **Cast & Crew** | **Contacts** in fondo allo schermo.
+
+</li>
+<li>
+
+**Accesso al progetto e inviti**
+
+Assegnare un contatto a un ruolo con **Send Invite** (invia invito) attivo gli manda un invito via email, e la persona entra quando lo accetta. Clicca su una scheda occupata per aprire la sua finestra del ruolo: **App Access** mostra a che punto è la persona, con un interruttore per attivare o disattivare il suo accesso, e la **griglia di accesso** del ruolo, sotto, imposta cosa possono vedere e modificare tutti quelli che hanno quel ruolo, strumento per strumento. Chiunque abbia un ruolo con Edit su Cast & Crew può cambiarla. L'accesso al Pitch Deck resta al proprietario del progetto. Disattiva l'accesso, o assegna con Send Invite disattivato, per i contatti che devono restare solo sugli ordini del giorno. Vedi [Ruoli e accesso](/it/guides/roles-and-access).
+
+Come proprietario del workspace, **Access** nella barra superiore apre **Workspace Access**: tutte le persone con accesso all'app nei tuoi progetti, un interruttore per persona per progetto, e quanti posti del tuo piano occupano. Nel piano gratuito due persone oltre a te possono avere accesso all'app. Vedi [Cosa include il piano gratuito](/it/guides/free-plan).
 
 </li>
 
 </ol>
 </Steps>
 
-## Ecosistema dati integrato
+## Ecosistema di dati integrato
 
 <Aside type="tip">
-I Contatti che aggiungi e i Ruoli che organizzi fungono da sistema nervoso centrale per la pianificazione dei tuoi giorni di produzione.
+I contatti che aggiungi e i ruoli che organizzi alimentano direttamente la pianificazione e la gestione dei tuoi giorni di produzione.
 </Aside>
 
-<Aside type="tip" title="Vantaggi del routing dei dati">
--   **Automazione degli Ordini del Giorno**: Gli Ordini del Giorno attingono dal tuo Cast & Troupe e dalle persone collegate alle inquadrature programmate di ogni giornata, e riportano in avanti la troupe ricorrente dei giorni precedenti — così non ridigiti lo stesso roster ogni giorno.
--   **Account scope unificato**: La tua Rolodex Contatti copre l'intero workspace. Modificare l'email o il numero di telefono di un contatto si applica globalmente a ogni progetto in cui lo hai assegnato, eliminando frustranti duplicazioni.
--   **Selezione in blocco**: Usa le azioni di selezione per eseguire rapide modifiche simultanee in blocco sull'intero roster invece di ripetere semplici cambiamenti uno alla volta.
+<Aside type="tip" title="Vantaggi del flusso dei dati">
+-   **Ordini del giorno automatici**: gli ordini del giorno attingono a Cast & Troupe e alle persone collegate alle inquadrature pianificate di ogni giorno, e riportano la tua troupe ricorrente dai giorni precedenti, così non ribatti lo stesso roster ogni giorno.
+-   **Ambito unico dell'account**: la rubrica dei tuoi contatti copre l'intero workspace. Modificare l'email o il numero di telefono di un contatto vale per ogni progetto in cui lo hai inserito, e ogni indirizzo email appartiene a un solo contatto, così la stessa persona non viene salvata due volte.
+-   **Selezione multipla**: seleziona più slot e usa **Unassign Selected** (rimuovi assegnazione ai selezionati) o **Delete Selected** (elimina i selezionati) per cambiare il tuo roster in un colpo solo invece di ripetere la stessa modifica più volte.
 </Aside>

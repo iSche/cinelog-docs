@@ -1,11 +1,11 @@
 ---
 title: Managing Cast & Crew
-lastUpdated: 2026-08-10
-description: "Add roles and departments, create custom roles, number and link your cast to characters, manage workspace contacts, and control access with intent toggles. Crew data flows directly into CineLog call sheets."
+lastUpdated: 2026-12-08
+description: "Add roles and departments, create custom roles, change a slot's role, number and link your cast to characters, manage workspace contacts, and give people app access. Crew data flows directly into CineLog call sheets."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-CineLog's Cast & Crew module acts as both your production directory and your security gateway. It strictly separates global contacts from active project members to ensure robust access control.
+CineLog's Cast & Crew module is both your production directory and the place where you decide who gets into the project. It keeps your contacts separate from the people working on this project, so adding someone to your address book never gives them access by itself.
 
 ## 1. The Unified Directory Structure
 
@@ -15,62 +15,86 @@ CineLog manages your team using two distinct layers:
 
 ## 2. Adding Team Members
 
-You can easily add new members directly to your project. CineLog uses a unified dialog that handles both creating the contact and assigning their role in one seamless step.
+You add a role and the person who fills it in one dialog, or add the role on its own and fill it later.
 
 <Steps>
-1. **Open Cast & Crew:** Navigate to the Cast & Crew module using the left sidebar. The module holds two views — **Cast & Crew**, this project's roster, and **Contacts**, your workspace-wide address book (a sub-item under Cast & Crew in the sidebar, a pill switcher on phone). Make sure you're on **Cast & Crew**.
-2. **Add a Role:** Click the **"+ Add Role"** button.
-3. **Select or Create:** The unified dialog will open. You can either search and select an existing person from your Workspace Contacts, or simply type a new name to instantly create a brand new contact.
-4. **Choose a Role:** Search the role list and pick one (e.g., *1st Assistant Director*, *Gaffer*, *Lead Actor*).
-5. **Contact Details:** Enter the person's email and phone number. While optional, these are highly recommended if you plan to send them Call Sheets or invite them to the app.
+1. **Open Cast & Crew:** Navigate to the Cast & Crew module using the left sidebar. The module holds two views: **Cast & Crew**, this project's roster, and **Contacts**, your workspace-wide address book. On a computer or tablet, Contacts is a sub-item under Cast & Crew in the sidebar; on a phone, switch between the two with the **Cast & Crew** | **Contacts** switch at the bottom of the screen. Make sure you're on **Cast & Crew**.
+2. **Add a Role:** Click **Add Role** in the top bar. On a phone it is the person-with-a-plus icon in the top bar.
+3. **Choose a Role:** Search the role list and pick one (e.g., *1st Assistant Director*, *Gaffer*, *Principal*).
+4. **Pick the Person:** Search your Workspace Contacts and pick someone. For someone new, choose **Add Contact** at the end of the list (it reads **Add "Jane Doe"** once you've typed a name that isn't there) and fill in their name, email and phone. Email and phone are optional, but call sheets and invitations go by email.
+5. **Send Invite:** This switch, on by default, emails them an invitation to the project. Turn it off to keep them on the roster and call sheets without app access. It stays off for a contact with no email address.
+6. **Confirm:** Press **Add Role**. With nobody picked, the role goes on the board as a vacant slot you can fill later by clicking it.
 </Steps>
 
 You can assign multiple roles to a single person if they are wearing many hats on your production!
 
+### One contact per email address
+
+Each email address belongs to one contact in your workspace. If the email you type for a new person already belongs to a contact, CineLog asks **Assign Existing Contact?**, names the contact who has it, and offers **Assign Existing**, so the same person doesn't end up on your roster twice. The **Add Contact** form in Contacts does the same with **Open Existing Contact?** and **Open Existing**.
+
+### Standard roles
+
+The role list follows how productions staff: groups such as Production, Camera, Grip & Electric and Cast, departments inside them, and roles inside those. The Grip department, for example, has Key Grip, Best Boy Grip, Grip and Dolly Grip. Cast slots use the Talent roles (Principal, Supporting, Day Player) and the Background roles (Extra, Stand-in).
+
 ### Custom roles
 
-When your production has a job the standard list doesn't know, make your own. Type the name into the role search field, and when nothing matches you get the option **Create "…" as a custom role**. A few things to know:
+When your production has a job the standard list doesn't know, make your own. Type the name into the role search field, and when nothing matches you get the option **Create "Unit Medic" as a custom role** (with your own name in the quotes). A few things to know:
 
 - Custom roles belong to the **workspace**, not the project, so every project in your workspace can use them from then on.
 - They all live in one department called **Custom**, which sorts after the standard departments on the board.
 - Names have to be unique. If the name already exists as a standard or custom role, CineLog tells you which, and you pick the existing one instead.
-- The create option appears on the main **+ Add Role** path. Adding from a specific department's own **+** button offers only that department's roles, because a custom role can't live there.
+- The create option appears when you add from **Add Role** in the top bar. Adding from a specific department's own **+** button offers only that department's roles, because a custom role can't live there.
 - There's no rename or delete for custom roles inside the app yet. Name them the way the call sheet should print them.
+
+### Changing a slot's role
+
+A slot's role can be changed after it is made, vacant or filled, without removing the slot. It is most useful for cast slots the [Script Breakdown](/breakdown) created, whose role (Principal, Supporting or Day Player) is a guess from how many scenes the character is in.
+
+- On a filled slot, open its role dialog and press **Change** on the **Role** row.
+- On a vacant slot, hover over the card and press the swap icon (**Change Role**).
+- On a phone, open the card's **⋯** menu and choose **Change Role**.
+
+Pick the new role and press **Change Role**. A Talent slot changes only to another Talent role, and any other slot (Background included) only to a role outside Talent. The person in the slot stays, and the slot keeps its cast number and its character link. If the person has app access, their access now comes from the new role. More in [Roles and access](/guides/roles-and-access#changing-someones-role).
 
 ### Cast numbers and characters
 
 Cast-group slots (Talent and Background) carry two things crew slots don't: a **cast number** and a **character**.
 
-- The number is what call sheets and the Day Out of Days print next to the actor. Tap the number chip on a slot's **Character** section to set it by hand. Numbers are unique — if 3 is taken, CineLog tells you who has it.
-- **Link…** connects the slot to a character from the [Script Breakdown](/breakdown), and the slot starts reading like a casting sheet: "Jane Doe as MARIA", with "1 · MARIA — Lead" underneath. If there are no characters to link yet, tag the cast in the breakdown first.
-- The breakdown usually does the first pass for you: it creates a vacant, numbered Talent slot per detected character, with a guessed role you can change. See [Script Breakdown](/breakdown).
+- The number is what call sheets and the Day Out of Days print next to the actor. It shows as a small badge at the end of the slot's card.
+- The [Script Breakdown](/breakdown) usually does the first pass for you: it creates a vacant, numbered Talent slot per detected character, with a guessed role you can change.
 - To reorder the cast, press and hold a cast row and drag it. The whole Cast group renumbers to the new order, Talent first, then Background, so the board always reads 1 to N from the top.
+- **Link** on the **Character** row of the role dialog connects the slot to a character from the Breakdown. The card's second line then reads like a casting sheet: "MARIA — Principal". Once linked, the row offers **Change** and **Unlink**. If there are no characters to link yet, tag the cast in the breakdown first.
 
 ---
 
 ## 3. Access Control & Invitations
 
-Assigning a contact to a project role automatically sets their access to **pending** and sends them an invitation email. They become an active collaborator once they accept, or instantly if they already collaborate on another project in your workspace.
+Assigning a contact with **Send Invite** on sends them an invitation email. They become an active collaborator once they accept, or straight away if they already accepted an invitation to another project in your workspace.
 
-To keep someone as a contact only — on your roster and call sheets but without app access — leave their role slot vacant, or turn their access off with the Intent Toggle below.
+To keep someone as a contact only, on your roster and call sheets but without app access, leave their role slot vacant, assign them with **Send Invite** off, or turn their access off in the role dialog.
 
-### The "Intent Toggle"
+### The role dialog
 
-Click on any person's role in the Project Cast & Crew list to open their **Role Details Dialog**. Inside, you will find the **Access Control Form**.
+Click a filled card to open its role dialog. On the left is the person: **Role** with **Change**, **Character** for a cast slot, **Email** with **Edit**, and **Phone**. On the right is their access. At the bottom, **Unassign** takes the person off the role and **Remove Role** removes the slot; both ask first. On a phone the same parts open as a sheet: the person first, then their access, with **Unassign** and **Remove Role** as the last rows.
 
-At the top of this form is the **Access Intent Toggle**.
+At the top of the access side is **App Access**, the person's status in words and a switch:
 
-- **ON (Granted/Pending):** The default the moment you assign a contact to a role. CineLog sends them an invitation email and they join once they accept; if they already collaborate on another project in your workspace, they are admitted instantly.
-- **OFF (Disallowed):** The person stays on your roster and call sheets but cannot log into the project. Turn it off for contacts who should not have app access.
+- **On:** the invitation goes out ("Invitation will be sent", then "Invited, not accepted yet", with **Resend**), and once they accept the line reads "Has access".
+- **Off:** "No app access". They stay on your roster and call sheets but can't open the project.
+- If they declined, the line reads "Declined the invitation" and **Invite Again** sends a new one.
+
+The full list of statuses is in [Roles and access](/guides/roles-and-access#giving-someone-app-access).
 
 <Aside type="note">
-**Team Management:** Anyone who has **Edit** permission for the Cast & Crew module can toggle access intents and modify the ACL for other team members. This allows you to delegate onboarding and security tasks to your Production Managers or Coordinators!
+**Team Management:** Anyone whose role has **Edit** on **Cast & Crew** can turn people's access on and off and change what each role can do, so you can hand onboarding to your Production Manager or Coordinator. Pitch Deck access stays with the project owner.
 </Aside>
 
-### Role-Based Access Control (RBAC)
+### What each role can do
 
-When you grant a user access to your project, what can they actually *do*?
+Under App Access is the role's **access grid**, titled with the role's name ("Principal Access") and the number of people it reaches. Each tool has a **View** tick and an **Edit** tick, and **Full access** turns on everything except /refs and Pitch Deck. Changes save as you click and apply to everyone with that role in this project.
 
-CineLog uses **Role-Based Access Control (RBAC)**. A user's permissions are influenced by the industry role you assigned them, with sensible defaults applied based on their department and position in the hierarchy.
+Access comes from the role, not the person: two people in the same role get the same access, and someone with several roles gets everything any of them allows. Each department starts with sensible defaults, and **Reset** puts a role you changed back to them. A member whose role can only view a tool gets a read-only page there. See [Roles and access](/guides/roles-and-access) for every tick and what a view-only member sees.
 
-As the Project Owner, you can override default permissions within the Role Details Dialog, adjusting View/Edit access for individual modules for that specific person.
+### Who has access across your workspace
+
+As the workspace owner, **Access** in the Cast & Crew top bar (on a phone, an icon in the top bar) opens **Workspace Access**: everyone with app access in every project of your workspace, with a switch per person per project and the number of seats your plan uses. One person takes one seat however many projects they are in, and you take none. On the free plan two people other than you can have app access; see [What the free plan includes](/guides/free-plan).

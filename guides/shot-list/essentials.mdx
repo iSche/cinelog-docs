@@ -1,65 +1,87 @@
 ---
 title: Shot list essentials
-lastUpdated: 2026-09-04
-description: "Build a shot list from scratch — three ways to add shots, how numbering works, how to reorder, and what gets deleted when you remove a shot or a scene."
+lastUpdated: 2026-12-08
+description: "Build a shot list: add shots by hand, import a spreadsheet or populate from the script; how numbering works, how to reorder and edit, what gets deleted when you remove a shot or a scene, and Undo."
 ---
 
-The shot list is where pre-production lives: every shot in the script, in the order you plan to shoot them. This article covers the building blocks — adding shots, the numbering scheme, reordering, and what happens when you delete things.
+The shot list is where pre-production lives: every shot in the script, in the order you plan to shoot them. This article covers the building blocks: adding shots, the numbering scheme, reordering, editing, and what happens when you delete things.
 
 This guide assumes [The basics](/guides/introduction). The click-tap-drag vocabulary in the shot list is the same as every other list in the app.
 
-## Three ways to populate
+## Three ways to fill the list
 
 A new project gives you an empty shot list. There are three ways to fill it:
 
-- **Manually, one shot at a time.** In Linear view, click the `New Shot` button on the right of the top menu bar (desktop), or the `+` button in the top app bar (phone). Both open a dialog asking which scene number to add the shot to. Careful in Production view though: there the same button makes a **banner** rather than a shot, on the phone and on desktop alike, because a production day is a schedule and what you add to a schedule is an event. To put a new shot on a day, add it in Linear and then assign it the day.
-- **Hotkey.** `Cmd / Ctrl + N` opens the same scene-number dialog, pre-filled with the highest scene number. On an empty list it skips the dialog and creates the first shot in scene 1.
-- **Populate from Script.** Open the Script Editor and press `Shift + P` (or use its Populate button — the hotkey does nothing on the shot list screen). It scans the script's scene headings (lines like `INT. KITCHEN - DAY`) and shows a preview before anything changes: Merge adds only scenes not in your list yet, Replace clears the list and rebuilds it from the script. By default it creates several suggested shots per scene with descriptions and shot types; pick "scenes only" for one placeholder shot per scene instead. Location names from the headings are carried onto the scenes. On the free tier, population stops at the project limit of 25 scenes / 50 shots. The output is only as clean as your script — malformed headings yield malformed scenes.
+- **By hand, one shot at a time.** In the Linear view, click **New Shot** on the right of the top bar (desktop and tablet), or the `+` (**Add New Shot**) in the app bar (phone). Both open **Add New Shot**, which asks for the **Scene Number**, filled in with your highest scene number to start with. Type a number that doesn't exist yet to start a new scene. Turn on **Shift Scenes** to insert a new scene at that number and renumber the scenes after it. Then click **Add Shot**. The keyboard shortcut is `Cmd / Ctrl + N`. On an empty list it skips the dialog and creates the first shot in scene 1.
+- **Import a spreadsheet.** **Import** on the same bar reads an Excel, CSV, TSV or JSON shot list. See [Importing a shot list](/guides/shot-list/importing).
+- **Populate from the script.** **Populate Shot List**, on the Breakdown page, builds a first pass from your script's scenes: a master, the shots the script calls for, coverage for the characters who speak. See [Populate Shot List](/guides/shot-list/populate). Its shortcut, `Cmd / Ctrl + Shift + P`, works in the Script Editor.
 
-Most projects start with Populate from Script as a rough first pass, then refine manually.
+Most projects start with an import or a populate as a rough first pass, then refine by hand.
+
+Careful in Production view: there the button on the bar is **New Banner**, on the phone and on desktop alike, and `Cmd / Ctrl + N` adds a banner too, because a production day is a schedule and what you add to a schedule is an event. To put a new shot on a day, add it in Linear and then assign it the day.
+
+On the free plan, a project holds up to 50 shots and 25 scenes; see [What the free plan includes](/guides/free-plan).
 
 ## Shot numbering
 
-Shots are numbered automatically. Three formats are available in [Display Settings](/guides/shot-list/display-settings):
+Shots are numbered automatically. Three formats are available under **Shot Numbers** in [Display Settings](/guides/shot-list/display-settings):
 
-- **US** — `1A`, `1B`, `2A`. Scene number + letter per shot within the scene. Default.
-- **EU** — `1.1`, `1.2`, `2.1`.
-- **UK** — `1`, `2`, `3`, `47`. Continuous through the project.
+- **US**: `1A`, `1B`, `2A`. Scene number + letter per shot within the scene. Default.
+- **EU**: `1.1`, `1.2`, `2.1`.
+- **UK**: `1`, `2`, `3`, `47`. Continuous through the project.
 
 Numbers and letters update on reorder. If you move `1C` to the top of its scene, the list briefly reads C, A, B before recomputing to A, B, C. Don't write down a shot's letter and expect it to be stable across moves.
 
-Changing format only changes how numbers are displayed — it doesn't alter the underlying shots, and you can switch back anytime.
+Changing format only changes how numbers are displayed. It doesn't alter the underlying shots, and you can switch back anytime.
 
 ## Reordering shots
 
 Drag any shot to move it. The gesture is the universal drag from [The basics](/guides/introduction#4-dragging-to-reorder):
 
-- **Within a scene** — drag up or down. Letters recompact.
-- **Across scenes** — drag past a scene boundary. The shot's scene number changes to match the destination; letters recompact in both source and destination scenes.
-- **Into the gap between two scenes** — the shot joins the end of the scene above. Dragging never creates a new scene; to create one, use the New Shot dialog and type a scene number that doesn't exist yet, or use Populate from Script.
+- **Within a scene:** drag up or down. Letters recompact.
+- **Across scenes:** drag past a scene boundary. The shot's scene number changes to match the destination; letters recompact in both source and destination scenes.
+- **Into the gap between two scenes:** the shot joins the end of the scene above. Dragging never creates a new scene; to create one, use **Add New Shot** and type a scene number that doesn't exist yet, or populate from the script.
 
 Production view adds a scene-scope rule for multi-selections; see [Linear vs Production](/guides/shot-list/linear-vs-production).
 
 ## Editing shot fields
 
-Click a cell (desktop) or tap to expand the row and tap a field (mobile). Fields are field-aware: the shot number opens a text input, day and lens are dropdowns, status and previs are toggles or picker buttons. All edits autosave — no Save button. See [The basics](/guides/introduction#2-editing-fields) for the keyboard shortcuts inside the editor and the autosave caveats.
+**Desktop and tablet.** Click a cell and its editor opens beside it. The editor fits the field:
 
-Custom columns you add in [Display Settings](/guides/shot-list/display-settings) appear automatically alongside the built-in ones.
+- Day and scene number are number fields with a **Confirm** button. In the Day editor, `Return` confirms too, 0 takes the shot off its day, and when the scene has more than one shot, **Apply to All Shots in Scene** gives them all the same day.
+- Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate and Aspect Ratio open a list you can search. Type in **Search or add** to filter it, or to add what you typed as a new option. Your own options are listed under **Custom**, each with a delete button. Click the checked option again to clear the cell.
+- Description, Notes and custom columns are text. In the Description editor, `Esc` closes it and puts back the text it opened with.
+- Cast & Crew lists the project's people as checkboxes, grouped by department.
+- Status, Sound and VFX switch on and off with a click.
+
+The other editors save as you go; there's no Save button. On desktop, under every cell editor there's a strip of colors for the cell and a delete button for the shot.
+
+**Phone.** Tap a shot to expand it and see all its values, then double-tap a value to edit it in a sheet. Picking from a list saves and closes the sheet at once. A sheet you type in ends in **Cancel** and **Save**, and only Save writes; Cancel, swiping the sheet down or tapping outside it drops what you typed. You can also swipe the shot to the left and tap the pencil: that opens **Edit Shot** with every field on one page.
+
+Custom columns you add in [Display Settings](/guides/shot-list/display-settings) appear alongside the built-in ones, on desktop and in the phone's expanded shot.
 
 ## Deleting
 
-On desktop, open the shot's edit dialog and use the `Delete Shot` button, or select the row(s) and press `Delete` / `Backspace` — a `Delete Selected` button also appears in the selection bar. On mobile, swipe the shot row to reveal the delete action. The cascade depends on what you delete and where:
+On desktop, click any cell of the shot and use the delete button at the bottom of its editor. On desktop and tablet you can also select the rows and press `Delete` / `Backspace`. While rows are selected, the top bar becomes a selection bar with **Delete Selected** (with the count), **Select All** and **Unselect All**; `Esc` clears the selection. On the phone, swipe the shot to the left and tap the bin, or long-press to select rows and use **Delete Selected** in the bar that replaces the app bar. **Edit Shot** has a delete button at the bottom too.
 
-- **A single shot in Linear view** — removes it from the project. If it was the last shot in its scene, the scene goes too (there's no empty-scene state).
-- **A single shot in Production view** — removes it from the schedule for that day only. The shot still exists in Linear and can be rescheduled.
-- **A scene in Linear view** — removes the scene and every shot in it, everywhere. Deleting a scene from a Production day removes it from that day's schedule only.
+The cascade depends on what you delete and where:
+
+- **A single shot in Linear view** removes it from the project. If it was the last shot in its scene, the scene goes too (there's no empty-scene state).
+- **A single shot in Production view** removes it from the schedule for that day only. The shot still exists in Linear and can be rescheduled.
+- **A scene in Linear view** removes the scene and every shot in it, everywhere. Removing a scene from a Production day takes it off that day's schedule only.
 
 The confirmation dialog always spells out what's about to disappear before you commit. Full delete semantics across views are in [Linear vs Production](/guides/shot-list/linear-vs-production).
 
+## Undo and Redo
+
+**Undo** and **Redo** are the two arrow buttons at the left end of the bar on desktop and tablet, and the first two icons in the phone's app bar. They're there for anyone who can edit the shot list, greyed out when there's nothing to undo or redo. The keys are `Cmd / Ctrl + Z` and `Cmd / Ctrl + Shift + Z` (`Ctrl + Y` works too on Windows, Linux and Android). Adding, deleting, moving and editing shots are all steps you can undo, and so is a whole import. See [Undo, Redo and Updates](/undo).
+
 ## If this isn't working
 
-*"My shot letters changed after I dragged."* Expected — letters are recomputed after every reorder so they stay in display order.
+*"My shot letters changed after I dragged."* Expected: letters are recomputed after every reorder so they stay in display order.
 
-*"Populate from Script gave me a mess of scenes."* Open the script and clean up the scene headings (`INT. / EXT. LOCATION - TIME`), then re-run.
+*"Populate gave me a mess of scenes."* Open the script and clean up the scene headings (`INT. / EXT. LOCATION - TIME`), then run it again. See [Populate Shot List](/guides/shot-list/populate).
 
-*"I deleted the last shot in a scene and the whole scene disappeared."* Also expected — there's no empty-scene state. To keep the scene around, leave a placeholder shot in it.
+*"I deleted the last shot in a scene and the whole scene disappeared."* Also expected: there's no empty-scene state. To keep the scene around, leave a placeholder shot in it, or Undo.
+
+*"My phone edit didn't stick."* A sheet you type in only writes when you tap **Save**. Swiping it away drops the change.

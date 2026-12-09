@@ -1,88 +1,93 @@
 ---
 title: Roteiro AV essencial
-lastUpdated: 2026-07-10
-description: "A tabela do Roteiro AV linha por linha — de onde vêm as linhas, escrita de áudio e GFX, texto rico, cronometragem contra uma meta, configurações de exibição, o layout de celular, exportação em PDF e comportamento offline."
+lastUpdated: 2026-12-08
+description: "A tabela do Roteiro AV linha por linha: de onde vêm as linhas, escrever áudio e GFX, texto rico, cronometrar contra uma meta, Undo e Redo, configurações de exibição, o layout do celular, exportação em PDF e comportamento offline."
 ---
 
-O Roteiro AV é o roteiro de duas colunas para comerciais e outras peças com duração fechada: o que o público ouve à esquerda, o que ele vê à direita, uma linha por plano, com um total acumulado contra a sua duração-alvo. Este guia cobre a mecânica do dia a dia de construir um. Para a visão geral do recurso, veja [Roteiro AV](/pt/avscript); para rodadas de revisão com um cliente, veja [Aprovação do cliente](/pt/guides/av-script/client-review).
+O Roteiro AV é o roteiro de duas colunas para comerciais e outras peças com duração fechada: o que o público ouve à esquerda, o que ele vê à direita, uma linha por plano, com um total corrente contra a sua duração-meta. Este guia cobre a mecânica do dia a dia de montar um. Para a visão geral do recurso, veja [Roteiro AV](/pt/avscript). Para as rodadas de revisão com um cliente, veja [Aprovação do cliente](/pt/guides/av-script/client-review).
 
-Este guia assume [O básico](/pt/guides/introduction). O vocabulário de clicar-tocar-arrastar é o mesmo de qualquer outro lugar do app.
+Este guia pressupõe [O básico](/pt/guides/introduction). O vocabulário de clicar, tocar e arrastar é o mesmo de todo o resto do app.
 
 ## De onde vêm as linhas
 
-Crie linhas diretamente no Roteiro AV com **Add row**, ou monte os planos na Decupagem Linear — de qualquer jeito você termina com as mesmas linhas: o Roteiro AV e a Decupagem Linear ficam em sincronia, na mesma ordem. Cabeçalhos de cena não são renderizados como linhas; a tabela é uma sequência corrida de planos. Planos que existem apenas em um quadro de grade não aparecem no Roteiro AV — ele segue a lista Linear (veja [Linear vs Produção](/pt/guides/shot-list/linear-vs-production) para a distinção).
+Crie linhas direto no Roteiro AV com **Add row** (adicionar linha) na barra (ou `Cmd / Ctrl + N`), ou planeje planos na Decupagem Linear. De um jeito ou de outro você chega às mesmas linhas: o Roteiro AV e a Decupagem Linear ficam em sincronia, na mesma ordem. Os cabeçalhos de cena não aparecem como linhas, e a tabela é uma sequência corrida de planos. Planos que existem só em um quadro de grade não aparecem no Roteiro AV, porque ele segue a lista Linear (veja [Linear vs Produção](/pt/guides/shot-list/linear-vs-production) para a diferença).
 
-Como as duas ferramentas ficam em sincronia, as edições se propagam nas duas direções:
+Como as duas ficam em sincronia, as edições valem nos dois sentidos:
 
-- **Add row** em uma tabela vazia cria um primeiro plano diretamente na cena 1. Em uma tabela com linhas, abre o diálogo **Add New Shot** (adicionar novo plano) da Decupagem para você escolher a cena.
-- **Arraste uma linha para reordenar** — a nova ordem persiste como a ordem linear da Decupagem.
-- **Apagar linhas apaga planos.** Selecione as linhas e aperte **Delete selected**; a confirmação avisa: *"This removes the shots from the Shot List too."* (isso remove os planos da Decupagem também). Não existe exclusão só do AV.
+- **Add row** em uma tabela vazia cria direto um primeiro plano na cena 1. Em uma tabela com linhas, ele abre o diálogo **Add New Shot** (adicionar novo plano) da Decupagem para você escolher a cena.
+- **Arraste linhas para reordenar.** Selecione linhas com `Cmd / Ctrl`-clique (`Shift`-clique para um intervalo) ou pressionando e segurando, depois arraste. A nova ordem vira a ordem linear da Decupagem.
+- **Excluir linhas exclui planos.** Com linhas selecionadas, a barra vira uma barra de seleção. Pressione **Delete Selected** (excluir selecionadas), que mostra a contagem, como **Delete Selected (3)**. A confirmação avisa: *"This removes the shots from the Shot List too."* (isto remove os planos da Decupagem também). Não existe exclusão só no AV. `Esc` limpa a seleção.
 
-Uma tabela vazia diz isso por conta própria: *"No shots yet. Use “Add row”, or add shots in the Shot List — they appear here automatically."* (nenhum plano ainda — use "Add row" ou adicione planos na Decupagem, que eles aparecem aqui automaticamente). Se você já construiu uma decupagem, seu Roteiro AV chega pré-populado no momento em que você o abre. Veja [Decupagem essencial](/pt/guides/shot-list/essentials) para os blocos de construção em nível de plano.
+Uma tabela vazia diz *"Start by adding a new shot."* (comece adicionando um novo plano), e clicar em **new shot** acrescenta a primeira linha. Se você já montou uma decupagem, o seu Roteiro AV já vem preenchido no momento em que você o abre. Veja [O essencial da decupagem](/pt/guides/shot-list/essentials) para os blocos básicos no nível do plano.
 
 ## A tabela
 
 Cinco colunas:
 
-- **Row** (linha) — o número do plano empilhado sobre uma pílula de duração `MM:SS`. Clique no número para mover o plano para outra cena; clique na pílula para definir a duração da linha.
-- **Audio** (áudio) — uma linha de texto por tag de áudio ativada que tem texto (`VO: …`, `SFX: …`), renderizada como texto rico.
-- **Visual** — uma linha de metadados com chips (INT/EXT · tipo de plano · movimento de câmera, cada um clicável de forma independente), a descrição do plano, quaisquer linhas de GFX e uma miniatura de pré-visualização à direita quando Show PreVis está ligado.
-- **Status** — o estado de revisão da linha: Draft (rascunho), Review (revisão), Approved (aprovada) ou Rewrite (reescrita). Você pode sobrescrevê-lo manualmente pelo menu de status (uma confirmação avisa que você está sobrescrevendo), mas os status normalmente são conduzidos pelas rodadas de revisão — veja [Aprovação do cliente](/pt/guides/av-script/client-review).
-- **Comments** (comentários) — uma coluna lateral mostrando o comentário mais recente e a contagem de cada linha; clique nela para abrir o painel da thread da linha.
+- **Row** (linha): o número do plano empilhado sobre uma pílula de duração `MM:SS`. Clique no número para mover o plano para outra cena, e clique na pílula para definir a duração da linha.
+- **Audio** (áudio): uma linha por entrada de áudio ativada que tenha texto (`VO: …`, `SFX: …`), exibida como texto rico.
+- **Visual**: uma linha de chips de metadados (INT/EXT · tipo de plano · movimento de câmera, cada um clicável por si), a descrição do plano, as linhas de GFX que houver e uma miniatura de PreVis à direita quando **Show PreVis** (mostrar PreVis) está ligado.
+- **Status**: o estado de revisão da linha, DRAFT, REVIEW, APPROVED ou REWRITE. Você pode defini-lo à mão pelo menu de status, depois de uma confirmação **Set Status?** (definir status?), mas os status normalmente vêm das rodadas de revisão, e editar uma linha aprovada a devolve para REWRITE. Veja [Aprovação do cliente](/pt/guides/av-script/client-review).
+- **Comments** (comentários): uma faixa lateral que mostra o comentário mais recente de cada linha e a contagem. Clique nela para abrir o painel da conversa da linha.
 
-Dois campos merecem um rótulo de aviso. **INT/EXT é em nível de cena** — mudá-lo pelo chip de uma linha muda para todos os planos daquela cena, aqui e na Decupagem. E a **descrição é a descrição compartilhada do plano** — o mesmo campo que a Decupagem mostra, então reescrevê-la aqui reescreve em todo lugar.
+Dois campos merecem uma etiqueta de aviso. **INT/EXT é da cena**: mudá-lo pelo chip de uma linha muda para todos os planos daquela cena, aqui e na Decupagem. E a **descrição é a descrição compartilhada do plano**, o mesmo campo que a Decupagem mostra, então reescrevê-la aqui a reescreve em todo lugar.
 
-## Escrevendo áudio
+## Escrever o áudio
 
-Clique na célula de Áudio de uma linha para abrir o editor. Quatro chips de alternância — **VO** (locução em off), **SFX** (efeitos sonoros), **MX** (música), **DIALOGUE** (diálogo) — ficam no topo, e cada tag tem seu próprio texto rico. Comportamento dos chips:
+Clique na célula Audio de uma linha para abrir o editor. Quatro chips ficam no topo, **VO**, **SFX**, **MX** e **DIALOGUE**, e cada um tem o próprio texto rico. Com nenhum ligado, o editor diz *"Turn on a type (VO, SFX, …) to write its audio."* (ligue um tipo para escrever o áudio dele). Comportamento dos chips:
 
-- Toque em um chip **desativado** para ativar a tag e começar a escrever nela.
-- Toque em um chip **ativado mas inativo** para alternar para o texto daquela tag.
-- Toque no chip **ativo** para desligar a tag. O texto dela fica oculto, não apagado — reative o chip e ele volta.
+- Toque em um chip que está **desligado** para ligá-lo e começar a escrever nele.
+- Toque em um chip que está **ligado mas não é aquele em que você está escrevendo** para passar ao texto dele.
+- Toque no chip **ativo** para desligá-lo. O texto dele fica escondido, não excluído: ligue o chip de novo e ele está lá.
 
-A célula somente leitura renderiza uma linha de texto por tag ativada que tem texto; tags ativadas mas vazias não renderizam nada. Uma única linha pode carregar as quatro — uma locução em off sobre uma deixa de música sobre uma nota de efeitos.
+A célula mostra uma linha por chip que está ligado e tem texto, com rótulos como `DIALOGUE:`. Um chip ligado mas vazio não mostra nada. Uma única linha pode levar os quatro: uma fala de locução sobre uma entrada de música sobre uma nota de efeitos.
 
-## Sobreposições de GFX
+## Sobreposições GFX
 
-Os grafismos vivem no editor Visual. Abra-o, aperte **+ GFX** e escolha um tipo: **Lower Third** (crédito no terço inferior), **Super** (lettering sobre a imagem), **Full Screen** (cartela em tela cheia), **Bug** (marca fixa no canto) ou **End Card** (cartela final). Cada entrada ganha seu próprio chip e seu próprio texto rico, uma linha pode carregar várias entradas (inclusive duplicatas do mesmo tipo), e as entradas são renderizadas sob a descrição como linhas rotuladas (`SUPER: 30% de desconto esta semana`). Para remover uma, deixe o chip dela ativo e aperte o ✕ que aparece nele.
+Os grafismos ficam no editor Visual. Abra-o e você verá um chip **Description** (descrição) para a descrição do plano, depois um link **GFX** com um sinal de mais. Pressione-o e escolha um tipo: **Lower Third**, **Super**, **Full Screen**, **Bug** ou **End Card** (no celular, eles aparecem em um sheet **Add Graphic**). Cada entrada ganha o próprio chip e o próprio texto rico, uma linha pode levar várias entradas (inclusive duas do mesmo tipo), e as entradas aparecem abaixo da descrição como linhas rotuladas (`SUPER: 30% off this week`). Para remover uma, torne o chip dela ativo e pressione o ✕ nele, **Remove Graphic** (remover grafismo).
 
 ## Texto rico
 
-Os textos de Áudio e GFX suportam exatamente três formatos: **negrito**, *itálico* e links. Para adicionar um link, selecione o texto e use o botão de link da barra de ferramentas — o diálogo **Add link** recebe uma URL (`https://example.com`). Com o cursor sobre um link existente, o mesmo diálogo abre como **Edit link**, pré-preenchido — aplique uma URL vazia ali para remover o link. Quando alguém clica em um link na tabela, o app pergunta *"Open this link?"* (abrir este link?) antes de lançar o navegador.
+O texto de Áudio e de GFX aceita exatamente três formatos: **negrito**, *itálico* e links. Para acrescentar um link, selecione o texto e pressione o botão de link da barra de ferramentas. O diálogo **Add Link** (adicionar link) recebe uma URL no campo **Link** (`https://example.com`). Pressione **Apply** (aplicar). Com o cursor em um link existente, o mesmo diálogo abre como **Edit Link** (editar link), preenchido, com **Remove Link** (remover link) para tirar o link. Quando alguém clica em um link na tabela, o app pergunta **Open Link?** (abrir link?) antes de abrir o navegador.
 
-A ação **clear** (limpar) da barra de ferramentas (o ícone de backspace) apaga o texto ativo por inteiro — é um botão de recomeçar do zero, não de remover formatação.
+O botão **Clear** (limpar) da barra de ferramentas (o ícone de backspace, na ponta direita) apaga o texto ativo por inteiro. É um botão de folha em branco, não um botão de remover formatação.
 
-## Cronometrando o filme
+## Cronometrar a peça
 
-Cada linha carrega sua própria duração `MM:SS` — clique na pílula sob o número do plano para defini-la. O badge no centro superior mostra o total de todas as linhas.
+Cada linha leva a própria duração. Clique na pílula abaixo do número do plano e digite-a nos campos **Minutes** (minutos) e **Seconds** (segundos). Segundos de 60 ou mais passam para os minutos, então 1 minuto e 90 segundos vira 2:30, e uma duração vai até 99:59. O mostrador no meio da barra exibe o total de todas as linhas.
 
-Clique no badge para definir uma meta: **No target** (sem meta), uma predefinição (15s, 30s, 45s, 60s, 90s) ou **Custom…** para um `MM:SS` exato. Com uma meta definida, o badge lê `total / meta`, e o total fica vermelho no instante em que as linhas somam mais que a meta — sua deixa para enxugar.
+Clique no mostrador para definir uma meta: **No Target** (sem meta), uma predefinição (15s, 30s, 45s, 60s, 90s) ou **Custom** (personalizada) para uma duração exata em minutos e segundos. Com uma meta definida, o mostrador exibe `total / meta`, e o total fica vermelho no momento em que as linhas somam mais do que a meta. É o seu sinal para cortar.
 
 ## Configurações de exibição
 
-O popup **Display** (desktop) e a bottom sheet de configurações de exibição (celular) expõem as mesmas três opções:
+O popup **Display** (exibição) no computador e o sheet **Display Settings** (configurações de exibição) no celular oferecem as mesmas quatro opções:
 
-- **Show PreVis** — alterna as miniaturas de pré-visualização na coluna Visual.
-- **PreVis aspect ratio** — o formato de quadro em que as miniaturas são recortadas; só aparece enquanto a pré-visualização está ligada.
-- **Shot numbers** — US (`1A, 1B, 1C`), EU (`1.1, 1.2, 2.1`) ou UK (`1, 2, 3`).
+- **Shot Numbers** (números dos planos): US (`1A, 1B, 1C`), EU (`1.1, 1.2, 2.1`) ou UK (`1, 2, 3`).
+- **Show PreVis**: mostra ou esconde as miniaturas de PreVis na coluna Visual.
+- **Date Format** (formato de data): a ordem em que as datas são escritas, a mesma configuração que todas as páginas compartilham.
+- **PreVis Aspect Ratio** (proporção do PreVis): o formato de quadro em que as miniaturas são recortadas. Só aparece enquanto o PreVis está ligado.
 
-O aspect ratio e o formato de numeração de planos são **compartilhados com a Decupagem** — mudar qualquer um deles em qualquer uma das ferramentas muda nas duas. Veja [Configurações de Exibição](/pt/guides/shot-list/display-settings) para o lado da decupagem dessas configurações.
+A proporção e o formato dos números de plano são **compartilhados com a Decupagem**: mudar qualquer um deles em qualquer uma das ferramentas muda nas duas. Veja [Configurações de exibição](/pt/guides/shot-list/display-settings) para o lado da decupagem dessas configurações.
 
 ## No celular
 
-O layout de celular é um card por linha — deslize horizontalmente para se mover entre as linhas, como folhear os [Storyboards](/pt/storyboards). Em cada card:
+O layout do celular é um cartão por linha. Deslize para os lados para passar de uma linha a outra, como ao folhear os [Storyboards](/pt/storyboards). A barra superior tem **Undo** (desfazer) e **Redo** (refazer), depois **Export** (exportar), **Add Row** e **Display Settings**, como ícones. **Add Row** abre o diálogo **Add New Shot** na cena que você está vendo e vai para a nova linha assim que ela é acrescentada. Em cada cartão:
 
-- **Dê um toque duplo em qualquer bloco para editá-lo** — o número da cena, a duração, o status, o bloco AUDIO, o bloco VISUAL, INT/EXT, tipo de plano, movimento de câmera. Cada um abre um editor em bottom sheet com a mesma semântica do desktop.
-- A pílula flutuante **Scene N** (exibida quando o projeto tem mais de uma cena) pula direto para a primeira linha de uma cena.
-- O **botão de comentários** abre a thread da linha como uma bottom sheet. No celular você pode ler a thread e adicionar novos comentários de nível superior; segure um dos seus próprios comentários para apagá-lo.
-- O slot de pré-visualização do card também funciona como um uploader — toque no placeholder para adicionar uma imagem a um plano que não tem nenhuma.
+- **Dê um toque duplo em qualquer bloco para editá-lo**: o número do plano, a duração, o status, o bloco AUDIO, o bloco VISUAL, INT/EXT, o tipo de plano, o movimento de câmera. Cada um abre um sheet com as mesmas escolhas do computador. Um sheet termina em **Cancel** (cancelar) e **Save** (salvar), e só **Save** mantém a edição. **Cancel**, deslizar para baixo ou tocar acima do sheet a descarta. O número do plano é a exceção: um toque duplo nele abre um sheet com o nome do plano, como **Move Shot 1A** (mover o plano 1A), onde você digita outro **Scene Number** (número da cena) e pressiona **Move** (mover).
+- A pílula flutuante **Scene N** (mostrada quando o projeto tem mais de uma cena) abre **Select Scene** (selecionar cena), que vai direto para a primeira linha de uma cena.
+- O **botão de comentários** abre a conversa da linha como um sheet inferior. No celular você pode ler a conversa e acrescentar novos comentários de primeiro nível. Pressione e segure um dos seus próprios comentários para excluí-lo.
+- O espaço de PreVis do cartão também serve para enviar: toque no espaço vazio para acrescentar uma imagem a um plano que não tem nenhuma.
 
-## Exportando um PDF
+## Exportar um PDF
 
-Abra **Share** — o diálogo abre na aba **Export** (`Cmd / Ctrl + P` também te leva até lá) — e aperte **Export PDF**. A saída é um documento A4 em retrato: nome do projeto e duração total (com a meta, se definida) no cabeçalho, depois a tabela com as colunas **Row**, **Audio**, **Visual** e **PreVis**. Negrito, itálico e links sobrevivem à exportação — os links são clicáveis no PDF.
+Pressione **Share** (compartilhar) na barra (no celular, o ícone **Export**). O diálogo abre em **Export**, e `Cmd / Ctrl + P` também leva você até lá. Pressione **Export PDF**. O resultado é um documento A4 retrato: nome do projeto e duração total (com a meta, se definida) no cabeçalho, depois a tabela com as colunas **Row**, **Audio**, **Visual** e **PreVis**. Negrito, itálico e links sobrevivem à exportação, e os links são clicáveis no PDF.
 
-Status e comentários deliberadamente **não** entram no PDF. É uma leitura limpa do roteiro, não um registro de revisão — para feedback, envie um link de revisão ([Aprovação do cliente](/pt/guides/av-script/client-review)).
+Os status e os comentários deliberadamente **não** estão no PDF. Ele é uma leitura limpa do roteiro, não um registro de revisão. Para feedback, envie um link de revisão ([Aprovação do cliente](/pt/guides/av-script/client-review)).
+
+## Undo e Redo
+
+**Undo** e **Redo** são os dois primeiros ícones na ponta esquerda da barra, e os dois primeiros na barra superior do celular. `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fazem o mesmo. Fechar o editor de uma célula é um passo só, não importa quanto você digitou nele, e definir a meta também. Excluir um comentário é a exceção: a confirmação diz que não pode ser desfeito. Veja [Desfazer e Atualizações](/pt/undo).
 
 ## Comportamento offline
 
-A edição funciona totalmente offline — linhas, durações, áudio, GFX, status e comentários salvam localmente e sincronizam quando você reconecta, como todo o resto no CineLog. O que precisa de conexão: criar, enviar ou revogar links de revisão (são operações de servidor) e o próprio site de revisão.
+A edição funciona offline. Linhas, durações, áudio, GFX, status e comentários são salvos no dispositivo e sincronizam quando você reconecta, como todo o resto no CineLog. O que precisa de conexão: criar, enviar ou revogar links de revisão (são operações do servidor) e o próprio site de revisão.

@@ -1,0 +1,149 @@
+---
+title: Changing keyboard shortcuts
+lastUpdated: 2026-12-08
+description: "Open the Keyboard Shortcuts list, search it, run a command from it, give any shortcut the key your hands already know, and put keys back to their defaults. Your keys are saved to your account."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Every keyboard shortcut in CineLog is a command with a key, and you can change the key. If you came from another script or production tool and your fingers reach for its keys, you can set CineLog to match. The keys you set are saved to your account, so the next computer you sign in on has them too.
+
+The full table of default keys is on the [Keyboard shortcuts](/keyboardshortcuts) page.
+
+## Opening the list
+
+There are two ways in, and both show the same list.
+
+- Press `Cmd / Ctrl + K` on any page. A dialog called **Keyboard Shortcuts** opens over the page. Press `Cmd / Ctrl + K` again, `Esc`, or **Close** to leave it.
+- Open the **More** menu (the gear at the bottom of the sidebar) and choose **Keyboard Shortcuts**. This opens the list as a page of its own.
+
+The dialog has a switch at the top. **This Page** shows the shortcuts of the page you opened it on, then the General ones that work everywhere. **All Shortcuts** shows every shortcut, grouped by page. The Keyboard Shortcuts page always shows all of them.
+
+Each row has the shortcut's name, one line on what it does, and its keys at the right end. A shortcut with no key shows **None**. On a Mac, keys are written with the Mac symbols: ⌘ for Cmd, ⇧ for Shift, ⌥ for Option and ⌃ for Control.
+
+## Finding a shortcut
+
+The search field has the keyboard as soon as the dialog opens, so just start typing. The search matches the words of a shortcut's name, its description and its page, so "column" finds the shot list's column commands and "scene" finds Scene Heading.
+
+You can also search by keys, to find out what a key does. Type the keys as words or symbols, like `cmd shift p`, `ctrl+alt` or `⇧⌘G`. On Windows and Linux, `cmd` is read as `Ctrl`.
+
+## Running a command from the list
+
+The dialog also works as a command menu, which helps when you don't remember a key.
+
+<Steps>
+
+1. Press `Cmd / Ctrl + K` and type part of the command's name.
+
+2. Move to the row with `↑` and `↓`, or click it.
+
+3. Press `Enter`, or double-click the row. The dialog closes and the command runs on your page.
+
+</Steps>
+
+A row that can't run on the page you're on right now is dimmed, and `Enter` does nothing on it. You can still change its key. Nothing runs from the Keyboard Shortcuts page in the More menu, because there's no page under it.
+
+## Changing a key
+
+<Steps>
+
+1. Open the list and find the shortcut.
+
+2. Hover over its row, or select it with the arrow keys. A small pencil button, **Change Shortcut**, appears next to its keys. Click it.
+
+3. The row now waits for a key. Press the new key together with its modifiers, for example `Cmd / Ctrl + Alt + N`.
+
+4. If nothing else on that page uses the key, it's saved at once and the row shows it.
+
+</Steps>
+
+The new key replaces all of the shortcut's keys. Redo, for example, has two keys on Windows; after a change it has only the one you pressed.
+
+To back out while the row is waiting, press `Esc` or click anywhere outside the row. Pressing a key the shortcut already has changes nothing.
+
+### Keys the list won't take
+
+Some keys would break typing or moving around, so the row refuses them and says why under the row. Press a different combination.
+
+- A modifier on its own, like `Shift` or `Cmd`.
+- A letter, a digit or a punctuation key on its own, because it types.
+- The arrows, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Home`, `End`, `Page Up` and `Page Down` without `Cmd / Ctrl` or `Alt` (or `Control` on a Mac).
+- For a shortcut that also works while you type, like the script's: `Shift` with a letter or a digit, since that types a capital or a symbol. On a Mac, `Option` with a letter is refused for these too, because it types a character.
+
+The function keys, `F1` to `F12`, are fine with or without a modifier.
+
+### When another shortcut already has the key
+
+If the key you press belongs to another shortcut on the same page, or to a General one, the row warns you and names it, for example "⌘B is already used by Bold (Script)." on a Mac or "Ctrl+B is already used by Bold (Script)." on Windows.
+
+- **Replace** takes the key from the other shortcut and gives it to this one. The other shortcut keeps any other keys it has. If this was its only key, it now has none, so you may want to give it a new one next.
+- **Cancel** keeps everything as it was, and the row waits for another key.
+
+Some shortcuts can't be changed, and a key they hold can't be taken. The warning then says so and offers **Cancel** only.
+
+Shortcuts on two different pages never get in each other's way. That's why `Cmd / Ctrl + N` can be New Shot on the Shot List and New Row on the AV Script at the same time.
+
+### Keys a browser keeps
+
+In the browser at app.cinelog.com, a few keys never reach the page because the browser uses them for its own windows and tabs: `Cmd / Ctrl + N`, `T`, `W`, `Shift + N` and `Shift + T`, and `Cmd + Q` on a Mac. If you record one of these in the browser, the row says "Browsers keep this one. It works in the desktop app." **Save** keeps the key anyway, for when you work in the app outside the browser, and **Cancel** lets you pick another.
+
+## Setting the old script keys back
+
+Before 2.0.0 the element keys were `1` Scene Heading, `2` Character, `3` Dialogue, `4` Action and `5` Parenthetical, with `Cmd / Ctrl` held. Now they follow the order of the page: `1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue. To get the old ones back, open the list from the Script Editor and change four rows under **Script**, in this order:
+
+<Steps>
+
+1. **Character**: press `Cmd / Ctrl + 2`, then **Replace**. Action loses the key.
+
+2. **Dialogue**: press `Cmd / Ctrl + 3`. It's free now.
+
+3. **Action**: press `Cmd / Ctrl + 4`, then **Replace**. Parenthetical loses the key.
+
+4. **Parenthetical**: press `Cmd / Ctrl + 5`. It's free now.
+
+</Steps>
+
+The element buttons beside the page keep their order, but each one shows the key you gave it.
+
+## Putting keys back
+
+- **One shortcut.** A row whose keys differ from the default shows a second button next to the pencil when you hover it, **Reset to Default**. Click it and the shortcut has its default keys again.
+- **Everything.** **Reset All to Defaults** sits next to **Close** at the bottom of the dialog, and at the end of the Keyboard Shortcuts page. It asks first ("Reset All Shortcuts?") and says how many shortcuts will change. Click **Reset All** to confirm. The button is greyed out while every key is already the default.
+
+<Aside type="tip">
+If a key does something you didn't expect, search the list for the key itself. The row that holds it tells you what it does, and Reset to Default is right there if you changed it by accident.
+</Aside>
+
+## Your keys on your other computers
+
+A change works the moment you make it. CineLog saves it on the device you're using and sends it to your account. Your other computers and tablets pick up the account's keys the next time you sign in or open the app there.
+
+If you change a key while you're offline, it's kept on the device and sent the next time you sign in. Reset All also reaches your other devices.
+
+One set of keys serves every platform. A shortcut you move to `Cmd + Shift + D` on a Mac is `Ctrl + Shift + D` on Windows.
+
+## Seeing a button's key
+
+You don't need the list to learn a key. Rest the mouse on a button that has a shortcut, like **Import** in the Script Editor or **Add row** in the AV Script, and a small badge with its key grows out of the button. The same happens when you move to the button with `Tab`. Menu rows show their key at the right end. Both always show your current keys, so a change shows up at once.
+
+Badges don't appear on touch screens, and a disabled button shows none.
+
+## What can't be changed
+
+- In the Pitch Deck, Bold, Italic and Underline inside a text box, and the keys of present mode, are listed so you know them, but they have no Change Shortcut button.
+- Keys that belong to one control aren't shortcuts and aren't in the list: `Shift + Return` for a line break in the script, `Tab` between title page fields, the arrows and `Enter` in the find bar, and the number keys in the breakdown's tag editor. The [Keyboard shortcuts](/keyboardshortcuts#keys-that-arent-in-the-list) page lists them.
+
+## On a tablet or a phone
+
+On an iPad or an Android tablet with a hardware keyboard, everything on this page works the same way. An iPad uses `Cmd`.
+
+On a phone with a hardware keyboard, the shortcuts work and `Cmd / Ctrl + K` opens the list, but there the list is for reading and running commands only: it has no Change Shortcut, Reset to Default or Reset All to Defaults. The same is true in any window as narrow as a phone. Change your keys on a computer or a tablet, and the phone picks them up from your account.
+
+## If this isn't working
+
+*A shortcut does nothing.* Check that you're on the right page: a page's shortcuts only work there, and Breakdown is a page of its own. Then open the list with `Cmd / Ctrl + K` and look at the row. If it's dimmed, the command has nothing to act on here right now, for example Delete Selected with nothing selected.
+
+*`Cmd / Ctrl + N` opens a new browser window.* The browser keeps that key. Give New Shot, New Row or New Banner another key in the list, or use the button.
+
+*I changed a key on my laptop but my desktop still has the old one.* The desktop picks up your keys the next time you open the app or sign in there.
+
+*There's no pencil on a row.* Either you're on a phone, where the list is for reading, or that key can't be changed.

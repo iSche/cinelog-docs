@@ -1,0 +1,205 @@
+---
+title: Pitch Deck
+lastUpdated: 2026-12-08
+description: "Monte pitch decks dentro de um projeto a partir dos dados do roteiro, dos quadros do storyboard, dos planos do Roteiro AV e do cronograma. Depois apresente em tela cheia, exporte um PDF ou compartilhe um link que abre em qualquer navegador."
+---
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+
+O Pitch Deck é onde você monta os slides que mostra às pessoas sobre o seu filme. Ele fica dentro do projeto, ao lado do roteiro de que trata, então sua logline, seus personagens, os quadros do seu storyboard, os planos do seu Roteiro AV e o seu cronograma de filmagem podem ir para um slide sem serem digitados de novo. Quando o deck está pronto, você pode apresentá-lo em tela cheia, exportá-lo como PDF ou enviar um link que abre em qualquer navegador.
+
+<CardGrid>
+<Card title="Vários decks por projeto">
+  Um deck para investidores e outro para a equipe, uma versão longa e uma curta. Cada deck tem seus próprios slides, seu próprio link e seus próprios comentários.
+</Card>
+
+<Card title="Seu projeto, em um slide">
+  Insira quadros do storyboard, linhas do Roteiro AV, o cronograma de filmagem e os dados de Project Settings direto do projeto.
+</Card>
+
+<Card title="Um editor de slides de verdade">
+  Texto, imagens, formas, tabelas, gradientes e links de vídeo, com recorte, ajustes de imagem, opacidade, sombras, encaixe e cores salvas.
+</Card>
+
+<Card title="Apresentar, exportar, compartilhar">
+  Present em tela cheia, um PDF com links que funcionam e um link de navegador com comentários opcionais e um código de acesso.
+</Card>
+</CardGrid>
+
+Para os passo a passos, veja [Criar um Pitch Deck](/pt/guides/pitch-deck/building-a-deck) e [Apresentar e compartilhar um deck](/pt/guides/pitch-deck/presenting-and-sharing).
+
+## Onde fica
+
+- **Desktop e tablet:** **Pitch Deck** na barra lateral esquerda, logo acima de **Script Editor** (Editor de Roteiro). Enquanto ele está aberto, os decks do projeto aparecem abaixo dele pelo nome (pelo número quando a barra lateral está recolhida). Clique em um para abri-lo. Clique ali com o botão direito em um deck (pressione e segure em telas de toque) para **Rename** (renomear) e **Delete Deck** (excluir deck).
+- **Celular:** toque em **More** (mais) na barra inferior, depois em **Pitch Deck**. Dentro de um deck, o nome do deck fica no topo da tela. Toque nele para abrir **Decks**, onde você troca de deck, começa um **New Deck** (novo deck), ou usa **Rename** e **Delete Deck** no deck aberto.
+
+Você só vê o Pitch Deck quando a sua função tem acesso a ele. Veja [Quem pode usar](#quem-pode-usar).
+
+## A página de decks
+
+Abrir o Pitch Deck mostra os decks do projeto como cartões, do mais antigo para o mais novo. Cada cartão mostra o nome do deck e quantos slides ele tem. Clique em um cartão para abrir o deck.
+
+**New Deck** na ponta direita da barra superior (o **+** no topo da tela no celular) começa outro deck. Um deck novo se chama "Untitled Deck" até você renomeá-lo. Além da barra lateral e do sheet Decks do celular, você pode renomear o deck aberto de dentro do editor: **Display** (exibição), depois **Rename** na linha **Deck**.
+
+Para agir em vários decks de uma vez, pressione e segure um cartão ou clique nele com Cmd / Ctrl. Uma barra de seleção substitui a barra superior, com **Delete Selected** (excluir selecionados) e, enquanto exatamente um deck está selecionado, **Rename**. Excluir um deck pergunta antes. O link compartilhado dele para de funcionar e os comentários são excluídos, enquanto as imagens que ele usava ficam na biblioteca de mídia. Um deck excluído não pode ser recuperado.
+
+Um projeto ainda sem deck mostra uma frase: "No decks yet. Start by building a new deck from this project's script, storyboard and schedule." Clique em **new deck** nela para começar.
+
+## Pontos de partida
+
+Todo deck novo começa no diálogo **New Pitch Deck**:
+
+- **Slide Ratio** (proporção do slide), no topo, começa em 16:9. Escolha qualquer uma das catorze proporções de 9:16 a 2.76:1, ou **Custom** (personalizada) para qualquer coisa de 1:4 a 4:1. Os cartões de template são redesenhados na proporção que você escolher.
+- **CineLog Templates** são decks prontos. Filtre com **All** (todos), **Film** (filme), **Commercial** (comercial) ou **Music Video** (videoclipe). **Blank Canvas** (um slide vazio) está sempre na lista. A capa de um template leva o nome do seu projeto. Quando um template do CineLog vem com imagens, elas são copiadas para a biblioteca de mídia do projeto enquanto o deck é criado.
+- **Workspace Templates** são decks que o seu workspace salvou como templates. Você salva um a partir de um deck pronto com **Export** (exportar), depois **Save Template** (salvar template). **Export Template** grava a mesma coisa como um arquivo que você pode repassar, e **Import Template**, ao lado de Slide Ratio neste diálogo, traz um arquivo desses. Um template salvo ou exportado mantém o layout, o texto e os estilos, mas nenhuma imagem: as molduras de imagem chegam vazias, prontas para preencher. Salvar, exportar e importar templates do workspace exige um plano pago; os templates do CineLog e o Blank Canvas são gratuitos para todos.
+
+Selecione um cartão e pressione **Create** (criar), ou dê um clique duplo no cartão.
+
+## O editor
+
+No desktop e no tablet, a barra no topo tem, a partir da esquerda: **Undo** (desfazer), **Redo** (refazer), **Slides**, **Export**, **Share** (compartilhar) e **Present** (apresentar); o zoom no meio; depois **Insert** (inserir), **Comments** (comentários), **Format** (formatar) e **Display** à direita. Os botões que mostram só um ícone mostram o nome quando você passa o mouse sobre eles.
+
+- **Slides** abre a lista de slides à esquerda. Enquanto ela está fechada, um pequeno paginador na parte de baixo do slide mostra "3 / 12" com setas (`Page Up` e `Page Down` fazem o mesmo). Na lista, pressione e segure um slide, depois arraste para movê-lo. Clique com o botão direito em um slide para **New Slide** (novo slide), **Duplicate** (duplicar), **Hide Slide** (ocultar slide) e **Delete** (excluir). Clicar com Cmd / Ctrl e com Shift seleciona vários slides, e o menu então age em todos eles. **+** no final da lista adiciona um slide, e `Cmd / Ctrl + N` também.
+- **Insert** começa com **New Slide**, depois lista tudo o que você pode colocar em um slide (abaixo). Clique com o botão direito em uma parte vazia do slide e escolha **Insert** para colocar algo exatamente onde você clicou.
+- **Format** é o painel onde você estiliza o que está selecionado. Ele abre sozinho quando você seleciona algo e fecha quando você limpa a seleção. As imagens são a exceção: um clique seleciona uma imagem sem abrir o painel, então pressione **Format** (ou `Cmd + Option + I`, `Ctrl + Alt + I` no Windows) quando quiser o painel.
+- **Slide Settings** (configurações do slide), o botão redondo logo acima do canto superior direito do slide, abre as configurações do próprio slide: a cor de fundo, uma imagem de fundo (**Fill** ou **Fit**, preencher ou ajustar) e a chave **Hide Slide**.
+- **Display** tem o nome do deck com **Rename**, o **Slide Ratio** e **Format Sidebar**: **Open on Selection** (abrir ao selecionar, o padrão) ou **Always Open** (sempre aberto), que mantém o painel Format ao lado do slide o tempo todo. Em uma tela de toque ele também tem **Move Elements on Touch** (veja [Celular e tablet](#celular-e-tablet)).
+- **Zoom**, no meio, tem um controle deslizante e predefinições de **Zoom to Fit** (ajustar à janela) a 200%. `Cmd / Ctrl + =` e `Cmd / Ctrl + -` aproximam e afastam, `Cmd / Ctrl + 0` é 100%, e `Cmd / Ctrl + Option / Alt + 0` ajusta o slide à janela.
+
+## O que você pode colocar em um slide
+
+Tudo o que está abaixo vem de **Insert**.
+
+### Texto
+
+**Text** (texto) coloca uma caixa no meio do slide, pronta para digitar. Dê um clique duplo em uma caixa (ou selecione-a e pressione `Enter`) para digitar nela de novo; `Esc` termina. A seção **Text** de Format tem **Font** (fonte), **Size** (tamanho), **Style** (negrito, itálico, sublinhado e cor), **Link**, **Case** (MAIÚSCULAS e minúsculas), **Text Align** (alinhamento, incluindo justificado, e em cima, no meio ou embaixo), **List** (marcadores, números e listas de verificação), **Spacing** (espaçamento) e **Letters** (letras).
+
+Selecione algumas palavras dentro de uma caixa aberta e a cor, o tamanho e o estilo valem só para essas palavras, então um nome em 64 e sua descrição em 20 podem dividir uma caixa. Links também vão em palavras: selecione-as e pressione **Link**, ou `Cmd / Ctrl + K` enquanto digita. Digitar `- ` no começo de uma linha inicia uma lista de marcadores, e `1. ` uma lista numerada.
+
+### Imagem
+
+**Image** (imagem) oferece **Choose from Media Library** (escolher da biblioteca de mídia), **Upload from Computer** (enviar do computador, ou Phone, Tablet ou Device, dependendo de onde você está) e **Find on /refs** (buscar no /refs), que busca na biblioteca de frames de filmes [/refs](https://therefs.org) e salva o que você escolher na sua biblioteca de mídia ([Frames de referência](/pt/referenceframes)). Escolha várias imagens de uma vez e o CineLog pergunta se deve colocá-las **On This Slide** (neste slide) ou em **New Slides** (novos slides), com quantas **Per Slide** (por slide).
+
+A seção **Image** de Format tem **Replace** (substituir), **Crop** (recortar, ou dê um clique duplo na imagem), **Fill** e **Fit**, **Flip Horizontal** e **Flip Vertical** (espelhar na horizontal e na vertical), e **Link**, que transforma a imagem inteira em um link. **Adjustments** (ajustes), recolhido nas configurações da imagem, tem Temperature, Tint, Brightness, Contrast, Highlights, Shadows, Blacks, Invert, Vibrance, Saturation, Sharpness, Clarity e Vignette, com **Reset All** (redefinir tudo).
+
+Você também pode colar uma imagem no slide com `Cmd / Ctrl + V`, ou arrastar arquivos de imagem para ele. Alguns limites se aplicam. Soltar arquivos em um slide funciona apenas no navegador, em app.cinelog.com. Colar uma imagem não funciona no iPhone nem no iPad. Só imagens PNG, JPEG, GIF, WebP e HEIC vão para um slide. Uma imagem colada ou solta é enviada para a biblioteca de mídia do projeto como qualquer outra.
+
+### Link de vídeo
+
+**Video Link** (link de vídeo) pede um **YouTube or Vimeo Link** e coloca o vídeo no slide como seu pôster com um botão de play. Colar um link do YouTube ou do Vimeo no slide abre o mesmo diálogo. Só esses dois sites funcionam, e um tempo de início no link não é mantido.
+
+Onde um vídeo toca depende de onde você está:
+
+- **No editor**, um clique só seleciona o vídeo. Dê um clique duplo nele, ou pressione **Play** na seção **Video** de Format, para tocá-lo. Ele toca dentro da própria caixa no navegador, em app.cinelog.com, e no iPhone, iPad e Android. No Mac e no Windows ele abre no seu navegador. Ele também abre no navegador quando o vídeo está girado ou pequeno na tela, e no Firefox. **Open** (abrir) na seção Video sempre o abre fora do CineLog, no seu navegador ou no app do site de vídeo.
+- **Em Present**, um clique no vídeo o toca da mesma forma.
+- **Em um link compartilhado**, um clique no pôster o toca direto na página.
+- **No PDF**, o pôster e seu botão de play são um link para o vídeo.
+
+O pôster é salvo na biblioteca de mídia do projeto quando você insere o vídeo. Se você não pode adicionar arquivos à mídia do projeto, ou está offline, o vídeo chega como uma caixa escura com o título, e **Get Poster** (obter pôster) busca o pôster depois.
+
+### Gradiente
+
+**Gradient** (gradiente) adiciona uma caixa que passa de uma cor para outra, ou para nada. Arraste as alças redondas nas duas pontas para definir onde a transição começa e termina, e clique em uma alça para mudar a cor dela. A seção **Gradient** de Format define o **Kind** (tipo: **Linear** ou **Radial**) e as cores **Start** (início) e **End** (fim). Sobre uma foto, um gradiente que termina em nada abre espaço para um título.
+
+### Forma
+
+**Shape** (forma) tem **Rectangle**, **Square**, **Ellipse**, **Circle**, **Line** e **Arrow** (retângulo, quadrado, elipse, círculo, linha e seta). As formas aceitam um **Fill** (preenchimento), um **Outline** (contorno) com sua espessura e **Style** (sólido, tracejado ou pontilhado em retângulos e linhas), e **Corners** (cantos) em retângulos. Segure Shift enquanto arrasta um canto para fazer um quadrado ou um círculo.
+
+### Tabela
+
+**Table** (tabela) adiciona quatro linhas por três colunas com uma linha de cabeçalho. Dê um clique duplo em uma célula para digitar, e `Tab` passa para a próxima célula (na última célula ele adiciona uma linha). Enquanto uma célula está aberta, barras correm ao longo do topo e do lado esquerdo da tabela: clique em uma barra para selecionar uma coluna ou linha, arraste-a para movê-la, e use o **+** no final para adicionar uma. Clique com o botão direito em uma célula para **Insert Row Above** (inserir linha acima), **Delete Row** (excluir linha), **Insert Column Left** (inserir coluna à esquerda) e o resto. Format tem quatro abas para uma tabela: **Table**, **Cell**, **Text** e **Arrange** (tabela, célula, texto e organizar), então as células podem ter seu próprio preenchimento, bordas, estilo de texto e alinhamento.
+
+### Opacidade e sombra em tudo
+
+Todo elemento tem um controle deslizante **Opacity** (opacidade) e uma **Shadow** (sombra): **None** (nenhuma), **Drop Shadow** (sombra projetada) ou **Outer Glow** (brilho externo), cada uma com seus próprios Blur, Opacity e Color (e Offset e Angle para uma sombra projetada).
+
+## From This Project e Project Info
+
+O final da lista Insert traz o material do próprio projeto:
+
+- **From This Project** (deste projeto), depois **AV Script**: marque os planos que você quer (a caixa de uma cena marca a cena inteira), escolha quantas linhas vão **Per Slide** (1, 2, 3 ou 6) e pressione **Insert**. Cada linha mostra o quadro do plano com sua cronometragem, VO e descrição, e a seção **Shot** de Format liga outros campos, como Dialogue, SFX, MX e GFX.
+- **From This Project**, depois **Storyboard**: o mesmo seletor, com 4, 6 ou 9 quadros por slide. Cada quadro mostra a primeira imagem de PreVis do plano com sua descrição, tipo de plano e movimento.
+- **From This Project**, depois **Shooting Schedule** (cronograma de filmagem): marque os dias de filmagem e as **Columns** (colunas: Day, Date, Location, Scenes, Pages, Cast). Os dias entram como uma tabela em novos slides, continuada por quantos forem necessários, e **Summary Line** (linha de resumo) coloca acima dela o número de dias de filmagem, o primeiro dia e o encerramento. Pages só pode ser mostrado depois que o roteiro passou pelo Scene Lock.
+- **Project Info** (informações do projeto) lista os dados escritos em [Project Settings](#project-info-vem-de-project-settings): Title, Written By, Draft, Draft Date, Pages, Logline, Synopsis, Genre, Format, Comparable Titles, Director, Producer, Company, Contact Details, Estimated Budget, cada personagem em **Characters** (personagens) e seus próprios campos personalizados. Escolha um e ele chega como uma caixa de texto (um campo de imagem chega como uma imagem). Os itens sem nada dentro ficam acinzentados.
+
+As inserções de AV Script e Storyboard criam novos slides depois do slide em que você está e dizem quantos adicionaram. Um Undo tira todos eles de novo.
+
+O que essas inserções colocam no slide é uma cópia. Editar um plano, um dia do cronograma ou um dado do projeto depois não muda os slides que você já fez, então você pode reescrever a descrição de um quadro no slide sem tocar na decupagem. Para pegar alterações posteriores, insira de novo.
+
+### Project Info vem de Project Settings
+
+Os dados por trás de Project Info ficam na seção **Advanced** (avançado) de **Project Settings** (configurações do projeto). No desktop e no tablet, abra o seletor de projeto no topo da barra lateral e pressione **Settings** ao lado do projeto atual. No celular, toque em **More**, depois em **Project Settings**. A seção fica recolhida até você pressionar **Advanced**. Os grupos dela são **Script**, **Story**, **Team**, **Budget**, **Characters** e **Custom Fields** (roteiro, história, equipe, orçamento, personagens e campos personalizados). Title e Written By seguem a página de título do roteiro até você digitar algo seu. Characters são o elenco que você marcou na [Análise Técnica](/pt/breakdown), cada um com uma descrição curta. **Add Field** (adicionar campo) cria seus próprios campos (Short Text, Long Text ou Image) para coisas como um pedido de financiamento ou um pôster.
+
+## Organização
+
+- **Encaixe.** Um elemento movido ou redimensionado encaixa nas bordas e no centro do slide, em outros elementos e em espaços iguais entre elementos, com guias mostrando em que ele encaixou. Enquanto você redimensiona, pequenos rótulos mostram o tamanho e a distância até o próximo elemento. Segure Cmd / Ctrl para posicionar as coisas livremente.
+- **Alinhar e distribuir.** A seção **Arrange** de Format tem os botões de empilhamento (para frente, para trás, para a frente de tudo, para o fundo), Lock, Duplicate e Delete, depois **Align** (alinhar: esquerda, centro, direita, em cima, no meio, embaixo) e **Distribute** (distribuir: na horizontal ou na vertical). Um elemento se alinha ao slide; vários se alinham entre si. Distribute precisa de três ou mais. Os mesmos comandos estão no menu do botão direito.
+- **Bloquear.** Um elemento bloqueado não pode ser movido nem redimensionado por acidente, o que serve bem para uma imagem de fundo. Bloqueie por Arrange ou pelo menu do botão direito, ou com `Cmd / Ctrl + L`; desbloqueie com `Cmd / Ctrl + Option / Alt + L`. Clique em um elemento bloqueado para selecioná-lo.
+- **Girar.** Arraste a alça redonda abaixo de uma seleção. Ela prende em 0°, 90°, 180° e 270°, e Shift gira em passos de 15°. A seção **Position** (posição) tem um campo Rotation exato. Linhas e setas giram quando você arrasta as pontas.
+- **Copy Style e Paste Style.** Clique com o botão direito em um elemento para **Copy Style** (copiar estilo), depois clique com o botão direito em outros para **Paste Style** (colar estilo) (`Cmd + Option + C` e `Cmd + Option + V`, `Ctrl + Alt + C` e `Ctrl + Alt + V` no Windows). Isso leva a aparência (fonte, tamanho, cores, preenchimentos, contornos, ajustes de imagem, opacidade e sombra) e nunca o conteúdo, o tamanho ou a posição.
+- **Redimensionar vários de uma vez** escala tudo na seleção junto, incluindo os tamanhos de texto.
+- **Proporção do slide.** **Display**, depois **Slide Ratio**, muda o formato de todos os slides do deck. Tudo nos slides é escalado para caber, e um Undo devolve tudo.
+
+## Cor
+
+Todo campo de cor abre o mesmo popup de cor:
+
+- **Colors** (cores) é uma paleta fixa, e **In This Deck** (neste deck) lista as cores já usadas nos slides do deck.
+- **Saved** (salvas) guarda as cores salvas do próprio deck. Pressione **+** (Save Color) para guardar a cor em que você está, até 24. Todos que editam o deck veem as mesmas cores salvas. Clique com o botão direito em uma cor salva (pressione e segure em telas de toque) para usar **Remove** (remover).
+- O quadrado do seletor, a faixa de matiz, **Hex** e **Opacity** definem qualquer cor, e **None** a limpa.
+- O botão de conta-gotas no campo Hex (Pick Color from Slide) pega uma cor do próprio slide. O popup fecha enquanto você escolhe, uma lupa segue o ponteiro e mostra a cor embaixo dele, e um clique pega essa cor e abre o popup de novo com ela. `Esc`, ou um clique fora do slide, cancela. No celular o slide ocupa a tela para a escolha, com **Cancel** (cancelar) no topo.
+
+## Fontes
+
+Oito famílias vêm embutidas: Inter, Courier Prime, IBM Plex Sans Condensed, Montserrat, Raleway, Playfair Display, Lora e EB Garamond. Digite na busca do menu **Font** para encontrar quase duas mil outras do Google Fonts. Na primeira vez que alguém escolhe uma, o CineLog a baixa, então a escolha precisa de conexão. Depois disso a fonte funciona para seus colegas de equipe, no PDF e no link compartilhado. Digitar o nome de uma fonte de sistema comum (Arial ou Georgia, por exemplo) sugere uma família gratuita desenhada com as mesmas medidas.
+
+Muitas fontes não têm negrito ou não têm itálico. Nelas, o botão de negrito ou de itálico fica acinzentado e diz isso, em vez de simular o estilo. Alguns tipos de fonte não saem completos em um PDF: fontes coloridas perdem as cores, e escritas como o árabe, o hebraico, as escritas índicas e o tailandês não são compostas corretamente. O diálogo de exportação de PDF cita as fontes do deck que isso afeta antes de você exportar.
+
+## Present, PDF, compartilhamento e comentários
+
+- **Present** exibe o deck em tela cheia, começando do slide em que você está. Clique nele com Option (com Alt no Windows) para começar do primeiro slide.
+- **Export**, depois **PDF**, gera uma página de PDF por slide. Você escolhe a qualidade das imagens e quais slides entram, e os links em palavras, as imagens com link e os vídeos continuam funcionando no PDF.
+- **Share** (o ícone de compartilhar na barra) abre **Share Deck**, onde você cria um link que abre o deck em qualquer navegador, sem precisar de conta. Você decide se as pessoas com o link podem comentar e se precisam de um código, e pode revogar o link a qualquer momento.
+- **Comments** abre os comentários do deck. Sua equipe e, se você permitir, as pessoas com o link podem comentar nos slides.
+
+Tudo isso está explicado passo a passo em [Apresentar e compartilhar um deck](/pt/guides/pitch-deck/presenting-and-sharing).
+
+## Hide Slide
+
+Um slide que você oculta fica no deck e no editor, mas é deixado de fora do link compartilhado, pulado por Present e deixado de fora do PDF, a menos que você peça. Oculte um slide com a chave **Hide Slide** em Slide Settings, ou clique nele com o botão direito na lista de slides. Um slide oculto mantém seu número na lista de slides, a miniatura dele fica esmaecida com um olho riscado, e um pequeno marcador de olho fica ao lado do botão Slide Settings enquanto ele está na tela. **Show Slide** (mostrar slide), nos mesmos lugares, o traz de volta. Veja [Ocultar um slide](/pt/guides/pitch-deck/presenting-and-sharing#ocultar-um-slide) no guia.
+
+## Desfazer
+
+**Undo** e **Redo** são os dois primeiros botões da barra, com `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z`. Cada deck tem seu próprio histórico de até 200 passos. Desfazer algo que você fez em outro slide mostra esse slide primeiro, e o seu Undo nunca volta a alteração de um colega. Enquanto você digita em uma caixa de texto ou em uma célula de tabela, `Cmd / Ctrl + Z` desfaz a digitação.
+
+As alterações do deck aparecem em Updates como qualquer outra alteração, mas não são revertidas por lá: as alterações do Pitch Deck são desfeitas no deck. Excluir um deck, excluir um comentário e revogar um link não podem ser desfeitos. Mais sobre desfazer em todo o app: [Desfazer e Atualizações](/pt/undo).
+
+## Celular e tablet
+
+No **celular** o deck tem uma barra no topo com o nome do deck, Undo e Redo, **+** para Insert, e **⋯** (More) para Export, Share, Present, Comments, Slide Background, Slide Ratio e o zoom. Os slides ficam em uma faixa de miniaturas na parte de baixo; pressione e segure a faixa, ou use o botão de grade dela, para abrir **All Slides** (todos os slides), onde você reordena os slides e usa o **⋯** de cada slide para **Duplicate**, **Hide Slide** e **Delete**. Selecione um elemento e uma barra toma o lugar da faixa com **Style** (a formatação, como um sheet), **Duplicate**, **Delete** e **More**. Pressione e segure o slide para a lista Insert e o menu do elemento. As tabelas no celular adicionam **Previous Cell** (célula anterior) e **Next Cell** (próxima célula) à barra, já que não há tecla Tab. O editor fica na vertical no celular; Present pode virar na horizontal.
+
+No **tablet** o editor é igual ao do computador. **Display** tem **Move Elements on Touch** (mover elementos com o toque) com duas opções: **Select, Then Drag** (o padrão: toque para selecionar, depois arraste para mover) ou **Long-Press, Then Drag** (pressione e segure, depois arraste). O toque não tem tecla Shift, então use o botão **1:1** em Position para um quadrado ou círculo.
+
+## Quem pode usar
+
+O acesso ao Pitch Deck é dado separadamente das outras ferramentas. O proprietário do projeto sempre tem, e só o proprietário do projeto pode dá-lo a uma função, como View ou Edit. Uma função com acesso total ao projeto não recebe o Pitch Deck, a menos que o proprietário o marque. Veja [Funções e acesso](/pt/guides/roles-and-access).
+
+- **View** (ver) abre todos os decks do projeto, apresenta, lê e escreve comentários, e mostra os dados de Advanced em Project Settings somente para leitura.
+- **Edit** (editar) acrescenta todo o resto: criar, editar, renomear e excluir decks, ocultar slides, exportar o PDF, compartilhar o link, salvar templates e editar os dados de Advanced.
+
+## Plano gratuito
+
+No plano gratuito cada projeto pode ter 1 pitch deck; veja [O que o plano gratuito inclui](/pt/guides/free-plan).
+
+## Se isso não estiver funcionando
+
+*"O Pitch Deck não está na minha barra lateral."* Sua função não tem acesso ao Pitch Deck. Peça ao proprietário do projeto; o acesso total ao projeto não o inclui.
+
+*"Mudei um plano, mas o slide do storyboard ainda mostra a versão antiga."* É o esperado. Planos, quadros e dados inseridos são cópias. Insira-os de novo para pegar a alteração.
+
+*"Meu vídeo abre no navegador em vez de tocar no slide."* É assim que funciona no Mac e no Windows, no Firefox, e para um vídeo girado ou pequeno. Ele toca dentro do slide no navegador, em app.cinelog.com (exceto no Firefox), e no iPhone, iPad e Android.
+
+*"O botão Bold está acinzentado."* A fonte não tem negrito. Escolha outra fonte, ou uma das famílias embutidas.
+
+<Aside type="note">
+O Pitch Deck funciona no Mac, Windows, iPhone, iPad, Android e no navegador, em app.cinelog.com.
+</Aside>

@@ -1,40 +1,40 @@
 ---
 title: "Elenco e Equipe"
-lastUpdated: 2026-08-08
-description: "Gerencie sua equipe de produção com funções, departamentos, funções personalizadas, números de elenco, vínculos com personagens, contatos do workspace e controle de acesso baseado em função. Integra-se diretamente às ordens do dia."
+lastUpdated: 2026-12-08
+description: "Gerencie sua equipe de produção com funções, departamentos, funções personalizadas, números de elenco, vínculos com personagens, contatos do workspace e acesso View e Edit por função. Integra-se diretamente às ordens do dia."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-O recurso de Elenco e Equipe do CineLog foi projetado para gerenciar a colaboração em equipe com segurança. Organize seu time na hierarquia padrão da indústria, crie suas próprias funções personalizadas quando a lista padrão não der conta, numere seu elenco para as ordens do dia e controle quem tem acesso aos dados do seu projeto.
+O recurso Elenco e Equipe do CineLog é onde você monta a equipe de uma produção e decide quem pode abri-la. Organize seu time na hierarquia padrão da indústria, adicione suas próprias funções personalizadas onde a lista padrão não dá conta, numere seu elenco para as ordens do dia e defina o que cada função pode ver e alterar no seu projeto.
 
 ## Recursos principais
 
 <CardGrid>
 <Card title="Hierarquia padrão da indústria">
-  Organiza todos os membros em uma estrutura de 3 níveis (**Group → Department → Role**) que reflete como as produções de verdade montam sua equipe. Quando a lista padrão não tem a função que você precisa, crie uma personalizada — ela fica disponível em todo o seu workspace.
+  Organiza todos os membros em uma estrutura de 3 níveis (**Group → Department → Role**, grupo → departamento → função) que reflete como as produções de verdade montam a equipe, de Producer a Key Grip, Grip e Dolly Grip. Quando a lista padrão não tem a função de que você precisa, crie uma personalizada. Ela fica disponível em todo o seu workspace.
 </Card>
 
-<Card title="Planejamento inteligente de funções">
-  Comece a delegar **Vacant Slots** ainda na pré-produção, sem precisar saber exatamente quem você vai contratar. A [Análise Técnica do Roteiro](/pt/breakdown) pode criar automaticamente vagas de elenco numeradas para os seus personagens.
+<Card title="Planejamento de funções">
+  Adicione funções como **Vacant Slots** (vagas em aberto) durante a pré-produção, antes de saber quem você vai contratar. A [Análise Técnica do Roteiro](/pt/breakdown) pode criar automaticamente vagas de Talent numeradas para os seus personagens, e **Change Role** (mudar função) corrige a função de uma vaga depois, sem perder o que está ligado a ela.
 </Card>
 
 <Card title="Números de elenco e personagens">
-  Toda vaga de elenco tem um número de elenco e pode ser vinculada a um personagem da análise técnica. Os números são impressos nas ordens do dia, e arrastar as linhas do elenco renumera todo o elenco em ordem.
+  Toda vaga de Talent tem um número de elenco e pode ser vinculada a um personagem da análise técnica. Os números são impressos nas ordens do dia, e arrastar as linhas do elenco renumera todo o elenco em ordem.
 </Card>
 
-<Card title="Controle de acesso baseado em função">
-  Compartilhe sua visão com segurança. Controle o que cada função pode acessar no seu projeto, garantindo que as pessoas certas vejam as informações certas.
+<Card title="Acesso por função">
+  Cada função tem uma marcação View (ver) e uma Edit (editar) por ferramenta, definidas uma vez por projeto e compartilhadas por todos naquela função. Uma pessoa só entra quando você dá a ela acesso ao app e ela aceita o convite.
 </Card>
 
-<Card title="Perspectivas duplas">
-  Organize sua rede rapidamente pelo quadro Kanban visual de departamentos, ou navegue pelo seu rolodex unificado de Contatos globais.
+<Card title="Duas visualizações">
+  O quadro **Cast & Crew** mostra os departamentos e as vagas deste projeto. **Contacts** (contatos) é a lista simples de todos na agenda de contatos do seu workspace.
 </Card>
 </CardGrid>
 
 ## Uso detalhado e fluxos de trabalho
 
 <Aside type="tip">
-Gerenciar uma equipe em crescimento é caótico. Ao estabelecer uma fonte única de verdade para Funções e Contatos, todos os outros recursos do CineLog se tornam automatizados.
+Configure suas funções e contatos uma vez e o resto do CineLog os usa: as ordens do dia, o elenco do cronograma e os personagens da análise técnica se baseiam todos nessa lista.
 </Aside>
 
 <Steps>
@@ -42,46 +42,57 @@ Gerenciar uma equipe em crescimento é caótico. Ao estabelecer uma fonte única
 
 <li>
 
-**Planejando sua equipe (Vagas em Aberto)**
+**Planejar sua equipe (Vacant Slots)**
 
-Você não precisa de um único contato no seu rolodex para começar a montar a equipe. Adicione funções padrão da indústria (ex.: "Chefe de Maquinária") para criar uma **Vacant Slot**. Quando contratar alguém, basta atribuir um contato existente ou recém-convidado à vaga. A função que você atribuiu fica então memorizada naquele contato para projetos futuros.
+Você não precisa de nenhum contato na sua agenda para começar a montar a equipe. Adicione funções padrão da indústria (por exemplo, "Key Grip") para criar um **Vacant Slot**. Depois de contratar alguém, clique na vaga e atribua um contato existente ou novo. A função que você atribuiu fica então lembrada naquele contato para projetos futuros.
 
-Se a função que você precisa não está na lista, digite-a no campo de busca de funções e escolha **Create "…" as a custom role**. Funções personalizadas pertencem ao seu workspace, então todo projeto dele pode usá-las, e elas se reúnem em um departamento próprio, **Custom**, no fim do quadro. Veja [Gerenciar elenco e equipe](/pt/guides/managing-cast-crew) para os detalhes.
+Se a função de que você precisa não está na lista, digite-a no campo de busca de funções e escolha **Create "Unit Medic" as a custom role** (criar como função personalizada, com o seu nome entre as aspas). As funções personalizadas pertencem ao seu workspace, então todos os projetos dele podem usá-las, e elas se reúnem em um departamento próprio, **Custom**, no fim do quadro. Veja [Gerenciar elenco e equipe](/pt/guides/managing-cast-crew) para os detalhes.
+
+Se você adiciona um contato com um endereço de e-mail que seu workspace já tem, o CineLog oferece o contato existente em vez de criar um segundo.
+
+</li>
+<li>
+
+**Mudar uma função**
+
+A função de uma vaga pode mudar depois que ela é criada, esteja em aberto ou preenchida. Use **Change** (mudar) na linha Role do diálogo da função, o ícone de troca em um cartão em aberto, ou **Change Role** no menu **⋯** de um cartão no celular. A pessoa na vaga, o número de elenco e o vínculo com o personagem ficam. Uma vaga de Talent só se move entre funções de Talent.
 
 </li>
 <li>
 
 **Números de elenco e personagens**
 
-As vagas de elenco carregam um **número de elenco** — o número que a ordem do dia e o Day Out of Days usam. A [Análise Técnica do Roteiro](/pt/breakdown) cria automaticamente vagas numeradas para os seus personagens, ou você define os números à mão na seção Personagem da vaga, que também vincula a vaga a um personagem ("Jane Doe como MARIA"). Pressione e segure uma linha do elenco e arraste para reordenar — todo o elenco é renumerado conforme a nova ordem, primeiro Talent, depois Background.
+As vagas de Talent têm um **número de elenco**, o número que a ordem do dia e o Day Out of Days usam, mostrado como um selo no cartão da vaga. A [Análise Técnica do Roteiro](/pt/breakdown) cria automaticamente vagas numeradas para os seus personagens, e **Link** (vincular), na linha Character do diálogo da função, conecta uma vaga a um personagem, de modo que o cartão diz "MARIA — Principal" abaixo do nome do ator. Pressione e segure uma linha do elenco e arraste-a para reordenar: o elenco inteiro é renumerado para acompanhar a nova ordem, Talent primeiro, depois Background.
 
 </li>
 <li>
 
-**Duas visões de contatos**
+**Duas visualizações dos contatos**
 
-Trabalhando no celular ou em um monitor grande? Escolha sua visualização. A **Visão de Elenco e Equipe** oferece um quadro estilo Kanban representando as vagas dos departamentos (ex.: Câmera -> Maquinária -> Chefe de Maquinária). A **Visão de Contatos** funciona como um rolodex simples e flat dos seus contatos, escopado nativamente em todo o seu workspace.
+A visualização **Cast & Crew** mostra seus departamentos como colunas de vagas de função, agrupadas como as produções as agrupam (por exemplo, Grip & Electric → Grip → Key Grip). **Display** (exibição) alterna o **Layout** entre colunas **Horizontal** e uma tabela **Vertical**. No celular, os departamentos descem em uma única lista, e o menu **⋯** de cada cartão traz **Change Role** e **Remove Role** (remover função). A visualização **Contacts** é uma lista simples dos seus contatos em todo o workspace. No computador ou no tablet, ela fica abaixo de Cast & Crew na barra lateral. No celular, alterne com a chave **Cast & Crew** | **Contacts** na parte de baixo da tela.
 
 </li>
 <li>
 
-**Acesso granular ao projeto e convites**
+**Acesso ao projeto e convites**
 
-Atribuir um contato a uma função do projeto envia automaticamente a ele um convite por e-mail, definindo o acesso como pendente até que ele aceite. Ele recebe apenas as permissões que sua função concede, e o CineLog resolve inteligentemente sobreposições individuais sobre os padrões do departamento, para que você possa ajustar o escopo de uma pessoa com confiança. Use o **Toggle de Intenção** para desligar o acesso de contatos que devem permanecer apenas nas ordens do dia.
+Atribuir um contato a uma função com **Send Invite** (enviar convite) ligado envia a ele um convite por e-mail, e ele entra quando aceita. Clique em um cartão preenchido para abrir o diálogo da função: **App Access** (acesso ao app) mostra a situação da pessoa, com uma chave para ligar ou desligar o acesso dela, e a **grade de acesso** da função, logo abaixo, define o que todos naquela função podem ver e editar, ferramenta por ferramenta. Qualquer pessoa cuja função tenha Edit em Cast & Crew pode alterá-la. O acesso ao Pitch Deck fica com o proprietário do projeto. Desligue o acesso, ou atribua com Send Invite desligado, para contatos que devem ficar apenas nas ordens do dia. Veja [Funções e acesso](/pt/guides/roles-and-access).
+
+Como proprietário do workspace, **Access** (acesso) na barra superior abre **Workspace Access**: todos com acesso ao app nos seus projetos, uma chave por pessoa por projeto, e quantos assentos do seu plano eles ocupam. No plano gratuito, duas pessoas além de você podem ter acesso ao app. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
 
 </li>
 
 </ol>
 </Steps>
 
-## Ecossistema integrado de dados
+## Ecossistema de dados integrado
 
 <Aside type="tip">
-Os Contatos que você adiciona e as Funções que organiza atuam como o sistema nervoso central para agendar seus dias de produção.
+Os contatos que você adiciona e as funções que você organiza alimentam diretamente o agendamento e a condução dos seus dias de produção.
 </Aside>
 
 <Aside type="tip" title="Benefícios do roteamento de dados">
--   **Automação de Ordens do Dia**: as ordens do dia se baseiam no seu Elenco e Equipe e nas pessoas vinculadas aos planos agendados de cada dia, e levam sua equipe recorrente adiante a partir dos dias anteriores — para que você não fique redigitando o mesmo roster todo dia.
--   **Escopo unificado de conta**: seu Rolodex de Contatos abrange todo o workspace. Editar o e-mail ou telefone de um contato se aplica globalmente em todos os projetos em que você o escalou, eliminando duplicações frustrantes.
--   **Seleção em lote**: use ações de seleção para executar edições simultâneas em massa em todo o seu time, em vez de repetir alterações simples uma e outra vez.
+-   **Automação das ordens do dia**: as ordens do dia se baseiam no seu Elenco e Equipe e nas pessoas ligadas aos planos agendados de cada dia, e levam adiante a equipe recorrente dos dias anteriores, então você não redigita a mesma lista todo dia.
+-   **Escopo unificado da conta**: sua agenda de contatos abrange o workspace inteiro. Editar o e-mail ou o telefone de um contato vale para todos os projetos em que você o escalou, e cada endereço de e-mail pertence a um único contato, então a mesma pessoa não é guardada duas vezes.
+-   **Seleção em lote**: selecione várias vagas e use **Unassign Selected** (desatribuir selecionados) ou **Delete Selected** (excluir selecionados) para alterar sua lista de uma vez, em vez de repetir a mesma alteração várias vezes.
 </Aside>

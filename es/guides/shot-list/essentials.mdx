@@ -1,65 +1,87 @@
 ---
-title: Lo esencial de la lista de planos
-lastUpdated: 2026-08-08
-description: "Construir una lista de planos desde cero: tres formas de añadir planos, cómo funciona la numeración, cómo reordenar y qué se elimina cuando borras un plano o una escena."
+title: Fundamentos de la lista de planos
+lastUpdated: 2026-12-08
+description: "Construye una lista de planos: añade planos a mano, importa una hoja de cálculo o rellénala a partir del guion. Cómo funciona la numeración, cómo reordenar y editar, qué se elimina al quitar un plano o una escena, y Undo."
 ---
 
-La lista de planos es donde vive la preproducción: cada plano del guion, en el orden en que planeas rodarlos. Este artículo cubre los bloques básicos: añadir planos, el esquema de numeración, reordenar y qué pasa cuando borras cosas.
+La lista de planos es donde vive la preproducción: cada plano del guion, en el orden en que piensas rodarlos. Este artículo cubre las piezas básicas: añadir planos, el sistema de numeración, reordenar, editar y qué ocurre cuando eliminas cosas.
 
-Esta guía da por supuesto [Lo básico](/es/guides/introduction). El vocabulario click-tap-drag en la lista de planos es el mismo que el de cualquier otra lista en la app.
+Esta guía da por sabidos los [Conceptos básicos](/es/guides/introduction). El vocabulario de clic, toque y arrastre de la lista de planos es el mismo que en cualquier otra lista de la app.
 
-## Tres formas de poblar
+## Tres maneras de rellenar la lista
 
-Un nuevo proyecto te da una lista de planos vacía. Hay tres formas de rellenarla:
+Un proyecto nuevo te da una lista de planos vacía. Hay tres maneras de rellenarla:
 
-- **Manualmente, un plano a la vez.** Haz clic en el botón `New Shot` a la derecha de la barra de menú superior (escritorio), o el botón `+` en la barra superior de la app (teléfono). Ambos abren un diálogo que pregunta a qué número de escena añadir el plano.
-- **Atajo.** `Cmd / Ctrl + N` abre el mismo diálogo de número de escena, prerrellenado con el número de escena más alto. En una lista vacía se salta el diálogo y crea el primer plano en la escena 1.
-- **Populate from Script.** (poblar desde el guion) Abre el Editor de Guion y pulsa `Shift + P` (o usa su botón Populate — el atajo no hace nada en la pantalla de la lista de planos). Escanea los encabezados de escena del guion (líneas como `INT. COCINA - DÍA`) y muestra una previsualización antes de que nada cambie: Merge (combinar) añade solo las escenas que aún no están en tu lista, Replace (reemplazar) limpia la lista y la reconstruye desde el guion. Por defecto crea varios planos sugeridos por escena con descripciones y tipos de plano; elige "scenes only" (solo escenas) para un plano de marcador de posición por escena en su lugar. Los nombres de localización de los encabezados se trasladan a las escenas. En el plan gratuito, el poblado se detiene en el límite del proyecto de 25 escenas / 50 planos. El resultado es tan limpio como tu guion: encabezados mal formados producen escenas mal formadas.
+- **A mano, plano a plano.** En la vista Lineal, haz clic en **New Shot** (nuevo plano) a la derecha de la barra superior (escritorio y tablet), o en el `+` (**Add New Shot**) de la barra de la app (teléfono). Los dos abren **Add New Shot**, que pide el **Scene Number** (número de escena), rellenado de entrada con tu número de escena más alto. Escribe un número que todavía no existe para iniciar una escena nueva. Activa **Shift Scenes** (desplazar escenas) para insertar una escena nueva en ese número y renumerar las que van detrás. Luego haz clic en **Add Shot** (añadir plano). El atajo de teclado es `Cmd / Ctrl + N`. En una lista vacía se salta el diálogo y crea el primer plano en la escena 1.
+- **Importar una hoja de cálculo.** **Import** (importar), en la misma barra, lee una lista de planos en Excel, CSV, TSV o JSON. Consulta [Importar una lista de planos](/es/guides/shot-list/importing).
+- **Rellenar a partir del guion.** **Populate Shot List** (rellenar la lista de planos), en la página del Desglose, construye una primera versión a partir de las escenas de tu guion: un máster, los planos que el guion pide y la cobertura de los personajes que hablan. Consulta [Relleno automático](/es/guides/shot-list/populate). Su atajo, `Cmd / Ctrl + Shift + P`, funciona en el Editor de Guion.
 
-La mayoría de proyectos empiezan con Populate from Script como una primera pasada rápida, luego refinan manualmente.
+La mayoría de los proyectos empiezan con una importación o un relleno automático como primera versión en bruto, y luego se afinan a mano.
+
+Cuidado en la vista Producción: allí el botón de la barra es **New Banner** (nuevo banner), tanto en el teléfono como en escritorio, y `Cmd / Ctrl + N` también añade un banner, porque un día de producción es un calendario y lo que se añade a un calendario es un evento. Para poner un plano nuevo en un día, añádelo en Lineal y luego asígnale el día.
+
+En el plan gratuito, un proyecto admite hasta 50 planos y 25 escenas. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
 
 ## Numeración de planos
 
-Los planos se numeran automáticamente. Tres formatos están disponibles en [Ajustes de Visualización](/es/guides/shot-list/display-settings):
+Los planos se numeran automáticamente. Hay tres formatos disponibles en **Shot Numbers** (números de plano), dentro de los [Ajustes de visualización](/es/guides/shot-list/display-settings):
 
-- **US** — `1A`, `1B`, `2A`. Número de escena + letra por plano dentro de la escena. Por defecto.
-- **EU** — `1.1`, `1.2`, `2.1`.
-- **UK** — `1`, `2`, `3`, `47`. Continuo a través del proyecto.
+- **US**: `1A`, `1B`, `2A`. Número de escena + una letra por plano dentro de la escena. Es el predeterminado.
+- **EU**: `1.1`, `1.2`, `2.1`.
+- **UK**: `1`, `2`, `3`, `47`. Continua a lo largo del proyecto.
 
-Los números y letras se actualizan al reordenar. Si mueves `1C` a la parte superior de su escena, la lista brevemente lee C, A, B antes de recalcular a A, B, C. No anotes la letra de un plano y esperes que sea estable entre movimientos.
+Los números y las letras se actualizan al reordenar. Si mueves `1C` al principio de su escena, la lista muestra por un instante C, A, B antes de recalcularse como A, B, C. No apuntes la letra de un plano esperando que se mantenga tras los movimientos.
 
-Cambiar el formato solo cambia cómo se muestran los números: no altera los planos subyacentes, y puedes volver atrás en cualquier momento.
+Cambiar de formato solo cambia cómo se muestran los números. No altera los planos en sí, y puedes volver atrás en cualquier momento.
 
 ## Reordenar planos
 
-Arrastra cualquier plano para moverlo. El gesto es el arrastre universal de [Lo básico](/es/guides/introduction#4-dragging-to-reorder):
+Arrastra cualquier plano para moverlo. El gesto es el arrastre universal de los [Conceptos básicos](/es/guides/introduction#4-arrastrar-para-reordenar):
 
-- **Dentro de una escena** — arrastra arriba o abajo. Las letras se recompactan.
-- **A través de escenas** — arrastra más allá de un límite de escena. El número de escena del plano cambia para coincidir con el destino; las letras se recompactan tanto en la escena origen como en la destino.
-- **En el espacio vacío entre dos escenas** — el plano se une al final de la escena de arriba. Arrastrar nunca crea una nueva escena; para crear una, usa el diálogo New Shot y escribe un número de escena que aún no exista, o usa Populate from Script.
+- **Dentro de una escena:** arrastra hacia arriba o hacia abajo. Las letras se recompactan.
+- **Entre escenas:** arrastra más allá del límite de una escena. El número de escena del plano cambia al de la escena de destino, y las letras se recompactan en la escena de origen y en la de destino.
+- **Al hueco entre dos escenas:** el plano se une al final de la escena de arriba. Arrastrar nunca crea una escena nueva. Para crear una, usa **Add New Shot** y escribe un número de escena que todavía no existe, o rellena la lista a partir del guion.
 
-La vista Producción añade una regla de alcance de escena para multi-selecciones; ver [Lineal vs Producción](/es/guides/shot-list/linear-vs-production).
+La vista Producción añade una regla de alcance de escena para las selecciones múltiples. Consulta [Lineal vs Producción](/es/guides/shot-list/linear-vs-production).
 
-## Editar campos de plano
+## Editar los campos del plano
 
-Haz clic en una celda (escritorio) o toca para expandir la fila y toca un campo (móvil). Los campos son conscientes de su tipo: el número de plano abre una entrada de texto, día y lente son desplegables, estado y previsualización son toggles o botones de selector. Todas las ediciones se autoguardan — sin botón Guardar. Ver [Lo básico](/es/guides/introduction#2-editing-fields) para los atajos de teclado dentro del editor y las salvedades del autoguardado.
+**Escritorio y tablet.** Haz clic en una celda y su editor se abre al lado. El editor se adapta al campo:
 
-Las columnas personalizadas que añadas en [Ajustes de Visualización](/es/guides/shot-list/display-settings) aparecen automáticamente junto a las incorporadas.
+- Day y el número de escena son campos numéricos con un botón **Confirm** (confirmar). En el editor de Day, `Return` también confirma, 0 quita el plano de su día y, cuando la escena tiene más de un plano, **Apply to All Shots in Scene** (aplicar a todos los planos de la escena) les da a todos el mismo día.
+- Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate y Aspect Ratio abren una lista en la que puedes buscar. Escribe en **Search or add** (buscar o añadir) para filtrarla, o para añadir lo que has escrito como opción nueva. Tus propias opciones aparecen bajo **Custom** (personalizadas), cada una con un botón de eliminar. Haz clic otra vez en la opción marcada para vaciar la celda.
+- Description, Notes y las columnas personalizadas son texto. En el editor de Description, `Esc` lo cierra y repone el texto con el que se abrió.
+- Cast & Crew muestra a las personas del proyecto como casillas, agrupadas por departamento.
+- Status, Sound y VFX se activan y se desactivan con un clic.
+
+Los demás editores guardan sobre la marcha, no hay botón Save. En escritorio, debajo de cada editor de celda hay una tira de colores para la celda y un botón de eliminar para el plano.
+
+**Teléfono.** Toca un plano para desplegarlo y ver todos sus valores, y luego toca dos veces un valor para editarlo en un panel inferior. Elegir de una lista guarda y cierra el panel al instante. Un panel en el que escribes termina en **Cancel** (cancelar) y **Save** (guardar), y solo Save escribe el cambio. Cancel, deslizar el panel hacia abajo o tocar fuera de él descartan lo que escribiste. También puedes deslizar el plano hacia la izquierda y tocar el lápiz: eso abre **Edit Shot** (editar plano) con todos los campos en una sola página.
+
+Las columnas personalizadas que añades en los [Ajustes de visualización](/es/guides/shot-list/display-settings) aparecen junto a las integradas, en escritorio y en el plano desplegado del teléfono.
 
 ## Eliminar
 
-En escritorio, abre el diálogo de edición del plano y usa el botón `Delete Shot`, o selecciona la(s) fila(s) y pulsa `Delete` / `Backspace` — un botón `Delete Selected` también aparece en la barra de selección. En móvil, desliza la fila del plano para revelar la acción de eliminar. La cascada depende de qué borres y dónde:
+En escritorio, haz clic en cualquier celda del plano y usa el botón de eliminar al pie de su editor. En escritorio y tablet también puedes seleccionar las filas y pulsar `Delete` / `Backspace`. Mientras hay filas seleccionadas, la barra superior se convierte en una barra de selección con **Delete Selected** (eliminar lo seleccionado, con el recuento), **Select All** (seleccionar todo) y **Unselect All** (deseleccionar todo). `Esc` vacía la selección. En el teléfono, desliza el plano hacia la izquierda y toca la papelera, o mantén pulsado para seleccionar filas y usa **Delete Selected** en la barra que sustituye a la barra de la app. **Edit Shot** también tiene un botón de eliminar al pie.
 
-- **Un solo plano en la vista Lineal** — lo elimina del proyecto. Si era el último plano de su escena, la escena también desaparece (no hay un estado de escena vacía).
-- **Un solo plano en la vista Producción** — lo elimina del horario solo para ese día. El plano sigue existiendo en Lineal y se puede reprogramar.
-- **Una escena en la vista Lineal** — elimina la escena y todos los planos en ella, en todas partes. Eliminar una escena de un día de Producción la quita solo del horario de ese día.
+El efecto en cadena depende de qué eliminas y dónde:
 
-El diálogo de confirmación siempre detalla lo que está a punto de desaparecer antes de que lo confirmes. La semántica completa de eliminación entre vistas está en [Lineal vs Producción](/es/guides/shot-list/linear-vs-production).
+- **Un solo plano en la vista Lineal** lo quita del proyecto. Si era el último plano de su escena, la escena también desaparece (no existe el estado de escena vacía).
+- **Un solo plano en la vista Producción** lo quita solo del calendario de ese día. El plano sigue existiendo en Lineal y se puede volver a programar.
+- **Una escena en la vista Lineal** quita la escena y todos sus planos, en todas partes. Quitar una escena de un día de Producción solo la saca del calendario de ese día.
+
+El diálogo de confirmación siempre detalla lo que está a punto de desaparecer antes de que confirmes. El comportamiento completo de la eliminación en cada vista está en [Lineal vs Producción](/es/guides/shot-list/linear-vs-production).
+
+## Deshacer y rehacer
+
+**Undo** (deshacer) y **Redo** (rehacer) son los dos botones de flecha del extremo izquierdo de la barra en escritorio y tablet, y los dos primeros iconos de la barra de la app en el teléfono. Están ahí para cualquiera que pueda editar la lista de planos, y aparecen atenuados cuando no hay nada que deshacer o rehacer. Las teclas son `Cmd / Ctrl + Z` y `Cmd / Ctrl + Shift + Z` (`Ctrl + Y` también funciona en Windows, Linux y Android). Añadir, eliminar, mover y editar planos son pasos que puedes deshacer, y también una importación entera. Consulta [Deshacer y Actualizaciones](/es/undo).
 
 ## Si esto no funciona
 
-*"Las letras de mi plano cambiaron después de arrastrar."* Esperado: las letras se recalculan después de cada reordenamiento para que se mantengan en orden de visualización.
+*"Las letras de mis planos cambiaron después de arrastrar."* Es lo esperado: las letras se recalculan después de cada reordenación para que sigan el orden en pantalla.
 
-*"Populate from Script me dio un lío de escenas."* Abre el guion y limpia los encabezados de escena (`INT. / EXT. LOCALIZACIÓN - MOMENTO`) y luego reejecuta.
+*"El relleno automático me dio un lío de escenas."* Abre el guion y limpia los encabezados de escena (`INT. / EXT. LOCATION - TIME`), y vuelve a ejecutarlo. Consulta [Relleno automático](/es/guides/shot-list/populate).
 
-*"Borré el último plano de una escena y toda la escena desapareció."* También esperado: no hay un estado de escena vacía. Para mantener la escena, deja un plano de marcador de posición en ella.
+*"Eliminé el último plano de una escena y desapareció la escena entera."* También es lo esperado: no existe el estado de escena vacía. Para conservar la escena, deja en ella un plano de relleno, o usa Undo.
+
+*"Mi edición en el teléfono no se guardó."* Un panel en el que escribes solo escribe el cambio cuando tocas **Save**. Si lo deslizas para cerrarlo, el cambio se descarta.

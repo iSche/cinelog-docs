@@ -1,117 +1,120 @@
 ---
 title: Revisione cliente
-lastUpdated: 2026-07-11
-description: "Invia uno Script AV a un cliente per la revisione — link di condivisione e codici di accesso, round di revisione, stati delle righe, cosa vede il cliente, commenti tra i round, l'email di feedback e cosa succede dopo l'approvazione."
+lastUpdated: 2026-12-08
+description: "Invia uno Script AV a un cliente per la revisione: link di condivisione e codici di accesso, round di revisione, stati delle righe, cosa vede il cliente, commenti tra un round e l'altro, l'email di feedback e cosa succede dopo l'approvazione."
 ---
 
-Lo [Script AV](/it/avscript) ha un flusso di revisione cliente integrato: invii un link, il cliente approva o richiede riscritture riga per riga, e le sue risposte tornano nell'app come stati delle righe e commenti. Questa guida copre l'intero ciclo — il link, i round, gli stati e cosa vede davvero il tuo cliente.
+Lo [Script AV](/it/avscript) ha un flusso di revisione con il cliente integrato. Invii un link, il cliente approva le righe o chiede riscritture riga per riga, e le sue risposte tornano nell'app come stati delle righe e commenti. Questa guida copre l'intero ciclo: il link, i round, gli stati e ciò che il tuo cliente vede davvero.
 
-Questa guida assume i [Fondamenti dello Script AV](/it/guides/av-script/essentials).
+Questa guida presuppone [Fondamenti dello Script AV](/it/guides/av-script/essentials).
 
 ## Il link di revisione
 
-Ogni progetto ha uno Script AV e un link di revisione. Apri **Share** nella barra superiore dello Script AV, passa alla scheda **Share link** e vedrai il flusso del link.
+Ogni progetto ha uno Script AV e un link di revisione. Premi **Share** (condividi) sulla barra dello Script AV (su telefono, l'icona **Export** nella barra superiore), poi passa nella finestra di dialogo da **Export** a **Share Link**. Il titolo della finestra diventa **Share AV Script**.
 
 Prima di creare il link, scegli le sue opzioni:
 
-- **Livello di accesso** — **View only** (il cliente può leggere lo script ma non rispondere) o **Comment & Approve** (il flusso di revisione completo: approvazione/riscrittura per riga, commenti e approvazione del documento).
-- **Require access code** (richiedi codice di accesso) — una barriera opzionale; vedi la sezione successiva.
+- **Link Access** (accesso del link): **View Only** (il cliente può leggere lo script ma non rispondere) o **Comment & Approve** (la revisione completa: approvare o far riscrivere ogni riga, commenti e approvazione dell'intero documento).
+- **Require Access Code** (richiedi codice di accesso): una barriera facoltativa. Vedi la sezione successiva.
 
-Poi premi **Create link**. Il link è un URL stabile su `share.cinelog.com/av/…` — cambiare in seguito il livello di accesso o l'opzione del codice aggiorna lo stesso URL sul posto, quindi un link che hai già inviato via email continua a funzionare con le nuove impostazioni. Il tuo cliente non ha bisogno di un account CineLog; il link stesso è la credenziale.
+Poi premi **Create Link** (crea link). Il link è un indirizzo stabile su `share.cinelog.com/av/`. Cambiare più tardi **Link Access** o l'interruttore del codice aggiorna lo stesso link, e l'app dice "Link settings updated.", quindi un link che hai già inviato per email continua a funzionare con le nuove impostazioni. Il tuo cliente non ha bisogno di un account CineLog: la chiave è il link stesso.
 
-**Revoke link** invalida l'URL — chiunque lo apra in seguito vede "This review link is invalid or has expired." (il link non è valido o è scaduto). Dopo puoi creare un nuovo link (nuovo URL).
+Una volta che il link esiste, la finestra di dialogo lo mostra come **Review Link** (o **View-Only Link**) con un pulsante di copia, il codice di accesso se ne hai attivato uno, il campo **Recipient Email** (email del destinatario) e **Revoke Link** (revoca link) in basso.
+
+**Revoke Link** disattiva il link subito, senza chiedere. Chiunque lo apra dopo vede "This review link is invalid or has expired." **Create Link** crea poi un link nuovo con un nuovo indirizzo.
 
 ## Il codice di accesso
 
-Attiva **Require access code** e il link si apre su una barriera invece che sullo script: il cliente inserisce un breve codice per entrare.
+Attiva **Require Access Code** e il link si apre su una barriera invece che sullo script: il cliente scrive un breve codice per entrare.
 
-- Il codice è di **6 caratteri**, senza distinzione tra maiuscole e minuscole.
-- Quando invii il link via email dalla finestra Share, il codice è incluso **nella stessa email**, in un blocco a sé sotto il link — il cliente riceve tutto in un solo messaggio.
-- Il codice è valido per **24 ore dal primo utilizzo**. Dopodiché scade, e il cliente vede un messaggio di codice scaduto alla barriera.
-- Il cliente non può rigenerare il codice da solo. Quando scade, riapri la finestra Share — un codice scaduto viene sostituito automaticamente con uno nuovo, che puoi copiare per il tuo cliente insieme al link. Anche reinviare l'email consegna il codice nuovo, ma su un link **Comment & Approve** quella pressione di **Send for review** avvia un nuovo round e conta sui round del piano gratuito (vedi sotto) — copiare è la soluzione che non consuma round.
+- Il codice è di **6 caratteri**, e maiuscole o minuscole vanno bene entrambe.
+- Quando invii il link per email dalla finestra di dialogo, il codice va **nella stessa email**, in un blocco suo sotto il link, così il cliente riceve tutto in un unico messaggio.
+- Il codice funziona per **24 ore dal suo primo utilizzo**. Dopo, la barriera lo rifiuta come scaduto.
+- Il browser del cliente ricorda per circa un'ora un codice che ha accettato, quindi ricaricare la pagina non lo richiede di nuovo.
+- Il cliente non può ottenere da solo un nuovo codice. Quando è scaduto, apri di nuovo la finestra Share: il codice scaduto viene sostituito con uno nuovo, mostrato sotto **Access Code** e pronto da copiare. Anche inviare di nuovo il link per email recapita il codice nuovo, ma su un link **Comment & Approve** quella pressione di **Send for Review** avvia un nuovo round e conta per il limite del piano gratuito (vedi sotto). Copiare il codice no.
 
-Se copi il link e lo invii tu stesso (chat, la tua email), il codice non è allegato — mandalo attraverso un secondo canale, separatamente dal link.
+Se copi il link e lo invii tu (in una chat, o dalla tua email), il codice non è allegato. Invialo separatamente, come suggerisce la finestra di dialogo.
 
 ## Avviare un round di revisione
 
-Con un link **Comment & Approve**, inserisci l'email del cliente nella finestra Share e premi **Send for review**. Questo fa due cose insieme:
+Con un link **Comment & Approve**, scrivi l'indirizzo del cliente in **Recipient Email** e premi **Send for Review** (invia in revisione). La riga sopra il pulsante lo dice: "Sending begins a fresh review round." Questo fa due cose insieme:
 
-1. **Invia il link via email** (e il codice di accesso, se attivo) al destinatario.
-2. **Avvia un nuovo round di revisione** — lo stato di ogni riga torna a **Review** e il contatore dei round avanza. Sia la pagina del cliente sia l'email di feedback al team mostrano questo numero di round.
+1. **Avvia un nuovo round di revisione.** Lo stato di ogni riga torna a REVIEW e il numero del round aumenta. La pagina del cliente e l'email di feedback del team mostrano entrambe questo numero di round.
+2. **Invia per email il link** (e il codice di accesso, se è attivo) a quell'indirizzo.
 
-Con un link **View only** il pulsante recita **Send link** e si limita a inviarlo via email — nessun round parte, nessuno stato cambia.
+L'app conferma con "New round started — review link sent to" e l'indirizzo.
 
-Sul piano gratuito, ogni progetto ha **3 round Send for review**; i piani a pagamento sono illimitati. **Ogni pressione di Send for review consuma un round** — compreso reinviare il link via email. Copiare il link o cambiare le opzioni del link non lo fa mai. Se raggiungi il limite, l'app propone un upgrade.
+Con un link **View Only** il pulsante dice **Send Link** e si limita a inviare il link per email. Non parte nessun round e nessuno stato cambia.
+
+Nel piano gratuito, ogni progetto può inviare il suo Script AV in revisione 3 volte. I piani a pagamento non hanno limite. Ogni pressione di **Send for Review** conta, anche quando invii di nuovo lo stesso link. **Send Link**, copiare il link e cambiarne le opzioni non contano mai. Al limite l'app lo dice e propone **Upgrade**. Vedi [Cosa include il piano gratuito](/it/guides/free-plan).
 
 ## Gli stati delle righe
 
-Ogni riga porta uno di quattro stati, mostrato nella colonna **Status**:
+Ogni riga ha uno di quattro stati, mostrato come etichetta nella colonna **Status**:
 
-- **Draft** — non ancora inviata in revisione.
-- **Review** — inviata al cliente, in attesa della sua risposta. È lo stato a cui torna ogni riga quando parte un round.
-- **Approved** — il cliente (o il tuo team) ha approvato la riga.
-- **Rewrite** — modifiche richieste.
+- **DRAFT**: non ancora inviata in revisione.
+- **REVIEW**: inviata al cliente e in attesa di una risposta. Ogni riga torna a questo stato quando parte un round.
+- **APPROVED**: il cliente (o il tuo team) ha approvato la riga.
+- **REWRITE**: modifiche richieste.
 
-Cosa sposta una riga da uno stato all'altro:
+Cosa sposta una riga dall'uno all'altro:
 
-- I pulsanti **Approve** e **Rewrite** del cliente sul sito di revisione impostano direttamente Approved e Rewrite.
-- **Qualsiasi nuovo commento o risposta — dal cliente o dal tuo team — porta la riga a Rewrite.** Comprese le righe già Approved: un commento viene trattato come feedback da gestire, quindi l'approvazione viene ritirata.
-- **Modificare il contenuto di una riga Approved** — durata, audio, GFX o descrizione — ritira anch'esso l'approvazione e porta la riga a Rewrite. Il cliente ha approvato ciò che ha visto; cambiarlo invalida quell'approvazione.
-- Il tuo team può **forzare manualmente** lo stato di qualsiasi riga dalla cella di stato. Una finestra di conferma chiede prima che la forzatura abbia effetto.
+- I pulsanti **Approve** e **Rewrite** del cliente sulla pagina di revisione impostano APPROVED e REWRITE.
+- **Un nuovo commento o una risposta, del cliente o del tuo team, mette la riga in REWRITE.** Vale anche per le righe che erano APPROVED: un commento conta come feedback da gestire, quindi l'approvazione viene ritirata.
+- **Modificare la durata, l'audio, i GFX o il testo Visual di una riga approvata** ritira anch'esso l'approvazione e imposta REWRITE. Il cliente ha approvato ciò che ha visto. Cambiarlo annulla quell'approvazione.
+- Il tuo team può impostare a mano lo stato di qualsiasi riga dalla sua cella di stato. **Set Status?** chiede prima conferma, perché normalmente lo stato viene impostato al posto tuo.
 
-La barra superiore dell'app mostra un badge a livello di documento derivato dalle righe: un qualsiasi Rewrite rende il documento Rewrite, altrimenti un qualsiasi Review lo rende Review, altrimenti un qualsiasi Draft lo rende Draft; recita Approved solo quando ogni riga è approvata. Se ogni riga è approvata ma il cliente non ha mai approvato l'intero documento, un'icona di avviso ambra appare accanto al badge — il cliente ha approvato riga per riga senza un'approvazione finale del documento in sé.
+La barra mostra un solo stato per l'intero script, ricavato dalle righe: una qualsiasi riga REWRITE lo rende REWRITE, altrimenti una qualsiasi riga REVIEW lo rende REVIEW, altrimenti una qualsiasi riga DRAFT lo rende DRAFT. Dice APPROVED solo quando ogni riga è approvata. Se ogni riga è approvata ma il cliente non ha mai approvato il documento nel suo insieme, accanto compare **Sign-Off Pending** (approvazione finale in attesa): il cliente ha approvato riga per riga senza un'approvazione finale dell'intero script.
 
 ## Cosa vede il tuo cliente
 
-Il sito di revisione è una singola pagina. L'intestazione mostra il **nome del progetto**, il **numero del round** con la **durata totale** dello script e una pillola di stato per il documento (per esempio "IN REVIEW"). Sotto, le righe — le stesse righe della tua Lista delle Inquadrature Lineare, con gli stessi numeri di inquadratura, durate, audio, visual, GFX e immagini PreVis (GFX e PreVis condividono una colonna che appare solo quando **Show PreVis** è attivo nelle tue impostazioni di visualizzazione).
+La pagina di revisione è una pagina sola. L'intestazione mostra il **nome del progetto**, il **numero del round** con la **durata totale** dello script ("Round 2 · Total 0:30") e lo stato del documento ("IN REVIEW", per esempio). Sotto ci sono le righe, le stesse della tua Lista delle Inquadrature Lineare, con gli stessi numeri di inquadratura, le stesse durate, lo stesso audio e la stessa parte visiva. Una parte visiva inizia con una breve riga per INT/EXT, il tipo di inquadratura e il movimento di macchina. GFX e immagini PreVis condividono una colonna che compare solo quando **Show PreVis** è attivo nel menu **Display** dello Script AV.
 
 Su un link **Comment & Approve**, ogni riga ha:
 
-- I toggle **Approve** e **Rewrite**. Uno o l'altro; toccare quello attivo lo annulla e riporta la riga a Review.
-- Un **thread di commenti**, chiuso di default dietro un'etichetta "N comments". Le righe senza commenti mostrano un link **Add comment**. Le risposte vanno a un solo livello di profondità.
+- I pulsanti **Approve** e **Rewrite**. O l'uno o l'altro. Premere di nuovo quello attivo ("Approved", "Rewrite requested") riporta la riga a REVIEW.
+- I **commenti**, ripiegati dietro "N comments" finché il cliente non li apre. Una riga senza commenti mostra **Add comment**. Le risposte hanno un solo livello. Una volta approvata una riga, i suoi commenti si ripiegano e non ne accetta di nuovi.
 
-Il cliente vede solo **i commenti del round corrente**. I commenti dei round precedenti — compresi i suoi — scompaiono dal sito quando avvii un nuovo round; il tuo team conserva la cronologia completa nell'app (vedi la sezione successiva).
+Il cliente vede solo **i commenti del round in corso**, i suoi e quelli del tuo team. I commenti del tuo team portano il nome del membro. Quelli del cliente mostrano solo quando sono stati scritti. I commenti dei round precedenti spariscono dalla pagina quando avvii un nuovo round, mentre il tuo team conserva la cronologia completa nell'app (vedi la sezione successiva).
 
-Una riga conta come *gestita* quando il cliente l'ha approvata, ha richiesto una riscrittura o l'ha commentata. Quando ogni riga è gestita, appare un invito **All rows reviewed** (tutte le righe revisionate) che propone l'invio. Due azioni concludono la revisione:
+Una riga conta come gestita quando il cliente l'ha approvata, ha chiesto una riscrittura o l'ha commentata. Ogni volta che tutte le righe sono gestite, un avviso **All rows reviewed** propone di inviare (o **Keep reviewing**). Due pulsanti in fondo alla pagina concludono la revisione:
 
-- **Send responses** — invia il feedback del cliente al tuo team. È bloccato finché ogni riga non è gestita; la finestra elenca le righe ancora in attesa.
-- **Approve entire document** — disponibile in qualsiasi momento, indipendentemente dallo stato delle singole righe. Approva ogni riga e l'intero documento in un solo passaggio, e blocca il link di revisione in sola lettura.
+- **Send responses** (invia risposte) invia il feedback del cliente al tuo team. Parte solo quando ogni riga è gestita. Fino ad allora la finestra di dialogo elenca le righe ancora in attesa ("Rows 3, 5 are not approved or commented.").
+- **Approve entire document** (approva l'intero documento) funziona in qualsiasi momento, qualunque cosa dicano le righe. Dopo **Approve this AV Script?** e **Approve document**, approva ogni riga e l'intero documento in un solo passo e rende la pagina di sola lettura. Quando ogni riga è già approvata, è l'unico pulsante rimasto.
 
-Su un link **View only** la pagina mostra un banner "This link is view-only" (questo link è di sola visualizzazione) e nessuno dei controlli — niente toggle, niente campi di scrittura, niente footer.
+Su un link **View Only** la pagina mostra "This link is view-only." e nessuno dei controlli: niente pulsanti, niente caselle di commento.
 
 ## Commenti e round
 
-Ogni commento è etichettato con il round in cui è stato scritto. Il sito di revisione mostra al cliente solo il round corrente; l'app mostra al tuo team **tutti i commenti di tutti i round**, quindi nulla di ciò che il cliente ha scritto va perso — un nuovo round fa solo avanzare la conversazione sul lato del cliente.
+Ogni commento appartiene al round in cui è stato scritto. La pagina di revisione mostra al cliente solo il round in corso. L'app mostra al tuo team **tutti i commenti di tutti i round**, quindi nulla di ciò che il cliente ha scritto va perso. Un nuovo round fa solo avanzare la conversazione dal lato del cliente.
 
-L'attribuzione funziona così:
+I nomi nell'app:
 
-- I commenti del cliente mostrano l'indirizzo email a cui è stato inviato il link (o "Client" se il link è stato solo copiato, mai inviato via email).
-- I commenti del team mostrano il nome del membro; i tuoi appaiono come "You".
+- I commenti del cliente mostrano l'indirizzo a cui è stato inviato il link, oppure "Client" se il link è stato soltanto copiato e mai inviato per email.
+- I commenti del team mostrano il nome del membro. I tuoi compaiono come "You".
 
-**Resolve** è un'azione solo per il team nell'app — il sito di revisione non ha un controllo di risoluzione, quindi usala per tracciare internamente quale feedback hai già gestito. Solo l'autore di un commento può eliminarlo, il che significa che i commenti del cliente non possono essere eliminati dall'app in alcun modo.
+**Mark as resolved** (segna come risolto) è solo per il tuo team, nell'app. La pagina di revisione non ha questo controllo, quindi usalo per tenere traccia di quale feedback hai gestito. Solo l'autore di un commento può eliminarlo, quindi i commenti del cliente non si possono eliminare affatto dall'app.
 
 ## L'email di feedback
 
-Quando il cliente preme **Send responses** o **Approve entire document**, CineLog invia un'email al tuo team: *"The client finished an AV Script review."* (il cliente ha concluso una revisione dello Script AV). Va al proprietario del progetto più tutti coloro il cui ruolo concede accesso allo Script AV, e include il numero del round e i conteggi delle righe approvate/da riscrivere.
+Quando il cliente preme **Send responses** o approva l'intero documento, CineLog invia un'email al tuo team: "The client finished an AV Script review". Arriva al proprietario del progetto e a tutti coloro il cui ruolo può modificare lo Script AV, e riporta il numero del round, quante righe sono state approvate e quante richiedono modifiche, con un link alla revisione.
 
-L'email parte **una volta per round**. Se il cliente continua a fare modifiche dopo l'invio, il sito gli dice che il team è già stato avvisato e che le sue ultime modifiche sono visibili — nessuna email duplicata. Il successivo **Send for review** la riarma per il nuovo round.
+L'email parte **una volta per round**. Se il cliente continua a fare modifiche dopo l'invio, la pagina gli dice "The team was already notified for this round — your latest changes are visible to them." Il successivo **Send for Review** avvia un nuovo round, e con esso una nuova email.
 
 ## Dopo l'approvazione
 
 Una volta che il cliente approva l'intero documento:
 
-- Il **link di revisione diventa di sola lettura**. Il cliente può ancora aprirlo e leggere tutto — righe e commenti — ma non può più approvare, richiedere riscritture o commentare.
-- **Il tuo team può continuare a modificare** nell'app come al solito; l'approvazione non blocca nulla dal tuo lato.
-- Il successivo **Send for review** riapre la revisione: parte un nuovo round, le righe tornano a Review e il link torna scrivibile.
+- La **pagina di revisione diventa di sola lettura**, con "This AV Script has been approved and is now read-only." Il cliente può ancora aprirla e leggere tutto, righe e commenti, ma non può più approvare, chiedere riscritture o commentare.
+- **Il tuo team può continuare a modificare** nell'app come sempre. L'approvazione non blocca nulla dal tuo lato.
+- Il successivo **Send for Review** riapre la revisione: parte un nuovo round, le righe tornano a REVIEW e la pagina accetta di nuovo risposte.
 
-## Permessi
+## Chi può inviare
 
-La condivisione è vincolata dallo stesso permesso che modifica lo script. Creare, aggiornare, inviare e revocare il link di revisione — e avviare i round — richiedono tutti il permesso di **modifica della Lista delle Inquadrature** sul progetto. Visualizzare lo Script AV richiede la visualizzazione della Lista delle Inquadrature, oppure un permesso autonomo di visualizzazione dello Script AV, utile per un ruolo che deve seguire le revisioni del cliente senza vedere il resto della lista delle inquadrature. Ruoli e permessi vivono in [Cast & Troupe](/it/castandcrew).
+Creare, modificare, revocare e inviare il link di revisione, e quindi avviare i round, richiede **Edit** sulla Lista delle Inquadrature, che è lo stesso Edit dello Script AV. Leggere lo Script AV richiede View sulla Lista delle Inquadrature, oppure View sul solo Script AV, che è adatto a chi deve seguire le revisioni del cliente senza vedere il resto della lista delle inquadrature. Vedi [Ruoli e accesso](/it/guides/roles-and-access).
 
 ## Comportamento offline
 
-Dal tuo lato, modificare le righe e scrivere commenti funziona completamente offline — le modifiche si salvano localmente e si sincronizzano quando ti riconnetti, come tutto il resto in CineLog. La gestione del link no: creare, aggiornare, revocare e inviare il link richiedono tutti una connessione.
+Dal tuo lato, modificare le righe e scrivere commenti funziona offline. Le modifiche si salvano sul dispositivo e si sincronizzano quando ti riconnetti, come tutto il resto in CineLog. La gestione del link no: creare, modificare, revocare e inviare il link richiedono tutti una connessione.
 
-**Il lato del tuo cliente non funziona offline in alcun modo.** Il sito di revisione è una normale pagina web: il tuo cliente ha bisogno di una connessione a internet per aprire il link, leggere lo script, commentare e approvare. Nulla di ciò che fa viene messo in coda o salvato offline — se la connessione cade a metà revisione, la sua azione successiva semplicemente fallisce finché non torna online.
-
-Una sottigliezza: un commento scritto offline viene etichettato con il round **corrente al momento della sincronizzazione**. Se qualcuno del tuo team invia un nuovo round mentre sei offline, il tuo commento finisce in quel nuovo round.
+**Il lato del tuo cliente non funziona affatto offline.** La pagina di revisione è una normale pagina web: il tuo cliente ha bisogno di una connessione a internet per aprire il link, leggere lo script, commentare e approvare. Nulla di ciò che fa viene salvato per dopo. Se la connessione cade a metà revisione, la sua azione successiva fallisce finché non torna online.

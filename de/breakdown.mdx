@@ -1,50 +1,52 @@
 ---
 title: Drehbuchauszug
-lastUpdated: 2026-08-08
+lastUpdated: 2026-12-08
 description: "Tagge Cast, Requisiten, Kostüm und jedes andere Produktionselement direkt im Drehbuch. Elemente sammeln sich nach Kategorie, fließen in Cast & Crew und Dispositionen und lassen sich als Auszugsblätter exportieren."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
 
-Ein Drehbuchauszug ist im Grunde eine Liste von allem, was das Drehbuch dich ans Set mitbringen lässt. Du liest das Drehbuch Zeile für Zeile, und jedes Mal, wenn es eine Requisite, ein Kostüm, ein Fahrzeug oder eine Person erwähnt, markierst du es. Mit dem Drehbuchauszug von CineLog machst du diese Markierungen direkt auf der Drehbuchseite, sodass die getaggten Wörter genau dort unterstrichen bleiben, wo sie stehen – und die Elemente sammeln sich in einer projektweiten Liste, die du jeder Abteilung in die Hand geben kannst.
+Ein Drehbuchauszug ist eine Liste von allem, was du laut Drehbuch ans Set bringen musst. Du liest das Drehbuch Zeile für Zeile, und jedes Mal, wenn es eine Requisite, ein Kostüm, ein Fahrzeug oder eine Person erwähnt, markierst du es. Im Drehbuchauszug von CineLog markierst du direkt auf der Drehbuchseite, sodass die getaggten Wörter genau dort markiert bleiben, wo sie stehen, und die Elemente sammeln sich in einer projektweiten Liste, die du jeder Abteilung geben kannst.
 
 <CardGrid>
 <Card title="Direkt auf der Seite taggen">
-  Wähle beliebige Wörter im Drehbuch aus und ordne sie einer von zwölf Produktionskategorien zu. Der Text bleibt in der Farbe der Kategorie unterstrichen, sodass ein zweiter Durchgang dir sofort zeigt, was schon abgedeckt ist.
+  Wähle beliebige Wörter im Drehbuch aus und ordne sie einer von zwölf Produktionskategorien zu. Die Wörter bleiben im Stil der Kategorie markiert, sodass dir ein zweiter Durchgang auf einen Blick zeigt, was schon erfasst ist.
 </Card>
 
 <Card title="Eine Liste pro Projekt">
-  Jeder Tag erstellt ein Element oder verwendet ein bestehendes wieder. Das Panel gruppiert sie nach Kategorie, zählt die Szenen, in denen sie vorkommen, und springt zu jedem Vorkommen.
+  Jeder Tag erstellt ein Element oder verwendet ein bestehendes wieder. Das Panel gruppiert sie nach Kategorie, zählt die Szenen, in denen jedes vorkommt, und springt zu jedem Vorkommen.
 </Card>
 
 <Card title="Der Cast findet sich selbst">
-  CineLog taggt in jeder Szene automatisch die erste Sprecherzeile jeder Figur und legt dafür einen nummerierten Talent-Slot in Cast & Crew an. Diese Cast-Nummern ziehen sich bis in die Dispositionen durch.
+  CineLog taggt automatisch jede Sprecherzeile jeder Figur in jeder Szene und legt für jede Figur einen nummerierten Talent-Slot in Cast & Crew an. Diese Cast-Nummern ziehen sich bis auf die Dispositionen durch.
 </Card>
 
 <Card title="Auszugsblätter als PDF">
-  Exportiere eine Zusammenfassung pro Szene, eine Elementliste oder beides. Vor dem Verschicken kannst du den Namen eines Empfängers als Wasserzeichen einbrennen.
+  Exportiere eine Zusammenfassung pro Szene, eine Elementliste oder beides. Bevor du ein Exemplar verschickst, kannst du den Namen eines Empfängers als Wasserzeichen einbrennen.
 </Card>
 </CardGrid>
 
 ## Den Drehbuchauszug öffnen
 
-Der Drehbuchauszug lebt im Drehbuch-Editor. Auf dem Desktop klickst du auf **Breakdown** in der oberen Menüleiste des Editors. Er erscheint außerdem als Untereintrag unter Drehbuch-Editor in der linken Leiste, solange du im Editor bist. Auf dem Smartphone liegt er im **More**-Sheet, direkt unter Drehbuch-Editor.
+Der Drehbuchauszug sitzt im Drehbuch-Editor. Auf einem Computer klickst du in der oberen Menüleiste des Editors auf **Breakdown**. Solange du im Editor bist, erscheint er auch in der Seitenleiste als Untereintrag unter **Script Editor**. Auf dem Smartphone tippst du auf das Breakdown-Symbol in der oberen Leiste des Drehbuch-Editors oder öffnest das Sheet **More**, wo **Breakdown** direkt unter **Script Editor** steht. Zurück zum Drehbuch kommst du mit **Editor** in der Leiste des Drehbuchauszugs.
 
-Wenn du ihn zum ersten Mal öffnest, bittet CineLog dich, deine Szenennummern zu sperren. Das ist keine Beschäftigungstherapie. Ein Drehbuchauszug heftet Elemente an Szenennummern, also müssen diese Nummern aufhören, sich zu bewegen – denn ein Auszug, der sagt "der Revolver ist in Szene 12", ist an dem Tag wertlos, an dem Szene 12 zu Szene 13 wird. Ab der Sperre bekommen neue Szenen Buchstabennummern wie 78A, und entfernte Szenen werden zu OMITTED, statt zu verschwinden. Die Seiten fließen weiterhin frei, und du kannst einfach weiterschreiben. Die ganze Geschichte steht in [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
+Wenn du ihn zum ersten Mal öffnest, bittet CineLog dich, deine Szenennummern zu sperren. Das ist keine Schikane. Ein Drehbuchauszug heftet Elemente an Szenennummern, also dürfen sich diese Nummern nicht mehr bewegen, denn ein Auszug, der sagt "der Revolver ist in Szene 12", ist an dem Tag wertlos, an dem Szene 12 zu Szene 13 wird. Ab der Sperre bekommen neue Szenen Buchstabennummern wie 78A, und entfernte Szenen werden zu OMITTED, statt zu verschwinden. Die Seiten fließen weiter frei, und du kannst weiterschreiben. Alles dazu steht in [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
 
-Wenn das Drehbuch noch keine Szenenüberschriften hat, bittet CineLog dich, mindestens eine hinzuzufügen, bevor du einen Auszug startest.
+Der Drehbuchauszug braucht ein echtes Drehbuch, mit dem er arbeiten kann. Wenn das Drehbuch noch keine Szenenüberschriften hat, bittet CineLog dich, mindestens eine hinzuzufügen. Wenn das Projekt noch nur das Beispieldrehbuch enthält, mit dem ein neues Projekt beginnt, meldet es "Write or import your script before starting a breakdown."
 
 ## Elemente taggen
 
-Du wählst die Wörter aus und suchst eine Kategorie:
+Wähle die Wörter aus und nimm eine Kategorie:
 
 - Mit der Maus ziehst du über die Wörter. Der Tag-Editor öffnet sich von selbst, sobald die Auswahl steht. Ein Doppelklick auf ein einzelnes Wort taggt es ebenfalls.
 - Auf Touch-Geräten wählst du den Text aus, und über ihm erscheint eine kleine Werkzeugleiste mit **Tag** und **Copy**. Drücke **Tag**.
 
-Der Tag-Editor zeigt ein Raster der zwölf Kategorien, ein **Element**-Feld, das mit deinem ausgewählten Text vorbelegt ist, und ein **Qty**-Feld (Menge). Wähle die Kategorie, passe den Namen an, wenn du willst, und drücke **Tag**. Wenn in der Kategorie bereits ein Element mit diesem Namen existiert, sagt CineLog dir, dass es das bestehende verwendet – "Revolver" in Szene 4 und Szene 19 zu taggen ergibt also einen Revolver mit zwei Szenen, nicht zwei Revolver.
+Der Tag-Editor zeigt ein Raster der zwölf Kategorien, ein Feld **Element**, das mit deinem ausgewählten Text gefüllt ist, und ein Feld **Qty** (Menge). Wähle die Kategorie, passe den Namen an, wenn du willst, und drücke **Tag**. **Tag** bleibt ausgegraut, bis du eine Kategorie wählst, denn eine Kategorie ist eine Entscheidung und kein Standardwert. Wenn es in der Kategorie schon ein Element mit diesem Namen gibt, sagt das Feld, dass es das bestehende verwendet. "Revolver" in Szene 4 und Szene 19 zu taggen ergibt also einen Revolver mit zwei Szenen, nicht zwei Revolver. Wenn dieselben Wörter schon als dieses Element getaggt sind, meldet der Editor "Already tagged as" mit dem Namen und taggt sie kein zweites Mal.
 
-Mit der Tastatur geht es hier richtig schnell: Die Tasten `1` bis `9` wählen die ersten neun Kategorien, `Tab` springt mit ausgewähltem Text ins Element-Feld, und `Enter` speichert.
+Für eine Figur hat der Editor außerdem ein Feld **Description** (Beschreibung). Was du dort tippst, ist die Beschreibung der Figur, dieselbe, die in den Project Settings unter **Characters** im Abschnitt **Advanced** erscheint.
 
-Auswahlen müssen innerhalb einer einzelnen Zeile bleiben und innerhalb einer gesperrten Szene liegen. Die Titelseite lässt sich zum Beispiel nicht taggen.
+Mit der Tastatur geht es hier schnell: Die Tasten `1` bis `9` wählen die ersten neun Kategorien, `Tab` springt ins Feld **Element**, und `Enter` speichert.
+
+Eine Auswahl muss innerhalb einer einzelnen Zeile bleiben und in einer gesperrten Szene liegen. Die Titelseite zum Beispiel lässt sich nicht taggen.
 
 ### Die zwölf Kategorien
 
@@ -58,66 +60,82 @@ Auswahlen müssen innerhalb einer einzelnen Zeile bleiben und innerhalb einer ge
 | Props (Requisiten) | Violette Unterstreichung |
 | Vehicles & Animals (Fahrzeuge & Tiere) | Pinke Unterstreichung |
 | Sound & Music (Ton & Musik) | Braune Unterstreichung |
-| Wardrobe (Kostüm) | Kreis am Rand |
-| Makeup & Hair (Maske & Haare) | Sternchen um die Wörter |
-| Special Equipment (Spezial-Equipment) | Kasten-Markierung |
+| Wardrobe (Kostüm) | Eine Schlaufe um die Wörter |
+| Makeup & Hair (Maske & Haare) | Ein Sternchen auf jeder Seite der Wörter |
+| Special Equipment (Spezial-Equipment) | Ein Kasten um die Wörter |
 | Production Notes (Produktionsnotizen) | Warmgraue Unterstreichung |
 
-Die Markierungen für Wardrobe, Makeup & Hair und Special Equipment folgen den klassischen Papier-Auszugskonventionen – ein Crew-Mitglied, das gelernt hat, Drehbücher von Hand auszuziehen, liest die Seite ohne Legende.
+Die Markierungen für Wardrobe, Makeup & Hair und Special Equipment folgen den klassischen Konventionen des Auszugs auf Papier und werden in Schwarz gezeichnet (Weiß im Dark Mode). Ein Crew-Mitglied, das gelernt hat, Drehbücher von Hand auszuziehen, liest die Seite also ohne Legende.
 
 ### Tags bearbeiten und entfernen
 
-Klicke auf einen getaggten Text, um den Editor für diesen Tag erneut zu öffnen. Von dort aus kannst du das Element umbenennen, seine Kategorie oder Menge ändern, den Tag auf ein anderes Element zeigen lassen oder **Untag** drücken. Wenn sich mehrere Tags dieselben Wörter teilen, listet ein kleines Menü sie zuerst auf, damit du den richtigen auswählst.
+Klicke auf getaggten Text, um den Editor für diesen Tag wieder zu öffnen. Dort kannst du das Element umbenennen, seine Kategorie oder Menge ändern, den Tag auf ein anderes Element zeigen lassen oder den Tag entfernen: **Untag** auf der kleinen Karte, die sich auf einem Computer öffnet, **Remove Tag** im Dialog oder Sheet. Wenn sich mehrere Tags auf denselben Wörtern überlappen, listet ein kleines Menü sie zuerst auf, damit du den richtigen wählst.
 
-### Dasselbe Element anderswo finden
+### Dasselbe Element an anderer Stelle finden
 
-Nachdem du etwas getaggt hast, sucht CineLog dieselben Wörter in anderen Szenen und bietet sie in einem Dialog an: Jeder Treffer zeigt die Szene und einen Ausschnitt, exakte Treffer sind vorab angehakt, und mit **Tag N** übernimmst du sie alle auf einmal. Du kannst das jederzeit über das Menü eines Elements mit **Find similar…** erneut laufen lassen. Wenn du einen Vorschlag ablehnst, merkt CineLog sich das Nein und bietet diese Stelle nicht noch einmal an.
+Nachdem du etwas getaggt hast, sucht CineLog dieselben Wörter im Rest des Drehbuchs und bietet sie in einem Dialog an. Jeder Treffer zeigt seine Szene und einen Ausschnitt. Exakte Treffer sind zu Beginn angehakt. Ein ähnlicher Treffer trägt die Beschriftung "Close match" und ist zu Beginn nicht angehakt, ebenso eine Stelle, die du früher abgelehnt hast, markiert mit "dismissed before". Drücke **Tag** mit der Anzahl, um alle angehakten auf einmal zu übernehmen. Du kannst das jederzeit wieder über das Menü eines Elements mit **Find Similar** (Ähnliche finden) starten.
+
+## Text finden
+
+Drücke `Cmd / Ctrl + F`, um dieselbe Suchleiste zu öffnen, die der Drehbuch-Editor hat, und gehe die Treffer mit `Enter` und `Shift + Enter` oder mit `Cmd / Ctrl + G` und `Cmd / Ctrl + Shift + G` durch. Die Einzelheiten stehen in [Text finden](/de/scripteditor#text-finden). Auf dem Smartphone gibt es keine Suchleiste.
+
+## Rückgängig und Wiederholen
+
+**Undo** (Rückgängig) und **Redo** (Wiederholen) sind die ersten beiden Buttons in der Leiste des Drehbuchauszugs oder auf dem Smartphone die ersten beiden Symbole in seiner oberen Leiste. `Cmd / Ctrl + Z` und `Cmd / Ctrl + Shift + Z` tun dasselbe. Taggen, Enttaggen und die Element-Aktionen weiter unten lassen sich jeweils in einem Schritt zurücknehmen. Die Ausnahmen sind die Schritte, die auch Cast & Crew ändern: eine neue Figur taggen, eine Figur zusammenführen oder löschen und eine Figur mit einem Cast-Slot verknüpfen. Undo kann diese nicht zurücknehmen und auch nicht hinter sie zurückgehen. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
 
 ## Das Elemente-Panel
 
-Das rechte Panel (die Seite **Tags** auf dem Smartphone) ist die Elementliste des Projekts, gruppiert nach Kategorie. Jede Zeile zeigt das Element, seine Menge, wenn sie über 1 liegt, in wie vielen Szenen es vorkommt, und Pfeile, um durch seine Vorkommen zu blättern. Ein Tipp auf eine Zeile springt im Drehbuch zum nächsten Vorkommen. Wenn du über eine Zeile fährst, wird ihr Text im Drehbuch hervorgehoben, und wenn du über getaggten Text fährst, wird ihre Zeile hervorgehoben.
+Das Panel rechts (auf Smartphones die Seite **Tags**) ist die Elementliste des Projekts, gruppiert nach Kategorie. Wenn das Fenster schmal ist, wird das Panel ausgeblendet, und **Elements** in der Leiste holt es zurück. Jede Zeile zeigt das Element, seine Menge, wenn sie über 1 liegt, die Zahl der Szenen, in denen es vorkommt, und auf einem Computer Pfeile, mit denen du seine Vorkommen durchgehst. Ein Klick auf eine Zeile lässt das Drehbuch zum nächsten Vorkommen springen. Wenn du die Maus über eine Zeile hältst, wird ihr Text im Drehbuch hervorgehoben, und über getaggtem Text wird seine Zeile hervorgehoben.
 
-Zeilen können drei Warnungen tragen, jede in ihrem Tooltip erklärt: Tags, die auf Prüfung warten (automatisch gefundener Cast, siehe unten), Tags in einer Szene, die es nicht mehr gibt, und getaggter Text, der nach Bearbeitungen nicht mehr gefunden werden konnte.
+Zeilen können drei Warnungen tragen, jede in ihrem Tooltip erklärt: Tags, die auf Prüfung warten (automatisch gefundener Cast, siehe unten), Tags in einer Szene, die es nicht mehr gibt, und getaggter Text, der nach Bearbeitungen nicht mehr gefunden wurde.
 
-Jeder Kategorieabschnitt endet mit **Add new…**, womit du eine ganze Szene taggst, ohne Text zu unterstreichen. Das ist für die Dinge, die das Drehbuch voraussetzt, aber nie ausschreibt – etwa die Regenanlage, die eine Szene EXT. STRASSE – NACHT braucht.
+Jeder Kategorie-Abschnitt endet mit einer **Add**-Zeile, die nach der Kategorie benannt ist, etwa **Add Props**. Sie taggt eine ganze Szene, ohne Text zu markieren. Das ist für die Dinge, die das Drehbuch voraussetzt, aber nie ausschreibt, etwa die Regenanlage, die eine Szene EXT. STREET - NIGHT braucht. Wähle die Szene und tippe das Element, oder nimm eines der bestehenden Elemente, die unter dem Feld aufgelistet sind.
 
-Das `⋯`-Menü jedes Elements bietet **Edit…**, **Find similar…**, **Merge into…**, **Archive** und **Delete…**. Merge verschiebt jeden Tag auf das Element, das du auswählst, und löscht das zusammengeführte. Archive nimmt ein Element aus jeder Szene heraus, behält es aber – die sicherere Wahl, wenn du unsicher bist. Cast-Elemente haben zusätzlich **Link to cast slot…**, damit du eine Figur von Hand mit einem Talent-Slot verbinden kannst.
+Das Menü `⋯` jedes Elements bietet **Edit** (Bearbeiten), **Find Similar**, **Merge Into** (Zusammenführen in), **Archive** (Archivieren) und **Delete** (Löschen). Merge verschiebt jeden Tag auf das Element, das du wählst, und löscht das zusammengeführte. Archive nimmt ein Element aus jeder Szene, behält es aber, und das ist die sicherere Wahl, wenn du dir nicht sicher bist. Cast-Elemente haben zusätzlich **Link to Cast Slot** (nach dem Verknüpfen **Change Cast Slot**), damit du eine Figur von Hand mit einem Talent-Slot verbinden kannst.
+
+Archivierte Elemente verlassen das Panel. Drücke **Archived** in der Leiste, um sie zu sehen, und **Elements**, um zur aktiven Liste zurückzukehren. Das Menü eines archivierten Elements bietet **Unarchive**, das es unbenutzt zurückholt, bis du es wieder taggst.
 
 ## Cast
 
-Cast ist die Kategorie, bei der CineLog am meisten für dich arbeitet.
+Cast ist die Kategorie, bei der CineLog dir am meisten Arbeit abnimmt.
 
-Immer wenn du Szenen sperrst, Seiten sperrst, eine Revision startest oder importierst, taggt CineLog in jeder Szene die erste Sprecherzeile jeder Figur. Diese Tags kommen bestätigt an, denn eine Sprecherzeile ist keine Vermutung. Wenn der Name einer Figur in Action- oder Dialogtext auftaucht, taggt CineLog das auch, markiert es aber mit einer gepunkteten Unterstreichung als "wartet auf Prüfung" – denn "JOHN" in einer Regieanweisung könnte ein anderer John sein. Wenn ein Vorschlag falsch ist, entferne den Tag, und er bleibt weg. Du kannst den Durchlauf auch selbst mit dem Sync-Button in der CAST-Kopfzeile erneut starten.
+Immer wenn du Szenen sperrst, Seiten sperrst, eine Revision startest oder importierst, taggt CineLog jede Sprecherzeile jeder Figur in jeder Szene. Diese Tags kommen bestätigt an, denn eine Sprecherzeile ist keine Vermutung. Wenn der Name einer Figur im Fließtext von Action oder Dialog auftaucht, taggt CineLog auch das, markiert es aber mit einer gepunkteten Unterstreichung als auf Prüfung wartend, denn "JOHN" in einer Regieanweisung könnte ein anderer John sein. Wenn ein Vorschlag falsch ist, enttagge ihn, und er bleibt weg. Du kannst den Durchlauf auch selbst starten, mit dem Sync-Button in der Cast-Überschrift, **Re-Run Cast Auto-Tag**.
 
-CineLog führt ähnlich aussehende Namen nie von selbst zusammen. MARIA und MARIE bleiben getrennt, bis du sie zusammenführst, denn nur du weißt, ob das ein Tippfehler oder zwei Personen sind. Sobald du sie zusammengeführt hast, hält die Zusammenführung durch jeden späteren Durchlauf.
+CineLog führt ähnlich aussehende Namen nie von sich aus zusammen. MARIA und MARIE bleiben getrennt, bis du sie zusammenführst, denn nur du weißt, ob das ein Tippfehler ist oder zwei Personen sind. Wenn du sie einmal zusammengeführt hast, hält die Zusammenführung durch jeden späteren Durchlauf.
 
-Jede erkannte Figur bekommt außerdem einen freien **Talent-Slot** in [Cast & Crew](/de/castandcrew), mit dem Namen der Figur und einer Cast-Nummer. CineLog rät die Rolle daraus, wie viel die Figur arbeitet: Eine Figur in einem Drittel deiner Szenen oder mehr kommt als Principal herein, drei Szenen oder mehr als Supporting, der Rest als Day Player. Alles davon kannst du hinterher ändern. Wenn du deine Cast-Liste bereits von Hand pflegst, merkt CineLog das und lässt dein Ensemble in Ruhe.
+Jede erkannte Figur bekommt außerdem einen freien **Talent slot** in [Cast & Crew](/de/castandcrew), mit dem Namen der Figur und einer Cast-Nummer. CineLog schätzt die Rolle danach, wie viel die Figur zu tun hat: Eine Figur in einem Drittel deiner Szenen oder mehr kommt als Principal herein, ab drei Szenen als Supporting und der Rest als Day Player. Das alles kannst du nachträglich ändern. Wenn du deine Cast-Liste schon von Hand führst, bemerkt CineLog das und lässt deine Besetzungsliste in Ruhe.
 
 ## Wohin der Cast als Nächstes geht
 
-Im Drehbuchauszug getaggter Cast landet auf der Szene selbst, und alles Nachgelagerte liest von der Szene. **Populate Shot List** (Einstellungsliste befüllen) in der Werkzeugleiste des Auszugs befüllt Szenen und Einstellungen mit ihrem Cast. Wenn für einen Drehtag eine Disposition erzeugt wird, füllt sich ihr Talent-Bereich mit dem Cast dieses Tages in der Reihenfolge der Cast-Nummern. Einmal taggen, überall sichtbar. Siehe [Dispositionen](/de/callsheets) für das andere Ende dieser Pipeline.
+Cast, der im Drehbuchauszug getaggt ist, landet auf der Szene selbst, und alles Nachgelagerte liest aus der Szene. **Populate Shot List** (Einstellungsliste befüllen) in der Leiste des Drehbuchauszugs gibt Szenen und Einstellungen ihren Cast mit. Wenn für einen Drehtag eine Disposition erzeugt wird, füllt sich ihr Abschnitt Talent mit dem Cast dieses Tages in der Reihenfolge der Cast-Nummern. Einmal taggen, und es taucht überall auf. Siehe [Dispositionen](/de/callsheets) für das andere Ende dieser Kette.
 
 ## Auszugsblätter exportieren
 
-Drücke **Export** in der Werkzeugleiste des Auszugs. Der Dialog bietet zwei Blätter an, und du kannst eines oder beide nehmen:
+Drücke **Export** in der Leiste des Drehbuchauszugs. Der Dialog **Export Breakdown** bietet zwei Blätter, und du kannst eines oder beide nehmen:
 
-- **Breakdown Summary** — ein Block pro Szene, mit den Elementen nach Kategorie. Szenennotizen und Seitenachtel inklusive.
-- **Element List** — jedes Element nach Kategorie, mit den Szenen, in denen es vorkommt.
+- **Breakdown Summary**: ein Block pro Szene, mit ihren Elementen nach Kategorie. Szenennotizen und Seitenachtel inklusive.
+- **Element List**: jedes Element nach Kategorie, mit den Szenen, in denen es vorkommt.
 
-Es gibt außerdem die Option **Burn in a recipient**, die den Namen einer ausgewählten Person und einen UTC-Zeitstempel mit geringer Deckkraft über jede Seite druckt – für den Fall, dass eine Kopie nachverfolgbar sein muss. Die Empfängerliste kommt aus den in Cast & Crew zugewiesenen Personen.
+Schalte unter **Watermark** (Wasserzeichen) **Burn in a Recipient** (Empfänger einbrennen) ein, um einen Namen diagonal über die Mitte jeder Seite zu drucken, wenn ein Exemplar zurückverfolgbar sein muss. Tippe den Namen in **Watermark Text**, oder wähle eine Person mit **Fill From Cast & Crew**. **Watermark Date** setzt das Exportdatum in eine zweite Zeile unter den Namen.
 
-Omittierte Szenen drucken keinen Block, archivierte Elemente fallen aus den Szenen-Kästen heraus, bleiben aber auf der Elementliste, und abgelehnte Vorschläge erscheinen überhaupt nicht.
+Omittierte Szenen drucken keinen Block, archivierte Elemente verschwinden aus den Szenenkästen, bleiben aber auf der Elementliste, und abgelehnte Vorschläge erscheinen gar nicht.
+
+Teammitglieder, die das Drehbuch nur ansehen können, können den Drehbuchauszug trotzdem öffnen und exportieren.
 
 ## Auf dem Smartphone
 
-Der Drehbuchauszug auf dem Smartphone besteht aus zwei wischbaren Seiten, **Script** und **Tags**, mit einer Pille zum Umschalten. Sobald du ein Element mit mehr als einem Vorkommen antippst, wachsen der Pille ▲ und ▼, sodass du seine Vorkommen durchgehen kannst, ohne das Drehbuch zu verlassen. Das Drehbuch fließt in voller Lesegröße auf den Bildschirm um, mit Trennlinien, die markieren, wo die gedruckten Seiten brechen.
+Der Drehbuchauszug auf dem Smartphone besteht aus zwei wischbaren Seiten, **Script** und **Tags**, mit einer Pille zum Umschalten. Sobald du ein Element mit mehr als einem Vorkommen antippst, bekommt die Pille ▲ und ▼, sodass du seine Vorkommen durchgehen kannst, ohne das Drehbuch zu verlassen. Dieselbe Navigation steht oben im Menü `⋯` eines Elements, als **Previous Occurrence** (Vorheriges Vorkommen) und **Next Occurrence** (Nächstes Vorkommen). Das Drehbuch fließt in voller Lesegröße auf den Bildschirm, mit Trennern, die markieren, wo die gedruckten Seiten umbrechen.
 
-## Falls das nicht funktioniert
+Die obere Leiste enthält **Undo** und **Redo**, dann **Export**, **Populate Shot List**, **Archived** und **Editor**, alle als Symbole.
 
-*Der Breakdown-Button schickt mich zurück in den Editor.* Du hast die Szenennummern-Sperre abgelehnt. Der Auszug kann Elemente nicht an bewegliche Nummern heften, das Sperren ist also der Weg hinein.
+## Wenn das nicht funktioniert
 
-*Ich kann eine Auswahl nicht taggen.* Auswahlen müssen innerhalb einer einzelnen Zeile und innerhalb einer gesperrten Szene liegen. Zeilenübergreifende Auswahlen und Text auf der Titelseite zeigen eine Meldung, welche Regel gegriffen hat.
+*Der Breakdown-Button schickt mich zurück in den Editor.* Entweder hast du die Sperre der Szenennummern abgelehnt, oder das Drehbuch hat noch keine Szenenüberschrift, oder es ist noch das Beispieldrehbuch. Die Meldung am unteren Bildschirmrand sagt, was zutrifft.
 
-*Ich will meine eigene Kategorie.* In dieser Version nicht. Die zwölf Kategorien sind fest, und Production Notes ist in der Zwischenzeit der Auffangkorb.
+*Ich kann eine Auswahl nicht taggen.* Eine Auswahl muss innerhalb einer einzelnen Zeile in einer gesperrten Szene liegen. Bei einer Auswahl über mehrere Zeilen und bei Text der Titelseite erklärt eine Meldung, welche Regel gegriffen hat.
 
-*Ein Cast-Vorschlag ist falsch, aber bei den richtigen gibt es keinen "Bestätigen"-Button.* Richtige brauchen keine Aktion, sie zählen bereits. Die Prüfmarkierungen sind nur CineLogs Ehrlichkeit darüber, welche Tags Vermutungen waren. Entferne die falschen und lass den Rest stehen.
+*Tag bleibt ausgegraut.* Wähle zuerst eine Kategorie und gib dem Element einen Namen. Wenn die Wörter schon als dieses Element getaggt sind, sagt der Editor das.
+
+*Ich möchte eine eigene Kategorie.* Nicht in dieser Version. Die zwölf Kategorien sind fest, und Production Notes ist bis dahin das Sammelbecken.
+
+*Ein Cast-Vorschlag ist falsch, aber bei den richtigen gibt es keinen "Bestätigen"-Button.* Richtige brauchen keine Aktion, sie zählen schon. Die Prüfmarkierungen zeigen nur ehrlich, welche Tags Vermutungen waren. Enttagge die falschen und lass den Rest stehen.

@@ -1,25 +1,37 @@
 ---
 title: Logiciel de Scénario
-lastUpdated: 2026-08-08
-description: "Édition professionnelle de scénarios sur de vraies pages US Letter, avec formatage Fountain en temps réel, imports vérifiés, verrouillage du scénario et révisions couleur, étiquetage du dépouillement, analyses en direct et intégration au découpage technique."
+lastUpdated: 2026-12-08
+description: "Édition de scénarios sur de vraies pages US Letter, avec formatage Fountain en direct, gras, italique et souligné qui s'exportent, recherche dans le scénario, Undo et Redo, imports vérifiés, verrouillage du scénario et révisions couleur, étiquetage du dépouillement, analyses en direct et remplissage du découpage technique."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Le Logiciel de Scénario de CineLog est un système d'édition de scénario professionnel conçu pour les flux de travail modernes de production cinématographique. Tu écris sur de vraies pages US Letter qui se coupent exactement là où le scénario imprimé se coupe, tu importes via une vérification modification par modification, tu verrouilles les numéros de scène et suis des séries de révisions couleur, tu étiquettes le [dépouillement](/fr/breakdown) directement sur la page, et tu remplis le découpage technique depuis le scénario.
+Le Logiciel de Scénario de CineLog est l'endroit où le scénario s'écrit, et tout le reste du projet le lit. Tu écris sur de vraies pages US Letter qui se coupent exactement là où le scénario imprimé se coupe, tu importes via une vérification modification par modification, tu verrouilles les numéros de scène et suis des séries de révisions couleur, tu étiquettes le [dépouillement](/fr/breakdown) directement sur la page, et tu remplis le découpage technique depuis le scénario.
 
 ## Fonctionnalités principales
 
 <CardGrid>
-<Card title="Sauvegarde continue et persistante">
-  Dis adieu au bouton « Sauvegarder ». Le Logiciel de Scénario sauvegarde silencieusement chaque changement sur ton appareil local en environ une demi-seconde, puis synchronise vers le cloud en arrière-plan — pour que tu ne perdes jamais un mot d'inspiration.
+<Card title="Sauvegarde continue">
+  Il n'y a pas de bouton Save. Le Logiciel de Scénario enregistre chaque modification sur ton appareil en une demi-seconde environ, puis la synchronise vers le cloud en arrière-plan.
 </Card>
 
 <Card title="Formatage Fountain en temps réel">
-  Formatage en direct pendant que tu tapes. Classification automatique des éléments pour les en-têtes de scène, les noms de personnages, les dialogues et l'action avec des raccourcis manuels pour un contrôle précis.
+  Les lignes se formatent pendant que tu tapes. Les en-têtes de scène, les noms de personnages, les dialogues et l'action sont reconnus automatiquement, et une touche ou un bouton à côté de la page te laisse définir l'élément toi-même quand la détection se trompe.
 </Card>
 
 <Card title="Vraie mise en page paginée">
-  L'éditeur restitue de vraies pages US Letter, de 54 lignes chacune, où les paragraphes se coupent de part et d'autre de la jointure sous **(MORE)** et **(CONT'D)**. Les pages à l'écran, le compteur de pages et le PDF exporté sont les mêmes pages. Voir [Écrire et formater](/fr/guides/writing-formatting-scripts).
+  L'éditeur affiche de vraies pages US Letter, de 54 lignes chacune, où les paragraphes se coupent de part et d'autre de la jointure sous **(MORE)** et **(CONT'D)**. Les pages à l'écran, le compteur de pages et le PDF exporté sont les mêmes pages. Voir [Écriture et formatage](/fr/guides/writing-formatting-scripts).
+</Card>
+
+<Card title="Gras, italique, souligné">
+  La mise en forme que tu ajoutes avec les boutons ou avec `Cmd / Ctrl + B`, `I` et `U` est enregistrée avec le scénario et ressort dans tes exports PDF et Fountain. Appuie de nouveau sur la même touche pour la retirer.
+</Card>
+
+<Card title="Rechercher dans le scénario">
+  `Cmd / Ctrl + F` ouvre une barre de recherche au-dessus de la page. Tape un mot et passe d'une occurrence à l'autre. Elle fonctionne de la même façon dans le [Dépouillement](/fr/breakdown).
+</Card>
+
+<Card title="Undo et Redo">
+  **Undo** (annuler) et **Redo** (rétablir) sont les deux premiers boutons de la barre de menu supérieure, et `Cmd / Ctrl + Z` et `Cmd / Ctrl + Shift + Z` font la même chose. Voir [Annuler et Mises à jour](/fr/undo).
 </Card>
 
 <Card title="Import vérifié">
@@ -35,91 +47,99 @@ Le Logiciel de Scénario de CineLog est un système d'édition de scénario prof
 </Card>
 
 <Card title="Analyses en direct">
-  Une barre latérale de statistiques suit le nombre de pages en huitièmes de scénario, ainsi que les scènes, les lignes, les mots et les caractères — et la taille de ce que tu as sélectionné.
+  Une barre latérale de statistiques suit le nombre de pages en huitièmes de page, ainsi que les scènes, les lignes, les mots et les caractères, et la taille de ce que tu as sélectionné.
 </Card>
 
 <Card title="Intégration au Découpage Technique">
-  **Remplis ton découpage technique directement depuis le contenu du scénario** avec une estimation intelligente de la couverture, des descriptions contextuelles et un placement intelligent des plans près du matériel source.
+  **Populate Shot List** (remplir le découpage technique) construit les scènes et les plans à partir du scénario, avec une densité de plans que tu choisis et des descriptions tirées des lignes du scénario.
 </Card>
 
 </CardGrid>
 
-## Expérience d'édition professionnelle
-
-<Aside type="tip">
-Le Logiciel de Scénario offre un environnement d'édition de scénario professionnel avec un formatage aux normes de l'industrie et de puissantes fonctionnalités d'automatisation qui fluidifient ton flux de travail d'écriture.
-</Aside>
+## Écrire dans l'éditeur
 
 <Steps>
 <ol>
 
 <li>
 
-**Détection intelligente des éléments**
+**Détection automatique des éléments**
 
-Classification automatique des en-têtes de scène (INT./EXT.), des noms de personnages, des dialogues, des actions et des transitions avec une mise en forme visuelle en temps réel. Tape naturellement et regarde ton scénario se formater professionnellement tout seul.
-
-</li>
-<li>
-
-**Contrôles manuels**
-
-Contrôle précis avec des raccourcis : **Cmd+1** pour En-tête de scène, **Cmd+2** pour Personnage, **Cmd+3** pour Dialogue, **Cmd+4** pour Action, **Cmd+5** pour Parenthèse, **Cmd+6** pour Transition, **Cmd+7** pour Paroles, **Cmd+E** pour Élément texte centré.
+Les en-têtes de scène (INT./EXT.), les noms de personnages, les dialogues, l'action et les transitions sont reconnus pendant que tu tapes et mis en forme sur-le-champ. Tape comme tu le ferais sur papier et la page se formate toute seule.
 
 </li>
 <li>
 
-**Support de Fountain**
+**Définir l'élément toi-même**
 
-Support Fountain de base avec éléments de syntaxe forcés (@Personnage, !Action, .Scène) et formatage de texte (\*italique\*, \*\*gras\*\*, \_souligné\_). Les sections (#), synopsis (=), notes en ligne ([[ ]]), sauts de page (===) et le dialogue double côte à côte ne sont pas pris en charge.
+Sur un ordinateur ou une tablette, une colonne de boutons se trouve à gauche de la page : **Scene Heading** (en-tête de scène), **Action**, **Character** (personnage), **Parenthetical** (parenthèse), **Dialogue**, **Transition** et **Lyrics** (paroles), puis **Bold** (gras), **Italic** (italique), **Underline** (souligné) et **Centered** (centré). Clique sur un bouton d'élément pour définir la ligne où se trouve le curseur, ou sur un bouton de mise en forme pour formater les mots sélectionnés. Chaque élément a une touche, dans le même ordre que la colonne : `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics, et `Cmd / Ctrl + E` Centered. Laisse la souris sur un bouton pour voir sa touche.
+
+Ces touches ont changé dans la version 2.0.0 pour suivre l'ordre dans lequel un scénario se déroule. Si tu préfères les anciennes, tu peux les remettre : voir [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts#remettre-les-anciennes-touches-du-scénario).
 
 </li>
 <li>
 
-**Typographie professionnelle**
+**Prise en charge de Fountain**
 
-Positionnement précis au caractère près avec police Courier Prime 12 points, marges appropriées et indentation spécifique à chaque élément suivant les standards professionnels du scénario.
+Prise en charge du cœur de Fountain, avec les éléments de syntaxe forcés (@Personnage, !Action, .Scène) et la mise en forme du texte (\*italique\*, \*\*gras\*\*, \_souligné\_). Le gras, l'italique et le souligné sont stockés sous la forme de ces marques Fountain, et c'est pour cela qu'ils survivent à l'enregistrement et à l'export. Les synopsis (=), les notes en ligne ([[ ]]), les sauts de page (===) et le double dialogue côte à côte ne sont pas pris en charge dans l'éditeur. Les sections (#) non plus, mais un import Fountain transforme une section qui contient un en-tête de scène en cet en-tête de scène, et toute autre section en ligne d'action.
+
+</li>
+<li>
+
+**Typographie aux normes du métier**
+
+Positionnement au caractère près en Courier Prime 12 points, marges correctes et indentation propre à chaque élément, selon les standards du scénario.
 
 </li>
 
 </ol>
 </Steps>
 
+## Rechercher du texte
+
+Appuie sur `Cmd / Ctrl + F` et une barre de recherche s'ouvre au-dessus de la page, le clavier déjà dans son champ. Si tu avais quelques mots sélectionnés sur une ligne, la barre démarre avec eux.
+
+Pendant que tu tapes, chaque occurrence est surlignée et la barre les compte, par exemple "3 of 17" (3 sur 17), ou indique "No results" (aucun résultat). Passe d'une occurrence à l'autre avec les boutons **Next** (suivant) et **Previous** (précédent) de la barre, avec `Enter` et `Shift + Enter`, avec les touches fléchées, ou avec `Cmd / Ctrl + G` et `Cmd / Ctrl + Shift + G` depuis n'importe où sur la page. La recherche part de l'endroit où se trouvait ton curseur et reprend au début une fois arrivée à la fin. `Esc` ou **Close** (fermer) ferme la barre et te remet là où tu étais.
+
+La recherche est tolérante sur les petites choses : elle ignore la casse, les accents, la ponctuation, les espaces en trop, les guillemets typographiques et les marques Fountain de gras et d'italique, donc "dont" trouve "DON'T". Elle ne devine pas les fautes de frappe, une occurrence ne court jamais d'une ligne à la suivante, et elle saute la page de titre et les scènes omises. Elle ne fait que lire le scénario, donc elle fonctionne sur un scénario verrouillé et pour les membres de l'équipe qui peuvent seulement le consulter.
+
+Il n'y a pas de barre de recherche sur le téléphone.
+
 ## Import et analyses
 
 ### Import multi-format de scénarios
 
-Besoin d'importer du travail depuis une autre application ? Clique sur le bouton **Import** dans la barre de menu supérieure du Logiciel de Scénario. Le fichier est analysé et comparé à ton scénario actuel, et un écran de vérification montre chaque modification côte à côte avant que quoi que ce soit ne soit appliqué — tu les acceptes ou les refuses une par une. Sur un scénario verrouillé, les modifications qui touchent du matériel déjà publié attendent ta décision explicite. Le déroulé complet est dans [Importer des scénarios](/fr/guides/importing-scripts).
+Besoin d'apporter un texte écrit dans une autre application ? Clique sur le bouton **Import** dans la barre de menu supérieure du Logiciel de Scénario, ou appuie sur `Cmd / Ctrl + Shift + I`, même pendant que tu tapes. Le fichier est analysé et comparé à ton scénario actuel, et un écran de vérification montre chaque modification côte à côte avant que quoi que ce soit ne soit appliqué. Tu les acceptes ou les refuses une par une. Sur un scénario verrouillé, les modifications qui touchent du matériel déjà publié attendent ta décision explicite. Le déroulé complet est dans [Importer des scénarios](/fr/guides/importing-scripts).
 
 <CardGrid>
 <Card title="FDX (.fdx)">
-  Analyse XML professionnelle avec préservation complète des métadonnées, du formatage des personnages et des propriétés de scène.
+  Analyse XML qui conserve la page de titre, le formatage des personnages et les propriétés des scènes.
 </Card>
 
 <Card title="Fountain (.fountain)">
-  Support du format natif avec éléments forcés, analyse de la page de titre et suppression des commentaires boneyard.
+  Éléments forcés, pages de titre et suppression des commentaires boneyard. Les lignes de section qui contiennent un en-tête de scène deviennent des en-têtes de scène, et les pages de titre sont lues en anglais, italien, espagnol, français, allemand et portugais.
 </Card>
 
 <Card title="Scénarios PDF">
-  Extraction de texte depuis les scénarios PDF, avec une étape de configuration sur la façon dont le texte est récupéré.
+  Extraction du texte des scénarios PDF, avec une étape de configuration sur la façon dont le texte est récupéré.
 </Card>
 
 <Card title="Texte brut (.txt)">
-  Détection heuristique intelligente utilisant les motifs de scène, la reconnaissance des personnages et les indices contextuels.
+  Détection par les motifs de scène, les noms de personnages et les indices de contexte.
 </Card>
 
 <Card title="Texte enrichi (.rtf)">
-  Analyse RTF avec extraction de style et conversion en texte propre pour le formatage de scénario.
+  Analyse RTF avec extraction des styles et conversion en texte propre pour le formatage de scénario.
 </Card>
 </CardGrid>
 
 ### Analyses de scénario en temps réel
 
-Une barre latérale de statistiques dans l'éditeur de bureau se met à jour en direct pendant que tu écris. Elle affiche cinq métriques : Pages, Scènes, Lignes, Mots et Caractères.
+Une barre latérale de statistiques dans l'éditeur sur ordinateur se met à jour en direct pendant que tu écris. Elle affiche cinq mesures : Pages, Scenes, Lines, Words et Characters (pages, scènes, lignes, mots et caractères).
 
 <CardGrid>
 <Card title="Nombre de pages en huitièmes">
-  Le nombre de pages se lit en huitièmes de scénario, par exemple 12 3/8 — l'unité que parlent les plans de travail. Il provient de la même pagination que celle rendue par l'éditeur et imprimée dans le PDF : c'est donc le nombre réel, pas une estimation.
+  Le nombre de pages se lit en huitièmes de page, par exemple 12 3/8, l'unité que parlent les plans de travail. Il provient de la même pagination que celle affichée par l'éditeur et imprimée dans le PDF : c'est donc le nombre réel, pas une estimation.
 </Card>
 
 <Card title="Scènes et lignes">
@@ -131,54 +151,44 @@ Une barre latérale de statistiques dans l'éditeur de bureau se met à jour en 
 </Card>
 
 <Card title="Statistiques de sélection">
-  Sélectionne n'importe quel passage du scénario et la barre latérale ajoute le nombre de caractères de la sélection et sa longueur en huitièmes de page — la réponse rapide à « quelle est la longueur de cette scène ».
+  Sélectionne n'importe quel passage du scénario et la barre latérale ajoute le nombre de caractères de la sélection et sa longueur en huitièmes de page, la réponse rapide à « quelle est la longueur de cette scène ».
 </Card>
 </CardGrid>
 
 ## Intégration au Découpage Technique
 
-<Aside type="tip">
-Comble le fossé entre le scénario et la production grâce à un remplissage intelligent du découpage technique qui analyse le contenu de ton scénario et crée automatiquement une couverture complète.
-</Aside>
+**Populate Shot List** lit le scénario et construit le découpage technique à partir de lui. Il se trouve dans la barre de menu supérieure de la page [Dépouillement](/fr/breakdown), et sur le téléphone c'est une icône dans la barre supérieure du Dépouillement. Depuis le Logiciel de Scénario, appuie sur `Cmd / Ctrl + Shift + P`.
 
 <Steps>
 <ol>
 
 <li>
 
-**Analyse du contenu**
+**Choisis ce qu'il faut créer**
 
-Le système analyse le contenu de ton scénario pour comprendre les scènes, les interactions entre personnages, les séquences d'action et les moments de dialogue.
-
-</li>
-<li>
-
-**Estimation intelligente des plans**
-
-Crée des plans de couverture basés sur le type de contenu — couverture d'action pour les séquences, couverture de dialogue pour les conversations et plans de réaction pour les moments de personnages.
+**Scenes + Shots** (scènes et plans) crée les scènes et des plans estimés pour chacune. **Scenes Only** (scènes uniquement) crée les scènes avec un plan vide chacune.
 
 </li>
 <li>
 
-**Placement intelligent**
+**Choisis une Shot Density**
 
-Les plans sont placés près de leur contenu source avec des descriptions qui incluent le texte réel du scénario, aidant les réalisateurs à comprendre POURQUOI chaque plan est nécessaire.
+**Light**, **Standard** ou **Detailed** (légère, standard ou détaillée) fixe le nombre de plans que reçoit chaque scène.
 
 </li>
 <li>
 
-**Remplissage flexible**
+**Fusionner ou remplacer**
 
-Choisis entre les modes Remplacer ou Fusionner pour intégrer aux découpages techniques existants tout en préservant tes personnalisations manuelles.
+Quand le découpage technique contient déjà des plans, **Merge With Existing** (fusionner avec l'existant) lui en ajoute, et **Replace Existing** (remplacer l'existant) supprime d'abord la liste actuelle. La boîte de dialogue indique combien de scènes et de plans chaque choix ajouterait ou retirerait avant que tu choisisses.
 
 </li>
 
 </ol>
 </Steps>
 
-<Aside type="tip" title="Avantages du remplissage">
--   **Descriptions contextuelles** : Les descriptions des plans incluent le contenu réel du scénario au lieu d'un texte générique
--   **Couverture par type d'élément** : Différents types de plans selon que le contenu est action, dialogue ou réaction
--   **Placement intelligent des plans** : Les plans de couverture sont intelligemment placés près du contenu source, et non jetés à la fin de la scène
--   **Direction exploitable** : Aide les réalisateurs à comprendre l'objectif de chaque plan grâce au contexte du contenu
+Chaque plan reçoit son propre casting et une description tirée de la ligne du scénario dont il provient. Le déroulé complet est dans [Remplissage automatique](/fr/guides/shot-list/populate).
+
+<Aside type="note">
+Avec le forfait gratuit, un projet contient jusqu'à 25 scènes et 50 plans, et Populate cesse d'ajouter des scènes quand la suivante ne tiendrait pas. Voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
 </Aside>

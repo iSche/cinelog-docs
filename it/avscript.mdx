@@ -1,99 +1,105 @@
 ---
 title: Script AV
-lastUpdated: 2026-07-11
-description: "Scrivi script pubblicitari Audio/Video a due colonne, cronometrali al secondo e gestisci round di revisione con il cliente — tutto in sincronia con la tua Lista delle Inquadrature."
+lastUpdated: 2026-12-08
+description: "Scrivi script pubblicitari Audio/Video a due colonne, cronometrali al secondo e gestisci i round di revisione con il cliente, tutto in sincronia con la tua Lista delle Inquadrature."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Lo Script AV di CineLog è il classico script a due colonne per spot e pubblicità: Audio a sinistra, Visual a destra, una riga per ogni beat. Aggiungi righe direttamente nello script, oppure pianifica le inquadrature nella Lista delle Inquadrature Lineare — i due strumenti restano sincronizzati in entrambe le direzioni, così lo script corrisponde sempre alla pianificazione delle tue inquadrature. Ogni progetto ha esattamente uno Script AV, e l'intero strumento è costruito attorno al ciclo di revisione con il cliente: scrivi, cronometra, invia, raccogli le approvazioni riga per riga e itera fino all'approvazione finale.
+Lo Script AV di CineLog è il classico script a due colonne per spot e pubblicità: Audio a sinistra, Visual a destra, una riga per ogni beat. Aggiungi righe direttamente nello script, oppure pianifica le inquadrature nella Lista delle Inquadrature Lineare. I due strumenti restano sincronizzati in entrambe le direzioni, così lo script corrisponde sempre alla pianificazione delle tue inquadrature. Ogni progetto ha esattamente uno Script AV, e l'intero strumento è costruito attorno al ciclo di revisione con il cliente: scrivi, cronometra, invia, raccogli le approvazioni riga per riga e ripeti fino all'approvazione finale.
 
-## Funzionalità principali
+## Cosa fa
 
 <CardGrid>
 <Card title="Righe di script a due colonne">
-  La colonna Audio contiene i tag **VO**, **SFX**, **MX** e **DIALOGUE**, ognuno con il proprio rich text (grassetto, corsivo e link cliccabili). La colonna Visual affianca alla descrizione dell'inquadratura — condivisa con la Lista delle Inquadrature — gli overlay GFX (**Lower Third**, **Super**, **Full Screen**, **Bug**, **End Card**) e un'immagine PreVis.
+  La colonna Audio contiene le voci **VO**, **SFX**, **MX** e **DIALOGUE**, ognuna con il proprio testo formattato (grassetto, corsivo e link cliccabili). La colonna Visual affianca alla descrizione dell'inquadratura, condivisa con la Lista delle Inquadrature, gli overlay GFX (**Lower Third**, **Super**, **Full Screen**, **Bug**, **End Card**) e un'immagine PreVis.
 </Card>
 
 <Card title="Scrittura con il tempo sotto controllo">
-  Ogni riga ha una durata MM:SS e l'intestazione mostra il totale progressivo in tempo reale rispetto al tuo target. Scegli una durata spot preimpostata (:15, :30, :45, :60, :90) o imposta un target personalizzato — il totale diventa rosso nel momento in cui sfori.
+  Ogni riga ha una durata in minuti e secondi, e la barra mostra il totale progressivo rispetto al tuo target. Scegli una durata spot preimpostata (15s, 30s, 45s, 60s, 90s) o imposta un target **Custom** (personalizzato). Il totale diventa rosso nel momento in cui sfori.
 </Card>
 
 <Card title="Link di revisione per il cliente">
-  Invia lo script al cliente come link di revisione su share.cinelog.com. Scegli l'accesso **View only** (sola visualizzazione) o **Comment & Approve** (commenta e approva), proteggi facoltativamente il link con un codice di accesso, e il revisore lo apre in qualsiasi browser — nessun account CineLog necessario.
+  Invia lo script a un cliente come link di revisione. Scegli l'accesso **View Only** (sola visualizzazione) o **Comment & Approve** (commenta e approva), attiva se vuoi **Require Access Code** (richiedi codice di accesso), e chi revisiona lo apre in qualsiasi browser senza un account CineLog.
 </Card>
 
 <Card title="Flusso di stati per riga">
-  Ogni riga attraversa gli stati **Draft**, **Review**, **Approved** e **Rewrite**. Il cliente decide riga per riga — approva, richiede una riscrittura o lascia un commento — e può approvare l'intero documento con una sola azione quando tutto è a posto.
+  Ogni riga passa per DRAFT, REVIEW, APPROVED e REWRITE. Il cliente decide riga per riga (approva, richiede una riscrittura o lascia un commento) e può approvare l'intero documento con una sola azione quando tutto è a posto.
 </Card>
 
-<Card title="Esportazione PDF professionale">
-  Premi `Cmd / Ctrl + P` per aprire l'esportazione PDF: un layout A4 a due colonne con numeri di riga e durate, testo Audio e Visual formattato con link cliccabili e immagini PreVis. Gli stati interni e i commenti restano fuori dall'esportazione, quindi le pagine sono sempre pronte per il cliente.
+<Card title="Esportazione PDF">
+  Premi **Share** (condividi), o `Cmd / Ctrl + P`, e la finestra di dialogo si apre su **Export**. **Export PDF** salva un PDF A4 verticale a due colonne con numeri di riga e durate, testo Audio e Visual formattato con link cliccabili, e immagini PreVis. Gli stati delle righe e i commenti restano fuori dall'esportazione, quindi le pagine sono pronte per il cliente.
+</Card>
+
+<Card title="Undo e Redo">
+  **Undo** (annulla) e **Redo** (ripeti) sono le prime due icone all'estremità sinistra della barra, e `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fanno la stessa cosa. Vedi [Annulla e Aggiornamenti](/it/undo).
 </Card>
 </CardGrid>
 
-## Utilizzo dettagliato e flussi di lavoro
+## Lavorare a uno script
 
 <Steps>
 <ol>
 
 <li>
 
-**Scrivi la bozza delle righe**
+**Scrivi le tue righe**
 
-Clicca **Add row** (aggiungi riga) per creare un beat, oppure apri un progetto che ha già una Lista delle Inquadrature Lineare — ogni inquadratura appare automaticamente come riga. Attiva i tag audio che servono a ciascun beat, scrivi il copy, descrivi la parte visiva e aggiungi i GFX.
+Clicca **Add row** (aggiungi riga) sulla barra, o premi `Cmd / Ctrl + N`. In uno script vuoto la prima riga compare subito, nella scena 1. Dopo, la finestra di dialogo **Add New Shot** chiede in quale scena va la riga, così una riga può andare ovunque, non solo alla fine. Un progetto che ha già una Lista delle Inquadrature Lineare mostra automaticamente ogni inquadratura come riga. Attiva le voci audio che servono a ciascun beat, scrivi il copy, descrivi la parte visiva e aggiungi i GFX.
 
 </li>
 <li>
 
 **Imposta le durate e un target**
 
-Assegna a ogni riga una durata MM:SS e scegli una durata target dal badge nell'intestazione. Il totale progressivo si aggiorna mentre scrivi, così sai subito quando uno spot da :30 sta scivolando verso :34.
+Dai a ogni riga una durata e scegli una durata target dall'indicatore del tempo al centro della barra. Il totale progressivo si aggiorna mentre scrivi, così sai subito quando uno spot da 30 secondi sta scivolando verso i 34.
 
 </li>
 <li>
 
 **Invia in revisione**
 
-Apri **Share**, crea un link di revisione con accesso **Comment & Approve** e premi **Send for review**. Questo avvia un round di revisione: ogni riga torna allo stato Review e il cliente riceve il link — con il codice di accesso nella stessa email, se ne hai attivato uno.
+Premi **Share** e passa a **Share Link**. Scegli **Comment & Approve** sotto **Link Access**, premi **Create Link** (crea link), scrivi l'indirizzo del cliente in **Recipient Email** e premi **Send for Review** (invia in revisione). Questo avvia un round di revisione: ogni riga torna a REVIEW e il cliente riceve il link, con il codice di accesso nella stessa email se ne hai attivato uno.
 
 </li>
 <li>
 
 **Il cliente revisiona riga per riga**
 
-Sul sito di revisione, il cliente approva ogni riga, richiede una riscrittura o lascia commenti — e ogni nuovo commento contrassegna automaticamente la riga come Rewrite. Quando tutte le righe sono state gestite, preme **Send responses** e il tuo team riceve un'email di riepilogo.
+Sul sito di revisione, il cliente approva ogni riga, richiede una riscrittura o lascia commenti. Ogni nuovo commento mette da solo la riga in REWRITE. Quando ha finito, preme **Send responses** (invia risposte) e il tuo team riceve un'email di riepilogo.
 
 </li>
 <li>
 
 **Gestisci il feedback e invia un nuovo round**
 
-Riscrivi le righe contrassegnate nell'app e premi di nuovo **Send for review**. Ogni round dà al cliente una tabula rasa — vede solo i commenti del round corrente — mentre il tuo team conserva nell'app l'intera cronologia dei commenti di tutti i round.
+Riscrivi nell'app le righe segnalate e premi di nuovo **Send for Review**. Ogni round fa ripartire il cliente da zero, mostrando solo i commenti del round in corso, mentre il tuo team conserva nell'app l'intera cronologia dei commenti di tutti i round.
 
 </li>
 <li>
 
 **Approvazione finale dell'intero documento**
 
-Quando il cliente preme **Approve entire document**, tutte le righe vengono approvate in una volta e il link di revisione si blocca in sola lettura. Questo è il via libera definitivo — il link di revisione resta in sola lettura per il cliente finché non avvii un altro round.
+Quando il cliente preme **Approve entire document** (approva l'intero documento), tutte le righe vengono approvate in una volta e il link di revisione diventa di sola lettura per il cliente finché non avvii un altro round. Se ogni riga è approvata ma il cliente non ha approvato il documento nel suo insieme, la barra mostra **Sign-Off Pending** (approvazione finale in attesa).
 
 </li>
 
 </ol>
 </Steps>
 
-## Ecosistema dati integrato
+Nel piano gratuito, ogni progetto può inviare il suo Script AV in revisione 3 volte. Vedi [il piano gratuito](/it/guides/free-plan).
 
-Lo Script AV e la Lista delle Inquadrature Lineare restano sincronizzati in entrambe le direzioni. Aggiungi una riga nello Script AV e un'inquadratura appare nella Lista delle Inquadrature; aggiungi un'inquadratura nella [Lista delle Inquadrature](/it/shotlist) Lineare e una riga appare nello Script AV. Riordino, descrizioni e immagini PreVis fluiscono istantaneamente in entrambe le direzioni — le stesse immagini PreVis alimentano anche i tuoi [Storyboard](/it/storyboards).
+## Il legame con la Lista delle Inquadrature
+
+Lo Script AV e la Lista delle Inquadrature Lineare restano sincronizzati in entrambe le direzioni. Aggiungi una riga nello Script AV e un'inquadratura compare nella Lista delle Inquadrature. Aggiungi un'inquadratura nella [Lista delle Inquadrature](/it/shotlist) Lineare e una riga compare nello Script AV. Ordine, descrizioni e immagini PreVis sono condivisi, e le stesse immagini PreVis compaiono anche nei tuoi [Storyboard](/it/storyboards).
 
 <Aside type="tip">
-Eliminare una riga dello Script AV elimina anche l'inquadratura dalla Lista delle Inquadrature — la finestra di conferma te lo ricorda prima di procedere.
+Eliminare una riga dello Script AV elimina anche l'inquadratura dalla Lista delle Inquadrature. La conferma lo dice prima che venga rimosso qualcosa.
 </Aside>
 
-<Aside type="tip" title="Scrittura pronta per l'offline">
-Scrittura, durate e commenti funzionano completamente offline e si sincronizzano quando ti riconnetti. Solo le azioni di condivisione — creare il link, inviare un round — richiedono una connessione, e il sito di revisione stesso funziona solo online per il tuo cliente.
+<Aside type="tip" title="Lavorare offline">
+Scrittura, durate e commenti funzionano offline e si sincronizzano quando ti riconnetti. Solo le azioni di condivisione (creare il link, inviare un round) richiedono una connessione, e il sito di revisione stesso funziona solo online per il tuo cliente.
 </Aside>
 
-Le Impostazioni di Visualizzazione includono Show PreVis, il rapporto d'aspetto PreVis e il formato di numerazione delle inquadrature — il rapporto d'aspetto e il formato di numerazione sono condivisi con la Lista delle Inquadrature, quindi lo script corrisponde sempre al resto del tuo progetto.
+**Display** sulla barra comprende **Shot Numbers** (numeri delle inquadrature), **Show PreVis** (mostra PreVis) e **Date Format** (formato data), più **PreVis Aspect Ratio** (proporzioni del PreVis) quando il PreVis è visibile. La numerazione delle inquadrature e il formato sono condivisi con la Lista delle Inquadrature, così lo script corrisponde sempre al resto del tuo progetto.
 
-Pronto a scrivere? Inizia con i [Fondamenti dello Script AV](/it/guides/av-script/essentials), poi impara l'intero ciclo di revisione in [Revisione cliente](/it/guides/av-script/client-review).
+Pronto a scrivere? Inizia con [Fondamenti dello Script AV](/it/guides/av-script/essentials), poi impara l'intero ciclo di revisione in [Revisione cliente](/it/guides/av-script/client-review).

@@ -1,0 +1,78 @@
+---
+title: Frame di Riferimento (/refs)
+lastUpdated: 2026-12-08
+description: "Cerca nella libreria di fotogrammi di film /refs dentro CineLog, filtra per tipo di inquadratura, luce, colore e altro, e aggiungi i fotogrammi che scegli a uno slot PreVis, a una slide di un pitch deck o alla tua libreria media."
+---
+import { Aside } from '@astrojs/starlight/components';
+
+[/refs](https://therefs.org) è una libreria di fotogrammi di film costruita per trovare riferimenti visivi, ed è partner di CineLog. La sua ricerca è integrata in CineLog: dove scegli un'immagine per un'inquadratura, un deck o la tua libreria, **Find on /refs** (trova su /refs) apre la libreria /refs, e i fotogrammi che scegli arrivano nella tua [libreria media](/it/mediaexplorer) come qualsiasi file che hai caricato. Quando ti serve un fotogramma per uno slot PreVis, un'inquadratura o una slide del tuo deck, puoi trovarlo senza uscire dall'app.
+
+La ricerca richiede una connessione a internet.
+
+## Dove trovarlo
+
+**Find on /refs** sta accanto al caricamento in questi punti:
+
+- **Uno slot PreVis vuoto** nella Lista delle Inquadrature, nello Storyboard o nello Script AV. Toccare lo slot chiede da dove viene l'immagine: **Choose from Media Library** (scegli dalla libreria media), **Upload from Computer** (carica dal computer, nomina il dispositivo su cui ti trovi) oppure **Find on /refs**.
+- **La finestra PreVis di un'inquadratura**, aperta con **Manage PreVis Files** nella Lista delle Inquadrature o **Manage PreVis** nello Storyboard: il pulsante **Find on /refs** accanto al pulsante di caricamento in alto.
+- **Esplora Media**: l'ultima riga del menu **Upload** sulla barra degli strumenti. Su telefono, l'elenco del pulsante di caricamento.
+- **Un pitch deck**: **Insert**, poi **Image**, e il selettore di immagini che si apre quando sostituisci un'immagine.
+- **Il selettore di file** che si apre da un campo immagine in Project Info: il pulsante **Find on /refs** accanto al pulsante di caricamento in alto. In un pitch deck il selettore lo omette, perché il selettore di immagini del deck lo offre già.
+
+Non viene offerto dove un fotogramma di film non c'entra: loghi degli ordini del giorno, immagini del profilo, immagini in un messaggio di un ordine del giorno e immagini in un template di deck.
+
+Lo vedi quando il tuo ruolo nel progetto include /refs e ti è permesso aggiungere file in quel punto. Il proprietario del progetto ha sempre /refs. Per tutti gli altri è una riga a sé nell'accesso di un ruolo, e **Full access** (accesso completo) non lo include: vedi [Ruoli e accesso](/it/guides/roles-and-access).
+
+## Cercare
+
+/refs si apre su un solo campo di ricerca con **Filters** (filtri) accanto. Scrivi ciò che cerchi: un'inquadratura, un'atmosfera, il titolo di un film o il nome di una persona. In un piano a pagamento i risultati seguono ciò che scrivi. `Enter` cerca subito. Altri fotogrammi si caricano mentre scorri.
+
+**Filters** apre il pannello dei filtri sotto la ricerca. Ogni filtro offre i suoi valori come chip. Clicca un chip una volta per includerlo, una seconda per escluderlo dove il filtro lo permette, e una terza per toglierlo. I filtri attivi si allineano accanto alla ricerca come chip che puoi rimuovere uno a uno, seguiti da **Clear All** (cancella tutto). **Clear Filters** in cima al pannello fa lo stesso. Su telefono, **Filters** apre le stesse scelte come sheet.
+
+Il pannello offre, in quest'ordine:
+
+- **Kind** (tipo): Feature film, Short film, Series, Commercial o Music video.
+- **Year** (anno): un intervallo di anni.
+- **Picture size** (dimensione dell'immagine): **Below HD**, **HD and up** o **4K**, uno alla volta. Scegli **HD and up** o **4K** quando il fotogramma deve reggere a schermo intero su una slide.
+- **Shot type**, **Light quality**, **Interior or exterior**, **Time of day**, **People**, **Color tone**, **Color hue** e **Genre** (tipo di inquadratura, qualità della luce, interno o esterno, momento del giorno, persone, tono del colore, tonalità e genere). L'elenco di Genre segue il Kind che hai scelto: generi di film e serie, generi di videoclip, oppure settori per gli spot.
+- Poi **Location type**, **Light type**, **Contrast**, **Light direction**, **Camera angle**, **Composition**, **Lens**, **Optical format**, **Aspect ratio**, **Animation** e **Tags**.
+
+Su un computer o un tablet, il link **therefs.org** nell'angolo apre il sito /refs nel tuo browser. Su telefono, tocca il nome **/refs** in cima allo sheet.
+
+## Guardare più da vicino
+
+Clicca un fotogramma per aprirlo più grande, con il suo titolo e i dati che /refs ha su di esso: l'anno, il tipo di titolo, il regista, il direttore della fotografia, la dimensione dell'immagine e i dettagli del fotogramma. **More from This Title** (altro da questo titolo) restringe la ricerca ai fotogrammi dello stesso film.
+
+Sotto il fotogramma, **Similar Frames** (fotogrammi simili) mostra fotogrammi che gli somigliano. Aprine uno allo stesso modo. **Back to Grid** (torna alla griglia) riporta ai tuoi risultati. Quando /refs non ha fotogrammi simili, la sezione non compare.
+
+## Aggiungere fotogrammi
+
+Ogni fotogramma ha una spunta rotonda nell'angolo in alto a destra. Cliccala per scegliere il fotogramma, nella griglia o nella vista più grande. La barra in basso conta ciò che hai scelto e offre **Select All**, **Unselect All** e **Add 3** (il numero segue la tua scelta). Puoi aggiungere fino a 20 fotogrammi alla volta. Dove entra una sola immagine, come quando sostituisci un'immagine, scegli un fotogramma e il pulsante dice **Add**.
+
+La prima volta che aggiungi, CineLog mostra l'avviso di /refs, **Before your first download**. Ti ricorda che i fotogrammi appartengono ancora ai titolari dei diritti e che un download non ti dà alcuna licenza su di essi, e rimanda ai termini di /refs. Spunta la casella e premi **Download** per proseguire. **Not now** non aggiunge nulla. L'avviso compare una volta sola. **Disclaimer**, nella barra in basso, mostra lo stesso testo in qualsiasi momento.
+
+Mentre i fotogrammi vengono aggiunti, la barra mostra a che punto è ("Adding 3 of 7"). Se per 30 secondi non si muove nulla, compare **Stop**. I fotogrammi già aggiunti restano. Un fotogramma che /refs non può consegnare viene saltato e nominato alla fine, e la sua vista più grande dice "This frame can't be added yet."
+
+## Dove arrivano i fotogrammi
+
+- **Da Esplora Media**: nella cartella che hai aperta.
+- **Dal selettore di file**: nella cartella aperta nel selettore. I fotogrammi diventano la tua scelta, e il selettore si chiude.
+- **Da uno slot PreVis vuoto**: al livello principale dei file del progetto, e impostati come PreVis dell'inquadratura.
+- **Dalla finestra PreVis**: sull'inquadratura. Dalla scheda **Library** arrivano anche nella cartella aperta lì, e la finestra passa alla scheda con le immagini proprie dell'inquadratura.
+- **Da un pitch deck**: al livello principale dei file del progetto, e posizionati sulla slide.
+
+Da quel momento un fotogramma è un file ordinario nella tua libreria. Puoi spostarlo, usarlo in un altro progetto, condividerlo o eliminarlo come qualsiasi cosa tu abbia caricato, e conta nello spazio di archiviazione del tuo workspace. La pagina **Updates** del progetto annota i fotogrammi aggiunti da /refs.
+
+## Piani
+
+Ogni piano a pagamento include ricerche illimitate su /refs.
+
+Nel piano gratuito, il tuo account riceve 20 ricerche gratuite, una volta sola. Una riga sotto la ricerca conta quante ne restano ("14 free searches left"). Con le ricerche gratuite, scrivere da solo non avvia la ricerca: premi `Enter` o la freccia alla fine del campo. Ogni nuova ricerca ne usa una: nuove parole, un filtro cambiato o **More from This Title**. Caricare altri fotogrammi della stessa ricerca, aprire un fotogramma, i suoi **Similar Frames** e aggiungere fotogrammi non ne usano.
+
+Quando le 20 sono finite, /refs mostra "Thousands of titles, millions of frames" con un messaggio di upgrade al posto della ricerca. Se puoi acquistare un piano per il workspace, **Upgrade** apre la pagina Subscription. A tutti gli altri viene chiesto di far fare l'upgrade al proprietario del workspace. Vedi [Cosa include il piano gratuito](/it/guides/free-plan).
+
+<Aside>
+I fotogrammi di /refs sono riferimenti, per pianificare l'aspetto delle tue inquadrature e mostrarlo al tuo team. Trattali come descrive l'avviso di /refs: appartengono ai titolari dei diritti e sono lì per riferimento, ricerca, studio e formazione.
+</Aside>
+
+Leggi di più sulla partnership: [CineLog x /refs](https://cinelog.com/it/articles/cinelog-x-refs/).

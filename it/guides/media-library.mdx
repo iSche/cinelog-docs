@@ -1,0 +1,93 @@
+---
+title: La libreria media
+lastUpdated: 2026-12-08
+description: "Carica un file una volta e usalo in un secondo progetto, tieni la libreria in cartelle, fai pulizia senza rompere un'inquadratura o una slide, e condividi una cartella con la tua troupe."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+I tuoi file appartengono al tuo workspace, e ogni progetto usa quelli che gli servono. Una foto di location che hai scattato per un film può entrare nel successivo senza un secondo caricamento, e la stessa immagine può stare su un'inquadratura, in un pitch deck e in un secondo progetto contemporaneamente. Questa guida percorre quattro lavori: riutilizzare un file in un altro progetto, organizzare la libreria con le cartelle, fare pulizia in sicurezza e condividere una cartella. Ogni controllo è descritto nella pagina [Esplora Media](/it/mediaexplorer).
+
+## Carica una volta sola
+
+Apri il progetto a cui è destinato il file, poi apri **Media Explorer** dal menu **More** (su telefono, dallo sheet **More**). Si apre nella sua vista **Project**, i file che questo progetto usa.
+
+Premi **Upload** (carica) e scegli **Upload Files**, oppure **Upload Folder** per importare un'intera cartella dal tuo computer. Su telefono il pulsante di caricamento offre **Files** e **Photo Library** (libreria foto). Entrambi i menu possono anche terminare con **Find on /refs**, che aggiunge invece fotogrammi di film dalla libreria [/refs](https://therefs.org). Compare quando il tuo ruolo include /refs (vedi [Frame di Riferimento](/it/referenceframes)). I file arrivano nella cartella che hai aperta e vengono caricati in background mentre continui a lavorare.
+
+Questo è l'unico caricamento. Da qui in poi, il file è nella libreria del workspace, pronto per qualsiasi progetto.
+
+## Usa il file in un secondo progetto
+
+Passa al secondo progetto. Puoi portare dentro il file dal punto in cui ti serve, oppure da Esplora Media.
+
+**Dal punto in cui ti serve.** Mettiamo che la foto debba essere il PreVis di un'inquadratura.
+
+<Steps>
+
+1. Tocca lo slot PreVis vuoto dell'inquadratura nella Lista delle Inquadrature, nello Storyboard o nello Script AV, e scegli **Choose from Media Library** (scegli dalla libreria media).
+
+2. La finestra PreVis dell'inquadratura si apre sulla sua scheda **Library**, che mostra l'intera libreria partendo dalla cartella di questo progetto. Nelle cartelle a sinistra (su telefono, tocca il percorso in alto), apri **Projects**, poi la cartella del primo progetto.
+
+3. Seleziona la foto e premi **Choose**.
+
+</Steps>
+
+Ora la foto è sull'inquadratura, e il secondo progetto la elenca tra i suoi file. È sempre un solo file, usato in due progetti.
+
+Un pitch deck funziona allo stesso modo: **Choose from Media Library** apre un selettore di file con un interruttore **Project** / **Workspace** sopra le sue cartelle. Passa a **Workspace**, trova il file e premi **Choose**.
+
+**Da Esplora Media.** In Esplora Media del secondo progetto, passa a **Workspace**, trova il file e trascinalo sulla cartella del secondo progetto sotto **Projects**. Il file viene aggiunto a quel progetto e resta nel primo. Il proprietario del workspace può rilasciare file sulla cartella di qualsiasi progetto. Gli altri membri possono rilasciarli sul progetto che hanno aperto.
+
+## Organizza con le cartelle
+
+Le cartelle funzionano allo stesso modo in entrambe le viste, con una regola su dove vivono.
+
+- Una cartella che crei dentro la cartella di un progetto appartiene a quel progetto. È il posto per i sopralluoghi, le prove costume o le immagini del lookbook di quel film.
+- Una cartella che crei al livello più alto della vista **Workspace** sta fuori da ogni progetto. È il posto per le cose che riutilizzi da un film all'altro: loghi, ritratti della troupe, una libreria di texture.
+
+Per crearne una, apri la cartella in cui deve andare e premi **New Folder** (nuova cartella). Per spostare i file, trascinali su una cartella con un mouse o un trackpad, oppure selezionali e premi **Move to folder** sulla barra di selezione. Una selezione si sposta insieme. Le cartelle restano dal loro lato: la cartella di un progetto resta dentro il suo progetto, e una cartella del workspace resta fuori dai progetti.
+
+Eliminare una cartella non elimina mai i suoi file. Salgono al livello principale del progetto, o del workspace, e restano nella libreria.
+
+## Fai pulizia in sicurezza
+
+Un file può essere su un'inquadratura in un progetto e su una slide in un altro, quindi guarda prima di eliminare.
+
+<Steps>
+
+1. Apri **Display** e usa il filtro **Used In** (usato in). **Unattached** (non collegati) mostra i file che non sono su nessuna inquadratura, slide o altro elemento, in questo progetto o in qualsiasi altro. **This project only** (solo questo progetto) e **Also elsewhere** (anche altrove) dividono il resto.
+
+2. Controlla un file su cui hai dubbi. I file usati in due o più progetti portano un tag come **Used in 3 projects**. Apri un file e premi **Info** per vedere ogni progetto che lo usa e cosa lo usa lì.
+
+3. Seleziona ciò che deve sparire e premi **Delete Selected (N)**.
+
+4. Scegli cosa intendi. **Remove from this project** (rimuovi da questo progetto) toglie i file solo da questo progetto. Restano nella libreria e ovunque altro siano usati. **Delete files everywhere** (elimina i file ovunque) li elimina da ogni progetto, oggetto e slide. Il proprietario del workspace vede anche, sotto **Used In**, dove viene usato ogni file, prima di premere il pulsante.
+
+</Steps>
+
+Se hai eliminato il file sbagliato da dentro un progetto e solo quel progetto lo usava, hai 30 giorni per recuperarlo dalla pagina **Updates** del progetto, dove puoi annullare l'eliminazione con Revert. Undo non riporta indietro i file. Vedi [Annulla e Aggiornamenti](/it/undo).
+
+<Aside type="tip">
+Nel dubbio, rimuovi invece di eliminare. Un file rimosso è ancora nella libreria, quindi puoi riaggiungerlo al progetto in qualsiasi momento.
+</Aside>
+
+## Condividi una cartella
+
+La tua troupe vede i file di un progetto attraverso i propri ruoli in quel progetto. Per dare a qualcuno file che stanno fuori dai suoi progetti, il proprietario del workspace condivide con lui una cartella del workspace.
+
+<Steps>
+
+1. In Esplora Media, passa a **Workspace** e apri la cartella da condividere. Deve essere al livello del workspace, fuori da **Projects**. Al livello più alto della vista Workspace, gli stessi passaggi condividono l'intera libreria.
+
+2. Premi **Share** (condividi) sulla barra degli strumenti, oppure clicca con il tasto destro sulla cartella e scegli **Share**.
+
+3. Scegli **View** o **Edit**. View permette loro di vedere i file. Edit permette anche di modificarli ed eliminarli.
+
+4. Sotto **Add People or Roles** (aggiungi persone o ruoli), scrivi un nome, un'email o un ruolo, e scegli il risultato.
+
+</Steps>
+
+Condividere con un ruolo raggiunge chiunque ricopra quel ruolo in uno qualsiasi dei tuoi progetti, per tutto il tempo in cui lo ricopre, quindi una cartella condivisa con un ruolo raggiunge anche chi riceve quel ruolo in seguito. Le modifiche si salvano mentre le fai. Per revocare l'accesso, apri di nuovo il pannello e premi **Remove Access** (rimuovi accesso) accanto alla persona o al ruolo. Di più sui ruoli: [Ruoli e accesso](/it/guides/roles-and-access).
+
+## Il tuo spazio di archiviazione
+
+Ogni file conta nello spazio di archiviazione del tuo workspace una volta sola, per quanti progetti lo usino. Nel piano gratuito sono 50 MB. Vedi [Cosa include il piano gratuito](/it/guides/free-plan). Il pulsante **Storage** in Esplora Media mostra quanto è usato.

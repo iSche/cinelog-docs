@@ -1,15 +1,15 @@
 ---
 title: Spoglio della Sceneggiatura
-lastUpdated: 2026-08-08
+lastUpdated: 2026-12-08
 description: "Tagga cast, attrezzeria, costumi e ogni altro elemento di produzione direttamente nella sceneggiatura. Gli elementi si raggruppano per categoria, confluiscono in Cast & Troupe e negli ordini del giorno, e si esportano come schede di spoglio."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
 
-Uno spoglio è in sostanza la lista di tutto ciò che la sceneggiatura ti chiede di portare sul set. Leggi il copione riga per riga e ogni volta che nomina un oggetto di scena, un costume, un veicolo o una persona, lo marchi. Lo Spoglio di CineLog ti fa fare quella marcatura direttamente sulla pagina della sceneggiatura, così le parole taggate restano sottolineate esattamente dove si trovano, e gli elementi si raccolgono in un'unica lista di progetto che puoi consegnare a ogni reparto.
+Uno spoglio è la lista di tutto ciò che la sceneggiatura ti chiede di portare sul set. Leggi il copione riga per riga e ogni volta che nomina un oggetto di scena, un costume, un veicolo o una persona, lo marchi. Lo Spoglio di CineLog ti fa fare quella marcatura direttamente sulla pagina della sceneggiatura, così le parole taggate restano marcate esattamente dove si trovano, e gli elementi si raccolgono in un'unica lista di progetto che puoi consegnare a ogni reparto.
 
 <CardGrid>
 <Card title="Tagga sulla pagina">
-  Seleziona qualsiasi parola nella sceneggiatura e archiviala sotto una delle dodici categorie di produzione. Il testo resta sottolineato nel colore della categoria, così a una seconda lettura vedi all'istante cosa hai già coperto.
+  Seleziona qualsiasi parola nella sceneggiatura e archiviala sotto una delle dodici categorie di produzione. Le parole restano marcate nello stile della categoria, così a una seconda lettura vedi a colpo d'occhio cosa è già coperto.
 </Card>
 
 <Card title="Una lista per progetto">
@@ -17,7 +17,7 @@ Uno spoglio è in sostanza la lista di tutto ciò che la sceneggiatura ti chiede
 </Card>
 
 <Card title="Il cast si trova da solo">
-  CineLog tagga automaticamente la prima battuta di ogni personaggio in ogni scena e gli crea uno slot Talent numerato in Cast & Troupe. Quei numeri di cast arrivano fino agli ordini del giorno.
+  CineLog tagga automaticamente ogni nome di personaggio che introduce una battuta, in ogni scena, e crea per ogni personaggio uno slot Talent numerato in Cast & Troupe. Quei numeri di cast arrivano fino agli ordini del giorno.
 </Card>
 
 <Card title="Schede di spoglio in PDF">
@@ -27,22 +27,24 @@ Uno spoglio è in sostanza la lista di tutto ciò che la sceneggiatura ti chiede
 
 ## Aprire lo spoglio
 
-Lo Spoglio vive dentro l'Editor di Sceneggiatura. Su desktop, clicca **Breakdown** nella barra del menu in alto dell'editor. Appare anche nella barra laterale sinistra come sub-entry sotto Editor di Sceneggiatura mentre sei nell'editor. Su telefono si trova nello sheet **More** (altro), subito sotto Script Editor.
+Lo Spoglio vive dentro l'Editor di Sceneggiatura. Su computer, clicca **Breakdown** (spoglio) nella barra del menu in alto dell'editor. Compare anche nella sidebar come sottovoce di **Script Editor** mentre sei nell'editor. Sul telefono, tocca l'icona Breakdown nella barra superiore dell'Editor di Sceneggiatura, oppure apri lo sheet **More** (altro), dove **Breakdown** sta subito sotto **Script Editor**. Per tornare alla sceneggiatura, premi **Editor** sulla barra dello spoglio.
 
-La prima volta che lo apri, CineLog ti chiede di bloccare i numeri di scena. Non è burocrazia. Uno spoglio àncora gli elementi ai numeri di scena, quindi quei numeri devono smettere di muoversi, perché uno spoglio che dice "il revolver è nella scena 12" non vale nulla il giorno in cui la scena 12 diventa la scena 13. Dal blocco in poi, le nuove scene ricevono numeri con lettera come 78A e le scene rimosse diventano OMITTED invece di sparire. Le pagine continuano a scorrere liberamente e puoi continuare a scrivere. La storia completa è in [Blocco e revisioni](/it/guides/script-lock-and-revisions).
+La prima volta che lo apri, CineLog ti chiede di bloccare i numeri di scena. Non è burocrazia. Uno spoglio aggancia gli elementi ai numeri di scena, quindi quei numeri devono smettere di muoversi, perché uno spoglio che dice "il revolver è nella scena 12" non vale nulla il giorno in cui la scena 12 diventa la scena 13. Dal blocco in poi, le nuove scene ricevono numeri con lettera come 78A e le scene rimosse diventano OMITTED invece di sparire. Le pagine continuano a scorrere liberamente e puoi continuare a scrivere. Tutti i dettagli sono in [Blocco e revisioni](/it/guides/script-lock-and-revisions).
 
-Se la sceneggiatura non ha ancora intestazioni di scena, CineLog ti chiede di aggiungerne almeno una prima di iniziare uno spoglio.
+Lo spoglio ha bisogno di una vera sceneggiatura su cui lavorare. Se la sceneggiatura non ha ancora intestazioni di scena, CineLog ti chiede di aggiungerne almeno una. Se il progetto contiene ancora soltanto la sceneggiatura di esempio con cui parte un progetto nuovo, dice "Write or import your script before starting a breakdown." (scrivi o importa la tua sceneggiatura prima di iniziare uno spoglio).
 
 ## Taggare gli elementi
 
-Quello che fai è selezionare le parole e scegliere una categoria:
+Seleziona le parole e scegli una categoria:
 
-- Con il mouse, trascina sopra le parole. L'editor dei tag si apre da solo una volta che la selezione si stabilizza. Anche il doppio click su una singola parola la tagga.
-- Su dispositivi touch, seleziona il testo e comparirà sopra una piccola toolbar con **Tag** e **Copy**. Premi **Tag**.
+- Con il mouse, trascina sopra le parole. L'editor dei tag si apre da solo quando la selezione si ferma. Anche il doppio clic su una singola parola la tagga.
+- Sui dispositivi touch, seleziona il testo e sopra compare una piccola barra con **Tag** e **Copy** (copia). Premi **Tag**.
 
-L'editor dei tag mostra una griglia con le dodici categorie, un campo **Element** precompilato con il testo selezionato e un campo **Qty**. Scegli la categoria, correggi il nome se vuoi e premi **Tag**. Se nella categoria esiste già un elemento con quel nome, CineLog ti avvisa che userà quello esistente: così taggare "revolver" nella scena 4 e nella scena 19 ti dà un revolver con due scene, non due revolver.
+L'editor dei tag mostra una griglia con le dodici categorie, un campo **Element** (elemento) riempito con il testo selezionato e un campo **Qty** (quantità). Scegli la categoria, correggi il nome se vuoi e premi **Tag**. **Tag** resta grigio finché non scegli una categoria, perché una categoria è una decisione, non un valore predefinito. Se nella categoria esiste già un elemento con quel nome, il campo dice che userà quello esistente, quindi taggare "revolver" nella scena 4 e nella scena 19 ti dà un revolver con due scene, non due revolver. Se le stesse parole sono già taggate come quell'elemento, l'editor dice "Already tagged as" (già taggato come) con il nome, e non le tagga due volte.
 
-Chi usa la tastiera qui va veloce: i tasti da `1` a `9` scelgono le prime nove categorie, `Tab` salta al campo Element con il testo selezionato ed `Enter` salva.
+Per un personaggio, l'editor ha anche un campo **Description** (descrizione). Quello che scrivi lì è la descrizione del personaggio, la stessa che compare sotto **Characters** nelle Project Settings (impostazioni del progetto), nella sezione **Advanced**.
+
+Chi usa la tastiera qui va veloce: i tasti da `1` a `9` scelgono le prime nove categorie, `Tab` salta al campo **Element** ed `Enter` salva.
 
 Le selezioni devono restare all'interno di una singola riga e devono cadere dentro una scena bloccata. La pagina del titolo, per esempio, non può essere taggata.
 
@@ -51,73 +53,89 @@ Le selezioni devono restare all'interno di una singola riga e devono cadere dent
 | Categoria | Segno sulla pagina |
 |---|---|
 | Cast | Sottolineatura rossa |
-| Stunt (Stunts) | Sottolineatura arancione |
-| Comparse — Silenti (Extras — Silent) | Sottolineatura ambra |
-| Comparse — Ambiente (Extras — Atmosphere) | Sottolineatura verde |
-| Effetti Speciali (Special Effects) | Sottolineatura blu |
-| Attrezzeria (Props) | Sottolineatura viola |
-| Veicoli & Animali (Vehicles & Animals) | Sottolineatura rosa |
-| Suono & Musica (Sound & Music) | Sottolineatura marrone |
-| Costumi (Wardrobe) | Cerchio a margine |
-| Trucco & Acconciatura (Makeup & Hair) | Asterischi attorno alle parole |
-| Attrezzature Speciali (Special Equipment) | Riquadro |
-| Note di Produzione (Production Notes) | Sottolineatura grigio caldo |
+| Stunts (stunt) | Sottolineatura arancione |
+| Extras — Silent (comparse, silenti) | Sottolineatura ambra |
+| Extras — Atmosphere (comparse, ambiente) | Sottolineatura verde |
+| Special Effects (effetti speciali) | Sottolineatura blu |
+| Props (attrezzeria) | Sottolineatura viola |
+| Vehicles & Animals (veicoli e animali) | Sottolineatura rosa |
+| Sound & Music (suono e musica) | Sottolineatura marrone |
+| Wardrobe (costumi) | Un cerchio disegnato attorno alle parole |
+| Makeup & Hair (trucco e acconciatura) | Un asterisco su ciascun lato delle parole |
+| Special Equipment (attrezzature speciali) | Un riquadro disegnato attorno alle parole |
+| Production Notes (note di produzione) | Sottolineatura grigio caldo |
 
-I segni di Costumi, Trucco & Acconciatura e Attrezzature Speciali seguono le convenzioni classiche dello spoglio su carta, così un membro della troupe che ha imparato a spogliare i copioni a mano legge la pagina senza bisogno di una legenda.
+I segni di Wardrobe, Makeup & Hair e Special Equipment seguono le convenzioni classiche dello spoglio su carta e sono disegnati in nero (bianco in modalità scura), così un membro della troupe che ha imparato a fare lo spoglio a mano legge la pagina senza bisogno di una legenda.
 
 ### Modificare e rimuovere i tag
 
-Clicca su qualsiasi testo taggato per riaprire l'editor su quel tag. Da lì puoi rinominare l'elemento, cambiarne categoria o quantità, puntare il tag a un elemento diverso, oppure premere **Untag**. Quando più tag si sovrappongono sulle stesse parole, un piccolo menu li elenca prima così scegli quello giusto.
+Clicca su qualsiasi testo taggato per riaprire l'editor su quel tag. Da lì puoi rinominare l'elemento, cambiarne categoria o quantità, puntare il tag a un elemento diverso, oppure rimuovere il tag: **Untag** sulla piccola scheda che si apre su computer, **Remove Tag** (rimuovi tag) nella finestra di dialogo o nel pannello. Quando più tag si sovrappongono sulle stesse parole, un piccolo menu li elenca prima, così scegli quello giusto.
 
 ### Trovare lo stesso elemento altrove
 
-Dopo che hai taggato qualcosa, CineLog cerca le stesse parole nelle altre scene e te le propone in un'unica finestra: ogni risultato mostra la scena e uno stralcio, le corrispondenze esatte partono già spuntate, e premi **Tag N** per prenderle tutte in un colpo solo. Puoi rilanciare la ricerca in qualsiasi momento dal menu di un elemento con **Find similar…**. Se rifiuti un suggerimento, CineLog ricorda il "no" e non ti riproporrà più quel punto.
+Dopo che hai taggato qualcosa, CineLog cerca le stesse parole nel resto della sceneggiatura e le propone in un'unica finestra di dialogo. Ogni risultato mostra la sua scena e un estratto. Le corrispondenze esatte partono spuntate. Una corrispondenza approssimativa ha l'etichetta "Close match" e parte non spuntata, e così anche un punto che avevi rifiutato in precedenza, marcato "dismissed before". Premi **Tag** con il conteggio per prendere tutte quelle spuntate in una volta. Puoi rilanciare la ricerca in qualsiasi momento dal menu di un elemento con **Find Similar** (trova simili).
+
+## Cercare nel testo
+
+Premi `Cmd / Ctrl + F` per aprire la stessa barra di ricerca dell'Editor di Sceneggiatura, e passa da una corrispondenza all'altra con `Enter` e `Shift + Enter`, o con `Cmd / Ctrl + G` e `Cmd / Ctrl + Shift + G`. I dettagli sono in [Cercare nel testo](/it/scripteditor#cercare-nel-testo). Sul telefono non c'è la barra di ricerca.
+
+## Undo e Redo
+
+**Undo** (annulla) e **Redo** (ripeti) sono i primi due pulsanti sulla barra dello spoglio, o le prime due icone nella sua barra superiore sul telefono. `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fanno la stessa cosa. Taggare, togliere un tag e le azioni sugli elementi descritte sotto si annullano ciascuna in un solo passo. Fanno eccezione i passi che cambiano anche Cast & Troupe: taggare un nuovo personaggio, unire o eliminare un personaggio, e collegarne uno a uno slot del cast. Undo non può annullarli, né tornare più indietro di essi. Vedi [Annulla e Aggiornamenti](/it/undo).
 
 ## Il pannello degli elementi
 
-Il pannello di destra (la pagina **Tags** su telefono) è la lista degli elementi del progetto, raggruppata per categoria. Ogni riga mostra l'elemento, la sua quantità quando è maggiore di 1, in quante scene compare e le frecce per scorrere le sue occorrenze. Toccare una riga porta la sceneggiatura all'occorrenza successiva. Passare sopra una riga evidenzia il suo testo nella sceneggiatura, e passare sopra il testo taggato evidenzia la sua riga.
+Il pannello di destra (la pagina **Tags** sui telefoni) è la lista degli elementi del progetto, raggruppata per categoria. Quando la finestra è stretta il pannello si nasconde, e **Elements** sulla barra lo riporta. Ogni riga mostra l'elemento, la sua quantità quando è superiore a 1, in quante scene compare e, su computer, delle frecce per passare da un'occorrenza all'altra. Cliccare una riga porta la sceneggiatura all'occorrenza successiva. Passare il mouse su una riga evidenzia il suo testo nella sceneggiatura, e passarlo sul testo taggato evidenzia la sua riga.
 
-Le righe possono portare tre avvisi, ciascuno spiegato nel suo tooltip: tag in attesa di revisione (cast trovato automaticamente, vedi sotto), tag che si trovano in una scena che non esiste più, e testo taggato che non è stato più ritrovato dopo delle modifiche.
+Le righe possono portare tre avvisi, ognuno spiegato nel suo tooltip: tag in attesa di revisione (cast trovato automaticamente, vedi sotto), tag che si trovano in una scena che non esiste più, e testo taggato che dopo le modifiche non è stato più trovato.
 
-Ogni sezione di categoria si chiude con **Add new…**, che tagga un'intera scena senza sottolineare alcun testo. Serve per le cose che il copione sottintende ma non scrive mai, come l'impianto pioggia che richiede una scena EXT. STRADA - NOTTE.
+Ogni sezione di categoria termina con una riga **Add** con il nome della categoria, come **Add Props**. Tagga un'intera scena senza marcare alcun testo. Serve per le cose che la sceneggiatura implica ma non scrive mai, come l'impianto per la pioggia di cui ha bisogno una scena EXT. STREET - NIGHT. Scegli la scena e scrivi l'elemento, oppure scegline uno tra quelli esistenti elencati sotto il campo.
 
-Il menu `⋯` di ogni elemento offre **Edit…**, **Find similar…**, **Merge into…**, **Archive** e **Delete…**. Merge sposta tutti i tag sull'elemento che scegli ed elimina quello fuso. Archive toglie un elemento da ogni scena ma lo conserva, ed è la scelta più prudente quando non sei sicuro. Gli elementi di categoria Cast aggiungono **Link to cast slot…** così puoi collegare a mano un personaggio a uno slot Talent.
+Il menu `⋯` di ogni elemento offre **Edit** (modifica), **Find Similar**, **Merge Into** (unisci a), **Archive** (archivia) e **Delete** (elimina). Merge sposta ogni tag sull'elemento che scegli ed elimina quello unito. Archive toglie un elemento da ogni scena ma lo conserva, ed è la scelta più sicura quando non sei certo. Gli elementi del cast aggiungono **Link to Cast Slot** (collega a uno slot del cast), che diventa **Change Cast Slot** una volta collegato, così puoi collegare a mano un personaggio a uno slot Talent.
+
+Gli elementi archiviati escono dal pannello. Premi **Archived** (archiviati) sulla barra per vederli, ed **Elements** per tornare alla lista attiva. Il menu di un elemento archiviato offre **Unarchive**, che lo riporta, non usato finché non lo tagghi di nuovo.
 
 ## Cast
 
-Cast è la categoria su cui CineLog lavora di più al posto tuo.
+Il cast è la categoria su cui CineLog lavora di più al posto tuo.
 
-Ogni volta che blocchi le scene, blocchi le pagine, avvii una revisione o importi, CineLog tagga la prima battuta di ogni personaggio in ogni scena. Quei tag arrivano confermati, perché una battuta non è un'ipotesi. Quando il nome di un personaggio compare nell'azione o nella prosa del dialogo, CineLog tagga anche quello, ma lo segna come in attesa di revisione con una sottolineatura tratteggiata, perché "JOHN" in una didascalia potrebbe essere un altro John. Se un suggerimento è sbagliato, togli il tag e resta tolto. Puoi anche rilanciare tu stesso la passata con il pulsante di sincronizzazione sull'intestazione CAST.
+Ogni volta che blocchi le scene, blocchi le pagine, avvii una revisione o importi, CineLog tagga ogni nome di personaggio che introduce una battuta, in ogni scena. Quei tag arrivano confermati, perché un nome sopra una battuta non è un'ipotesi. Quando il nome di un personaggio compare nel testo di un'azione o di un dialogo, CineLog tagga anche quello, ma lo marca come in attesa di revisione con una sottolineatura punteggiata, perché "JOHN" in una didascalia potrebbe essere un altro John. Se un suggerimento è sbagliato, togli il tag e non torna più. Puoi anche lanciare tu il passaggio con il pulsante di sincronizzazione sull'intestazione Cast, **Re-Run Cast Auto-Tag** (riesegui il tag automatico del cast).
 
-CineLog non fonde mai da solo nomi simili. MARIA e MARIE restano separate finché non le fondi tu, perché solo tu sai se è un refuso o se sono due persone. Una volta fuse, la fusione regge in tutte le passate successive.
+CineLog non unisce mai da solo nomi che si somigliano. MARIA e MARIE restano separate finché non le unisci tu, perché solo tu sai se è un refuso o se sono due persone. Una volta che le unisci, l'unione resta valida in ogni passaggio successivo.
 
-Ogni personaggio rilevato riceve anche uno **slot Talent** vacante in [Cast & Troupe](/it/castandcrew), con il nome del personaggio e un numero di cast. CineLog indovina il ruolo da quanto lavora il personaggio: un personaggio presente in un terzo o più delle tue scene entra come Principal, da tre scene in su come Supporting, e il resto come Day Player. Puoi cambiare tutto in seguito. Se gestisci già a mano la tua lista cast, CineLog se ne accorge e lascia stare il tuo roster.
+Ogni personaggio rilevato riceve anche uno **slot Talent** vacante in [Cast & Troupe](/it/castandcrew), con il nome del personaggio e un numero di cast. CineLog stima il ruolo da quanto lavora il personaggio: un personaggio presente in un terzo o più delle tue scene entra come Principal, da tre scene in su come Supporting, e il resto come Day Player. Puoi cambiare tutto in seguito. Se gestisci già a mano la tua lista del cast, CineLog se ne accorge e non la tocca.
 
-## Dove va il cast dopo
+## Dove va poi il cast
 
-Il cast taggato nello spoglio finisce sulla scena stessa, e tutto ciò che sta a valle legge dalla scena. **Populate Shot List** nella toolbar dello spoglio popola scene e inquadrature con il loro cast. Quando viene generato un ordine del giorno per una giornata di ripresa, la sua sezione Talent si riempie con il cast di quel giorno in ordine di numero di cast. Lo taggi una volta e compare ovunque. Vedi [Ordini del giorno](/it/callsheets) per l'estremità finale di questo flusso.
+Il cast taggato nello spoglio finisce sulla scena stessa, e tutto ciò che sta a valle legge dalla scena. **Populate Shot List** (popola la lista delle inquadrature) sulla barra dello spoglio crea scene e inquadrature con il loro cast. Quando viene generato un ordine del giorno per un giorno di riprese, la sua sezione Talent si riempie con il cast di quel giorno in ordine di numero di cast. Lo tagghi una volta e compare ovunque. Vedi [Ordini del giorno](/it/callsheets) per l'estremità finale di questo percorso.
 
 ## Esportare le schede di spoglio
 
-Premi **Export** nella toolbar dello spoglio. La finestra offre due schede, e puoi prenderne una o entrambe:
+Premi **Export** (esporta) sulla barra dello spoglio. La finestra di dialogo **Export Breakdown** offre due schede, e puoi prenderne una o entrambe:
 
-- **Breakdown Summary** — un blocco per scena, con i suoi elementi divisi per categoria. Include note di scena e ottavi di pagina.
-- **Element List** — ogni elemento per categoria, con le scene in cui compare.
+- **Breakdown Summary** (riepilogo dello spoglio): un blocco per scena, con i suoi elementi per categoria. Note di scena e ottavi di pagina inclusi.
+- **Element List** (lista degli elementi): ogni elemento per categoria, con le scene in cui compare.
 
-C'è anche un'opzione **Burn in a recipient** che stampa il nome di una persona scelta e un timestamp UTC su ogni pagina a bassa opacità, per quando una copia deve essere tracciabile. La lista dei destinatari viene dalle persone assegnate in Cast & Troupe.
+Sotto **Watermark** (filigrana), attiva **Burn in a Recipient** (imprimi un destinatario) per stampare un nome in diagonale al centro di ogni pagina, per quando una copia deve essere rintracciabile. Scrivi il nome in **Watermark Text**, oppure scegli una persona con **Fill From Cast & Crew**. **Watermark Date** aggiunge la data di esportazione su una seconda riga sotto il nome.
 
-Le scene omesse non stampano alcun blocco, gli elementi archiviati escono dai riquadri di scena ma restano nella lista degli elementi, e i suggerimenti rifiutati non compaiono affatto.
+Le scene omesse non stampano alcun blocco, gli elementi archiviati escono dai riquadri delle scene ma restano nella lista degli elementi, e i suggerimenti rifiutati non compaiono mai.
 
-## Su telefono
+I membri del team che possono solo visualizzare la sceneggiatura possono comunque aprire lo spoglio ed esportarlo.
 
-Lo spoglio su telefono è composto da due pagine scorrevoli, **Script** e **Tags**, con una pillola per passare dall'una all'altra. Una volta che tocchi un elemento con più di un'occorrenza, la pillola si allarga con ▲ e ▼ così puoi percorrere le sue occorrenze senza lasciare la sceneggiatura. Il testo si riadatta allo schermo a piena dimensione di lettura, con dei divisori che segnano dove cadono le interruzioni di pagina della versione stampata.
+## Sul telefono
+
+Lo spoglio sul telefono è fatto di due pagine che scorri con il dito, **Script** e **Tags**, con una pillola per passare dall'una all'altra. Quando tocchi un elemento con più di un'occorrenza, nella pillola compaiono ▲ e ▼, così puoi percorrere le sue occorrenze senza lasciare la sceneggiatura. Lo stesso percorso è in cima al menu `⋯` di un elemento, come **Previous Occurrence** e **Next Occurrence** (occorrenza precedente e successiva). La sceneggiatura si adatta allo schermo a piena dimensione di lettura, con divisori che segnano dove si spezzano le pagine stampate.
+
+La barra superiore contiene **Undo** e **Redo**, poi **Export**, **Populate Shot List**, **Archived** ed **Editor**, tutti come icone.
 
 ## Se non funziona
 
-*Il pulsante Breakdown mi rimanda all'editor.* Hai rifiutato il blocco dei numeri di scena. Lo spoglio non può ancorare gli elementi a numeri che si muovono, quindi il blocco è la porta d'ingresso.
+*Il pulsante Breakdown mi rimanda all'editor.* O hai rifiutato il blocco dei numeri di scena, o la sceneggiatura non ha ancora un'intestazione di scena, o è ancora la sceneggiatura di esempio. Il messaggio in fondo allo schermo dice quale dei tre.
 
-*Non riesco a taggare una selezione.* Le selezioni devono stare all'interno di una singola riga, dentro una scena bloccata. Le selezioni a cavallo di più righe e il testo della pagina del titolo mostrano un messaggio che spiega quale regola è stata infranta.
+*Non riesco a taggare una selezione.* Le selezioni devono stare all'interno di una singola riga, dentro una scena bloccata. Le selezioni su più righe e il testo della pagina del titolo mostrano un messaggio che spiega quale regola è stata violata.
 
-*Voglio una categoria mia.* Non in questa versione. Le dodici categorie sono fisse, e nel frattempo Note di Produzione è la categoria jolly.
+*Tag resta grigio.* Scegli prima una categoria e dai un nome all'elemento. Se le parole sono già taggate come quell'elemento, l'editor lo dice.
 
-*Un suggerimento di cast è sbagliato, ma su quelli giusti non c'è un pulsante "conferma".* Quelli giusti non richiedono alcuna azione, contano già. I segni di revisione sono solo CineLog che è onesto su quali tag erano ipotesi. Togli il tag a quelli sbagliati e lascia stare il resto.
+*Voglio una categoria mia.* Non in questa versione. Le dodici categorie sono fisse, e nel frattempo Production Notes fa da contenitore generico.
+
+*Un suggerimento del cast è sbagliato ma su quelli giusti non c'è un pulsante "confirm".* Quelli corretti non richiedono alcuna azione, contano già. I segni di revisione sono solo il modo in cui CineLog dichiara quali tag erano ipotesi. Togli il tag a quelli sbagliati e lascia gli altri.

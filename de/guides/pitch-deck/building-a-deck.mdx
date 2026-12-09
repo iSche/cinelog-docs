@@ -1,0 +1,149 @@
+---
+title: Ein Pitch Deck erstellen
+lastUpdated: 2026-12-08
+description: "Von New Deck bis zum fertigen Pitch Deck für einen Film, mit dem, was das Projekt schon enthält: den Fakten in den Project Settings, Storyboard-Frames, AV-Skript-Einstellungen und dem Drehplan."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Diese Anleitung baut ein Pitch Deck für einen Film, von einer leeren Pitch-Deck-Seite bis zu einem Deck, das du präsentieren kannst. Die Idee ist, das Projekt die Tipparbeit machen zu lassen. Die Logline, das Team und die Figuren kommen aus den Project Settings, und die Storyboard-Frames, die AV-Skript-Einstellungen und der Drehplan kommen aus den Werkzeugen, die du schon gefüllt hast.
+
+Um ein Deck zu bauen, brauchst du Bearbeitungszugriff auf das Pitch Deck (der Projektinhaber legt ihn fest. Siehe [Rollen & Zugriff](/de/guides/roles-and-access)). Eine Referenz aller Bedienelemente findest du unter [Pitch Deck](/de/pitchdeck). Diese Anleitung setzt [Die Grundlagen](/de/guides/introduction) voraus.
+
+## 1. Die Fakten des Films festhalten
+
+Die Fakten, die ein Deck meist wiederholt (Logline, Genre, Regie, die Figuren), liegen an einem Ort, im Abschnitt **Advanced** (Erweitert) der **Project Settings** (Projekteinstellungen). Fülle ihn einmal aus, und jedes Deck im Projekt kann ihn nutzen.
+
+<Steps>
+1. **Project Settings öffnen.** Öffne auf Desktop oder Tablet den Projekt-Umschalter oben in der Seitenleiste und drücke **Settings** neben dem aktuellen Projekt. Tippe auf einem Smartphone auf **More**, dann auf **Project Settings**.
+2. **Advanced ausklappen.** Drücke **Advanced** unter Name und Beschreibung des Projekts.
+3. **Script.** Title, Written By, Draft, Draft Date und Pages kommen aus dem Drehbuch. Title und Written By folgen der Titelseite des Drehbuchs, bis du etwas Eigenes eintippst. Mit dem Button neben Title (Use a Different Title) kann das Deck einen anderen Namen verwenden. Draft zeigt "Set after Page Lock", bis das Drehbuch den Page Lock durchlaufen hat.
+4. **Story.** Schreibe **Logline** und **Synopsis**, füge unter **Genre** bis zu sechs Genres hinzu (wähle einen Vorschlag oder tippe ein eigenes, dann `Enter`) und fülle **Format** und **Comparable Titles** (Vergleichstitel) aus.
+5. **Team.** **Director**, **Producer**, **Company** und **Contact Details**.
+6. **Budget.** Der Betrag, seine Währung und eine Notiz.
+7. **Characters.** Eine Zeile für jede Figur, die du im [Drehbuchauszug](/de/breakdown) als Cast getaggt hast, mit Platz für ein, zwei Zeilen darüber, wer sie ist. Die Beschreibung ist dieselbe, die der Drehbuchauszug zeigt. Wenn du sie hier schreibst, steht sie also auch dort.
+8. **Custom Fields.** **Add Field** (Feld hinzufügen) für alles andere, was das Deck braucht: Short Text, Long Text oder Image. Typisch sind ein Finanzierungsbedarf, eine Tagline oder ein Plakat.
+</Steps>
+
+Jedes Feld speichert kurz nachdem du aufgehört hast zu tippen. Einen Speichern-Button gibt es nicht.
+
+<Aside type="tip">
+Wenn in der Gruppe Characters "No characters yet. Tag them in the Breakdown." steht, öffne den [Drehbuchauszug](/de/breakdown) und tagge zuerst deinen Cast. Die Liste folgt dem Drehbuchauszug.
+</Aside>
+
+## 2. Das Deck anlegen
+
+<Steps>
+1. **Pitch Deck öffnen.** Es liegt auf Desktop und Tablet in der Seitenleiste, direkt über Script Editor, und auf einem Smartphone unter **More**.
+2. **Ein Deck beginnen.** Klicke in einem Projekt, das noch kein Deck hat, im Satz auf der Seite auf **new deck**. Drücke sonst **New Deck** am rechten Ende der oberen Leiste (das **+** oben auf einem Smartphone). Der Dialog **New Pitch Deck** öffnet sich.
+3. **Das Folienformat wählen.** **Slide Ratio** ganz oben beginnt bei 16:9, dem Format der meisten Bildschirme und Projektoren. Ändere es, wenn das Deck vor allem auf einem Smartphone gelesen wird, zum Beispiel auf 9:16. Du kannst es später ändern. Alles auf den Folien wird passend skaliert.
+4. **Eine Vorlage wählen.** Drücke unter **CineLog Templates** auf **Film**, um die Film-Decks zu zeigen, und klicke auf das, das deiner Vorstellung am nächsten kommt. Die Karten zeigen den Namen deines Projekts auf dem Cover. **Blank Canvas** beginnt stattdessen mit einer leeren Folie.
+5. **Create drücken.** Wenn die Vorlage Bilder hat, werden sie zuerst in die Medienbibliothek des Projekts kopiert, mit einem Balken unter den Karten ("Copying picture 2 of 5"). Das Deck öffnet sich auf Folie 1.
+6. **Einen Namen geben.** Ein neues Deck heißt "Untitled Deck". Drücke **Display**, dann **Rename** (Umbenennen) in der Zeile **Deck**, und gib ihm einen Namen, den dein Team wiedererkennt, etwa "Investoren-Deck". Tippe auf einem Smartphone oben auf den Namen des Decks, dann auf **Rename**.
+</Steps>
+
+Im kostenlosen Tarif enthält ein Projekt ein Deck. Ein zweites **New Deck** zeigt stattdessen einen Upgrade-Hinweis. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
+
+## 3. Text und Bilder der Vorlage ersetzen
+
+Eine Vorlage bringt Platzhaltertext und Bildrahmen mit. Arbeite dich Folie für Folie durch: Drücke **Slides** auf der Leiste, um alle zu sehen, oder nutze die Pfeile unten an der Folie.
+
+- **Text.** Doppelklicke ein Textfeld und überschreibe den Text. `Esc` beendet die Eingabe.
+- **Ein Bildrahmen.** Klicke auf das Bild und drücke dann **Format** (ein Klick auf ein Bild wählt es aus, ohne das Panel zu öffnen). Drücke im Abschnitt **Image** auf **Replace** (Ersetzen) und wähle aus der Medienbibliothek, lade eine Datei hoch oder nutze **Find on /refs**, um die Filmbild-Bibliothek [/refs](https://therefs.org) zu durchsuchen ([Referenzbilder](/de/referenceframes)). Das neue Bild übernimmt Platz und Form des Rahmens.
+- **Zuschneiden.** Doppelklicke ein Bild, um es zuzuschneiden. Ziehe die Griffe und drücke dann **Done** (Fertig) oder `Enter`.
+- **Der Hintergrund der Folie.** Drücke **Slide Settings** (der runde Button über der oberen rechten Ecke der Folie). Wähle unter **Background** eine Farbe, oder drücke **Choose** neben **Image** für ein Bild hinter der ganzen Folie.
+
+Was du nicht brauchst, wählst du aus und drückst `Delete`. Um eine ganze Folie zu entfernen, klicke sie in der Folienliste mit der rechten Maustaste an und wähle **Delete** (Löschen).
+
+## 4. Die Fakten des Projekts auf Folien setzen
+
+Die Fakten aus Schritt 1 kommen über **Insert** (Einfügen) auf eine Folie.
+
+<Steps>
+1. **Gehe zu der Folie**, die die Logline (oder das Team, oder die Figuren) tragen soll.
+2. **Insert öffnen, dann Project Info.** Die Liste zeigt jeden Fakt. Die, die du noch nicht ausgefüllt hast, sind ausgegraut.
+3. **Einen auswählen.** **Logline** zum Beispiel landet als Textfeld in der Textfarbe der Folie (heller Text auf einer dunklen Folie). Ziehe es an seinen Platz und gestalte es in Format wie jeden Text.
+4. **Characters** öffnet eine Liste deiner Figuren. Jede landet mit dem Namen in Großbuchstaben in der ersten Zeile und der Beschreibung darunter.
+5. **Ein eigenes Image-Feld** landet als Bild.
+</Steps>
+
+Was auf der Folie landet, ist eine Kopie des Fakts, wie er jetzt ist. Wenn du die Logline später in den Project Settings änderst, füge sie erneut ein oder bearbeite den Text auf der Folie.
+
+## 5. Das Storyboard hinzufügen
+
+Wenn du PreVis-Bilder an deine Einstellungen gehängt hast, kann das Storyboard zu Folien mit Frames werden.
+
+<Steps>
+1. **Gehe zu der Folie**, nach der das Storyboard beginnen soll. Neue Folien werden nach der Folie eingefügt, auf der du bist.
+2. **Insert öffnen, dann From This Project, dann Storyboard.** Ein Picker listet die Einstellungen des Projekts unter ihren Szenen.
+3. **Die Einstellungen anhaken.** Das Kästchen einer Szene hakt die ganze Szene an. Shift-Klick hakt eine Reihe von Einstellungen an (drücke auf Touch-Geräten lange auf eine zweite Einstellung, um alles dazwischen anzuhaken).
+4. **Per Slide wählen:** 4, 6 oder 9 Frames auf jeder Folie.
+5. **Insert drücken.** CineLog baut die Folien und sagt, wie viele es hinzugefügt hat.
+</Steps>
+
+Jeder Frame zeigt das erste PreVis-Bild der Einstellung, mit Beschreibung, Einstellungsgröße und Kamerabewegung darunter. Eine Einstellung ohne PreVis-Bild zeigt einen leeren Frame: Wähle ihn aus und drücke **Replace** im Abschnitt **Frame** von Format, um ihm ein Bild zu geben. Der Abschnitt **Frame** schaltet auch die Einstellungsnummer ein und die Beschreibung, die Einstellungsgröße und die Kamerabewegung ein oder aus. Doppelklicke eine Beschreibung, um sie auf der Folie umzuschreiben.
+
+Die Frames sind Kopien. Wenn du danach eine Einstellung in der Einstellungsliste änderst, ändert das die Folien nicht, und eine Folie zu ändern berührt die Einstellung nicht. Wenn sich das Storyboard stark ändert, lösche diese Folien und füge erneut ein. Ein Undo entfernt alles, was eine einzelne Einfügung hinzugefügt hat.
+
+## 6. AV-Skript-Zeilen hinzufügen
+
+Für einen Werbespot, ein Musikvideo oder die Schlüsselsequenz eines Films stellen AV-Skript-Zeilen das Bild neben die Worte.
+
+<Steps>
+1. **Insert öffnen, dann From This Project, dann AV Script.** Es ist derselbe Picker wie beim Storyboard, mit den Einstellungen in der Reihenfolge des AV-Skripts.
+2. **Die Einstellungen anhaken** und **Per Slide** wählen: 1, 2, 3 oder 6 Zeilen.
+3. **Insert drücken.**
+</Steps>
+
+Jede Zeile zeigt das Bild der Einstellung mit Timing, VO und Beschreibung. Wähle eine Zeile aus und nutze den Abschnitt **Shot** von Format, um mehr zu zeigen, etwa Dialogue, SFX, MX oder GFX, oder um auszublenden, was du nicht brauchst. Das Timing ist die laufende Zeit im Moment des Einfügens.
+
+## 7. Den Drehplan hinzufügen
+
+Investoren und Produzenten wollen oft sehen, dass der Dreh geplant ist. Wenn du im [Drehplan](/de/schedule) Drehtage angelegt hast, werden sie zu einer Tabelle.
+
+<Steps>
+1. **Insert öffnen, dann From This Project, dann Shooting Schedule.**
+2. **Die Tage anhaken**, die du willst. Zu Beginn sind alle angehakt.
+3. **Die Columns wählen:** Day, Date, Location, Scenes, Pages und Cast. Pages gibt es erst nach dem Scene Lock.
+4. **Summary Line eingeschaltet lassen** für eine Zeile über der Tabelle mit der Zahl der Drehtage, dem ersten Tag und dem Drehschluss.
+5. **Insert drücken.** Die Tage kommen als Tabelle auf neuen Folien an. Ein langer Drehplan läuft über so viele Folien weiter, wie er braucht, mit wiederholter Kopfzeile.
+</Steps>
+
+Jeder Tag zeigt das Datum seiner Disposition, wenn er eine hat, und sonst "Day 3".
+
+Wenn im Picker "No shoot days yet. Build them in the Schedule." steht, gibt es noch keine Tage zum Anzeigen.
+
+## 8. Ein Video hinzufügen
+
+Ein Teaser, ein Mood Reel oder eine frühere Arbeit der Regie kann als Video auf einer Folie sitzen. Drücke **Insert**, dann **Video Link**, und füge einen YouTube- oder Vimeo-Link ein. CineLog holt Titel und Posterbild des Videos und setzt es in die Mitte der Folie. Wie und wo es abgespielt wird (auf manchen Geräten in der Folie, auf anderen im Browser), steht in [Pitch Deck](/de/pitchdeck#video-link).
+
+## 9. Alles wie ein Deck aussehen lassen
+
+- **Dinge ausrichten.** Beim Ziehen rasten Elemente an den Rändern und der Mitte der Folie und an anderen Elementen ein. Um mehrere Elemente auszurichten, wähle sie aus und nutze **Align** und **Distribute** im Abschnitt **Arrange** von Format.
+- **Deine Farben behalten.** Drücke in einem beliebigen Farbfeld **+** unter **Saved**, um die Farbe für dieses Deck zu behalten. So passt die Titelfarbe auf Folie 2 zu Folie 9. Die Pipette neben **Hex** nimmt eine Farbe von der Folie auf, etwa einen Ton aus einem Standbild.
+- **Einen Look wiederholen.** Klicke mit der rechten Maustaste auf einen gestalteten Titel und wähle **Copy Style**, dann klicke mit der rechten Maustaste auf einen anderen und wähle **Paste Style**.
+- **Schriften.** Wähle eine Familie im Menü **Font** des Text-Abschnitts oder tippe, um nach weiteren zu suchen.
+- **Den Hintergrund sperren.** Über einem folienfüllenden Bild lässt sich leichter arbeiten, wenn es gesperrt ist: Klicke es mit der rechten Maustaste an und wähle **Lock**.
+
+## 10. Die Folien in Reihenfolge bringen
+
+Drücke **Slides** auf der Leiste. Halte eine Folie in der Liste gedrückt und ziehe sie an ihren Platz. Ein Rechtsklick bietet **Duplicate** (Duplizieren) oder **Delete**. Cmd / Ctrl-Klick oder Shift-Klick wählt vorher mehrere Folien aus. Eine Folie, die du behalten, aber nicht zeigen willst (ein Anhang, eine Budgetseite für ein anderes Publikum), kannst du ausblenden, statt sie zu löschen: Siehe [Eine Folie ausblenden](/de/guides/pitch-deck/presenting-and-sharing#eine-folie-ausblenden).
+
+Irgendwo einen Fehler gemacht? **Undo** ist der erste Button auf der Leiste, oder `Cmd / Ctrl + Z`.
+
+## 11. Als Vorlage speichern (optional)
+
+Wenn das Layout dieses Decks das Deck deines nächsten Films starten soll, drücke **Export**, dann **Save Template** (Vorlage speichern), gib ihr einen Namen und drücke **Save**. Sie erscheint für alle im Workspace unter **Workspace Templates** im Dialog New Pitch Deck. Die Vorlage behält das Layout und den Text, aber keines der Bilder: Ihre Bildrahmen kommen leer an. Das Speichern von Vorlagen braucht einen bezahlten Tarif.
+
+## Als Nächstes
+
+Das Deck ist bereit zum Zeigen. [Präsentieren & teilen](/de/guides/pitch-deck/presenting-and-sharing) behandelt Present, das PDF, den geteilten Link und Kommentare.
+
+## Wenn das nicht funktioniert
+
+*"Project Info ist komplett ausgegraut."* Es ist noch nichts ausgefüllt. Öffne die Project Settings, drücke **Advanced** und fülle die Fakten aus (Schritt 1).
+
+*"Der Abschnitt Advanced ist schreibgeschützt."* Deine Rolle hat Ansichtszugriff auf das Pitch Deck. Die Fakten zu bearbeiten braucht Edit, das der Projektinhaber festlegt.
+
+*"Meine Storyboard-Folie zeigt einen alten Frame."* Eingefügte Frames sind Kopien. Nutze **Replace** im Abschnitt Frame oder füge das Storyboard erneut ein.
+
+*"New Deck zeigt einen Upgrade-Hinweis."* Der kostenlose Tarif enthält ein Deck pro Projekt. Lösche das alte Deck oder steige auf einen bezahlten Tarif um.

@@ -1,0 +1,205 @@
+---
+title: Pitch Deck
+lastUpdated: 2026-12-08
+description: "Baue Pitch Decks direkt im Projekt aus seinen Drehbuchdaten, Storyboard-Frames, AV-Skript-Einstellungen und dem Drehplan. Dann präsentierst du sie im Vollbild, exportierst ein PDF oder teilst einen Link, der sich in jedem Browser öffnet."
+---
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+
+Im Pitch Deck baust du die Folien, mit denen du anderen deinen Film zeigst. Es liegt im Projekt, direkt neben dem Drehbuch, um das es geht. So kommen deine Logline, deine Figuren, deine Storyboard-Frames, deine AV-Skript-Einstellungen und dein Drehplan auf eine Folie, ohne dass du sie noch einmal tippst. Wenn das Deck fertig ist, kannst du es im Vollbild präsentieren, als PDF exportieren oder einen Link verschicken, der sich in jedem Browser öffnet.
+
+<CardGrid>
+<Card title="Mehrere Decks pro Projekt">
+  Ein Deck für Investoren und eines für die Crew, eine lange Fassung und eine kurze. Jedes Deck hat seine eigenen Folien, seinen eigenen Link und seine eigenen Kommentare.
+</Card>
+
+<Card title="Dein Projekt auf einer Folie">
+  Füge Storyboard-Frames, AV-Skript-Zeilen, den Drehplan und die Fakten aus den Project Settings direkt aus dem Projekt ein.
+</Card>
+
+<Card title="Ein echter Folien-Editor">
+  Text, Bilder, Formen, Tabellen, Verläufe und Video-Links, mit Zuschneiden, Bildanpassungen, Deckkraft, Schatten, Einrasten und gespeicherten Farben.
+</Card>
+
+<Card title="Präsentieren, exportieren, teilen">
+  Present im Vollbild, ein PDF mit funktionierenden Links und ein Browser-Link mit optionalen Kommentaren und einem Zugangscode.
+</Card>
+</CardGrid>
+
+Schritt-für-Schritt-Anleitungen findest du in [Ein Pitch Deck erstellen](/de/guides/pitch-deck/building-a-deck) und [Präsentieren & teilen](/de/guides/pitch-deck/presenting-and-sharing).
+
+## Wo es zu finden ist
+
+- **Desktop und Tablet:** **Pitch Deck** in der linken Seitenleiste, direkt über **Script Editor**. Solange es geöffnet ist, stehen die Decks des Projekts mit ihrem Namen darunter (bei eingeklappter Seitenleiste mit ihrer Nummer). Klicke auf eines, um es zu öffnen. Ein Rechtsklick auf ein Deck dort (langes Drücken auf Touch-Geräten) bietet **Rename** (Umbenennen) und **Delete Deck** (Deck löschen).
+- **Smartphone:** Tippe in der unteren Leiste auf **More**, dann auf **Pitch Deck**. In einem Deck steht der Name des Decks oben am Bildschirm. Tippe darauf, um **Decks** zu öffnen. Dort wechselst du zwischen Decks, beginnst ein **New Deck** (Neues Deck) oder wendest **Rename** und **Delete Deck** auf das geöffnete an.
+
+Du siehst Pitch Deck nur, wenn deine Rolle Zugriff darauf hat. Siehe [Wer es nutzen kann](#wer-es-nutzen-kann).
+
+## Die Decks-Seite
+
+Wenn du Pitch Deck öffnest, siehst du die Decks des Projekts als Karten, das älteste zuerst. Jede Karte zeigt den Namen des Decks und wie viele Folien es hat. Klicke auf eine Karte, um das Deck zu öffnen.
+
+**New Deck** am rechten Ende der oberen Leiste (das **+** oben am Bildschirm auf einem Smartphone) beginnt ein weiteres Deck. Ein neues Deck heißt "Untitled Deck", bis du es umbenennst. Außer über die Seitenleiste und das Decks-Sheet des Smartphones kannst du das geöffnete Deck auch im Editor umbenennen: **Display**, dann **Rename** in der Zeile **Deck**.
+
+Um mehrere Decks auf einmal zu bearbeiten, drücke lange auf eine Karte oder klicke sie mit Cmd / Ctrl an. Eine Auswahlleiste ersetzt die obere Leiste, mit **Delete Selected** (Auswahl löschen) und, solange genau ein Deck ausgewählt ist, **Rename**. Vor dem Löschen eines Decks wird nachgefragt. Sein geteilter Link funktioniert nicht mehr und seine Kommentare werden gelöscht, während die Bilder, die es verwendet hat, in der Medienbibliothek bleiben. Ein gelöschtes Deck lässt sich nicht zurückholen.
+
+Ein Projekt, das noch kein Deck hat, zeigt einen Satz: "No decks yet. Start by building a new deck from this project's script, storyboard and schedule." Klicke darin auf **new deck**, um zu beginnen.
+
+## Ausgangspunkte
+
+Jedes neue Deck beginnt im Dialog **New Pitch Deck**:
+
+- **Slide Ratio** (Folienformat), ganz oben, steht zu Beginn auf 16:9. Wähle eines von vierzehn Seitenverhältnissen von 9:16 bis 2.76:1 oder **Custom** für alles von 1:4 bis 4:1. Die Vorlagenkarten werden im gewählten Verhältnis neu gezeichnet.
+- **CineLog Templates** sind fertige Decks. Grenze sie mit **All**, **Film**, **Commercial** oder **Music Video** ein. **Blank Canvas** (Leere Arbeitsfläche, eine leere Folie) ist immer in der Liste. Das Cover einer Vorlage übernimmt den Namen deines Projekts. Wenn eine CineLog-Vorlage Bilder mitbringt, werden sie beim Erstellen des Decks in die Medienbibliothek des Projekts kopiert.
+- **Workspace Templates** sind Decks, die dein Workspace als Vorlagen gespeichert hat. Du speicherst eine aus einem fertigen Deck mit **Export**, dann **Save Template** (Vorlage speichern). **Export Template** schreibt dasselbe als Datei, die du weitergeben kannst, und **Import Template**, neben Slide Ratio in diesem Dialog, holt eine solche Datei herein. Eine gespeicherte oder exportierte Vorlage behält Layout, Text und Stile, aber keine Bilder: Bildrahmen kommen leer an und können gefüllt werden. Das Speichern, Exportieren und Importieren von Workspace-Vorlagen braucht einen bezahlten Tarif. Die CineLog-Vorlagen und Blank Canvas sind für alle kostenlos.
+
+Wähle eine Karte aus und drücke **Create** (Erstellen), oder doppelklicke die Karte.
+
+## Der Editor
+
+Auf Desktop und Tablet enthält die Leiste oben, von links: **Undo**, **Redo**, **Slides**, **Export**, **Share** und **Present**, in der Mitte den Zoom, dann rechts **Insert**, **Comments**, **Format** und **Display**. Buttons, die nur ein Symbol zeigen, zeigen ihren Namen, wenn du mit dem Zeiger darüberfährst.
+
+- **Slides** (Folien) öffnet die Folienliste links. Solange sie geschlossen ist, zeigt ein kleiner Pager unten an der Folie "3 / 12" mit Pfeilen (`Page Up` und `Page Down` tun dasselbe). Halte in der Liste eine Folie gedrückt und ziehe sie dann, um sie zu verschieben. Ein Rechtsklick auf eine Folie bietet **New Slide** (Neue Folie), **Duplicate** (Duplizieren), **Hide Slide** (Folie ausblenden) und **Delete** (Löschen). Cmd / Ctrl-Klick und Shift-Klick wählen mehrere Folien aus, und das Menü wirkt dann auf alle. **+** am Ende der Liste fügt eine Folie hinzu, ebenso `Cmd / Ctrl + N`.
+- **Insert** (Einfügen) beginnt mit **New Slide** und listet dann alles, was du auf eine Folie setzen kannst (siehe unten). Klicke mit der rechten Maustaste auf einen leeren Teil der Folie und wähle **Insert**, um etwas genau dort zu platzieren, wo du geklickt hast.
+- **Format** ist das Panel, in dem du gestaltest, was ausgewählt ist. Es öffnet sich von selbst, wenn du etwas auswählst, und schließt sich, wenn du die Auswahl aufhebst. Bilder sind die Ausnahme: Ein Klick wählt ein Bild aus, ohne das Panel zu öffnen. Drücke also **Format** (oder `Cmd + Option + I`, unter Windows `Ctrl + Alt + I`), wenn du es brauchst.
+- **Slide Settings** (Folieneinstellungen), der runde Button direkt über der oberen rechten Ecke der Folie, öffnet die eigenen Einstellungen der Folie: ihre Hintergrundfarbe, ein Hintergrundbild (**Fill** oder **Fit**) und den Schalter **Hide Slide**.
+- **Display** (Anzeige) enthält den Namen des Decks mit **Rename**, die **Slide Ratio** und **Format Sidebar**: **Open on Selection** (der Standard) oder **Always Open**, das das Format-Panel dauerhaft neben der Folie hält. Auf einem Touchscreen enthält es außerdem **Move Elements on Touch** (siehe [Smartphone und Tablet](#smartphone-und-tablet)).
+- **Zoom** in der Mitte hat einen Schieberegler und Voreinstellungen von **Zoom to Fit** bis 200 %. `Cmd / Ctrl + =` und `Cmd / Ctrl + -` zoomen hinein und heraus, `Cmd / Ctrl + 0` ist 100 %, und `Cmd / Ctrl + Option / Alt + 0` passt die Folie ein.
+
+## Was du auf eine Folie setzen kannst
+
+Alles Folgende kommt aus **Insert**.
+
+### Text
+
+**Text** setzt ein Textfeld in die Mitte der Folie, bereit zum Tippen. Doppelklicke ein Feld (oder wähle es aus und drücke `Enter`), um wieder darin zu tippen. `Esc` beendet die Eingabe. Der Abschnitt **Text** in Format hat **Font** (Schrift), **Size** (Größe), **Style** (fett, kursiv, unterstrichen und Farbe), **Link**, **Case** (GROSSBUCHSTABEN und kleinbuchstaben), **Text Align** (Ausrichtung, einschließlich Blocksatz sowie oben, Mitte oder unten), **List** (Aufzählungspunkte, Nummern und Checklisten), **Spacing** (Abstände) und **Letters** (Buchstabenabstand).
+
+Wähle in einem geöffneten Feld einige Wörter aus, und Farbe, Größe und Stil gelten nur für diese Wörter. So können ein Name in 64 und seine Beschreibung in 20 im selben Feld stehen. Links liegen ebenfalls auf Wörtern: Wähle sie aus und drücke **Link**, oder beim Tippen `Cmd / Ctrl + K`. `- ` am Zeilenanfang beginnt eine Aufzählung, `1. ` eine nummerierte Liste.
+
+### Image (Bild)
+
+**Image** bietet **Choose from Media Library** (Aus der Medienbibliothek wählen), **Upload from Computer** (oder Phone, Tablet oder Device, je nachdem, wo du bist) und **Find on /refs**. Letzteres durchsucht die Filmbild-Bibliothek [/refs](https://therefs.org) und speichert, was du auswählst, in deiner Medienbibliothek ([Referenzbilder](/de/referenceframes)). Wähle mehrere Bilder auf einmal, und CineLog fragt, ob sie **On This Slide** (Auf diese Folie) oder auf **New Slides** (Neue Folien) sollen, und wie viele **Per Slide** (Pro Folie).
+
+Der Abschnitt **Image** in Format hat **Replace** (Ersetzen), **Crop** (Zuschneiden, oder doppelklicke das Bild), **Fill** und **Fit**, **Flip Horizontal** und **Flip Vertical** sowie **Link**, das das ganze Bild zu einem Link macht. **Adjustments** (Anpassungen), eingeklappt unter den Einstellungen des Bildes, hat Temperature, Tint, Brightness, Contrast, Highlights, Shadows, Blacks, Invert, Vibrance, Saturation, Sharpness, Clarity und Vignette, mit **Reset All** (Alles zurücksetzen).
+
+Du kannst ein Bild auch mit `Cmd / Ctrl + V` auf die Folie einfügen oder Bilddateien darauf ziehen. Es gelten ein paar Grenzen. Dateien auf eine Folie zu ziehen funktioniert nur im Browser unter app.cinelog.com. Ein Bild einzufügen funktioniert nicht auf iPhone und iPad. Nur PNG-, JPEG-, GIF-, WebP- und HEIC-Bilder kommen auf eine Folie. Ein eingefügtes oder hineingezogenes Bild wird wie jedes andere in die Medienbibliothek des Projekts hochgeladen.
+
+### Video Link
+
+**Video Link** fragt nach einem **YouTube or Vimeo Link** und setzt das Video als Posterbild mit Play-Button auf die Folie. Wenn du einen YouTube- oder Vimeo-Link auf die Folie einfügst, öffnet sich derselbe Dialog. Nur diese beiden Seiten funktionieren, und eine Startzeit im Link bleibt nicht erhalten.
+
+Wo ein Video abgespielt wird, hängt davon ab, wo du bist:
+
+- **Im Editor** wählt ein Klick das Video nur aus. Doppelklicke es oder drücke **Play** im Abschnitt **Video** von Format, um es abzuspielen. Im Browser unter app.cinelog.com sowie auf iPhone, iPad und Android spielt es in seinem Rahmen. Auf Mac und Windows öffnet es sich stattdessen in deinem Webbrowser. Es öffnet sich auch dann in deinem Browser, wenn das Video gedreht oder auf dem Bildschirm klein ist, und in Firefox. **Open** im Abschnitt Video öffnet es immer außerhalb von CineLog, in deinem Browser oder in der App der Videoseite.
+- **In Present** spielt ein Klick auf das Video es auf dieselbe Weise ab.
+- **Auf einem geteilten Link** spielt ein Klick auf das Posterbild es direkt auf der Seite ab.
+- **Im PDF** sind das Posterbild und sein Play-Button ein Link zum Video.
+
+Das Posterbild wird in der Medienbibliothek des Projekts gespeichert, wenn du das Video einfügst. Wenn du keine Dateien zu den Medien des Projekts hinzufügen darfst oder offline bist, landet das Video als dunkler Kasten mit seinem Titel, und **Get Poster** holt das Posterbild später.
+
+### Gradient (Verlauf)
+
+**Gradient** fügt einen Kasten hinzu, der eine Farbe in eine andere oder ins Nichts überblendet. Ziehe die runden Griffe an seinen beiden Enden, um festzulegen, wo der Verlauf beginnt und endet, und klicke auf einen Griff, um seine Farbe zu ändern. Der Abschnitt **Gradient** in Format legt die Art unter **Kind** (**Linear** oder **Radial**) und die Farben **Start** und **End** fest. Über einem Foto schafft ein Verlauf, der ins Nichts ausläuft, Platz für einen Titel.
+
+### Shape (Form)
+
+**Shape** hat **Rectangle** (Rechteck), **Square** (Quadrat), **Ellipse**, **Circle** (Kreis), **Line** (Linie) und **Arrow** (Pfeil). Formen bekommen eine Füllung unter **Fill**, eine Kontur unter **Outline** mit ihrer Breite und ihrem **Style** (durchgezogen, gestrichelt oder gepunktet bei Rechtecken und Linien) und bei Rechtecken **Corners** (Ecken). Halte Shift, während du eine Ecke ziehst, um ein Quadrat oder einen Kreis zu erhalten.
+
+### Table (Tabelle)
+
+**Table** fügt vier Zeilen mal drei Spalten mit einer Kopfzeile hinzu. Doppelklicke eine Zelle, um zu tippen, und `Tab` springt zur nächsten Zelle (in der letzten Zelle fügt es eine Zeile hinzu). Solange eine Zelle geöffnet ist, laufen Balken an der Oberseite und der linken Seite der Tabelle entlang: Klicke auf einen Balken, um eine Spalte oder Zeile auszuwählen, ziehe ihn, um sie zu verschieben, und nutze das **+** am Ende, um eine hinzuzufügen. Ein Rechtsklick auf eine Zelle bietet **Insert Row Above**, **Delete Row**, **Insert Column Left** und den Rest. Format hat für eine Tabelle vier Tabs: **Table**, **Cell**, **Text** und **Arrange**. So können Zellen ihre eigene Füllung, eigene Rahmen, einen eigenen Textstil und eine eigene Ausrichtung haben.
+
+### Opacity und Shadow für alles
+
+Jedes Element hat einen Schieberegler **Opacity** (Deckkraft) und einen **Shadow** (Schatten): **None**, **Drop Shadow** oder **Outer Glow**, jeweils mit eigenem Blur, Opacity und Color (und Offset und Angle bei einem Drop Shadow).
+
+## From This Project und Project Info
+
+Der untere Teil der Insert-Liste holt das eigene Material des Projekts herein:
+
+- **From This Project** (Aus diesem Projekt), dann **AV Script**: Hake die gewünschten Einstellungen an (das Kästchen einer Szene hakt die ganze Szene an), wähle, wie viele Zeilen **Per Slide** kommen (1, 2, 3 oder 6), und drücke **Insert**. Jede Zeile zeigt das Bild der Einstellung mit Timing, VO und Beschreibung, und der Abschnitt **Shot** in Format schaltet weitere Felder ein, etwa Dialogue, SFX, MX und GFX.
+- **From This Project**, dann **Storyboard**: derselbe Picker, mit 4, 6 oder 9 Frames pro Folie. Jeder Frame zeigt das erste PreVis-Bild der Einstellung mit Beschreibung, Einstellungsgröße und Kamerabewegung.
+- **From This Project**, dann **Shooting Schedule** (Drehplan): Hake die Drehtage und die Spalten unter **Columns** an (Day, Date, Location, Scenes, Pages, Cast). Die Tage kommen als Tabelle auf neuen Folien an, fortgesetzt über so viele, wie sie braucht, und **Summary Line** setzt die Zahl der Drehtage, den ersten Tag und den Drehschluss darüber. Pages lässt sich erst anzeigen, wenn das Drehbuch den Scene Lock durchlaufen hat.
+- **Project Info** listet die Fakten, die in den [Project Settings](#project-info-kommt-aus-project-settings) stehen: Title, Written By, Draft, Draft Date, Pages, Logline, Synopsis, Genre, Format, Comparable Titles, Director, Producer, Company, Contact Details, Estimated Budget, jede Figur unter **Characters** und deine eigenen Felder. Wähle eines, und es landet als Textfeld (ein Bildfeld landet als Bild). Einträge, in denen nichts steht, sind ausgegraut.
+
+Einfügungen aus AV Script und Storyboard bauen neue Folien nach der Folie, auf der du bist, und sagen, wie viele sie hinzugefügt haben. Ein Undo nimmt sie alle wieder weg.
+
+Was diese Einfügungen auf die Folie setzen, ist eine Kopie. Wenn du danach eine Einstellung, einen Drehtag oder einen Projektfakt bearbeitest, ändert das bereits erstellte Folien nicht. Du kannst also die Beschreibung eines Frames auf der Folie umschreiben, ohne die Einstellungsliste anzufassen. Um spätere Änderungen zu übernehmen, füge erneut ein.
+
+### Project Info kommt aus Project Settings
+
+Die Fakten hinter Project Info liegen im Abschnitt **Advanced** (Erweitert) der **Project Settings** (Projekteinstellungen). Öffne auf Desktop und Tablet den Projekt-Umschalter oben in der Seitenleiste und drücke **Settings** neben dem aktuellen Projekt. Tippe auf einem Smartphone auf **More**, dann auf **Project Settings**. Der Abschnitt ist eingeklappt, bis du **Advanced** drückst. Seine Gruppen sind **Script**, **Story**, **Team**, **Budget**, **Characters** und **Custom Fields**. Title und Written By folgen der Titelseite des Drehbuchs, bis du etwas Eigenes eintippst. Characters sind die Darsteller, die du im [Drehbuchauszug](/de/breakdown) getaggt hast, jeweils mit einer kurzen Beschreibung. **Add Field** (Feld hinzufügen) legt deine eigenen Felder an (Short Text, Long Text oder Image), etwa für einen Finanzierungsbedarf oder ein Plakat.
+
+## Anordnen
+
+- **Einrasten.** Ein verschobenes oder in der Größe geändertes Element rastet an den Rändern und der Mitte der Folie, an anderen Elementen und an gleichen Abständen zwischen Elementen ein, und Hilfslinien zeigen, woran es eingerastet ist. Während du die Größe änderst, zeigen kleine Beschriftungen die Größe und den Abstand zum nächsten Element. Halte Cmd / Ctrl, um Dinge frei zu platzieren.
+- **Ausrichten und verteilen.** Der Abschnitt **Arrange** (Anordnen) in Format hat die Buttons für die Stapelreihenfolge (nach vorne, nach hinten, ganz nach vorne, ganz nach hinten), Lock, Duplicate und Delete, dann **Align** (links, zentriert, rechts, oben, Mitte, unten) und **Distribute** (horizontal oder vertikal). Ein einzelnes Element richtet sich an der Folie aus, mehrere richten sich aneinander aus. Distribute braucht drei oder mehr. Dieselben Befehle stehen im Rechtsklick-Menü.
+- **Sperren.** Ein gesperrtes Element lässt sich nicht versehentlich verschieben oder in der Größe ändern, was zu einem Hintergrundbild passt. Sperre es über Arrange oder das Rechtsklick-Menü mit Lock, oder mit `Cmd / Ctrl + L`. Entsperre es mit `Cmd / Ctrl + Option / Alt + L`. Klicke auf ein gesperrtes Element, um es auszuwählen.
+- **Drehen.** Ziehe den runden Griff unter einer Auswahl. Er rastet bei 0°, 90°, 180° und 270° ein, und Shift dreht in 15°-Schritten. Der Abschnitt **Position** hat ein exaktes Feld Rotation. Linien und Pfeile drehst du, indem du ihre Enden ziehst.
+- **Copy Style und Paste Style.** Klicke mit der rechten Maustaste auf ein Element für **Copy Style** (Stil kopieren) und dann auf andere für **Paste Style** (Stil einfügen) (`Cmd + Option + C` und `Cmd + Option + V`, unter Windows `Ctrl + Alt + C` und `Ctrl + Alt + V`). Das überträgt das Aussehen (Schrift, Größe, Farben, Füllungen, Konturen, Bildanpassungen, Deckkraft und Schatten) und nie den Inhalt, die Größe oder die Position.
+- **Mehrere auf einmal in der Größe ändern** skaliert alles in der Auswahl gemeinsam, Textgrößen eingeschlossen.
+- **Folienformat.** **Display**, dann **Slide Ratio**, ändert die Form jeder Folie im Deck. Alles auf den Folien wird passend skaliert, und ein Undo stellt alles wieder her.
+
+## Farbe
+
+Jedes Farbfeld öffnet dasselbe Farb-Popup:
+
+- **Colors** ist eine feste Palette, und **In This Deck** listet die Farben, die auf den Folien des Decks schon verwendet werden.
+- **Saved** enthält die eigenen gespeicherten Farben des Decks. Drücke **+** (Save Color), um die aktuelle Farbe zu behalten, bis zu 24. Alle, die das Deck bearbeiten, sehen dieselben gespeicherten Farben. Ein Rechtsklick auf eine gespeicherte Farbe (langes Drücken auf Touch-Geräten) bietet **Remove** (Entfernen).
+- Das Auswahlquadrat, der Farbton-Streifen, **Hex** und **Opacity** stellen jede Farbe ein, und **None** entfernt sie.
+- Der Pipetten-Button im Hex-Feld (Pick Color from Slide) nimmt eine Farbe direkt von der Folie auf. Das Popup schließt sich, während du wählst, eine Lupe folgt dem Zeiger und zeigt die Farbe darunter, und ein Klick übernimmt diese Farbe und öffnet das Popup wieder damit. `Esc` oder ein Klick außerhalb der Folie bricht ab. Auf einem Smartphone füllt die Folie zum Aufnehmen den Bildschirm, mit **Cancel** (Abbrechen) oben.
+
+## Schriften
+
+Acht Familien sind eingebaut: Inter, Courier Prime, IBM Plex Sans Condensed, Montserrat, Raleway, Playfair Display, Lora und EB Garamond. Tippe in die Suche des Menüs **Font**, um knapp zweitausend weitere von Google Fonts zu finden. Wenn jemand eine zum ersten Mal auswählt, lädt CineLog sie herunter. Die Auswahl braucht also eine Verbindung. Danach funktioniert die Schrift für deine Teammitglieder, im PDF und auf dem geteilten Link. Wenn du den Namen einer verbreiteten Systemschrift eintippst (zum Beispiel Arial oder Georgia), wird eine freie Familie vorgeschlagen, die mit denselben Maßen gezeichnet ist.
+
+Viele Schriften haben kein Fett oder kein Kursiv. Bei ihnen ist der Button für Fett oder Kursiv ausgegraut und sagt das auch, statt den Stil zu simulieren. Ein paar Schriftarten kommen in einem PDF nicht vollständig heraus: Farbschriften verlieren ihre Farben, und Schriftsysteme wie Arabisch, Hebräisch, die indischen Schriften und Thai werden nicht korrekt gesetzt. Der PDF-Export-Dialog nennt vor dem Export jede Schrift des Decks, die das betrifft.
+
+## Present, PDF, Teilen und Kommentare
+
+- **Present** (Präsentieren) spielt das Deck im Vollbild ab, beginnend mit der Folie, auf der du bist. Klicke mit gedrückter Option-Taste darauf (Alt-Klick unter Windows), um bei der ersten Folie zu beginnen.
+- **Export**, dann **PDF**, erzeugt eine PDF-Seite pro Folie. Du wählst die Bildqualität und welche Folien hineinkommen, und Links auf Wörtern, verlinkte Bilder und Videos funktionieren im PDF weiter.
+- **Share** (Teilen, das Teilen-Symbol auf der Leiste) öffnet **Share Deck**. Dort erstellst du einen Link, der das Deck in jedem Browser öffnet, ohne dass ein Konto nötig ist. Du entscheidest, ob Personen mit dem Link kommentieren dürfen und ob sie einen Code brauchen, und du kannst den Link jederzeit widerrufen.
+- **Comments** (Kommentare) öffnet die Kommentare des Decks. Dein Team und, wenn du es erlaubst, Personen mit dem Link können Folien kommentieren.
+
+All das wird Schritt für Schritt in [Präsentieren & teilen](/de/guides/pitch-deck/presenting-and-sharing) behandelt.
+
+## Hide Slide
+
+Eine Folie, die du ausblendest, bleibt im Deck und im Editor, aber sie fehlt im geteilten Link, wird von Present übersprungen und fehlt im PDF, sofern du sie nicht ausdrücklich einschließt. Blende eine Folie mit dem Schalter **Hide Slide** in den Slide Settings aus oder klicke sie in der Folienliste mit der rechten Maustaste an. Eine ausgeblendete Folie behält ihre Nummer in der Folienliste, ihre Miniatur ist abgedunkelt mit einem durchgestrichenen Auge, und solange sie auf dem Bildschirm ist, sitzt eine kleine Augen-Markierung neben dem Button Slide Settings. **Show Slide** (Folie einblenden), an denselben Stellen, holt sie zurück. Siehe [Eine Folie ausblenden](/de/guides/pitch-deck/presenting-and-sharing#eine-folie-ausblenden) in der Anleitung.
+
+## Undo
+
+**Undo** und **Redo** sind die ersten beiden Buttons auf der Leiste, mit `Cmd / Ctrl + Z` und `Cmd / Ctrl + Shift + Z`. Jedes Deck hat seinen eigenen Verlauf mit bis zu 200 Schritten. Wenn du etwas rückgängig machst, das du auf einer anderen Folie getan hast, wird dir zuerst diese Folie gezeigt, und dein Undo nimmt nie die Änderung eines Teammitglieds zurück. Solange du in einem Textfeld oder einer Tabellenzelle tippst, macht `Cmd / Ctrl + Z` das Getippte rückgängig.
+
+Deck-Änderungen erscheinen wie jede andere Änderung in Updates, werden aber nicht von dort zurückgenommen: Änderungen am Pitch Deck werden im Deck rückgängig gemacht. Ein Deck zu löschen, einen Kommentar zu löschen und einen Link zu widerrufen lässt sich nicht rückgängig machen. Mehr zu Undo in der ganzen App: [Rückgängig, Wiederholen und Updates](/de/undo).
+
+## Smartphone und Tablet
+
+Auf einem **Smartphone** hat das Deck oben eine Leiste mit dem Namen des Decks, Undo und Redo, **+** für Insert und **⋯** (More) für Export, Share, Present, Comments, Slide Background, Slide Ratio und den Zoom. Die Folien liegen in einem Streifen aus Miniaturen am unteren Rand. Drücke lange darauf oder nutze seinen Raster-Button, um **All Slides** (Alle Folien) zu öffnen. Dort ordnest du Folien um und nutzt das **⋯** jeder Folie für **Duplicate**, **Hide Slide** und **Delete**. Wähle ein Element aus, und eine Leiste tritt an die Stelle des Streifens, mit **Style** (die Formatierung, als Sheet), **Duplicate**, **Delete** und **More**. Drücke lange auf die Folie für die Insert-Liste und das Element-Menü. Tabellen bekommen auf einem Smartphone zusätzlich **Previous Cell** und **Next Cell** in der Leiste, weil es keine Tab-Taste gibt. Der Editor bleibt auf einem Smartphone im Hochformat. Present kann sich ins Querformat drehen.
+
+Auf einem **Tablet** sieht der Editor aus wie auf einem Computer. **Display** hat **Move Elements on Touch** mit zwei Möglichkeiten: **Select, Then Drag** (der Standard: tippen zum Auswählen, dann ziehen zum Verschieben) oder **Long-Press, Then Drag**. Touch hat keine Shift-Taste. Nutze also den Button **1:1** in Position für ein Quadrat oder einen Kreis.
+
+## Wer es nutzen kann
+
+Der Zugriff auf das Pitch Deck wird getrennt von den anderen Werkzeugen vergeben. Der Projektinhaber hat ihn immer, und nur der Projektinhaber kann ihn einer Rolle geben, als View oder Edit. Eine Rolle mit vollem Zugriff auf das Projekt bekommt das Pitch Deck nicht, solange der Inhaber es nicht anhakt. Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
+
+- **View** (Ansehen) öffnet jedes Deck des Projekts, präsentiert es, liest und schreibt Kommentare und zeigt die Advanced-Fakten der Project Settings schreibgeschützt.
+- **Edit** (Bearbeiten) fügt alles andere hinzu: Decks erstellen, bearbeiten, umbenennen und löschen, Folien ausblenden, das PDF exportieren, den Link teilen, Vorlagen speichern und die Advanced-Fakten bearbeiten.
+
+## Kostenloser Tarif
+
+Im kostenlosen Tarif kann jedes Projekt 1 Pitch Deck haben. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
+
+## Wenn das nicht funktioniert
+
+*"Pitch Deck ist nicht in meiner Seitenleiste."* Deine Rolle hat keinen Zugriff auf das Pitch Deck. Frag den Projektinhaber. Voller Zugriff auf das Projekt schließt es nicht ein.
+
+*"Ich habe eine Einstellung geändert, aber die Storyboard-Folie zeigt noch die alte Version."* Das ist so gewollt. Eingefügte Einstellungen, Frames und Fakten sind Kopien. Füge sie erneut ein, um die Änderung zu übernehmen.
+
+*"Mein Video öffnet sich im Browser, statt auf der Folie zu spielen."* So funktioniert es auf Mac und Windows, in Firefox und bei einem gedrehten oder kleinen Video. Im Browser unter app.cinelog.com (außer Firefox) sowie auf iPhone, iPad und Android spielt es in der Folie.
+
+*"Der Bold-Button ist ausgegraut."* Die Schrift hat kein Fett. Wähle eine andere Schrift oder eine der eingebauten Familien.
+
+<Aside type="note">
+Das Pitch Deck funktioniert auf Mac, Windows, iPhone, iPad, Android und im Browser unter app.cinelog.com.
+</Aside>

@@ -1,125 +1,145 @@
 ---
 title: Editor de Guion
-lastUpdated: 2026-08-08
-description: "Edición profesional de guiones sobre páginas reales US Letter con formato Fountain en tiempo real, importaciones revisadas, bloqueo del guion y revisiones de color, etiquetado del desglose, analíticas en vivo e integración con la lista de planos."
+lastUpdated: 2026-12-08
+description: "Edición de guiones sobre páginas reales US Letter con formato Fountain en vivo, negrita, cursiva y subrayado que se exportan, búsqueda en el guion, Deshacer y Rehacer, importaciones revisadas, bloqueo del guion y revisiones de color, etiquetado del desglose, analíticas en vivo y relleno de la lista de planos."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-El Editor de Guion de CineLog es un sistema profesional de edición de guiones construido para los flujos de trabajo modernos de producción cinematográfica. Escribes sobre páginas reales US Letter que se cortan exactamente donde se corta el guion impreso, importas a través de una revisión cambio a cambio, bloqueas los números de escena y sigues rondas de revisión de color, etiquetas el [desglose](/es/breakdown) directamente sobre la página y rellenas la lista de planos a partir del guion.
+El Editor de Guion de CineLog es donde se escribe el guion, y todo lo demás del proyecto lee de él. Escribes sobre páginas reales US Letter que se cortan exactamente donde se corta el guion impreso, importas a través de una revisión cambio a cambio, bloqueas los números de escena y sigues rondas de revisión de color, etiquetas el [desglose](/es/breakdown) directamente sobre la página y rellenas la lista de planos a partir del guion.
 
 ## Funcionalidades principales
 
 <CardGrid>
-<Card title="Guardado continuo y persistente">
-  Despídete del botón "Guardar". El Editor de Guion guarda silenciosamente cada cambio en tu dispositivo local en aproximadamente medio segundo, y luego sincroniza en la nube en segundo plano, asegurando que nunca pierdas ni una palabra de inspiración.
+<Card title="Guardado continuo">
+  No hay botón de guardar. El Editor de Guion guarda cada cambio en tu dispositivo en aproximadamente medio segundo y luego lo sincroniza con la nube en segundo plano.
 </Card>
 
 <Card title="Formato Fountain en tiempo real">
-  Formato en vivo mientras escribes. Clasificación automática de elementos para encabezados de escena, nombres de personaje, diálogos y acción, con atajos manuales para un control preciso.
+  Las líneas se formatean mientras escribes. Los encabezados de escena, los nombres de personaje, el diálogo y la acción se reconocen automáticamente, y una tecla o un botón junto a la página te deja fijar el elemento cuando la suposición falla.
 </Card>
 
 <Card title="Maquetación paginada real">
-  El editor renderiza páginas reales US Letter, de 54 líneas cada una, con los párrafos partiéndose a ambos lados de la costura bajo **(MORE)** y **(CONT'D)**. Las páginas en pantalla, el contador de páginas y el PDF exportado son las mismas páginas. Ver [Escritura y formato](/es/guides/writing-formatting-scripts).
+  El editor muestra páginas reales US Letter, de 54 líneas cada una, con los párrafos partiéndose en el salto de página bajo **(MORE)** y **(CONT'D)**. Las páginas en pantalla, el contador de páginas y el PDF exportado son las mismas páginas. Consulta [Escritura y formato](/es/guides/writing-formatting-scripts).
+</Card>
+
+<Card title="Negrita, cursiva, subrayado">
+  El formato que añades con los botones o con `Cmd / Ctrl + B`, `I` y `U` se guarda con el guion y sale en tus exportaciones a PDF y Fountain. Pulsa la misma tecla otra vez para quitarlo.
+</Card>
+
+<Card title="Buscar en el guion">
+  `Cmd / Ctrl + F` abre una barra de búsqueda sobre la página. Escribe una palabra y recorre todas las coincidencias. Funciona igual en el [Desglose](/es/breakdown).
+</Card>
+
+<Card title="Deshacer y Rehacer">
+  **Undo** (deshacer) y **Redo** (rehacer) son los dos primeros botones de la barra de menú superior, y `Cmd / Ctrl + Z` y `Cmd / Ctrl + Shift + Z` hacen lo mismo. Consulta [Deshacer y Actualizaciones](/es/undo).
 </Card>
 
 <Card title="Importación revisada">
-  Importa archivos **FDX**, **Fountain**, **PDF**, **TXT** y **RTF** a través de una pantalla de revisión que muestra cada cambio antes de que aterrice. Ver [Importar guiones](/es/guides/importing-scripts).
+  Importa archivos **FDX**, **Fountain**, **PDF**, **TXT** y **RTF** a través de una pantalla de revisión que muestra cada cambio antes de aplicarlo. Consulta [Importar guiones](/es/guides/importing-scripts).
 </Card>
 
 <Card title="Bloqueo del guion y revisiones">
-  Bloquea los números de escena, emite borradores y sigue rondas de revisión de color con líneas asteriscadas, páginas tintadas y exportación solo de las páginas revisadas. Ver [Bloqueo y revisiones](/es/guides/script-lock-and-revisions).
+  Bloquea los números de escena, emite borradores y sigue rondas de revisión de color con líneas marcadas con asterisco, páginas tintadas y exportación solo de las páginas revisadas. Consulta [Bloqueo y revisiones](/es/guides/script-lock-and-revisions).
 </Card>
 
 <Card title="Desglose del Guion">
-  Etiqueta elenco, atrezo, vestuario y nueve categorías más directamente sobre la página del guion. El elenco fluye hacia Elenco y Equipo y hasta las órdenes de rodaje. Ver [Desglose del Guion](/es/breakdown).
+  Etiqueta elenco, atrezo, vestuario y nueve categorías más directamente sobre la página del guion. El elenco pasa a Elenco y Equipo y a las órdenes de rodaje. Consulta [Desglose del Guion](/es/breakdown).
 </Card>
 
 <Card title="Analíticas en vivo">
-  Una barra lateral de estadísticas sigue el número de páginas en octavos de guion, además de escenas, líneas, palabras y caracteres — y el tamaño de lo que tengas seleccionado.
+  Una barra lateral de estadísticas sigue el número de páginas en octavos de guion, además de escenas, líneas, palabras y caracteres, y el tamaño de lo que tengas seleccionado.
 </Card>
 
 <Card title="Integración con la Lista de Planos">
-  **Rellena listas de planos directamente desde el contenido del guion** con estimación inteligente de cobertura, descripciones conscientes del contenido y colocación inteligente de planos cerca del material fuente.
+  **Populate Shot List** (rellenar la lista de planos) crea escenas y planos a partir del guion, con la densidad de planos que elijas y descripciones tomadas de las líneas del guion.
 </Card>
 
 </CardGrid>
 
-## Experiencia profesional de edición
-
-<Aside type="tip">
-El Editor de Guion ofrece un entorno profesional de edición de guiones con formato estándar de la industria y potentes funciones de automatización que agilizan tu flujo de escritura.
-</Aside>
+## Escribir en el editor
 
 <Steps>
 <ol>
 
 <li>
 
-**Detección inteligente de elementos**
+**Detección automática de elementos**
 
-Clasificación automática de encabezados de escena (INT./EXT.), nombres de personaje, diálogos, acción y transiciones con estilo visual en tiempo real. Escribe con naturalidad y observa cómo tu guion se formatea profesionalmente solo.
+Los encabezados de escena (INT./EXT.), los nombres de personaje, el diálogo, la acción y las transiciones se reconocen mientras escribes y reciben su estilo al momento. Escribe como lo harías en papel y la página se formatea sola.
 
 </li>
 <li>
 
-**Controles manuales de anulación**
+**Fijar el elemento a mano**
 
-Control preciso con atajos: **Cmd+1** para Encabezado de Escena, **Cmd+2** para Personaje, **Cmd+3** para Diálogo, **Cmd+4** para Acción, **Cmd+5** para Acotación, **Cmd+6** para Transición, **Cmd+7** para Letra de canción, **Cmd+E** para elemento de texto centrado.
+En un ordenador o una tablet, hay una columna de botones a la izquierda de la página: **Scene Heading** (encabezado de escena), **Action** (acción), **Character** (personaje), **Parenthetical** (acotación), **Dialogue** (diálogo), **Transition** (transición) y **Lyrics** (letra de canción), y después **Bold** (negrita), **Italic** (cursiva), **Underline** (subrayado) y **Centered** (centrado). Haz clic en un botón de elemento para fijar la línea donde está el cursor, o en un botón de formato para dar formato a las palabras seleccionadas. Cada elemento tiene una tecla, en el mismo orden que la columna: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics y `Cmd / Ctrl + E` Centered. Deja el ratón sobre un botón para ver su tecla.
+
+Estas teclas cambiaron en la 2.0.0 para seguir el orden en que avanza un guion. Si prefieres las antiguas, puedes recuperarlas: consulta [Cambiar los atajos de teclado](/es/guides/keyboard-shortcuts#volver-a-poner-las-teclas-antiguas-del-guion).
 
 </li>
 <li>
 
 **Soporte de Fountain**
 
-Soporte básico de Fountain con elementos de sintaxis forzada (@Personaje, !Acción, .Escena) y formato de texto (\*cursiva\*, \*\*negrita\*\*, \_subrayado\_). Las secciones (#), sinopsis (=), notas en línea ([[ ]]), saltos de página (===) y el diálogo dual en paralelo no son compatibles.
+Soporte básico de Fountain con elementos de sintaxis forzada (@Personaje, !Acción, .Escena) y formato de texto (\*cursiva\*, \*\*negrita\*\*, \_subrayado\_). La negrita, la cursiva y el subrayado se guardan como estas marcas de Fountain, y por eso sobreviven al guardado y a la exportación. Las sinopsis (=), las notas en línea ([[ ]]), los saltos de página (===) y el diálogo dual en paralelo no son compatibles con el editor. Las secciones (#) tampoco, pero una importación de Fountain convierte una sección que contiene un encabezado de escena en ese encabezado de escena, y cualquier otra sección en una línea de acción.
 
 </li>
 <li>
 
 **Tipografía de la industria**
 
-Posicionamiento con precisión de caracteres usando fuente Courier Prime de 12 puntos, márgenes adecuados e indentación específica por elemento, siguiendo los estándares profesionales de guion.
+Posicionamiento con precisión de carácter en Courier Prime de 12 pt, márgenes correctos e indentación propia de cada elemento, según los estándares del guion.
 
 </li>
 
 </ol>
 </Steps>
 
+## Buscar texto
+
+Pulsa `Cmd / Ctrl + F` y se abre una barra de búsqueda sobre la página, con el teclado ya en su campo. Si tenías unas palabras seleccionadas en una línea, la barra empieza con ellas.
+
+Mientras escribes, todas las coincidencias se resaltan y la barra las cuenta, como "3 of 17", o dice "No results" (sin resultados). Recorre las coincidencias con los botones **Next** (siguiente) y **Previous** (anterior) de la barra, con `Enter` y `Shift + Enter`, con las teclas de flecha, o con `Cmd / Ctrl + G` y `Cmd / Ctrl + Shift + G` desde cualquier punto de la página. La búsqueda empieza donde estaba tu cursor y vuelve al principio al llegar al final. `Esc` o **Close** (cerrar) cierra la barra y te devuelve a donde estabas.
+
+La búsqueda es tolerante con los detalles pequeños: ignora mayúsculas, acentos, puntuación, espacios de más, comillas tipográficas y las marcas de negrita y cursiva de Fountain, así que "dont" encuentra "DON'T". No adivina erratas, una coincidencia nunca pasa de una línea a la siguiente, y se salta la portada y las escenas omitidas. Solo lee el guion, así que funciona en un guion bloqueado y para los miembros del equipo que solo pueden verlo.
+
+En el teléfono no hay barra de búsqueda.
+
 ## Importación y analíticas
 
 ### Importación de guiones multiformato
 
-¿Necesitas traer escritura desde otra app? Haz clic en el botón **Import** en la barra de menú superior del Editor de Guion. El archivo se analiza y se compara con tu guion actual, y una pantalla de revisión muestra cada cambio en paralelo antes de que se aplique nada — los aceptas o los rechazas cambio a cambio. En un guion bloqueado, los cambios que tocan material ya emitido esperan a tu decisión explícita. El recorrido completo está en [Importar guiones](/es/guides/importing-scripts).
+¿Necesitas traer texto escrito en otra app? Haz clic en el botón **Import** (importar) de la barra de menú superior del Editor de Guion, o pulsa `Cmd / Ctrl + Shift + I`, incluso mientras escribes. El archivo se analiza y se compara con tu guion actual, y una pantalla de revisión muestra cada cambio en paralelo antes de que se aplique nada. Los aceptas o los rechazas cambio a cambio. En un guion bloqueado, los cambios que tocan material ya emitido esperan tu decisión explícita. El recorrido completo está en [Importar guiones](/es/guides/importing-scripts).
 
 <CardGrid>
 <Card title="FDX (.fdx)">
-  Análisis profesional de XML con preservación completa de metadatos, formato de personajes y propiedades de escena.
+  Análisis de XML que conserva la portada, el formato de los caracteres y las propiedades de escena.
 </Card>
 
 <Card title="Fountain (.fountain)">
-  Soporte de formato nativo con elementos forzados, análisis de la página de título y eliminación de comentarios boneyard.
+  Elementos forzados, portadas y eliminación de comentarios boneyard. Las líneas de sección que contienen un encabezado de escena se convierten en encabezados de escena, y las portadas se leen en inglés, italiano, español, francés, alemán y portugués.
 </Card>
 
 <Card title="PDF de guion">
-  Extracción de texto avanzada con preservación del diseño usando librerías específicas por plataforma y soporte Unicode.
+  Extracción de texto de guiones en PDF, con un paso de configuración para decidir cómo se extrae el texto.
 </Card>
 
 <Card title="Texto plano (.txt)">
-  Detección heurística inteligente usando patrones de escena, reconocimiento de personajes y pistas contextuales.
+  Detección por patrones de escena, nombres de personaje y pistas de contexto.
 </Card>
 
 <Card title="Texto enriquecido (.rtf)">
-  Análisis RTF con extracción de estilos y conversión a texto limpio para el formato de guion.
+  Análisis de RTF con extracción de estilos y conversión a texto limpio para el formato de guion.
 </Card>
 </CardGrid>
 
 ### Analíticas de guion en tiempo real
 
-Una barra lateral de estadísticas en el editor de escritorio se actualiza en vivo mientras escribes. Muestra cinco métricas: páginas, escenas, líneas, palabras y caracteres.
+Una barra lateral de estadísticas en el editor de escritorio se actualiza en vivo mientras escribes. Muestra cinco métricas: Pages (páginas), Scenes (escenas), Lines (líneas), Words (palabras) y Characters (caracteres).
 
 <CardGrid>
 <Card title="Número de páginas en octavos">
-  El número de páginas se lee en octavos de guion, como 12 3/8 — la unidad que hablan los planes de rodaje. Sale de la misma paginación que renderiza el editor e imprime el PDF, así que es el recuento real, no una estimación.
+  El número de páginas se lee en octavos de guion, como 12 3/8, la unidad que usan los planes de rodaje. Sale de la misma paginación que muestra el editor e imprime el PDF, así que es el recuento real, no una estimación.
 </Card>
 
 <Card title="Escenas y líneas">
@@ -127,58 +147,48 @@ Una barra lateral de estadísticas en el editor de escritorio se actualiza en vi
 </Card>
 
 <Card title="Palabras y caracteres">
-  Totales en vivo de recuento de palabras y de caracteres mientras tecleas.
+  Totales en vivo de palabras y de caracteres mientras escribes.
 </Card>
 
 <Card title="Estadísticas de la selección">
-  Selecciona cualquier fragmento del guion y la barra lateral añade el recuento de caracteres de la selección y su duración en octavos de página — la respuesta rápida a "cuánto dura esta escena".
+  Selecciona cualquier fragmento del guion y la barra lateral añade el número de caracteres de la selección y su longitud en octavos de página, la respuesta rápida a "cuánto dura esta escena".
 </Card>
 </CardGrid>
 
 ## Integración con la Lista de Planos
 
-<Aside type="tip">
-Cierra la brecha entre el guion y la producción con un poblado inteligente de la lista de planos que analiza el contenido de tu guion y crea una cobertura completa automáticamente.
-</Aside>
+**Populate Shot List** lee el guion y crea la lista de planos a partir de él. Está en la barra de menú superior de la página de [Desglose](/es/breakdown), y en el teléfono es un icono en la barra de la app del Desglose. Desde el Editor de Guion, pulsa `Cmd / Ctrl + Shift + P`.
 
 <Steps>
 <ol>
 
 <li>
 
-**Análisis de contenido**
+**Elige qué crear**
 
-El sistema analiza el contenido de tu guion para entender escenas, interacciones entre personajes, secuencias de acción y momentos de diálogo.
-
-</li>
-<li>
-
-**Estimación inteligente de planos**
-
-Crea planos de cobertura según el tipo de contenido: cobertura de acción para secuencias, cobertura de diálogo para conversaciones y planos de reacción para momentos de personaje.
+**Scenes + Shots** (escenas y planos) crea las escenas y los planos estimados de cada una. **Scenes Only** (solo escenas) crea las escenas con un plano vacío cada una.
 
 </li>
 <li>
 
-**Colocación inteligente**
+**Elige una densidad de planos**
 
-Los planos se colocan cerca de su contenido fuente con descripciones que incluyen el texto real del guion, ayudando a los directores a entender POR QUÉ cada plano es necesario.
+**Light** (ligera), **Standard** (estándar) o **Detailed** (detallada) fija cuántos planos recibe cada escena. Esta opción se llama Shot Density.
 
 </li>
 <li>
 
-**Poblado flexible**
+**Fusionar o reemplazar**
 
-Elige entre los modos Reemplazar o Combinar para integrar con listas de planos existentes y preservar tus personalizaciones manuales.
+Cuando la lista de planos ya tiene planos, **Merge With Existing** (fusionar con lo existente) añade a ella, y **Replace Existing** (reemplazar lo existente) borra antes la lista actual. El diálogo dice cuántas escenas y planos añadiría o quitaría cada opción antes de que elijas.
 
 </li>
 
 </ol>
 </Steps>
 
-<Aside type="tip" title="Beneficios del poblado">
--   **Descripciones conscientes del contenido**: Las descripciones de planos incluyen contenido real del guion en lugar de texto genérico
--   **Cobertura basada en el tipo de elemento**: Diferentes tipos de plano según si el contenido es acción, diálogo o reacciones
--   **Colocación inteligente de planos**: Los planos de cobertura se colocan de forma inteligente cerca del contenido fuente, no amontonados al final de la escena
--   **Dirección accionable**: Ayuda a los directores a comprender el propósito de cada plano con contexto de contenido
+Cada plano recibe su propio elenco y una descripción tomada de la línea del guion de la que procede. El recorrido completo está en [Relleno automático](/es/guides/shot-list/populate).
+
+<Aside type="note">
+En el plan gratuito un proyecto admite hasta 25 escenas y 50 planos, y Populate deja de añadir escenas cuando la siguiente ya no cabría. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
 </Aside>

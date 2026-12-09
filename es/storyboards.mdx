@@ -1,72 +1,82 @@
 ---
 title: Storyboards
-lastUpdated: 2026-07-11
-description: "Herramientas de planificación visual que te ayudan a mapear escenas y visualizar tu visión creativa."
+lastUpdated: 2026-12-08
+description: "Herramientas de planificación visual que te ayudan a trazar las escenas y visualizar tu visión creativa."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-La funcionalidad de Storyboard de CineLog es una extensión visual de tu Lista de Planos Lineal. Proporciona un espacio de trabajo dedicado para planificar, secuenciar y revisar la composición visual de tu producción mediante diseños intuitivos. Los storyboards no son un conjunto de datos separado: son una presentación visual primaria de exactamente los mismos datos de planos. Cada panel del storyboard está vinculado 1:1 con un plano en tu Lista de Planos Lineal.
+La función Storyboard de CineLog es una extensión visual de tu Lista de Planos Lineal. Ofrece un espacio de trabajo dedicado para planificar, ordenar y revisar la composición visual de tu producción mediante disposiciones intuitivas. Los storyboards no son un conjunto de datos aparte: son una presentación visual de exactamente los mismos datos de plano. Cada panel del storyboard está ligado 1:1 a un plano de tu Lista de Planos Lineal.
 
 ## Capacidades principales
 
 <CardGrid>
-<Card title="Múltiples diseños de perspectiva">
-  Visualiza tu storyboard horizontalmente (Vista Lineal), agrupado por escena (Vista Escena/Cuadrícula), o a pantalla completa en dispositivos móviles.
+<Card title="Varias disposiciones de vista">
+  Ve tu storyboard en horizontal (vista Lineal), agrupado por escena (vista Escena/Cuadrícula) o a pantalla completa en dispositivos móviles.
 </Card>
 
-<Card title="Paneles de medios enriquecidos">
-  Soporte para múltiples subidas de imagen por panel de plano. La primera imagen actúa como portada, con las alternativas a un deslizamiento de distancia.
+<Card title="Paneles con medios">
+  Varias imágenes por panel de plano, subidas, elegidas de tu biblioteca de medios o encontradas en /refs. La primera imagen actúa como portada, con las alternativas a un deslizamiento de distancia.
 </Card>
 
-<Card title="Secuenciación con arrastrar y soltar">
-  Reordena planos visualmente. Los cambios se sincronizan inmediatamente con tu Lista de Planos.
+<Card title="Ordenación con arrastrar y soltar">
+  Reordena los planos visualmente. Los cambios se sincronizan de inmediato con tu Lista de Planos.
 </Card>
 
 <Card title="Presentación personalizable">
-  Usando los Ajustes de Visualización, personaliza profundamente cómo se renderizan los paneles. En modo Cuadrícula, ajusta explícitamente el número de columnas (de 1 a 10). En modo Lineal, define el ancho exacto del panel. También puedes ajustar el espaciado entre paneles globalmente.
+  Con Display Settings (ajustes de visualización), personaliza a fondo cómo se muestran los paneles. En el modo Grid, ajusta el número de columnas (de 1 a 10). En el modo Linear, define el ancho exacto del panel. También puedes ajustar de forma global el espacio entre paneles.
 </Card>
 </CardGrid>
 
 ## Uso detallado y flujos de trabajo
 
-### Subir y gestionar contenido
+### Añadir y gestionar imágenes
 
-Toca para subir
+Añadir una imagen
 
-Toca el área de imagen de un panel para subir medios. Se abre el selector de imágenes de tu dispositivo — galería de fotos en teléfono, explorador de archivos en escritorio — y las imágenes se suben directamente a ese plano.
+Toca el área de imagen de un panel vacío. CineLog pregunta de dónde viene la imagen, en un pequeño menú donde hiciste clic (un panel en un teléfono):
 
-Desplázate por secuencias
+- **Choose from Media Library** (elegir de la biblioteca de medios) abre el diálogo de PreVis del plano en su pestaña **Library**, con toda la biblioteca de tu espacio de trabajo. Elige imágenes de cualquier proyecto o carpeta y pulsa **Choose** (elegir).
+- **Upload from Computer** (subir desde el ordenador) abre el selector de tu dispositivo (dice Phone, Tablet o Device según lo que estés usando). Las imágenes se suben a ese plano y aparecen en el [Explorador de Medios](/es/mediaexplorer) del proyecto.
+- **Find on /refs** (buscar en /refs) busca en la biblioteca de fotogramas de películas de [/refs](https://therefs.org), y los fotogramas que añades pasan a ser las imágenes del plano. Consulta [Fotogramas de Referencia](/es/referenceframes).
 
-Si subes varias imágenes a un solo panel, toca cerca de los bordes del panel para recorrer la secuencia, o toca el centro para abrir la vista expandida.
+Una imagen es un solo archivo en tu biblioteca, así que la misma puede estar en varios planos, y en otros proyectos, sin una segunda subida.
+
+Gestionar las imágenes de un panel
+
+En un panel que ya tiene imágenes, toca el centro de la imagen para abrir la vista ampliada, y pulsa **Manage PreVis** (gestionar PreVis). En un teléfono, toca dos veces la imagen. El diálogo de PreVis muestra las imágenes propias del plano en una pestaña y la **Library** en la otra, con el botón de subir y **Find on /refs** en la parte superior. Mantén pulsada una imagen para arrastrarla a un nuevo orden. **Unassign Selected (N)** (desasignar seleccionadas) quita imágenes del plano y las deja en la biblioteca.
+
+Recorrer secuencias
+
+Si subes varias imágenes a un solo panel, toca cerca de los bordes del panel para recorrer la secuencia, o toca el centro para abrir la vista ampliada.
 
 Imagen de portada
 
-La primera imagen en el orden de un panel es la portada que se muestra en la vista Cuadrícula y se incluye en las exportaciones a PDF. Reordena las imágenes de un panel para cambiar cuál es la portada.
+La primera imagen en el orden de un panel es la portada que se muestra en la vista Grid y se incluye en las exportaciones a PDF. Reordena las imágenes de un panel en el diálogo de PreVis para cambiar cuál es la portada.
 
-### Trabajar con vistas
+### Trabajar con las vistas
 
-#### Vista Lineal (Escritorio/Tablet)
+#### Vista Lineal (escritorio/tablet)
 
-Una línea temporal horizontal. Puedes ajustar el zoom para ver ~2 paneles grandes o ~4 paneles más pequeños en pantalla. Lineal es para revisar la secuencia — el reordenamiento por arrastre se hace en la vista Cuadrícula, no aquí.
+Una línea de tiempo horizontal. Puedes ajustar el zoom para ver unos 2 paneles grandes o unos 4 paneles más pequeños en pantalla. Lineal es para revisar la secuencia. El reordenamiento por arrastre se hace en la vista de Cuadrícula, no aquí.
 
 #### Vista Escena / Cuadrícula
 
-Abre una cuadrícula vertical (hasta 10 columnas) de los planos de todo tu proyecto, agrupados por escena con marcadores entre escenas. Esto proporciona una excelente vista general de alto nivel de tu cobertura, y es donde ocurre el reordenamiento — mantén pulsada una tarjeta y arrástrala, soltándola en la sección de otra escena para moverla allí. El reordenamiento se aplica a los planos subyacentes, así que las letras de plano se actualizan para coincidir.
+Abre una cuadrícula vertical (hasta 10 columnas) con los planos de todo tu proyecto, agrupados por escena con marcadores entre escenas. Ofrece una excelente vista general de tu cobertura, y es donde se reordena: mantén pulsada una tarjeta y arrástrala, y suéltala en la sección de otra escena para moverla allí. El reordenamiento se aplica a los planos subyacentes, así que las letras de plano se actualizan en consecuencia.
 
-## Consejos avanzados y particularidades por plataforma
+## Consejos y particularidades por plataforma
 
-### Carrusel Lineal en móvil
+### Carrusel Lineal en el teléfono
 
-En teléfonos, la vista Lineal se transforma en un carrusel deslizable a página completa. Deslizar directamente sobre el **área de imagen** alterna entre las múltiples imágenes subidas a ese plano específico. Deslizar sobre el **área de metadatos** en la parte inferior navega al plano siguiente o anterior por completo.
+En los teléfonos, la vista Lineal se transforma en un carrusel deslizable a página completa. Deslizar directamente sobre el **área de imagen** recorre las distintas imágenes subidas a ese plano concreto. Deslizar sobre el **área de metadatos** de la parte inferior pasa al plano siguiente o al anterior.
 
 ### Doble toque para editar (móvil)
 
-En teléfonos, todos los campos tocables requieren un **doble toque** para editar y así prevenir cambios accidentales al deslizar. Tablets y escritorios funcionan con un solo toque.
+En los teléfonos, todos los campos que se pueden tocar requieren un **doble toque** para editarse, para evitar cambios accidentales al deslizar. Las tablets y los ordenadores funcionan con un solo toque.
 
-### Relaciones de aspecto de previsualización
+### Relaciones de aspecto de PreVis
 
-Las vistas de storyboard renderizan automáticamente tus imágenes en la relación de aspecto real seleccionada por el usuario, incluidos formatos verticales altos como 9:16 (formato TikTok/Reels) sin recortes.
+Las vistas de storyboard muestran automáticamente tus imágenes en la relación de aspecto real que elegiste, incluidos los formatos verticales altos como 9:16, sin recortar.
 
 ### Exportación profesional a PDF
 
-Genera hojas en PDF limpias y listas para producción directamente desde tus vistas de storyboard. Pulsa `Cmd+P` para configurar una exportación a PDF, con controles para la relación de aspecto, el ajuste de imagen, las columnas por página, el tamaño de página, el rango de escenas y el espaciado. Cada panel renderiza su imagen junto con los metadatos de su plano.
+Genera hojas en PDF limpias y listas para producción directamente desde tus vistas de storyboard. **Export** (exportar) en la barra, o `Cmd / Ctrl + P`, abre **Export Storyboard**, con controles para la relación de aspecto, el ajuste de la imagen, las columnas por página, la orientación de la página, el rango de escenas y el espaciado. Cada panel muestra su imagen junto con los metadatos de su plano.

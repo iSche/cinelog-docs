@@ -1,16 +1,16 @@
 ---
 title: Storyboards
-lastUpdated: 2026-07-11
-description: "Visual planning for your whole project, grouped by scene — previs frames per shot, linear or grid layout, export to PDF. Reordering a storyboard reorders the underlying shots."
+lastUpdated: 2026-12-08
+description: "Visual planning for your whole project, grouped by scene — PreVis frames per shot, linear or grid layout, export to PDF. Reordering a storyboard reorders the underlying shots."
 ---
 
-A storyboard in CineLog is a visual view of your whole project's shots, grouped by scene, with previs frames attached. It isn't a separate copy of the data — it sits on top of the shot list, so reordering a storyboard reorders the underlying shots.
+A storyboard in CineLog is a visual view of your whole project's shots, grouped by scene, with PreVis frames attached. It isn't a separate copy of the data — it sits on top of the shot list, so reordering a storyboard reorders the underlying shots.
 
 This guide assumes [The basics](/guides/introduction).
 
 ## What a storyboard is
 
-A view of your whole project's shots, grouped by scene, showing previs frames and the main shot fields. Both layouts scroll through every scene in one continuous view, with scene markers between scenes — the scene picker in the toolbar jumps to a scene rather than filtering to it. It doesn't duplicate shots; it's a layer over the shot list.
+A view of your whole project's shots, grouped by scene, showing PreVis frames and the main shot fields. Both layouts scroll through every scene in one continuous view, with scene markers between scenes — the scene picker in the toolbar jumps to a scene rather than filtering to it. It doesn't duplicate shots; it's a layer over the shot list.
 
 ## Layouts
 
@@ -21,11 +21,15 @@ Two display modes:
 
 Switch from the Storyboard entry in the sidebar on desktop (Linear is the default; pick "Grid View" to switch). On phone, use the Linear/Grid pill at the bottom of the screen.
 
-## Adding previs frames
+## Adding PreVis frames
 
-Tap an empty previs cell on a shot. Your device's image picker opens — photo gallery on phone, file browser on desktop. The images you select upload directly to that shot, and they appear in the project's media library under it.
+Tap an empty PreVis cell on a shot. CineLog asks where the picture comes from:
 
-Frames belong to their shot — a frame is never shared across shots, so changing one shot's frames never affects another. To add, replace, or remove frames on a shot that already has previs, use the Manage PreVis Files dialog from the shot list's previs overlay.
+- **Choose from Media Library** opens the shot's PreVis dialog on its **Library** tab, which shows your whole workspace library. Pick pictures from any project or folder and press **Choose**.
+- **Upload from Computer** (it says Phone, Tablet or Device to match what you're on) opens your device's picker. The pictures upload to that shot and appear in the project's [Media Explorer](/mediaexplorer).
+- **Find on /refs** searches the [/refs](https://therefs.org) library of film frames, and the frames you add become the shot's PreVis. See [Reference frames](/referenceframes).
+
+A frame is one file in your library, attached to the shots that use it. The same picture can be on two shots, or in two projects, without a second upload, and taking it off one shot leaves it on the others. To add, reorder, or take frames off a shot that already has PreVis, open its PreVis dialog: **Manage PreVis Files** in the shot list's PreVis overlay, or **Manage PreVis** in the storyboard's expanded view. There, **Unassign Selected (N)** takes frames off the shot and keeps them in the library; **Delete Selected (N)** asks whether to remove the files from the project or delete them everywhere.
 
 ## Reordering frames
 
@@ -37,7 +41,7 @@ Grid columns, spacing, aspect ratio (Flexible by default — each frame's native
 
 ## Export
 
-`Cmd / Ctrl + P` exports the storyboard to PDF, rendered locally.
+**Export** on the bar opens **Export Storyboard**, which saves the storyboard as a PDF made on your device. `Cmd / Ctrl + P` opens it too.
 
 ## If this isn't working
 

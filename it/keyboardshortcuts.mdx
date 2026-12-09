@@ -1,61 +1,233 @@
 ---
 title: Scorciatoie da tastiera
-lastUpdated: 2026-09-04
-description: "Ogni scorciatoia da tastiera in CineLog, raggruppata per contesto. La finestra di dialogo in-app (Cmd / Ctrl + K) è un riferimento separato, mantenuto a mano, che può restare indietro."
+lastUpdated: 2026-12-08
+description: "Ogni scorciatoia da tastiera predefinita di CineLog, raggruppata per pagina come le raggruppa l'elenco Keyboard Shortcuts dell'app. Ogni tasto si può cambiare, e i tuoi tasti vengono salvati nel tuo account."
 ---
+import { Aside } from '@astrojs/starlight/components';
 
-Gli utenti Mac vedono `Cmd`; gli utenti Windows usano `Ctrl`. La finestra di dialogo in-app aperta con `Cmd / Ctrl + K` è un riferimento simile, mantenuto separatamente a mano, quindi può restare indietro rispetto a questa pagina.
+Questa pagina elenca i tasti con cui CineLog viene distribuito. Puoi cambiarli quasi tutti, e i tasti che imposti vengono salvati nel tuo account, quindi ti seguono sugli altri tuoi computer. Come cambiarne uno è spiegato in [Modificare le scorciatoie da tastiera](/it/guides/keyboard-shortcuts).
 
-Il telefono non espone un riferimento per gli hotkey — non c'è una finestra di dialogo in-app per il telefono, perché l'uso da telefono non implica tipicamente scorciatoie da tastiera. Gli utenti tablet con tastiera hardware possono usare ogni scorciatoia elencata qui.
+## Aprire l'elenco nell'app
 
-## Globali
+L'app ha lo stesso elenco integrato, e mostra sempre i tasti che hai adesso, compresi quelli che hai cambiato.
 
-- `[` — attiva/disattiva la sidebar sinistra (espansa ↔ collassata)
-- `Cmd / Ctrl + K` — apri la finestra delle scorciatoie da tastiera
-- `Cmd / Ctrl + Shift + M` — cambia tema (chiaro / scuro)
+- Apri il menu **More** (l'ingranaggio in fondo alla sidebar) e scegli **Keyboard Shortcuts** (scorciatoie da tastiera). Si apre una pagina con ogni scorciatoia, raggruppata per pagina.
+- Oppure premi `Cmd / Ctrl + K` in qualsiasi pagina, anche mentre stai scrivendo. Si apre una finestra con le scorciatoie della pagina in cui ti trovi per prime. Premi di nuovo `Cmd / Ctrl + K` o `Esc` per chiuderla.
 
-## Lista delle Inquadrature (Lineare e Produzione)
+## Come leggere i tasti
 
-- `Cmd / Ctrl + N` — aggiungi un'inquadratura (o un banner se sei in vista Produzione)
-- `Shift + D` — attiva/disattiva le [Impostazioni di Visualizzazione](/it/guides/shot-list/display-settings)
-- `Shift + L` — alterna il layout delle colonne (fit ↔ scroll)
-- `Shift + M` — alterna altezza riga compatta ↔ espansa
-- `Shift + S` — attiva/disattiva il pannello laterale della sceneggiatura. Solo in vista Lineare, in Produzione non fa nulla
-- `1` fino a `9` — attiva/disattiva la visibilità delle prime nove colonne dopo le colonne fisse Stato / Inquadratura / Giorno
-- `Esc` — cancella la selezione corrente
-- `Delete` / `Backspace` — elimina in blocco gli elementi selezionati
+`Cmd / Ctrl` significa `Cmd` su Mac e iPad, e `Ctrl` su Windows, Linux e Android. Nel browser su app.cinelog.com segue il tuo computer, quindi un browser su Mac usa `Cmd`. `Alt` è il tasto Option su Mac.
 
-## Editor di Sceneggiatura
+Le scorciatoie di una pagina funzionano solo in quella pagina, e quelle General funzionano ovunque. Breakdown conta come pagina a sé, quindi i tasti dello Script Editor lì non funzionano. Una scorciatoia richiede esattamente i suoi tasti: `Cmd / Ctrl + Shift + 1` non imposta una Scene Heading.
 
-- `Cmd / Ctrl + 1` fino a `7` — imposta il tipo del paragrafo corrente (1 intestazione di scena, 2 personaggio, 3 dialogo, 4 azione, 5 parentetica, 6 transizione, 7 versi)
-- `Cmd / Ctrl + B` / `I` / `U` — grassetto / corsivo / sottolineato
-- `Cmd / Ctrl + E` — imposta il paragrafo corrente al tipo di elemento testo centrato (non un toggle di allineamento generale)
-- `Cmd / Ctrl + I` — con il cursore sul testo, attiva/disattiva il corsivo. Altrimenti avvia un'importazione di sceneggiatura (il selettore di file e la [revisione dell'importazione](/it/guides/importing-scripts)) — come il pulsante **Import**, che porta la scorciatoia sulla sua etichetta
-- `Shift + Return` — interruzione di riga all'interno dell'elemento corrente
-- `Shift + P` — Popola da Sceneggiatura (funziona qui nell'Editor di Sceneggiatura; inerte sulla lista delle inquadrature)
+"Nessun tasto" significa che la scorciatoia viene distribuita senza. È comunque nell'elenco, e puoi darle un tasto.
 
-### Zoom
+## General
 
-- `Cmd / Ctrl + =` / `Cmd / Ctrl + -` — zoom avanti / indietro (passi del 25%, 50–200%)
-- `Cmd / Ctrl + 0` — reimposta lo zoom all'adattamento alla larghezza
-- `Cmd / Ctrl + scroll` — zoom sul puntatore (funziona anche la pinzata)
+| Scorciatoia | Tasto predefinito |
+|---|---|
+| Keyboard Shortcuts | `Cmd / Ctrl + K` |
+| Toggle Sidebar | `Cmd / Ctrl + \` |
+| Toggle Light / Dark | Nessun tasto |
+| Clear Selection | `Esc` |
+| Delete Selected | `Delete` o `Backspace` |
+| Export | `Cmd / Ctrl + P` |
+| Undo | `Cmd / Ctrl + Z` |
+| Redo | `Cmd / Ctrl + Shift + Z`, e anche `Ctrl + Y` su Windows, Linux e Android |
 
-### Pagina del titolo
+**Export** salva la pagina in PDF nella Shot List, nella Production Shot List e nello Storyboard. Nell'AV Script apre la finestra di condivisione sul lato Export. **Undo** e **Redo** agiscono sulla pagina in cui ti trovi, come i due pulsanti all'estremità sinistra della sua barra. Vedi [Annulla e Aggiornamenti](/it/undo). **Delete Selected** chiede conferma prima di eliminare.
 
-- `Tab` / `Shift + Tab` — campo successivo / precedente della pagina del titolo, con il valore già selezionato; `Tab` sull'ultimo campo entra nel corpo della sceneggiatura
+## Projects
 
-## Editor dei tag dello spoglio
+| Scorciatoia | Tasto predefinito |
+|---|---|
+| New Project | `Cmd / Ctrl + N` |
 
-- `1` fino a `9` — scegli una delle prime nove categorie (mentre nessun campo ha il focus)
-- `Tab` — salta al campo Element con il testo selezionato
-- `Enter` — salva il tag
-- `Esc` — chiudi senza salvare
+## Pitch Deck
 
-## Esportazioni
+| Scorciatoia | Tasto predefinito |
+|---|---|
+| Duplicate | `Cmd / Ctrl + D` |
+| Copy | `Cmd / Ctrl + C` |
+| Cut | `Cmd / Ctrl + X` |
+| Paste | `Cmd / Ctrl + V` |
+| Select All | `Cmd / Ctrl + A` |
+| Bring Forward | `Cmd / Ctrl + ]` |
+| Send Backward | `Cmd / Ctrl + [` |
+| To Front | `Cmd / Ctrl + Shift + ]` |
+| To Back | `Cmd / Ctrl + Shift + [` |
+| Lock | `Cmd / Ctrl + L` |
+| Unlock | `Cmd / Ctrl + Alt + L` |
+| Copy Style | `Cmd / Ctrl + Alt + C` |
+| Paste Style | `Cmd / Ctrl + Alt + V` |
+| Flip Horizontal | Nessun tasto |
+| Flip Vertical | Nessun tasto |
+| Nudge Left, Right, Up, Down | I tasti freccia |
+| Nudge Left, Right, Up, Down by 10 | `Shift` + i tasti freccia |
+| Next Element | `Tab` |
+| Previous Element | `Shift + Tab` |
+| Edit Element | `Enter` (`Return` su Mac) |
+| New Slide | `Cmd / Ctrl + N` |
+| Previous Slide | `Page Up` |
+| Next Slide | `Page Down` |
+| Zoom In | `Cmd / Ctrl + =` o `Cmd / Ctrl + Shift + =` |
+| Zoom Out | `Cmd / Ctrl + -` |
+| Actual Size | `Cmd / Ctrl + 0` |
+| Zoom to Fit | `Cmd / Ctrl + Alt + 0` |
+| Zoom to Selection | `Cmd / Ctrl + Shift + 0` |
+| Format Panel | `Cmd / Ctrl + Alt + I` |
+| Present | `Cmd / Ctrl + Alt + P` |
+| Present from the First Slide | `Cmd / Ctrl + Alt + Shift + P` |
+| Link | `Cmd / Ctrl + K` mentre scrivi in un riquadro di testo |
 
-- `Cmd / Ctrl + P` — esporta la vista corrente in PDF su lista delle inquadrature e storyboard; sullo Script AV apre la finestra di condivisione in modalità esportazione. Non è associato agli ordini del giorno — usa invece il pulsante Esporta nella barra del menu in alto dell'ordine del giorno.
+Duplicate, Select All e Delete Selected agiscono sulle slide invece che sugli elementi mentre l'elenco delle slide ha la tastiera. Dentro un riquadro di testo, `Cmd / Ctrl + K` è Link, non l'elenco delle scorciatoie.
 
-## Note
+Questi tasti del Pitch Deck sono nell'elenco ma non si possono cambiare:
 
-- `Cmd / Ctrl + N` è context-sensitive: un'inquadratura in vista Lineare, un banner in Produzione. `Shift + S` funziona solo in Lineare. La lista sopra annota entrambi.
-- La finestra di dialogo in-app (`Cmd / Ctrl + K`) mostra la maggior parte di queste scorciatoie, ma non tutte — non ha una sezione Script AV, e la sua lista è mantenuta a mano, quindi può restare indietro rispetto a questa pagina.
+| Scorciatoia | Tasto |
+|---|---|
+| Bold, Italic, Underline in un riquadro di testo | `Cmd / Ctrl + B`, `Cmd / Ctrl + I`, `Cmd / Ctrl + U` |
+| Presenting: Next Slide | `→`, `↓`, `Space`, `Enter` o `Page Down` |
+| Presenting: Previous Slide | `←`, `↑`, `Backspace` (`Delete` su Mac) o `Page Up` |
+| Presenting: First Slide | `Home` |
+| Presenting: Last Slide | `End` |
+| Stop Presenting | `Esc` |
+| Presenting: Black Screen | `B` |
+| Presenting: White Screen | `W` |
+| Presenting: Keys | `/` o `?` |
+
+Di più sui deck in [Pitch Deck](/it/pitchdeck).
+
+## Script
+
+Queste funzionano nella pagina Script Editor, e tutte funzionano mentre stai scrivendo nella sceneggiatura.
+
+| Scorciatoia | Tasto predefinito |
+|---|---|
+| Import Script | `Cmd / Ctrl + Shift + I` |
+| Populate Shot List | `Cmd / Ctrl + Shift + P` |
+| Scene Heading | `Cmd / Ctrl + 1` |
+| Action | `Cmd / Ctrl + 2` |
+| Character | `Cmd / Ctrl + 3` |
+| Parenthetical | `Cmd / Ctrl + 4` |
+| Dialogue | `Cmd / Ctrl + 5` |
+| Transition | `Cmd / Ctrl + 6` |
+| Lyrics | `Cmd / Ctrl + 7` |
+| Centered | `Cmd / Ctrl + E` |
+| Bold | `Cmd / Ctrl + B` |
+| Italic | `Cmd / Ctrl + I` |
+| Underline | `Cmd / Ctrl + U` |
+| Color Theming | `Cmd / Ctrl + Alt + T` |
+| Zoom In | `Cmd / Ctrl + =` o `Cmd / Ctrl + Shift + =` |
+| Zoom Out | `Cmd / Ctrl + -` |
+| Actual Size | `Cmd / Ctrl + 0` |
+| Fit Width | `Cmd / Ctrl + Alt + 0` |
+| Find | `Cmd / Ctrl + F` |
+| Find Next | `Cmd / Ctrl + G` |
+| Find Previous | `Cmd / Ctrl + Shift + G` |
+
+<Aside type="note" title="I tasti degli elementi sono cambiati nella 2.0.0">
+I tasti degli elementi ora seguono l'ordine in cui scorre una sceneggiatura: `1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, tenendo premuto `Cmd / Ctrl`. I pulsanti degli elementi accanto alla pagina sono nello stesso ordine. Se le tue mani conoscono i vecchi tasti, puoi rimetterli nell'elenco. Vedi [Modificare le scorciatoie da tastiera](/it/guides/keyboard-shortcuts).
+</Aside>
+
+**Color Theming** mostra o nasconde i colori degli elementi sulla pagina. **Actual Size** mostra la pagina al 100%, e **Fit Width** la adatta alla finestra, come cliccare la percentuale di zoom nella barra. Su telefono la sceneggiatura non ha zoom né barra di ricerca, quindi lì quei tasti non fanno nulla.
+
+## Breakdown
+
+| Scorciatoia | Tasto predefinito |
+|---|---|
+| Find | `Cmd / Ctrl + F` |
+| Find Next | `Cmd / Ctrl + G` |
+| Find Previous | `Cmd / Ctrl + Shift + G` |
+
+## AV Script
+
+| Scorciatoia | Tasto predefinito |
+|---|---|
+| New Row | `Cmd / Ctrl + N` |
+
+## Shot List
+
+| Scorciatoia | Tasto predefinito |
+|---|---|
+| New Shot | `Cmd / Ctrl + N` |
+| Script Panel | `Shift + S` |
+| Import | Nessun tasto |
+| Display Settings | `Shift + D` |
+| Columns Layout | `Shift + L` |
+| Display Mode | `Shift + M` |
+| Column 1 to Column 9 | Nessun tasto |
+
+**Columns Layout** alterna tra lo scorrimento delle colonne e il loro adattamento alla larghezza, e **Display Mode** tra righe compatte ed espanse. Da **Column 1** a **Column 9** mostrano o nascondono le colonne della lista, in ordine. Prima erano i semplici tasti numerici. Ora non hanno un tasto finché non gliene dai uno.
+
+## Production Shot List
+
+| Scorciatoia | Tasto predefinito |
+|---|---|
+| New Banner | `Cmd / Ctrl + N` |
+| Display Settings | `Shift + D` |
+| Columns Layout | `Shift + L` |
+| Display Mode | `Shift + M` |
+| Column 1 to Column 9 | Nessun tasto |
+
+## Storyboard
+
+| Scorciatoia | Tasto predefinito |
+|---|---|
+| New Shot | `Cmd / Ctrl + N` |
+| Display Settings | `Shift + D` |
+
+## Cast & Crew
+
+| Scorciatoia | Tasto predefinito |
+|---|---|
+| Display Settings | `Shift + D` |
+
+## Media
+
+Queste funzionano in Media Explorer. Tutte tranne Rename Folder richiedono che la griglia abbia la tastiera: clicca nella griglia per dargliela.
+
+| Scorciatoia | Tasto predefinito |
+|---|---|
+| Rename Folder | `F2` |
+| Select Left, Right, Up, Down | I tasti freccia |
+| Extend Selection Left, Right, Up, Down | `Shift` + i tasti freccia |
+| Select All | `Cmd / Ctrl + A` |
+| Open | `Enter` (`Return` su Mac) o `Space` |
+
+## Tasti che non sono nell'elenco
+
+Alcuni tasti appartengono a un solo controllo. Non sono scorciatoie, quindi non sono nell'elenco e non si possono cambiare.
+
+**Nella sceneggiatura**
+
+- `Shift + Return`: un'interruzione di riga dentro lo stesso elemento.
+- `Tab` e `Shift + Tab` nella pagina del titolo: il campo successivo e quello precedente, con il testo selezionato. `Tab` sull'ultimo campo entra nella sceneggiatura.
+- `Cmd / Ctrl` + scroll, o un pinch: zoom della pagina.
+
+**Nella barra di ricerca** (Script Editor e Breakdown)
+
+- `↓` o `Enter`: la corrispondenza successiva.
+- `↑` o `Shift + Enter`: la corrispondenza precedente.
+- `Esc`: chiude la barra e torna al punto della sceneggiatura in cui eri.
+
+**Nell'editor dei tag dello spoglio**
+
+- Da `1` a `9`: scegli una delle prime nove categorie, mentre nessun campo ha la tastiera.
+- `Tab`: va al campo Element con il testo selezionato.
+- `Enter`: tagga.
+- `Esc`: chiude senza taggare.
+
+**In un riquadro dei commenti del Pitch Deck**
+
+- `Cmd / Ctrl + Enter`: invia il commento. `Enter` da solo inizia una nuova riga.
+
+## Nel browser
+
+Un browser tiene alcuni tasti per sé e non li passa mai alla pagina: nuova finestra, nuova scheda, chiudi scheda e riapri scheda (`Cmd / Ctrl + N`, `T`, `W`, `Shift + N` e `Shift + T`), e su Mac anche `Cmd + Q`. Nel browser, i tasti di New Shot, New Banner, New Row, New Project e New Slide aprono invece una finestra del browser. Funzionano nelle app desktop e mobile. Se lavori nel browser, dai a quelle scorciatoie un altro tasto nell'elenco, oppure usa i pulsanti. Di più in [CineLog nel browser](/it/guides/cinelog-in-the-browser).
+
+## Su telefono o tablet
+
+Con una tastiera hardware, un iPad o un tablet Android usa ogni scorciatoia di questa pagina. Un iPad usa `Cmd`.
+
+Su un telefono con una tastiera hardware, i tasti delle pagine funzionano e `Cmd / Ctrl + K` apre l'elenco, ma su telefono l'elenco serve solo a leggere e a eseguire comandi: i tasti si cambiano su un computer o un tablet. Lo sheet More del telefono non ha una riga Keyboard Shortcuts.

@@ -1,57 +1,92 @@
 ---
-title: Configurações de Exibição
-lastUpdated: 2026-08-08
-description: "Visibilidade e ordem de colunas, colunas personalizadas, formato de numeração de planos, largura da barra lateral do roteiro, formato de data, altura de linha — tudo que controla como a decupagem aparece na tela."
+title: Configurações de exibição
+lastUpdated: 2026-12-08
+description: "Tamanho das linhas, layout das colunas, visibilidade e ordem das colunas, colunas personalizadas, formato de numeração dos planos, proporção do PreVis, largura do painel do roteiro, formato de data e cores das linhas de cena: tudo o que controla a aparência da decupagem na tela."
 ---
 
-As Configurações de Exibição controlam como a decupagem aparece — quais colunas são visíveis, em que ordem, como os planos são numerados. As configurações são em nível de projeto e se propagam via CineSync, então ajustes feitos no desktop aparecem no app mobile em segundos.
+Display Settings (configurações de exibição) controla a aparência da decupagem: quais colunas ficam visíveis e em que ordem, o tamanho das linhas, como os planos são numerados. As configurações são salvas com o projeto, então os ajustes feitos no desktop aparecem no seu celular em segundos.
 
-`Shift + D` alterna a sobreposição de Configurações de Exibição.
+## Abrir Display Settings
 
-## Visibilidade de colunas
+No desktop e no tablet, clique em **Display** (exibição) na ponta direita da barra da decupagem, ou pressione `Shift + D`. Isso abre um painel com três grupos lado a lado: as configurações gerais, **PreVis Aspect Ratio** (proporção do PreVis) e **Column Visibility** (visibilidade das colunas). Clique fora dele, pressione `Esc` ou pressione `Shift + D` de novo para fechá-lo.
 
-Alterne qualquer coluna ligando ou desligando pela sobreposição de Configurações de Exibição. Para alterações rápidas sem abrir as Configurações de Exibição, as teclas numéricas `1` a `9` alternam as primeiras nove colunas após as colunas fixas Status, Plano e Dia, diretamente na visualização da lista.
+No celular, toque no ícone de Display Settings (os controles deslizantes) na barra do app. Um sheet **Display** abre com as configurações que fazem sentido em um celular. Veja [No celular](#no-celular) abaixo.
 
-## Reordenando colunas
+Display Settings aparece para quem pode editar a decupagem. Veja [Funções e acesso](/pt/guides/roles-and-access).
 
-Reordene as colunas arrastando o cabeçalho de uma coluna para a esquerda ou direita na decupagem principal. As três colunas fixas do sistema — Status, Plano e Dia — permanecem travadas nas posições mais à esquerda e não podem ser movidas.
+## Tamanho das linhas e layout das colunas
 
-A sobreposição de Configurações de Exibição controla a visibilidade de colunas, a altura de linha, o formato de numeração e as colunas personalizadas — não a ordem das colunas.
+- **Size** (tamanho) define a altura das linhas, de 30 a 200 px.
+- **Columns Layout** (layout das colunas) escolhe entre **Fit**, que encaixa as colunas na janela, e **Scroll**, que mantém cada coluna em sua largura e deixa você rolar para os lados para ver mais. `Shift + L` alterna entre os dois sem abrir Display Settings.
+
+`Shift + M` alterna as linhas entre compactas e expandidas. Não há botão para isso no painel.
+
+## Visibilidade das colunas
+
+**Column Visibility** tem uma chave para cada coluna, exceto Status, Shot e Day, que sempre ficam. As nove primeiras linhas mostram um número de 1 a 9: é o lugar da coluna na lista de Keyboard Shortcuts (atalhos de teclado), como **Column 1** a **Column 9**. Esses comandos vêm sem tecla, e você pode dar a cada um uma tecla para mostrar ou ocultar a coluna direto da lista. Veja [Alterar atalhos de teclado](/pt/guides/keyboard-shortcuts).
+
+## Reordenar colunas
+
+Reordene as colunas arrastando um cabeçalho de coluna da decupagem principal para a esquerda ou para a direita. As três colunas de sistema, Status, Shot e Day, ficam à esquerda e não podem ser movidas.
+
+O painel Display Settings controla a visibilidade das colunas, o tamanho das linhas, o formato de numeração e as colunas personalizadas, não a ordem das colunas.
 
 ## Colunas personalizadas
 
-Adicione suas próprias colunas pelas Configurações de Exibição dando um nome a cada uma. As colunas personalizadas armazenam texto livre. Uma vez adicionada, a coluna aparece automaticamente na lista do desktop e na visualização expandida do mobile — sem setup por plataforma. Colunas personalizadas participam da exportação em PDF.
+Digite um nome no campo **Custom Column** (coluna personalizada) na parte de baixo de Column Visibility, depois clique em **Add Column** (`+`) ou pressione `Return`. A nova coluna fica ligada e entra depois das outras. Um nome vazio ou já usado mostra um erro abaixo do campo.
 
-## Formato de numeração de planos
+As colunas personalizadas guardam texto livre. Depois de adicionada, a coluna aparece automaticamente na lista do desktop e no plano expandido do celular, sem configuração por dispositivo. As colunas personalizadas entram na exportação em PDF.
 
-Três formatos são suportados, exibidos na sobreposição com amostras ao vivo:
+Para excluir uma coluna personalizada, pressione e segure a linha dela em Column Visibility e confirme **Delete Column?** (excluir coluna?).
 
-- **US** — `1A`, `1B`, `1C`. Cena + letra.
-- **EU** — `1.1`, `1.2`, `2.1`.
-- **UK** — `1`, `2`, `3`. Contínuo ao longo do projeto.
+## Formato de numeração dos planos
 
-São os mesmos três formatos que as configurações de exibição do Roteiro AV e do Storyboard oferecem, com os mesmos nomes. O formato é uma preferência de exibição — ele muda como os números são mostrados sem alterar os planos subjacentes, então você pode trocar entre os formatos livremente e voltar a qualquer momento.
+Há três formatos em **Shot Numbers** (números dos planos), cada um mostrado com um exemplo:
 
-## Barra lateral do roteiro, rolagem automática e datas
+- **US**: `1A, 1B, 1C`. Cena + letra.
+- **EU**: `1.1, 1.2, 2.1`.
+- **UK**: `1, 2, 3`. Contínuo pelo projeto inteiro.
 
-Mais três linhas vivem na sobreposição:
+São os mesmos três formatos que as configurações de exibição do Roteiro AV e do Storyboard oferecem, com os mesmos nomes. O formato é uma preferência de exibição: ele muda como os números são mostrados sem alterar os planos em si, então você pode trocar de formato à vontade e voltar a qualquer momento.
 
-- **Script Width** — quanto da janela a barra lateral do roteiro ocupa quando está aberta, de 30% a 50%.
-- **Script Auto-scroll** — se a barra lateral do roteiro acompanha você conforme se move pela lista.
-- **Date Format** — `M/D/Y`, `D/M/Y` ou `Y-M-D`. Esta é para o app inteiro: a mesma configuração aparece nos menus de Exibição em todo o CineLog, e mudá-la em qualquer lugar muda em todos, inclusive nos PDFs exportados que imprimem datas.
+## Proporção do PreVis
 
-## Altura de linha e modo de exibição
+**PreVis Aspect Ratio** define o formato do quadro da coluna PreVis: **Flexible** (flexível), ou uma das proporções fixas, como `16:9`. O Storyboard e o Roteiro AV usam a mesma configuração.
 
-`Shift + M` alterna entre alturas de linha compacta e expandida. As Configurações de Exibição têm um controle mais fino se quiser um tamanho intermediário.
+## Painel do roteiro, rolagem automática e datas
+
+Mais três linhas ficam no painel:
+
+- **Script Width** (largura do roteiro): quanto da janela o painel do roteiro ocupa quando está aberto, de 30% a 50%. O painel abre com **Script** na barra da visualização Linear ou com `Shift + S`.
+- **Script Auto-scroll** (rolagem automática do roteiro): se o painel do roteiro acompanha você conforme você percorre a lista.
+- **Date Format** (formato de data): `M/D/Y`, `D/M/Y` ou `Y-M-D`. Esta vale para o app inteiro: a mesma configuração aparece nos menus Display de todo o CineLog, e mudá-la em um lugar a muda em todos, inclusive nos PDFs exportados que imprimem datas.
+
+## Cores das linhas
+
+**Scene Rows** (linhas de cena), em **Row Colors** (cores das linhas), define a cor com que a decupagem pinta os cabeçalhos de cena. Uma cena que tem sua própria cor, definida na lista, mantém essa cor.
+
+### Intensidades de cor
+
+Cada cor do seletor vem em três intensidades, empilhadas em uma coluna: uma viva em cima, a base no meio, uma suave embaixo. Tocar descendo por uma coluna dá a mesma cor com menos intensidade, então uma linha que você quer que grite e uma que você quer que sussurre podem ter a mesma cor em vez de duas cores diferentes.
+
+São doze colunas, uma por matiz. O neutro Charcoal que você vê no Cronograma não é oferecido aqui, porque ele é a cor de quebra de dia do Cronograma, não uma cor de linha da decupagem.
+
+## No celular
+
+O sheet **Display** do celular tem **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format**, **Row Colors** e **Column Visibility**. A linha de cada coluna personalizada diz "Custom Column - Long press to delete" (coluna personalizada, pressione e segure para excluir), e pressionar e segurar a exclui depois que você confirma. Tamanho das linhas, layout das colunas e painel do roteiro são configurações de desktop e tablet, e novas colunas personalizadas são adicionadas pelo painel do desktop ou do tablet.
 
 ## Sincronização entre dispositivos
 
-Todas as Configurações de Exibição são em nível de projeto e se propagam via CineSync. Um produtor ajustando colunas no desktop verá o mesmo conjunto de colunas no iPad em segundos.
+Todas as configurações de Display Settings são salvas com o projeto. Um produtor que ajusta as colunas no desktop vê o mesmo conjunto de colunas no iPad em segundos.
 
 ## Se isso não estiver funcionando
 
-*"Como reordeno as colunas?"* Arraste o cabeçalho de uma coluna na lista principal. As colunas fixas Status, Plano e Dia não podem ser movidas.
+*"Como eu reordeno as colunas?"* Arraste um cabeçalho de coluna na lista principal. As colunas Status, Shot e Day não podem ser movidas.
 
-*"Mudei o formato de número de plano e os números ficaram diferentes."* Isso é esperado — é uma configuração apenas de exibição. Volte ao formato anterior e a numeração original reaparece.
+*"As teclas numéricas não mostram nem ocultam mais as colunas."* As teclas de dígito foram tiradas das colunas. Dê a **Column 1** até **Column 9** teclas suas em Keyboard Shortcuts. Veja [Alterar atalhos de teclado](/pt/guides/keyboard-shortcuts).
 
-*"Minha coluna personalizada está no desktop mas não no mobile."* Ela deveria aparecer automaticamente. Tente forçar o fechamento e reabrir o app mobile. Se o indicador de sincronização mostra alterações pendentes, a nova coluna ainda não se propagou.
+*"Mudei o formato de numeração dos planos e os números estão diferentes."* Isso é esperado: é uma configuração só de exibição. Volte ao formato anterior e a numeração original reaparece.
+
+*"Não encontro o Display."* Ele aparece apenas para quem pode editar a decupagem: sua função precisa de **Edit** (editar) na linha Shot List. Veja [Funções e acesso](/pt/guides/roles-and-access).
+
+*"Minha coluna personalizada está no desktop, mas não no meu celular."* Ela deveria aparecer automaticamente. Tente forçar o encerramento do app no celular e abri-lo de novo. Se você estava offline quando adicionou a coluna, ela aparece assim que o desktop voltar a ficar online.

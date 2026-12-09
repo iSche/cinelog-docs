@@ -1,40 +1,40 @@
 ---
 title: "Cast & Crew"
-lastUpdated: 2026-08-08
-description: "Manage your film production team with roles, departments, custom roles, cast numbers, character links, workspace contacts, and role-based access control. Integrates directly with call sheets."
+lastUpdated: 2026-12-08
+description: "Manage your film production team with roles, departments, custom roles, cast numbers, character links, workspace contacts, and per-role View and Edit access. Integrates directly with call sheets."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-CineLog's Cast and Crew feature is designed to manage team collaboration securely. Organize your roster in the industry-standard hierarchy, add your own custom roles where the standard list falls short, number your cast for call sheets, and control who has access to your project data.
+CineLog's Cast and Crew feature is where you staff a production and decide who can open it. Organize your roster in the industry-standard hierarchy, add your own custom roles where the standard list falls short, number your cast for call sheets, and set what each role can see and change in your project.
 
 ## Core Features
 
 <CardGrid>
 <Card title="Industry Standard Hierarchy">
-  Organizes all members into a 3-level structure (**Group → Department → Role**) reflecting how real productions staff. When the standard list doesn't have the role you need, create a custom one — it becomes available across your whole workspace.
+  Organizes all members into a 3-level structure (**Group → Department → Role**) reflecting how real productions staff, from Producer to Key Grip, Grip and Dolly Grip. When the standard list doesn't have the role you need, create a custom one; it becomes available across your whole workspace.
 </Card>
 
-<Card title="Intelligent Role Planning">
-  Start delegating unassigned **Vacant Slots** during pre-production without needing to know exactly who you're hiring yet. The [Script Breakdown](/breakdown) can create numbered Talent slots for your characters automatically.
+<Card title="Role Planning">
+  Add roles as **Vacant Slots** during pre-production, before you know who you're hiring. The [Script Breakdown](/breakdown) can create numbered Talent slots for your characters automatically, and **Change Role** fixes a slot's role later without losing what's attached to it.
 </Card>
 
 <Card title="Cast Numbers & Characters">
   Every Talent slot carries a cast number and can be linked to a character from the breakdown. The numbers print on call sheets, and dragging cast rows renumbers the whole cast in order.
 </Card>
 
-<Card title="Role-Based Access Control">
-  Share your vision securely. Control what each role is allowed to access across your project, ensuring the right people see the right information.
+<Card title="Access by Role">
+  Each role has a View and an Edit tick per tool, set once per project and shared by everyone in that role. A person gets in only when you give them app access and they accept the invitation.
 </Card>
 
-<Card title="Dual Perspectives">
-  Quickly sort your network via the visual department Kanban board, or cycle through your global unified Contacts rolodex list.
+<Card title="Two Views">
+  The **Cast & Crew** board shows this project's departments and slots. **Contacts** is the plain list of everyone in your workspace's address book.
 </Card>
 </CardGrid>
 
 ## Detailed Usage & Workflows
 
 <Aside type="tip">
-Managing a growing crew is chaotic. By establishing a source of truth for Roles and Contacts, every other feature in CineLog becomes automated.
+Set up your roles and contacts once and the rest of CineLog uses them: call sheets, the schedule's cast and the breakdown's characters all draw on this roster.
 </Aside>
 
 <Steps>
@@ -44,30 +44,41 @@ Managing a growing crew is chaotic. By establishing a source of truth for Roles 
 
 **Planning Your Crew (Vacant Slots)**
 
-You don't need a single contact in your rolodex to begin staffing. Add standard industry roles (e.g. "Key Grip") to create a **Vacant Slot**. Once you hire someone, simply assign an existing or newly-invited contact to the slot. The role you assigned is then remembered on that contact for future projects.
+You don't need a single contact in your rolodex to begin staffing. Add standard industry roles (e.g. "Key Grip") to create a **Vacant Slot**. Once you hire someone, click the slot and assign an existing or new contact. The role you assigned is then remembered on that contact for future projects.
 
-If the role you need isn't in the list, type it into the role search field and pick **Create "…" as a custom role**. Custom roles belong to your workspace, so every project in it can use them, and they gather in their own **Custom** department at the end of the board. See [Managing Cast & Crew](/guides/managing-cast-crew) for the details.
+If the role you need isn't in the list, type it into the role search field and pick **Create "Unit Medic" as a custom role** (with your own name in the quotes). Custom roles belong to your workspace, so every project in it can use them, and they gather in their own **Custom** department at the end of the board. See [Managing Cast & Crew](/guides/managing-cast-crew) for the details.
+
+If you add a contact with an email address your workspace already has, CineLog offers the existing contact instead of making a second one.
+
+</li>
+<li>
+
+**Changing a Role**
+
+A slot's role can change after it is made, vacant or filled. Use **Change** on the Role row of the role dialog, the swap icon on a vacant card, or **Change Role** in a card's **⋯** menu on a phone. The person in the slot, the cast number and the character link stay; a Talent slot moves only between Talent roles.
 
 </li>
 <li>
 
 **Cast Numbers & Characters**
 
-Talent slots carry a **cast number** — the number the call sheet and the Day Out of Days use. The [Script Breakdown](/breakdown) creates numbered slots for your characters automatically, or you set numbers by hand on the slot's Character section, which also links the slot to a character ("Jane Doe as MARIA"). Press and hold a cast row and drag it to reorder — the whole cast renumbers to match the new order, Talent first, then Background.
+Talent slots carry a **cast number**, the number the call sheet and the Day Out of Days use, shown as a badge on the slot's card. The [Script Breakdown](/breakdown) creates numbered slots for your characters automatically, and **Link** on the role dialog's Character row connects a slot to a character, so the card reads "MARIA — Principal" under the actor's name. Press and hold a cast row and drag it to reorder: the whole cast renumbers to match the new order, Talent first, then Background.
 
 </li>
 <li>
 
 **Dual Views of Contacts**
 
-Working on a phone or a large monitor? Pick your view. The **Cast and Crew View** gives you a Kanban-style board representing department slots (e.g., Camera -> Grip -> Key Grip). The **Contacts View** acts as a flat, simple rolodex of your contacts natively scoped across your entire workspace.
+The **Cast & Crew** view shows your departments as columns of role slots, grouped as productions group them (e.g., Grip & Electric → Grip → Key Grip). **Display** switches its **Layout** between **Horizontal** columns and a **Vertical** table. On a phone the departments run down one list, and each card's **⋯** menu holds **Change Role** and **Remove Role**. The **Contacts** view is a flat list of your contacts across your entire workspace. On a computer or tablet it sits under Cast & Crew in the sidebar; on a phone, switch with the **Cast & Crew** | **Contacts** switch at the bottom of the screen.
 
 </li>
 <li>
 
-**Granular Project Access & Invitations**
+**Project Access & Invitations**
 
-Assigning a contact to a project role automatically sends them an email invitation, setting their access to pending until they accept. They get only the permissions their role grants, and CineLog intelligently resolves individual overrides against departmental defaults so you can confidently adjust an individual's scope. Use the **Intent Toggle** to turn access off for contacts who should stay on call sheets only.
+Assigning a contact to a role with **Send Invite** on emails them an invitation, and they join once they accept. Click a filled card to open its role dialog: **App Access** shows where the person stands with a switch to turn their access on or off, and the role's **access grid** below it sets what everyone in that role can view and edit, tool by tool. Anyone whose role has Edit on Cast & Crew can change it; Pitch Deck access stays with the project owner. Turn access off, or assign with Send Invite off, for contacts who should stay on call sheets only. See [Roles and access](/guides/roles-and-access).
+
+As the workspace owner, **Access** in the top bar opens **Workspace Access**: everyone with app access across your projects, one switch per person per project, and how many of your plan's seats they take. On the free plan two people other than you can have app access; see [What the free plan includes](/guides/free-plan).
 
 </li>
 
@@ -77,11 +88,11 @@ Assigning a contact to a project role automatically sends them an email invitati
 ## Integrated Data Ecosystem
 
 <Aside type="tip">
-The Contacts you add and Roles you organize act as the central nervous system for scheduling your production days.
+The Contacts you add and Roles you organize feed straight into scheduling and running your production days.
 </Aside>
 
 <Aside type="tip" title="Data Routing Benefits">
--   **Call Sheets Automation**: Call sheets draw on your Cast and Crew and on the people attached to each day's scheduled shots, and they carry your recurring crew forward from previous days — so you are not retyping the same roster every day.
--   **Unified Account Scope**: Your Contacts Rolodex spans the entire workspace. Editing a contact's email or phone number applies globally across every project you've cast them in, removing frustrating duplications.
--   **Batch Selection**: Use selection actions to execute rapid, simultaneous bulk edits across your entire roster instead of repeating simple changes over and over.
+-   **Call Sheets Automation**: Call sheets draw on your Cast and Crew and on the people attached to each day's scheduled shots, and they carry your recurring crew forward from previous days, so you are not retyping the same roster every day.
+-   **Unified Account Scope**: Your Contacts Rolodex spans the entire workspace. Editing a contact's email or phone number applies across every project you've cast them in, and each email address belongs to one contact, so the same person isn't stored twice.
+-   **Batch Selection**: Select several slots and use **Unassign Selected** or **Delete Selected** to change your roster in one go instead of repeating the same change over and over.
 </Aside>

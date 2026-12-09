@@ -1,72 +1,82 @@
 ---
 title: Storyboards
-lastUpdated: 2026-07-11
-description: "Ferramentas de planejamento visual para mapear cenas e visualizar sua visão criativa."
+lastUpdated: 2026-12-08
+description: "Ferramentas de planejamento visual para ajudar você a mapear cenas e visualizar a sua visão criativa."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-O recurso de Storyboard do CineLog é uma extensão visual da sua Decupagem Linear. Ele fornece um espaço de trabalho dedicado para planejar, sequenciar e revisar a composição visual da sua produção por meio de layouts intuitivos. Storyboards não são um conjunto separado de dados — eles são uma apresentação visual dos mesmos dados de planos. Cada painel no storyboard está vinculado 1:1 a um plano na sua Decupagem Linear.
+O recurso de Storyboard do CineLog é uma extensão visual da sua Decupagem Linear. Ele oferece um espaço de trabalho dedicado para planejar, sequenciar e revisar a composição visual da sua produção por meio de layouts intuitivos. Os storyboards não são um conjunto de dados separado: são uma apresentação, com o visual em primeiro lugar, exatamente dos mesmos dados de planos. Cada painel do storyboard está ligado 1:1 a um plano da sua Decupagem Linear.
 
 ## Capacidades principais
 
 <CardGrid>
-<Card title="Múltiplos layouts de perspectiva">
-  Visualize seu storyboard horizontalmente (Visualização Linear), agrupado por cena (Visualização Cena/Grade) ou em tela cheia em dispositivos móveis.
+<Card title="Vários layouts de perspectiva">
+  Veja o seu storyboard na horizontal (Linear View), agrupado por cena (Scene/Grid View) ou em tela cheia em dispositivos móveis.
 </Card>
 
 <Card title="Painéis de mídia rica">
-  Suporte para múltiplos envios de imagem por painel de plano. A primeira imagem serve como capa, com as alternativas a um deslize de distância.
+  Várias imagens por painel de plano, enviadas, escolhidas na sua biblioteca de mídia ou encontradas no /refs. A primeira imagem serve de capa, com as alternativas a um deslize de distância.
 </Card>
 
 <Card title="Sequenciamento por arrastar e soltar">
-  Reordene planos visualmente. As alterações são sincronizadas imediatamente com sua decupagem.
+  Reordene os planos visualmente. As alterações sincronizam na hora de volta com a sua Decupagem.
 </Card>
 
 <Card title="Apresentação personalizável">
-  Usando as Configurações de Exibição, personalize profundamente como os painéis são renderizados. No modo Grade, ajuste explicitamente a quantidade de colunas (de 1 até 10). No modo Linear, defina a largura exata do painel. Você também pode ajustar o espaçamento entre os painéis globalmente.
+  Com as Display Settings (configurações de exibição), personalize a fundo como os painéis aparecem. No modo Grid, ajuste explicitamente o número de colunas (de 1 a 10). No modo Linear, defina a largura exata do painel. Você também pode ajustar o espaçamento entre os painéis de forma global.
 </Card>
 </CardGrid>
 
 ## Uso detalhado e fluxos de trabalho
 
-### Enviando e gerenciando conteúdo
+### Adicionar e gerenciar imagens
 
-Toque para Enviar
+Adicionar uma imagem
 
-Toque na área de imagem de um painel para enviar mídia. O seletor de imagens do seu dispositivo abre — galeria de fotos no celular, navegador de arquivos no desktop — e as imagens sobem diretamente para aquele plano.
+Toque na área de imagem de um painel vazio. O CineLog pergunta de onde vem a imagem, em um pequeno menu onde você clicou (um sheet no celular):
 
-Percorrer Sequências
+- **Choose from Media Library** (escolher da biblioteca de mídia) abre o diálogo PreVis do plano na aba **Library** (biblioteca), com a biblioteca inteira do seu workspace. Escolha imagens de qualquer projeto ou pasta e pressione **Choose** (escolher).
+- **Upload from Computer** (enviar do computador) abre o seletor do seu dispositivo (ele diz Phone, Tablet ou Device conforme o aparelho em que você está). As imagens são enviadas para aquele plano e aparecem no [Explorador de Mídia](/pt/mediaexplorer) do projeto.
+- **Find on /refs** (buscar no /refs) busca na biblioteca [/refs](https://therefs.org) de frames de filmes, e os frames que você adiciona viram as imagens do plano. Veja [Frames de referência](/pt/referenceframes).
+
+Uma imagem é um arquivo na sua biblioteca, então a mesma pode estar em vários planos, e em outros projetos, sem um segundo envio.
+
+Gerenciar as imagens de um painel
+
+Em um painel que já tem imagens, toque no centro da imagem para abrir a visualização expandida e pressione **Manage PreVis** (gerenciar PreVis). No celular, dê um toque duplo na imagem. O diálogo PreVis mostra as imagens do próprio plano em uma aba e a **Library** na outra, com o botão de envio e **Find on /refs** no topo. Pressione e segure uma imagem para arrastá-la para uma nova ordem. **Unassign Selected (N)** (desvincular selecionadas) tira imagens do plano e as deixa na biblioteca.
+
+Percorrer sequências
 
 Se você enviar várias imagens para um único painel, toque perto das bordas do painel para percorrer a sequência, ou toque no centro para abrir a visualização expandida.
 
-Imagem de Capa
+Imagem de capa
 
-A primeira imagem na ordem de um painel é a capa exibida na visualização em Grade e incluída nas exportações em PDF. Reordene as imagens de um painel para mudar qual delas é a capa.
+A primeira imagem na ordem de um painel é a capa mostrada na visualização Grid e incluída nas exportações em PDF. Reordene as imagens de um painel no diálogo PreVis para mudar qual delas é a capa.
 
-### Trabalhando com visualizações
+### Trabalhar com as visualizações
 
-#### Visualização Linear (Desktop/Tablet)
+#### Visualização Linear (desktop/tablet)
 
-Uma linha do tempo horizontal. Você pode ajustar o zoom para ver ~2 painéis grandes ou ~4 painéis menores na tela. A Linear é para revisar a sequência — a reordenação por arrastar é feita na visualização em Grade, não aqui.
+Uma linha do tempo horizontal. Você pode ajustar o zoom para ver cerca de 2 painéis grandes ou cerca de 4 painéis menores na tela. A Linear serve para revisar a sequência. A reordenação por arrasto é feita na visualização Grid, não aqui.
 
-#### Visualização Cena / Grade
+#### Visualização Scene / Grid
 
-Abre uma grade vertical (até 10 colunas) dos planos do seu projeto inteiro, agrupados por cena com marcadores entre as cenas. Isso oferece uma excelente visão geral de alto nível da sua cobertura, e é onde a reordenação acontece — pressione e segure um card e arraste-o, soltando-o na seção de outra cena para movê-lo para lá. A reordenação se aplica aos planos subjacentes, então as letras de plano são atualizadas para corresponder.
+Abre uma grade vertical (de até 10 colunas) com os planos do projeto inteiro, agrupados por cena, com marcadores entre as cenas. Ela dá uma ótima visão geral da sua cobertura, e é onde a reordenação acontece: pressione e segure um cartão e arraste-o, soltando-o na seção de outra cena para movê-lo para lá. A reordenação vale para os planos de base, então as letras dos planos se atualizam de acordo.
 
-## Dicas e especificidades por plataforma
+## Dicas e particularidades de cada plataforma
 
-### Carrossel Linear no Celular
+### Carrossel Linear no celular
 
-Em celulares, a visualização Linear se transforma em um carrossel deslizável de página inteira. Deslizar diretamente na **área da imagem** percorre as múltiplas imagens enviadas para aquele plano específico. Deslizar na **área de metadados** na parte inferior navega para o próximo ou anterior plano por completo.
+Nos celulares, a visualização Linear vira um carrossel de página inteira que você percorre deslizando. Deslizar diretamente sobre a **área de imagem** percorre as várias imagens enviadas para aquele plano específico. Deslizar sobre a **área de metadados**, embaixo, leva ao plano seguinte ou ao anterior.
 
-### Toque Duplo para Editar (Mobile)
+### Toque duplo para editar (celular)
 
-Em celulares, todos os campos clicáveis exigem um **toque duplo** para edição, evitando alterações acidentais durante o deslize. Tablets e Desktops dependem de um único toque.
+Nos celulares, todos os campos tocáveis exigem um **toque duplo** para editar, para evitar alterações acidentais enquanto você desliza. Tablets e desktops usam um toque simples.
 
-### Aspect Ratios de pré-visualização
+### Proporções do PreVis
 
-As visualizações de storyboard renderizam automaticamente suas imagens na verdadeira proporção selecionada pelo usuário, incluindo formatos verticais altos como 9:16 (formato TikTok/Reels) sem cortes.
+As visualizações de storyboard exibem automaticamente as suas imagens na proporção real escolhida por você, inclusive formatos verticais altos como 9:16, sem recorte.
 
-### Exportação profissional para PDF
+### Exportação em PDF
 
-Gere folhas de PDF limpas e prontas para produção diretamente das suas visualizações de storyboard. Pressione `Cmd+P` para configurar uma Exportação em PDF, com controles para proporção de tela, ajuste de imagem, colunas por página, tamanho da página, intervalo de cenas e espaçamento. Cada painel renderiza sua imagem junto com os metadados do plano.
+Gere folhas em PDF limpas e prontas para a produção diretamente das visualizações do seu storyboard. **Export** (exportar) na barra, ou `Cmd / Ctrl + P`, abre **Export Storyboard**, com controles de proporção, ajuste da imagem, colunas por página, orientação da página, intervalo de cenas e espaçamento. Cada painel sai com a imagem junto com os metadados do plano.

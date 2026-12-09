@@ -1,25 +1,41 @@
 ---
-title: Órdenes de rodaje
-lastUpdated: 2026-08-10
-description: "Órdenes de rodaje diarias en CineLog: encabezado y hora de convocatoria, localizaciones, horario con cascada de tiempos, meteorología, talento autorrellenado con estados, mensaje de equipo con texto enriquecido, envío y seguimiento de confirmaciones, exportación a PDF."
+title: Órdenes de Rodaje
+lastUpdated: 2026-12-08
+description: "Órdenes de rodaje diarias en CineLog: encabezado y hora de convocatoria, localizaciones, horario con cascada de horas, clima, elenco rellenado automáticamente con estados, envío con un mensaje, seguimiento de confirmaciones y exportación a PDF."
 ---
 
-Una orden de rodaje en CineLog es el plan de producción por día: el horario, la localización, las personas, el clima y el mensaje que sale con el correo. Está estrechamente acoplada al resto del proyecto: el horario son los mismos datos que la vista Producción para ese día, y el personal viene directamente de Elenco y Equipo.
+Una orden de rodaje en CineLog es el plan de producción de cada día: el horario, la localización, las personas, el clima y el mensaje que sale con el correo. Está estrechamente ligada al resto del proyecto. El horario son los mismos datos que la vista Producción de ese día, y las personas vienen directamente de Elenco y Equipo.
 
-Esta guía da por supuesto [Lo básico](/es/guides/introduction) y [Lineal vs Producción](/es/guides/shot-list/linear-vs-production).
+Esta guía da por sabidos los [Conceptos básicos](/es/guides/introduction) y [Lineal vs Producción](/es/guides/shot-list/linear-vs-production).
 
 ## Crear una orden de rodaje
 
-Las órdenes de rodaje son por día: una por Día de Producción. Aparecen automáticamente como sub-entradas bajo **Órdenes de Rodaje** en la barra lateral; haz clic en un día para abrir su orden de rodaje.
+Las órdenes de rodaje van por día: una por día de producción. Cada día con orden de rodaje aparece como subentrada bajo **Call Sheets** en la barra lateral. Haz clic en un día para abrir su orden de rodaje.
 
-Cuando creas una nueva orden de rodaje, CineLog la prepara a partir de tus días anteriores en lugar de empezar en blanco:
+La página **Call Sheets** muestra una tarjeta por día. Un día de producción de la Lista de Planos que todavía no tiene orden de rodaje muestra una tarjeta **+ Create** (crear). **New Call Sheet** (nueva orden de rodaje), en la barra de la página, pide un **Production Day Number** (número de día de producción). En el teléfono, el + de la barra superior lista los días que todavía no tienen orden de rodaje, más el siguiente día nuevo.
+
+Cuando creas una orden de rodaje nueva, CineLog la prepara a partir de tus días anteriores en lugar de empezar en blanco:
 
 - Si un día anterior usó **la misma localización**, tu nueva orden de rodaje empieza con el equipo y las direcciones de esa localización ya rellenados.
 - Si no, si tienes **tres o más órdenes de rodaje anteriores** que comparten el mismo equipo, esas asignaciones de equipo se trasladan.
 - Si no, la orden de rodaje **se clona del día inmediatamente anterior**.
-- Si no se aplica ninguno de los anteriores (primer día del proyecto), obtienes una orden de rodaje en blanco.
+- Si no se aplica nada de lo anterior (primer día del proyecto), obtienes una orden de rodaje en blanco.
 
-Puedes cambiar cualquier cosa que se haya prerrellenado; es solo un punto de partida.
+Puedes cambiar cualquier cosa que se haya rellenado. Es solo un punto de partida.
+
+En el plan gratuito, un proyecto puede tener órdenes de rodaje para un máximo de cinco días. Los días que ya tienes se quedan. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
+
+## La barra de la orden de rodaje
+
+En escritorio, la barra de encima de una orden de rodaje tiene **Undo** (deshacer) y **Redo** (rehacer), luego **Export** (exportar), **Send** (enviar) y **Confirmations** (confirmaciones), con **Display** (visualización) en el extremo derecho.
+
+En el teléfono, la barra superior dice "Day 3" con una flecha de volver, y luego **Undo**, **Redo**, **Export** y **Display Settings** como iconos. El menú ⋯ contiene **Send** y **Confirmations**. Un pequeño botón flotante cerca del pie de la pantalla nombra el día en el que estás. Tócalo para elegir otro día.
+
+**Send**, **Display** y los botones de Undo solo aparecen si tu rol te deja editar las órdenes de rodaje. Con acceso de lectura puedes abrir una orden de rodaje, exportarla y ver Confirmations.
+
+### Deshacer
+
+**Undo** deshace los cambios de la hoja paso a paso: la hora de convocatoria y la fecha, el equipo clave, las localizaciones, los banners y las filas del horario, las personas y sus horas de convocatoria, estados y notas, una actualización del clima, y añadir o eliminar una orden de rodaje. El envío no se puede deshacer, y tampoco los cambios en una empresa. Consulta [Deshacer y Actualizaciones](/es/undo).
 
 ## El encabezado
 
@@ -27,226 +43,240 @@ El encabezado recorre la parte superior y lleva la información clave del día d
 
 ### Hora general de convocatoria
 
-El campo más importante. Establece la hora base de inicio del día (p. ej., 08:00). Haz clic para editar. Esta hora ancla la cascada de tiempos del horario (más abajo) y es la hora por defecto enviada por correo a cada destinatario a menos que tengan una hora de convocatoria personal establecida (ver [Personal](#secciones-de-personal)).
+El campo más importante. Fija la hora base de inicio del día (p. ej., 08:00). Haz clic en él para editarlo. Esta hora ancla la cascada de horas del horario (más abajo) y es la hora por defecto que se envía por correo a cada destinatario salvo que tenga fijada una hora de convocatoria personal (consulta [Secciones de personal](#secciones-de-personal)).
+
+Todos los selectores de hora de una orden de rodaje siguen el ajuste de 12 o 24 horas de Display.
 
 ### Fecha
 
-La fecha de producción. Opcional: se obtiene del Día de Producción de la lista de planos, pero puedes establecerla o anularla manualmente. Se muestra en el encabezado y en el PDF exportado.
+La fecha de producción. Opcional: se toma del día de producción de la lista de planos, pero puedes fijarla o cambiarla a mano. Se muestra en el encabezado y en el PDF exportado.
 
-### Marca de la empresa
+### Empresa
 
-El lado izquierdo del encabezado lleva tu perfil de empresa (nombre, dirección, teléfono) y el logo. Sube el logo una sola vez a nivel de espacio de trabajo mediante el diálogo de perfil de empresa; luego aparece en cada encabezado de orden de rodaje y en los PDFs enviados por correo.
+Un tercio del encabezado lleva tu empresa (nombre, dirección, teléfono) y su logo. Haz clic en él para abrir **Companies** (empresas), la lista de las empresas de tu espacio de trabajo. Elige una, o elige **No Company** (sin empresa) para dejar vacío el bloque de empresa. Solo el propietario puede añadir una empresa con **New Company** (nueva empresa), editar una o fijar su logo. Cualquiera que pueda editar las órdenes de rodaje puede elegir una.
+
+Una hoja sin empresa es una hoja de verdad. Si no has elegido ninguna, ese tercio del encabezado dice **ADD COMPANY** (añadir empresa) en lugar de quedarse ahí con aspecto de estar roto, y el PDF exportado simplemente deja el espacio vacío. Así que quitar un membrete equivocado es una opción real y no algo que tengas que esquivar.
 
 ### Nombre del proyecto
 
-Lado derecho del encabezado. Se obtiene de la entidad de proyecto, sin edición separada aquí.
+Lado derecho del encabezado. Se toma del proyecto, sin edición aparte aquí.
 
-### Ajustes de visualización (comportamiento del encabezado)
+### Ajustes de visualización
 
-Abre el popup de ajustes de visualización desde el menú superior de la orden de rodaje para alternar:
+**Display**, en la barra de la orden de rodaje (**Display Settings** en el teléfono), contiene:
 
-- **Formato de hora** — 12 horas (`8:00 AM`) o 24 horas (`08:00`).
-- **Unidad de temperatura** — °F o °C.
+- **Temperature** (temperatura): °F o °C.
+- **Time Format** (formato de hora): 12h (`8:00 AM`) o 24h (`08:00`).
+- **Date Format** (formato de fecha): M/D/Y, D/M/Y o Y-M-D.
+- **Profile Pictures** (fotos de perfil): activadas o desactivadas.
+- **Sections** (secciones): qué secciones se muestran. Consulta [Visibilidad de secciones](#visibilidad-de-secciones).
 
-Ambas opciones son por usuario y persisten entre sesiones.
+Son ajustes del proyecto, así que todos los que están en él ven la misma hoja. Time Format y Date Format son los mismos interruptores que en los demás menús Display del proyecto, así que cambiarlos aquí los cambia también allí.
 
 ## Localizaciones
 
-Una lista reordenable de localizaciones de rodaje nombradas para el día. Cada localización tiene estos campos:
+Una lista reordenable de localizaciones de rodaje con nombre para el día. Cada localización tiene tres partes:
 
-- **Nombre del set y dirección.** Nota opcional al lado.
-- **Aparcamiento.** Un campo de nombre y detalle de aparcamiento (dónde van los camiones, dónde aparca el equipo).
-- **Hospital.** Nombre y dirección del hospital más cercano: importante para la logística de seguridad/emergencia.
+- **Set Location** (localización del set): nombre, dirección y una nota opcional.
+- **Parking** (aparcamiento): un nombre y detalles (adónde van los camiones, dónde aparca el equipo).
+- **Nearest Hospital** (hospital más cercano): nombre y dirección, para la seguridad y la logística de emergencias.
 
-Añade y edita a través de la superposición de localización. En escritorio, puedes mantener pulsada una fila de localización y arrastrarla para reordenar; en teléfono, toca dos veces una fila para abrir la superposición de edición.
+En escritorio, haz clic en la localización del set, en el aparcamiento o en el hospital para editar esa parte en una tarjeta pequeña que se abre al lado, y luego **Save** (guardar). En el teléfono, toca dos veces una localización para abrir un panel con las tres partes, que termina en **Cancel** (cancelar) y **Save**. En escritorio puedes mantener pulsada una fila de localización y arrastrarla para reordenar.
 
-El **autocompletado de Google Places** está cableado en el campo de dirección de la localización del set. Empieza a escribir y verás lugares sugeridos; al elegir uno se rellena la dirección y se almacenan las coordenadas para que la búsqueda meteorológica (abajo) tenga una localización con la que trabajar.
+Las **sugerencias de dirección** aparecen mientras escribes en el campo de dirección de la localización del set. Elegir una rellena la dirección y guarda dónde está, de modo que la consulta del clima (más abajo) tiene un lugar con el que trabajar.
 
-Para ocultar toda la sección de localizaciones de la orden de rodaje (p. ej., cuando la localización aún no está fijada), usa el selector de visibilidad de sección en los ajustes de visualización.
+Para ocultar de la orden de rodaje toda la sección Locations (p. ej., cuando la localización todavía no está cerrada), o solo el bloque Nearest Hospital, usa los interruptores de Display. Consulta [Visibilidad de secciones](#visibilidad-de-secciones).
 
 ## Horario
 
-El horario es la vista Producción filtrada a este día. Lista escenas y banners — no planos individuales. Las escenas y banners en la orden de rodaje son los **mismos objetos** que en Producción: reordenarlos o editarlos aquí es lo mismo que reordenarlos o editarlos allí. La gramática de gestos es idéntica a cualquier otra parte de la app.
+El horario es la vista Producción filtrada a este día. Lista escenas y banners, no planos individuales. Las escenas y los banners de la orden de rodaje son los **mismos objetos** que en Producción: reordenarlos o editarlos aquí es lo mismo que reordenarlos o editarlos allí. La gramática de gestos es idéntica a la de cualquier otro lugar de la app.
 
-Tres columnas: **hora de inicio** | **escena** | **duración estimada**.
+Tres columnas: **Start**, **Details** y **Estimate**. **EDIT**, en la parte superior de la sección, abre el día en la vista Producción de la Lista de Planos.
 
 ### Banners
 
-Los banners son filas que no son planos y que marcan pausas para comer, traslados de compañía, cierres u otros marcadores de horario. Existen solo en la vista Producción y en el horario. Añade un banner desde la barra de herramientas (o `Cmd / Ctrl + N` en Producción); ponle un nombre ("Comida", "Traslado de compañía"), establece su duración.
+Los banners son filas que no son planos y que marcan pausas para comer, traslados de compañía, finales de jornada u otros hitos del horario. Solo existen en la vista Producción y en el horario. El + de la parte superior de la sección Schedule (**Add Banner**) añade uno. Ponle nombre ("Lunch", "Company move") y fija su duración.
 
-Los banners añadidos desde el horario aterrizan entre escenas completas, así que aquí no pueden dividir una escena. Para dividir una escena con un banner, suéltalo entre los planos de la escena en la pestaña Producción — ver [Lineal vs Producción](/es/guides/shot-list/linear-vs-production) para el comportamiento completo de división y fusión; el horario entonces muestra la división como filas de escena separadas.
+Los banners añadidos desde el horario caen entre escenas enteras, así que aquí no pueden dividir una escena. Para dividir una escena con un banner, suéltalo entre los planos de la escena en la vista Producción. Consulta [Lineal vs Producción](/es/guides/shot-list/linear-vs-production) para el comportamiento completo de división y fusión. El horario muestra entonces la división como filas de escena separadas.
 
-### La cascada de tiempos
+### La cascada de horas
 
-No introduces una hora de inicio para cada fila. El horario tiene un motor en cascada: lee la hora general de convocatoria, luego baja por la lista sumando la duración estimada de cada fila para calcular la hora de inicio de la siguiente.
+No introduces una hora de inicio para cada fila. El horario tiene un motor de horas en cascada: lee la hora general de convocatoria y luego baja por la lista sumando la duración estimada de cada fila para calcular la hora de inicio de la siguiente.
 
-Una escena a la que no le has dado una duración se estima por ti: el hueco hasta la siguiente hora de inicio fijada, si la hay; si no, lo que suman los planos de la escena en cuanto llevan tiempos en la columna **Estimated Time** de la Lista de Planos (desactivada por defecto, se activa desde **Display**); si no, una hora.
+Una escena a la que no le has dado duración se estima por ti: el hueco hasta la siguiente hora de inicio fijada cuando hay una, si no lo que suman los planos de la escena en cuanto llevan tiempos en la columna **Estimated Time** (tiempo estimado) de la Lista de Planos (desactivada por defecto, se activa desde **Display**), y si no una hora.
 
-Si la hora de inicio explícita de una fila cae antes de lo que el reloj acumulado la situaría (un solapamiento), la hora se resalta en **rojo**. Un resaltado **amarillo** señala una fila con una estimación de duración cero. La propia estimación se resalta en **rojo** y muestra lo que suman los planos de la escena cuando eso es más de lo que les deja el hueco hasta la siguiente hora de inicio fijada; el PDF imprime la duración que cabe. La propia duración estimada de la fila es lo que controla la hora de inicio de la siguiente fila.
+Si la hora de inicio explícita de una fila cae antes de donde la pondría el reloj acumulado (un solapamiento), la hora de inicio se resalta en **rojo**. Un resaltado **amarillo** señala una fila con una estimación de duración cero. La propia estimación se resalta en **rojo**, mostrando lo que suman los planos de la escena, cuando eso es más de lo que les deja el hueco hasta la siguiente hora de inicio fijada. El PDF imprime la duración que cabe. La duración estimada de la propia fila es la que controla la hora de inicio de la fila siguiente.
 
 ### Reordenar el horario
 
-Escritorio: mantén pulsado un banner o una fila de escena y arrástralo. Móvil: toca dos veces una fila para abrir la superposición de edición (no hay arrastre en línea). Los reordenamientos persisten en la vista Producción, ya que son los mismos objetos.
+Escritorio: mantén pulsada una fila de banner o de escena y arrastra. Teléfono: toca dos veces una fila para abrir su panel (tipo, título, hora de inicio, duración estimada, descripción de la escena), que termina en **Cancel** y **Save**. En el teléfono no hay arrastre. Las reordenaciones pasan a la vista Producción, ya que son los mismos objetos.
 
-La sección de horario no se puede ocultar: siempre se muestra.
+La sección del horario no se puede ocultar. Se muestra siempre.
 
-## Meteorología
+## Clima
 
-Si la orden de rodaje tiene una localización con coordenadas, CineLog obtiene el clima del día automáticamente cuando abres la orden de rodaje por primera vez. La visualización muestra:
+Si la orden de rodaje tiene una localización elegida entre las sugerencias de dirección, CineLog obtiene la previsión del día automáticamente la primera vez que abres la hoja. Toca el bloque del clima para abrir la tarjeta completa.
 
-- Temperatura, con la máxima y la mínima del día
-- Amanecer y atardecer
-- Condiciones
+La tarjeta se divide en una columna **Day** y una columna **Night**, y cada columna lleva las mismas cuatro lecturas:
 
-La unidad de temperatura sigue el ajuste de visualización (°F / °C). Para anular o introducir el clima manualmente (no se obtuvo la previsión, o quieres usar otra fuente), toca el bloque del clima y edita. La anulación se almacena en la orden de rodaje y se reutiliza en cada recarga.
+- La temperatura, con la sensación térmica debajo
+- Las condiciones, con un icono
+- La probabilidad de precipitación, nombrada por tipo cuando lo hay, como "Rain 40%"
+- La velocidad y la dirección del viento, con las rachas cuando están previstas, como "12 mph NW · gusts 24"
+
+Debajo de las dos columnas hay tres lecturas para el día en conjunto: índice UV, nubosidad y humedad. Debajo de esas, **Sun** y **Moon**, cada uno con una hora de salida y una hora de puesta, y la fase de la luna escrita bajo sus horas.
+
+Todas esas horas siguen tu ajuste de visualización 12h / 24h, así que una hoja en 24 horas imprime la salida del sol como 06:14 y no como 6:14 AM. La unidad de temperatura también sigue el ajuste de visualización (°F / °C).
+
+No hay entrada manual del clima. Lo que muestra la tarjeta es lo que devolvió la previsión, y el único control que tiene es **Refresh Weather** (actualizar el clima), que vuelve a consultar para la misma localización y fecha. Las previsiones llegan a unos diez días vista, así que una hoja con fecha más lejana muestra una nota en lugar de cifras y se rellena sola cuando la fecha entra en el rango.
 
 ## Secciones de personal
 
-Cinco secciones distintas, cada una con su propio rol y diseño. Las personas vienen del [Elenco y Equipo](/es/guides/managing-cast-crew) del proyecto; la orden de rodaje las referencia, no las copia.
+Cinco secciones distintas, cada una con su función y su disposición. Las personas vienen de [Elenco y Equipo](/es/guides/managing-cast-crew) del proyecto. La orden de rodaje las referencia, no las copia.
 
-### Equipo Clave (fila del encabezado)
+### Key Crew (fila del encabezado)
 
-Una lista de referencia rápida en la segunda fila del encabezado mostrando los roles clave del día (Director, DP, 1er AD, Productor, etc.) con nombres y números de teléfono. Hasta unas seis ranuras. Haz clic en el botón de edición para elegir qué roles aparecen.
+Una lista de consulta rápida en la segunda fila del encabezado que muestra los roles clave del día (Director, DP, 1st AD, Producer, etc.) con nombres y teléfonos. Hasta unos seis puestos. Haz clic en el botón de editar para elegir qué roles aparecen.
 
-### Talento
+### Talent
 
-Tabla de tres columnas: **NAME**, **ROLE**, **CALL**. Una orden de rodaje nueva rellena esta sección por ti: lee qué elenco está en las escenas planificadas de ese día, en orden de número de elenco. Ese es el extremo final de la cadena que empieza en el [Desglose del Guion](/es/breakdown) — etiqueta el elenco una vez y la orden de cada día convoca exactamente a la gente que necesitan sus escenas. Saca a alguien de una escena y sale de la orden de ese día.
+Tabla de tres columnas: **NAME**, **ROLE**, **CALL**. Una orden de rodaje nueva rellena esta sección por ti: lee qué miembros del elenco están en las escenas programadas ese día, en orden de número de elenco. Ese es el extremo final del recorrido que empieza en el [Desglose del Guion](/es/breakdown): etiqueta el elenco una vez, y la hoja de cada día convoca exactamente a las personas que sus escenas necesitan. Saca a alguien de una escena y sale de la hoja de ese día.
 
-Los números de elenco vienen de la plaza en [Elenco y Equipo](/es/castandcrew) y se leen en vivo, así que renumerar el elenco actualiza todas las órdenes. Una plaza sin actor contratado todavía imprime **TBD**, con el personaje al que representa arrastrado en el rol, del tipo "PRINCIPAL - JOHN".
+Los números de elenco vienen de la plaza en [Elenco y Equipo](/es/castandcrew) y se leen en vivo, así que renumerar el elenco actualiza todas las hojas. Una plaza sin actor contratado todavía imprime **TBD**, con el personaje al que corresponde escrito en el rol, como "PRINCIPAL - JOHN".
 
-Puedes seguir añadiendo gente a mano y, una vez que una orden existe, su orden es cosa tuya — CineLog siembra las órdenes nuevas por número de elenco pero nunca reorganiza una orden que has tocado. Haz clic en cualquier fila para añadir notas, establecer una hora de convocatoria o fijar un estado. Mantén pulsada una fila para reordenar.
+Sigues pudiendo añadir personas a mano, y una vez que una hoja existe su orden es tuyo. CineLog prepara las hojas nuevas en orden de número de elenco, pero nunca reordena una hoja que has tocado. Haz clic en cualquier fila para añadir notas, fijar una hora de convocatoria o fijar un estado. Mantén pulsada una fila para reordenar.
 
 ### Estado por persona
 
-Cada persona puede llevar un estado de trabajo, el mismo vocabulario que usa un Day Out of Days. El talento tiene el juego completo: **Start, Work, Finish, Start/Work, Work/Finish, Hold, Day Off, Travel**. El equipo y los clientes tienen el juego corto: Start, Work, Finish, Start/Work, Work/Finish.
+Cada persona puede llevar un estado de trabajo, el mismo vocabulario que usa un Day Out of Days. El elenco tiene el juego completo: **Start, Work, Finish, Start/Work, Work/Finish, Hold, Day Off, Travel**. El equipo y los clientes tienen el juego corto: Start, Work, Finish, Start/Work, Work/Finish.
 
-### Equipo
+### Crew
 
-La sección más grande, agrupada por departamento. En escritorio, una cuadrícula multi-columna; en teléfono, una lista vertical de tarjetas. Cada miembro del equipo muestra avatar, nombre, rol y (si está fijada) hora de convocatoria y teléfono. El mismo patrón de edición que el Talento.
+La sección más grande, agrupada por departamento. En escritorio, una cuadrícula de varias columnas. En el teléfono, una lista vertical de tarjetas. Cada miembro del equipo muestra avatar, nombre, rol y (si están fijados) hora de convocatoria y teléfono. El mismo patrón de edición que en Talent.
 
-### Clientes / Agencia
+### Clients / Agency
 
-Tabla de tres columnas para representantes del cliente, productores de agencia, ejecutivos: cualquiera fuera del equipo de producción que necesite estar en la orden. El mismo patrón de edición que el Talento.
+Tabla de tres columnas para representantes del cliente, productores de agencia y ejecutivos: cualquiera ajeno al equipo de producción que tenga que figurar en la hoja. El mismo patrón de edición que en Talent.
 
-### Extras / Figuración
+### Extras / Background
 
-Cuadrícula o lista expandible de figurantes. Sin avatares en esta sección (intencional: mantiene el diseño compacto cuando hay muchos extras).
+Cuadrícula o lista desplegable de figurantes. En esta sección no hay avatares, a propósito, lo que mantiene la disposición compacta cuando hay muchos figurantes.
 
 ### Notas por persona
 
-Cada fila de persona en Talento, Equipo o Clientes puede llevar notas. Se muestran en la orden de rodaje y en el PDF exportado y enviado por correo, visibles para todos los que reciben esa orden, así que úsalas para instrucciones compartidas ("aparca en la entrada lateral", "prueba de vestuario antes de la convocatoria"), no para mensajes privados.
+Cada fila de persona en Talent, Crew o Clients puede llevar notas. Se muestran en la orden de rodaje y en el PDF exportado y enviado por correo, visibles para todos los que reciben esa hoja. Úsalas para instrucciones compartidas ("aparca en la entrada lateral", "prueba de vestuario antes de la convocatoria"), no para mensajes privados.
 
 ### Hora de convocatoria por persona
 
-Cada persona también puede tener una hora de convocatoria personal que anula la hora general de convocatoria. Cuando envías la orden de rodaje, el correo y PDF de cada destinatario resalta su hora personal. Las personas sin hora personal reciben la hora general.
+Cada persona puede tener además una hora de convocatoria personal que sustituye a la hora general. Cuando envías la orden de rodaje, el correo y el PDF de cada destinatario resaltan su hora personal. Las personas sin hora personal reciben la hora general de convocatoria.
 
 ### Fotos de perfil
 
-Cada persona controla su propia foto de perfil desde su pantalla de Cuenta — el propietario del proyecto no puede subir una en nombre de un contacto. Hasta que alguien suba su propia foto, se muestra con un avatar de iniciales con código de color (determinístico desde su ID de usuario, así que la misma persona siempre obtiene el mismo color en cada orden de rodaje).
+Cada persona controla su propia foto de perfil desde su pantalla Account. El propietario del proyecto no puede subir una en nombre de un contacto. Hasta que alguien sube su propia foto, se muestra con un avatar de iniciales con código de color, y la misma persona tiene siempre el mismo color en todas las órdenes de rodaje.
 
-Para contactos que aún no se han unido a CineLog (los has añadido a Elenco y Equipo pero no han aceptado la invitación), el avatar de iniciales es la única opción. Una vez que inicien sesión y suban su propia foto, se propaga a todas partes donde se les referencia, incluyendo órdenes de rodaje anteriores en las que estaban.
+En tu propia pantalla Account, tocar tu avatar te da **Change photo** (cambiar foto), **Reposition** (reencuadrar) y **Remove** (quitar). Reposition vuelve a abrir el recortador sobre la foto original que subiste y no sobre la versión pequeña que dibuja la app, así que puedes reencuadrar la misma foto tantas veces como quieras sin que pierda nitidez en cada pasada.
 
-Desactiva "Fotos de perfil" en los ajustes de visualización si quieres avatares todo-iniciales independientemente.
+Para los contactos que todavía no se han unido a CineLog (los has añadido a Elenco y Equipo pero no han aceptado la invitación), el avatar de iniciales es la única opción. Una vez que inician sesión y suben su propia foto, se muestra en todos los sitios donde aparecen, incluidas las órdenes de rodaje anteriores en las que estaban.
+
+Desactiva **Profile Pictures** en Display si quieres avatares de iniciales para todos en cualquier caso.
 
 ### Visibilidad de secciones
 
-Cada sección (Localizaciones, Clientes, Talento, Equipo, Extras) se puede ocultar de la orden de rodaje mediante el popup de ajustes de visualización. El selector oculta la sección tanto de la interfaz como del PDF exportado.
+En **Sections**, dentro de Display, cada sección (Locations, Clients, Talent, Crew, Extras) tiene un interruptor. Una sección oculta desaparece de la hoja, del PDF exportado y del PDF que sale por correo.
 
-## Notas de producción
-
-Un campo de pie de página para notas a nivel de producción, recordatorios de seguridad, protocolos COVID o cualquier cosa que quieras al final del PDF de cada destinatario. Aparece centrado, en mayúsculas.
+**Nearest Hospital** está bajo Locations y oculta solo el bloque del hospital, en la hoja y en los dos PDF. Set Location y Parking se reparten entonces el espacio. Aparece atenuado mientras Locations está desactivado. Ocultarlo no elimina nada: vuelve a activarlo y el hospital sigue ahí.
 
 ## Distribución
 
-Hacer llegar la orden de rodaje terminada a las personas que aparecen en ella: el mensaje compartido que sale con ella, la elección de destinatarios, el envío en sí y el seguimiento de la entrega y las confirmaciones. La edición del contenido de la orden está cubierta más arriba; esto es el lado de salida.
+Hacer llegar la orden de rodaje terminada a las personas que figuran en ella: elegir destinatarios, el mensaje que sale con ella, el envío en sí y el seguimiento de la entrega y de las confirmaciones. La edición del contenido de la hoja se trata más arriba. Esta es la parte de salida.
 
-### Mensaje del equipo
+### Enviar
 
-Un bloque de texto enriquecido para el mensaje que sale junto con el PDF de la orden de rodaje. Mismo mensaje para todos los destinatarios — para instrucciones individuales usa las notas por persona de arriba.
+Cuando la orden de rodaje está lista, **Send** en la barra (en el menú ⋯ en el teléfono) abre **Send Call Sheet** (enviar orden de rodaje). Dos pasos:
 
-La barra de herramientas del editor soporta:
+1. **Recipients** (destinatarios). Una lista agrupada en Talent, Crew, Extras y Clients & Agency, ordenada por departamento y rol. Cada fila muestra el rol de la persona y su hora, como "Call 7:00 AM", o "General Call" para quien viene a la hora general de convocatoria. La hora sigue tu ajuste 12h / 24h. De entrada están marcados todos los que tienen a la vez una hora de convocatoria en la hoja y un correo. Encima de la lista, "N of M selected" con **Select All** (seleccionar todo) y **Unselect All** (deseleccionar todo), y una casilla en el encabezado de cada sección marca la sección entera.
 
-- **Negrita, cursiva, subrayado.**
-- **Color.** Ocho colores curados (Blanco, Oro, Cobre, Rosa, Lavanda, Cristal de Mar, Salvia, Pergamino).
-- **Incrustar imagen.** Haz clic en el botón de imagen, elige una imagen. JPEG / PNG / WebP, hasta 1 MB — la app redimensiona las imágenes grandes automáticamente. La URL de la imagen se incrusta en el mensaje y aparece en el cuerpo del correo.
-- **Borrar formato.**
+   Antes de enviar, el diálogo te dice a quién se le puede escribir. Alguien sin correo en Elenco y Equipo aparece atenuado con "No email" y no se puede marcar, y una línea bajo el recuento dice a cuántos se les puede escribir, como "2 of 3 can be emailed." Si nadie de la hoja tiene correo, el diálogo dice "Add an email in Cast & Crew to send them the call sheet." (añade un correo en Cast & Crew para enviarles la orden de rodaje) con un enlace a Elenco y Equipo. **Next** (siguiente) permanece desactivado hasta que hay marcada al menos una persona con correo.
+2. **Add a Message** (añadir un mensaje). Un mensaje opcional para este envío, con **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** y **Clear Formatting**. Text Color ofrece ocho muestras: White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage y Parchment. Insert Image admite una imagen de hasta 1 MB, que se muestra en el cuerpo del correo. **Back** (atrás) vuelve a la lista, y **Send to N** envía.
 
-El correo renderizado aplica el mismo formato en el lado del destinatario. El servidor sanea el mensaje antes de enviarlo: solo pasan las etiquetas de formato en lista permitida.
+El mensaje es el mismo para todos los destinatarios. Para instrucciones individuales usa las notas por persona de más arriba.
 
-### Envío
-
-Cuando la orden de rodaje esté lista, **Enviar** en la barra de menú superior abre el diálogo de envío. Dos pasos:
-
-1. **Destinatarios.** Una lista agrupada por sección (Talento, Equipo, Extras, Clientes), ordenada por departamento y rol. Todos los que tienen una hora de convocatoria en la orden están preseleccionados por defecto. Selectores masivos te permiten seleccionar o deseleccionar una sección entera de una vez.
-2. **Mensaje.** Mensaje adicional opcional específico de este envío, en capas sobre el mensaje del equipo.
+En el plan gratuito, un proyecto puede enviar órdenes de rodaje tres veces. Cada pulsación de **Send to N** cuenta una vez. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
 
 ### Qué reciben los destinatarios
 
 Cada destinatario recibe:
 
 - Un PDF personalizado con su hora de convocatoria resaltada.
-- El mensaje del equipo (texto enriquecido) más cualquier mensaje opcional que añadiste.
-- Cualquier nota por persona de la orden, que se imprime en el propio PDF de la orden de rodaje (forman parte de la orden que recibe todo el que está en esa hora de convocatoria).
-- Un **enlace de confirmación** — una URL única protegida por token en `links.cinelog.com/confirm-call-sheet/<token>`. Abrir el enlace registra su confirmación automáticamente: sin cuenta, sin nada que tocar.
+- El mensaje que escribiste, con su formato.
+- Las notas por persona de la hoja, que se imprimen en el propio PDF de la orden de rodaje (forman parte de la hoja que todos reciben).
+- Un **enlace de confirmación** propio. Abrir el enlace registra su confirmación automáticamente, sin necesidad de cuenta y sin tener que tocar nada.
 
-### Página de Confirmations
+### Página Confirmations
 
-Abre la página **Confirmations** con el botón del menú superior de la orden de rodaje (o navega a `…/call-sheets/<day>/sendouts`) para ver a quién se le ha enviado la orden de rodaje. Los destinatarios se agrupan por **lote de envío** — cada pulsación de Enviar crea un nuevo lote, así que reenviar después de ediciones preserva todo el historial. Cada encabezado de lote muestra un contador "N / M confirmados".
+**Confirmations** en la barra (en el menú ⋯ en el teléfono) abre la lista de a quién se le ha enviado la orden de rodaje. Los destinatarios se agrupan por **lote de envío**: cada envío crea un lote nuevo, así que reenviar después de editar conserva todo el historial. El encabezado de cada lote muestra un recuento "N / M confirmed".
 
 Cada fila de destinatario muestra:
 
-- **Estado de entrega** — uno de:
-  - **en cola** — entregado al proveedor de correo, aún no enviado.
-  - **entregado** — aceptado por el servidor de correo del destinatario.
-  - **abierto** — el cliente de correo del destinatario abrió el mensaje.
-  - **rebotado** — el servidor de correo del destinatario lo rechazó (dirección incorrecta, buzón lleno).
-  - **fallido** — el proveedor de correo no pudo enviarlo.
-- **Marca de tiempo de confirmación** — una vez que hagan clic en su enlace.
+- **Estado de entrega**, uno de:
+  - **Queued**: entregado al servicio de correo, todavía sin enviar.
+  - **Delivered**: aceptado por el servidor de correo del destinatario.
+  - **Opened**: la app de correo del destinatario abrió el mensaje.
+  - **Bounced**: el servidor de correo del destinatario lo rechazó (dirección incorrecta, buzón lleno).
+  - **Spam**: el destinatario lo marcó como spam.
+  - **Failed**: el servicio de correo no pudo enviarlo.
+- **Hora de confirmación**, una vez que abre su enlace.
 
-Entrega y confirmación son independientes: un correo se puede entregar sin ser confirmado (el destinatario no ha abierto o no ha hecho clic todavía), o confirmar rápidamente (estaba en el correo cuando llegó).
+La entrega y la confirmación son independientes: un correo puede estar entregado sin estar confirmado (el destinatario no lo ha abierto o todavía no ha hecho clic), o confirmarse enseguida (estaba mirando el correo cuando llegó).
 
 ### Reenvíos y ediciones
 
-Puedes reenviar la misma orden de rodaje después de editarla (un cambio de guion, un cambio de equipo, una nota de vestuario). El nuevo envío crea un lote fresco en la página Confirmations; los lotes anteriores quedan intactos para el rastro de auditoría.
+Puedes reenviar la misma orden de rodaje después de editarla (un cambio de guion, un relevo en el equipo, una nota de vestuario). El nuevo envío crea un lote nuevo en la página Confirmations. Los lotes anteriores se conservan intactos como registro.
 
 ## Exportación a PDF
 
-Dos formas de obtener un PDF, según el caso de uso:
+Dos maneras de obtener un PDF, según el caso de uso:
 
-### Exportación local desde la barra de herramientas
+### Exportar desde la barra
 
-El botón **Exportar** en el menú superior abre el diálogo de exportación — aquí no hay atajo de teclado (la exportación con `Cmd / Ctrl + P` funciona en las pantallas de la lista de planos, Storyboard y Guion AV, no en las órdenes de rodaje). Puedes establecer los márgenes de página (superior, inferior, izquierdo, derecho en puntos), y luego exportar. El renderizado es local — sin subida, sin renderizado del lado del servidor — así que funciona sin conexión. Útil cuando quieres un PDF para distribuir fuera del flujo de correo (Slack, WhatsApp, entrega en persona).
+**Export** en la barra abre **Export Call Sheet** (exportar orden de rodaje). Aquí no hay atajo de teclado (la exportación con `Cmd / Ctrl + P` funciona en las pantallas de Lista de Planos, Storyboard y Guion AV, no en las órdenes de rodaje). Fija los **Page Margins** (márgenes de página: superior, inferior, izquierdo y derecho, en puntos) y exporta. El PDF se genera en tu dispositivo, así que la exportación funciona sin conexión. Útil cuando quieres un PDF para compartir fuera del flujo de correo (una app de mensajería, una entrega en mano).
 
-### PDFs por destinatario al momento del envío
+### PDF por destinatario en el momento del envío
 
-Cuando pulsas Enviar, el servidor genera un PDF personalizado para cada destinatario con su hora de convocatoria resaltada y sus notas personales adjuntas. No los disparas directamente: son un efecto secundario del envío.
+Cuando envías, cada destinatario recibe su propio PDF con su hora de convocatoria resaltada y con las notas por persona. No los generas tú. Salen con el envío.
 
-Ambas rutas de exportación respetan los ajustes de visualización: las secciones ocultas siguen ocultas, se aplica la unidad de temperatura y el formato de hora. El PDF imprime el horario como filas de texto con horas — no incluye ningún medio de plano, y el elenco y el equipo siempre aparecen con avatares de iniciales, nunca fotos.
+Las dos vías de exportación siguen a Display: las secciones ocultas (y un Nearest Hospital oculto) se quedan ocultas, y se aplican la unidad de temperatura y el formato de hora. El PDF imprime el horario como filas de texto con horas. No incluye medios de los planos, y el elenco y el equipo aparecen siempre con avatares de iniciales, nunca con fotos.
 
-Los guiones internacionales (árabe, hebreo, devanagari, CJK, tailandés) se renderizan correctamente mediante fuentes alternativas.
+Los sistemas de escritura internacionales (árabe, hebreo, devanagari, CJK, tailandés) se muestran correctamente gracias a fuentes de reserva.
 
 ## Permisos
 
-La edición y el envío de órdenes de rodaje se controlan mediante el recurso ACL `call_sheets` del proyecto. Los visualizadores pueden ver las órdenes de rodaje a las que tienen acceso; solo los roles con permiso de edición pueden modificar el horario, las personas o el mensaje; el envío requiere el mismo permiso de edición.
+Lo que puedes hacer con las órdenes de rodaje depende de tu rol en el proyecto. Con acceso de lectura puedes abrir órdenes de rodaje, exportarlas y ver Confirmations. Con acceso de edición puedes además cambiar el horario, las personas y las localizaciones, cambiar Display y enviar. Elegir una empresa forma parte de la edición. Crear o editar una empresa es cosa del propietario. Consulta [Roles y acceso](/es/guides/roles-and-access).
 
-## Comportamiento offline
+## Comportamiento sin conexión
 
-La edición de órdenes de rodaje funciona sin conexión: los cambios se guardan en la base de datos local y se sincronizan cuando reconectes, como todo lo demás en CineLog. **Enviar** requiere conectividad (es un flujo de correo saliente). **La exportación local a PDF** funciona sin conexión.
+La edición de las órdenes de rodaje funciona sin conexión. Los cambios se guardan en el dispositivo y se sincronizan cuando vuelves a conectarte, como todo lo demás en CineLog. **Enviar** necesita conexión (es un correo saliente). **Export** funciona sin conexión.
 
 ## Si esto no funciona
 
-*"Mi nueva orden de rodaje se prerrellenó con cosas que no pedí."* Es el comportamiento de prerrellenado inteligente. CineLog copia desde una orden de rodaje anterior que coincida (misma localización → mismo equipo + localizaciones, si no el día inmediatamente anterior) para que no empieces desde una hoja en blanco cada día. Edita o limpia lo que no quieras.
+*"Mi nueva orden de rodaje se rellenó sola con cosas que no pedí."* Es la preparación automática. CineLog copia de una orden de rodaje anterior que coincida (misma localización → mismo equipo + localizaciones, y si no el día inmediatamente anterior) para que no empieces cada día con una hoja en blanco. Edita o vacía lo que no quieras, o pulsa **Undo**.
 
-*"El orden de mi horario no coincide con la vista Producción."* Debería: son los mismos datos. Si difieren, el indicador de sincronización probablemente tiene cambios pendientes. Espera a que se vacíe.
+*"No puedo añadir un sexto día."* El plan gratuito permite órdenes de rodaje para cinco días por proyecto. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
 
-*"¿Cómo cambio la foto de perfil de un miembro del equipo?"* No puedes: las fotos de perfil están controladas por cada usuario desde su propia pantalla de Cuenta. Como propietario del proyecto no puedes subir una en su nombre. Las personas que aún no se han unido a CineLog muestran el avatar de iniciales; una vez que inicien sesión y suban una, su foto aparece en cada orden de rodaje en la que estén.
+*"El orden de mi horario no coincide con la vista Producción."* Debería, ya que son los mismos datos. Si difieren, probablemente el indicador de sincronización tiene cambios pendientes. Espera a que se vacíe.
 
-*"La hora del horario está resaltada en rojo / amarillo."* El rojo en una hora de inicio significa que la hora de inicio de la fila cae antes de que termine la fila anterior (un solapamiento). El amarillo señala una fila con una estimación de duración cero. Ajusta las duraciones o la hora de inicio para reconciliar. El rojo en una estimación es otra cosa: muestra lo que suman los planos de la escena, y eso es más tiempo del que el horario deja antes de la siguiente hora de inicio fijada. Mueve la siguiente hora de inicio más tarde, recorta los tiempos de los planos o fija la estimación que realmente le puedes dar a la escena.
+*"¿Cómo cambio la foto de perfil de un miembro del equipo?"* No puedes. Cada usuario controla su foto de perfil desde su propia pantalla Account, y como propietario del proyecto no puedes subir una en su nombre. Las personas que todavía no se han unido a CineLog muestran el avatar de iniciales. Una vez que inician sesión y suben una foto, aparece en todas las órdenes de rodaje en las que están.
 
-*"El clima no se cargó."* La obtención automática necesita una localización con coordenadas. Establece una localización mediante el autocompletado de Google Places (para que se capturen lat/lng) y luego recarga la orden de rodaje. También puedes introducir el clima manualmente.
+*"La hora del horario está resaltada en rojo / amarillo."* El rojo en una hora de inicio significa que la hora de inicio de la fila cae antes de que termine la fila anterior (un solapamiento). El amarillo señala una fila con una estimación de duración cero. Ajusta las duraciones o la hora de inicio para cuadrarlo. El rojo en una estimación es otra cosa: muestra lo que suman los planos de la escena, y eso es más tiempo del que el horario deja antes de la siguiente hora de inicio fijada. Retrasa la siguiente hora de inicio, recorta los tiempos de los planos, o fija la estimación que de verdad puedes darle a la escena.
 
-*"Un miembro del equipo dice que no recibió la orden de rodaje."* Abre la página Confirmations para ese día y encuentra su fila. **entregado** o **abierto** significa que salió de CineLog y fue aceptado por su proveedor de correo: el problema está aguas abajo (carpeta de spam, reglas del buzón, eliminado por accidente). **rebotado** o **fallido** significa que el correo nunca les llegó; revisa la dirección en Elenco y Equipo y reenvía. **en cola** significa que todavía está en camino; dale un minuto.
+*"El clima no se cargó."* La consulta automática necesita saber dónde está la localización, así que fija la dirección eligiendo una de las sugerencias en lugar de escribirla a mano. Luego vuelve a abrir la orden de rodaje. Si sigue en blanco, toca el bloque del clima y pulsa **Refresh Weather**. Una fecha a más de unos diez días vista todavía no tiene previsión, y la tarjeta lo dice en lugar de dejarte con la duda.
 
-*"El recuento de confirmados no sube."* La confirmación requiere que el destinatario haga clic en el enlace del correo. La entrega sola no es suficiente.
+*"Alguien no está marcado en Send Call Sheet."* Las personas empiezan marcadas solo si tienen una hora de convocatoria en la hoja y un correo. Una fila atenuada con "No email" no tiene dirección en Elenco y Equipo. Añade una allí y abre Send otra vez.
 
-*"Mi imagen del mensaje del equipo no se subió."* Revisa el archivo: JPEG / PNG / WebP, hasta 1 MB (las imágenes grandes se redimensionan automáticamente). Otros formatos son rechazados.
+*"Un miembro del equipo dice que no recibió la orden de rodaje."* Abre Confirmations de ese día y busca su fila. **Delivered** u **Opened** significa que salió de CineLog y que su proveedor de correo lo aceptó. El problema está en su lado (carpeta de spam, reglas del buzón, borrado por accidente). **Spam** significa que esa persona o su app de correo lo marcó como spam. **Bounced** o **Failed** significa que el correo nunca le llegó. Comprueba la dirección en Elenco y Equipo y reenvía. **Queued** significa que todavía está en camino. Dale un minuto.
+
+*"El recuento de confirmados no sube."* La confirmación necesita que el destinatario abra el enlace del correo. La entrega por sí sola no basta.
+
+*"La imagen de mi mensaje no se subió."* La imagen debe pesar 1 MB o menos.
+
+*"Display no está en la barra de mi orden de rodaje."* Display, Send y Undo solo se muestran a quienes pueden editar las órdenes de rodaje.

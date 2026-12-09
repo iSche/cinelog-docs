@@ -1,0 +1,78 @@
+---
+title: Images de Référence (/refs)
+lastUpdated: 2026-12-08
+description: "Cherche dans la bibliothèque d'images de films /refs à l'intérieur de CineLog, filtre par type de plan, lumière, couleur et plus, et ajoute les images que tu choisis à un emplacement PreVis, à une diapositive de pitch deck ou à ta bibliothèque de médias."
+---
+import { Aside } from '@astrojs/starlight/components';
+
+[/refs](https://therefs.org) est une bibliothèque d'images de films conçue pour trouver des références visuelles, et un partenaire de CineLog. Sa recherche est intégrée à CineLog : là où tu choisis une image pour un plan, un deck ou ta bibliothèque, **Find on /refs** (trouver sur /refs) ouvre la bibliothèque /refs, et les images que tu choisis arrivent dans ta [bibliothèque de médias](/fr/mediaexplorer) comme n'importe quel fichier que tu as téléversé. Quand il te faut une image pour un emplacement PreVis, un plan ou une diapositive de ton deck, tu peux la trouver sans quitter l'application.
+
+La recherche a besoin d'une connexion Internet.
+
+## Où le trouver
+
+**Find on /refs** se trouve à côté du téléversement à ces endroits :
+
+- **Un emplacement PreVis vide** dans le Découpage Technique, le Storyboard ou le Script AV. Toucher l'emplacement demande d'où vient l'image : **Choose from Media Library** (choisir dans la bibliothèque de médias), **Upload from Computer** (téléverser depuis l'ordinateur ; il nomme l'appareil sur lequel tu es), ou **Find on /refs**.
+- **La boîte de dialogue PreVis d'un plan**, ouverte avec **Manage PreVis Files** dans le Découpage Technique ou **Manage PreVis** dans le Storyboard : le bouton **Find on /refs** à côté du bouton de téléversement en haut.
+- **Le Media Explorer** : la dernière ligne du menu **Upload** de la barre d'outils. Sur un téléphone, la liste du bouton de téléversement.
+- **Un pitch deck** : **Insert**, puis **Image**, et le sélecteur d'image qui s'ouvre quand tu remplaces une image.
+- **Le sélecteur de fichiers** qui s'ouvre depuis un champ image de Project Info : le bouton **Find on /refs** à côté du bouton de téléversement en haut. Dans un pitch deck, le sélecteur ne le propose pas, parce que le sélecteur d'image propre au deck le propose déjà.
+
+Il n'est pas proposé là où une image de film n'a pas sa place : les logos de feuille de service, les photos de profil, les images dans un message de feuille de service et les images dans un modèle de deck.
+
+Tu le vois quand ton rôle dans le projet inclut /refs et que tu as le droit d'ajouter des fichiers à cet endroit. Le propriétaire du projet a toujours /refs. Pour tous les autres, c'est une ligne à part dans les accès d'un rôle, et **Full access** (accès complet) ne l'inclut pas : voir [Rôles et accès](/fr/guides/roles-and-access).
+
+## Chercher
+
+/refs s'ouvre sur un seul champ de recherche avec **Filters** (filtres) à côté. Tape ce que tu cherches : un plan, une ambiance, le titre d'un film ou le nom d'une personne. Avec un forfait payant, les résultats suivent ta saisie. `Enter` lance la recherche tout de suite. D'autres images se chargent quand tu fais défiler.
+
+**Filters** ouvre le panneau de filtres sous la recherche. Chaque filtre propose ses valeurs sous forme de pastilles. Clique une fois sur une pastille pour l'inclure, une deuxième fois pour l'exclure là où le filtre le permet, et une troisième fois pour l'effacer. Les filtres actifs s'alignent à côté de la recherche sous forme de pastilles que tu peux retirer une à une, avec **Clear All** (tout effacer) après elles. **Clear Filters** (effacer les filtres) en haut du panneau fait la même chose. Sur un téléphone, **Filters** ouvre les mêmes choix sous forme de panneau du bas.
+
+Le panneau propose, dans cet ordre :
+
+- **Kind** (type d'œuvre) : Feature film, Short film, Series, Commercial ou Music video.
+- **Year** (année) : une plage d'années.
+- **Picture size** (taille de l'image) : **Below HD**, **HD and up** ou **4K**, un seul à la fois. Choisis **HD and up** ou **4K** quand l'image doit tenir en plein écran sur une diapositive.
+- **Shot type** (type de plan), **Light quality** (qualité de la lumière), **Interior or exterior** (intérieur ou extérieur), **Time of day** (moment de la journée), **People** (personnes), **Color tone** (tonalité de couleur), **Color hue** (teinte) et **Genre**. La liste de Genre suit le Kind que tu as choisi : genres de films et de séries, genres de clips, ou secteurs pour les publicités.
+- Puis **Location type** (type de décor), **Light type** (type de lumière), **Contrast**, **Light direction** (direction de la lumière), **Camera angle** (angle de caméra), **Composition**, **Lens** (objectif), **Optical format** (format optique), **Aspect ratio** (format d'image), **Animation** et **Tags**.
+
+Sur un ordinateur ou une tablette, le lien **therefs.org** dans le coin ouvre le site /refs dans ton navigateur. Sur un téléphone, touche le nom **/refs** en haut du panneau.
+
+## Regarder de plus près
+
+Clique sur une image pour l'ouvrir en plus grand, avec son titre et les informations que /refs a sur elle : l'année, le type d'œuvre, le réalisateur, le directeur de la photographie, la taille de l'image et les détails de l'image. **More from This Title** (plus d'images de ce titre) réduit la recherche aux images du même film.
+
+Sous l'image, **Similar Frames** (images similaires) montre des images qui lui ressemblent. Ouvre l'une d'elles de la même façon. **Back to Grid** (retour à la grille) revient à tes résultats. Quand /refs n'a pas d'images similaires, la section ne s'affiche pas.
+
+## Ajouter des images
+
+Chaque image a une coche ronde dans son coin supérieur droit. Clique dessus pour choisir l'image, dans la grille ou dans la vue agrandie. La barre du bas compte ce que tu as choisi et propose **Select All** (tout sélectionner), **Unselect All** (tout désélectionner) et **Add 3** (le nombre suit ton choix). Tu peux ajouter jusqu'à 20 images à la fois. Là où une seule image a sa place, par exemple pour remplacer une image, tu choisis une image et le bouton affiche **Add** (ajouter).
+
+La première fois que tu ajoutes, CineLog affiche l'avis de /refs, **Before your first download** (avant ton premier téléchargement). Il te rappelle que les images appartiennent toujours à leurs ayants droit et qu'un téléchargement ne te donne aucune licence sur elles, et il renvoie aux conditions de /refs. Coche la case et appuie sur **Download** (télécharger) pour continuer. **Not now** (pas maintenant) n'ajoute rien. L'avis n'apparaît qu'une fois. **Disclaimer**, dans la barre du bas, affiche le même texte à tout moment.
+
+Pendant que les images sont ajoutées, la barre montre où en est l'opération ("Adding 3 of 7"). Si rien ne bouge pendant 30 secondes, **Stop** apparaît. Les images déjà ajoutées restent. Une image que /refs ne peut pas fournir est sautée et nommée à la fin, et sa vue agrandie indique "This frame can't be added yet."
+
+## Où les images arrivent
+
+- **Depuis le Media Explorer** : dans le dossier que tu as ouvert.
+- **Depuis le sélecteur de fichiers** : dans le dossier ouvert dans le sélecteur. Les images deviennent ton choix, et le sélecteur se ferme.
+- **Depuis un emplacement PreVis vide** : au niveau supérieur des fichiers du projet, et définies comme PreVis du plan.
+- **Depuis la boîte de dialogue PreVis** : sur le plan. Depuis l'onglet **Library** (bibliothèque), elles arrivent aussi dans le dossier ouvert à cet endroit, et la boîte de dialogue passe à l'onglet qui contient les images propres au plan.
+- **Depuis un pitch deck** : au niveau supérieur des fichiers du projet, et placées sur la diapositive.
+
+À partir de là, une image est un fichier ordinaire de ta bibliothèque. Tu peux la déplacer, l'utiliser dans un autre projet, la partager ou la supprimer comme tout ce que tu as téléversé, et elle compte dans le stockage de ton espace de travail. La page **Updates** du projet note les images ajoutées depuis /refs.
+
+## Forfaits
+
+Chaque forfait payant inclut la recherche /refs illimitée.
+
+Avec le forfait gratuit, ton compte reçoit 20 recherches gratuites, une seule fois. Une ligne sous la recherche compte ce qui reste ("14 free searches left"). Avec les recherches gratuites, la saisie seule ne lance pas de recherche : appuie sur `Enter` ou sur la flèche au bout du champ. Chaque nouvelle recherche en utilise une : de nouveaux mots, un filtre changé, ou **More from This Title**. Charger plus d'images de la même recherche, ouvrir une image, ses **Similar Frames** et ajouter des images n'en utilisent pas.
+
+Quand les 20 sont utilisées, /refs affiche "Thousands of titles, millions of frames" avec un message de passage à un forfait payant à la place de la recherche. Si tu peux acheter un forfait pour l'espace de travail, **Upgrade** ouvre la page Subscription. Tous les autres sont invités à demander au propriétaire de l'espace de travail de changer de forfait. Voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
+
+<Aside>
+Les images de /refs sont des références, pour préparer l'allure de tes propres plans et la montrer à ton équipe. Traite-les comme l'avis de /refs le décrit : elles appartiennent à leurs ayants droit et sont là pour la référence, la recherche, l'étude et l'enseignement.
+</Aside>
+
+En savoir plus sur le partenariat : [CineLog x /refs](https://cinelog.com/fr/articles/cinelog-x-refs/).

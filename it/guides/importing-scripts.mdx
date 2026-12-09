@@ -1,63 +1,83 @@
 ---
 title: Importare sceneggiature
-lastUpdated: 2026-08-08
-description: "Importa file FDX, Fountain, PDF, TXT e RTF attraverso una schermata di revisione: vedi ogni modifica affiancata, accettala o rifiutala una per una, risolvi i conflitti con il materiale bloccato e adotta i numeri di scena."
+lastUpdated: 2026-12-08
+description: "Importa file FDX, Fountain, PDF, TXT e RTF attraverso una schermata di revisione: vedi ogni modifica affiancata, accetta o rifiuta ciascuna, risolvi i conflitti con il materiale bloccato e adotta i numeri di scena. Vengono lette anche le sezioni Fountain e le pagine del titolo in sei lingue."
 ---
 
-Questa guida assume [Le basi](/it/guides/introduction).
+Questa guida presuppone [Le basi](/it/guides/introduction).
 
-CineLog non applica mai un'importazione alla cieca. Analizza il file in memoria, lo confronta con la sceneggiatura che hai aperta e ti mostra ogni differenza prima che qualcosa cambi. Decidi tu cosa entra, riga per riga se vuoi. Conta soprattutto su una sceneggiatura già bloccata e distribuita, ma è anche semplicemente un modo più civile di far entrare una riscrittura.
+CineLog non applica mai un'importazione alla cieca. Analizza il file in memoria, lo confronta con la sceneggiatura che hai aperta e ti mostra ogni differenza prima che cambi qualcosa. Decidi tu cosa entra, riga per riga se vuoi. Conta soprattutto su una sceneggiatura già bloccata e distribuita, ma è anche semplicemente un modo più comodo di portare dentro una riscrittura.
 
 ## Avviare un'importazione
 
-Clicca **Import** nella barra del menu in alto dell'Editor di Sceneggiatura. Porta con sé la scorciatoia `Cmd / Ctrl + I`, che avvia un'importazione ogni volta che la scorciatoia non è impegnata a mettere in corsivo il testo selezionato. Su telefono è l'icona di importazione nella app bar. I formati supportati sono **FDX, Fountain, PDF, TXT e RTF**. Un PDF richiede prima un passaggio in più, una piccola finestra su come viene estratto il testo.
+Clicca **Import** (importa) nella barra del menu in alto dell'Editor di Sceneggiatura, o premi `Cmd / Ctrl + Shift + I`. Il tasto funziona anche mentre stai scrivendo nella sceneggiatura. Sul telefono è l'icona di importazione nella barra dell'app. I formati supportati sono **FDX, Fountain, PDF, TXT e RTF**. Un PDF ha prima un passaggio in più, una piccola finestra di dialogo su come viene estratto il testo.
+
+Prima della 2.0.0 il tasto era `Cmd / Ctrl + I`. Ora quel tasto è Italic (corsivo).
+
+I membri del team che possono solo visualizzare la sceneggiatura non hanno né il pulsante Import né il tasto.
 
 ## Importare in un progetto nuovo
 
-Se il progetto contiene ancora la sceneggiatura di partenza intatta, CineLog salta la cerimonia e mostra un'unica finestra con il titolo e la dimensione del file, tipo "46 scenes · 512 lines". **Import** sostituisce la sceneggiatura di partenza in un colpo solo. **Review first** ti porta comunque alla schermata di revisione, dove ogni scena si riduce a una riga con una scelta **Skip / Include**, nel caso tu voglia lasciarne indietro qualcuna.
+Se il progetto contiene ancora la sceneggiatura di partenza intatta, CineLog salta le formalità e mostra una sola finestra di dialogo con il titolo e le dimensioni del file, per esempio "46 scenes · 512 lines". **Import** sostituisce la sceneggiatura di partenza in un colpo solo. **Review First** (prima rivedi) ti porta comunque alla schermata di revisione, dove ogni scena si riduce a una riga con una scelta **Skip / Include** (salta / includi), nel caso tu voglia lasciare fuori qualche scena.
 
-Nel momento in cui hai digitato anche un solo carattere nella sceneggiatura di partenza, questa smette di contare come intatta e ogni importazione passa dalla revisione completa.
+Appena hai scritto anche un solo carattere nella sceneggiatura di partenza, questa non conta più come intatta e ogni importazione passa per la revisione completa.
+
+## Cosa importa un file Fountain
+
+I file Fountain spesso contengono più dei soli elementi della sceneggiatura, e l'importazione legge alcuni di questi extra.
+
+- **Sezioni.** Una riga di sezione (una che inizia con `#`) che contiene un'intestazione di scena diventa quell'intestazione di scena, e un numero davanti diventa il numero di scena. Quindi `# 66 INT. KITCHEN - DAY` entra come scena 66, INT. KITCHEN - DAY. Ogni altra sezione, come `# ACT TWO`, entra come riga di azione senza il `#`.
+- **Pagine del titolo in sei lingue.** Le chiavi della pagina del titolo vengono lette in inglese, italiano, spagnolo, francese, tedesco e portoghese, in maiuscolo o minuscolo e con o senza accenti. `Titolo:`, `Título:`, `Titre:` e `Titel:` riempiono tutte il campo Title, e lo stesso vale per credito, autore, fonte, contatto, copyright, data della bozza e note. Una chiave che CineLog non conosce finisce in Notes.
+- **Enfasi.** I segni di grassetto, corsivo e sottolineato entrano come formattazione.
 
 ## La schermata di revisione
 
-La schermata di revisione elenca ogni differenza tra il file e la tua sceneggiatura attuale, raggruppata con intestazioni fisse e un contatore progressivo in cima, tipo "58 changes · 4 conflicts · 2 unresolved".
+La schermata di revisione elenca ogni differenza tra il file e la tua sceneggiatura attuale, raggruppata sotto intestazioni fisse e con un contatore in alto, per esempio "58 changes · 4 conflicts · 2 unresolved".
 
-Su una finestra larga ogni riga mostra tre colonne: il tipo di elemento, **In the file** e **In the editor**. Quando entrambi i lati sono una singola riga, vengono evidenziate le parole cambiate, in verde ciò che il file aggiunge e in rosso ciò che l'editor perde. Su finestre strette i due lati si impilano.
+In una finestra larga ogni riga mostra tre colonne: il tipo di elemento, **In the file** (nel file) e **In the editor** (nell'editor). Quando entrambi i lati sono una sola riga, vengono evidenziate proprio le parole cambiate, in verde ciò che il file aggiunge e in rosso ciò che l'editor perde. Nelle finestre strette i due lati si impilano.
 
-Ogni riga porta un controllo **Accept / Reject**. Su una sceneggiatura non bloccata ogni riga parte accettata, e un pulsante **Accept all** sta nella barra in alto. Le righe che segnalano soltanto una scena in una posizione diversa sono informative, perché i cambi di posizione non vengono applicati automaticamente.
+Ogni riga ha un controllo **Accept / Reject** (accetta / rifiuta). Su una sceneggiatura non bloccata ogni riga parte accettata, e nella barra superiore c'è un pulsante **Accept All** (accetta tutto). Le righe che segnalano soltanto una scena in una posizione diversa sono informative, perché i cambi di posizione non vengono applicati automaticamente. Le scene nuove mostrano il numero che riceveranno quando applichi.
 
-**Back to editor** annulla tutta la preparazione. Non è stato ancora applicato nulla.
+**Back to Editor** (torna all'editor) annulla tutta la preparazione. Non è ancora stato applicato nulla.
+
+Sul telefono la revisione è una pagina a sé. La barra dell'app ha la freccia indietro, il nome del file e un menu `⋯` con **Accept All**. Ogni modifica occupa tutta la larghezza con **Accept | Reject** sotto, e il pulsante che applica sta in una barra in basso.
 
 ## Quando la sceneggiatura è bloccata
 
-Le righe che toccano materiale bloccato partono con **nulla selezionato**, e il pulsante di applicazione recita **Resolve N** finché ognuna di esse non ha una decisione. È questo il senso del blocco: le modifiche al materiale già distribuito richiedono un sì umano.
+Le righe che toccano materiale bloccato partono con **niente selezionato**, e il pulsante di applicazione dice **Resolve N** (risolvi N) finché ognuna di esse non ha una decisione. È lo scopo del blocco: le modifiche al materiale distribuito hanno bisogno del sì di una persona.
 
-Premere **Resolve N** offre tre vie d'uscita: **Review** ti porta alla prima riga irrisolta, oppure puoi fare **Accept all remaining** / **Reject all remaining** in un colpo solo.
+Premendo **Resolve N** hai tre vie d'uscita: **Review** (rivedi) ti porta alla prima riga non risolta, oppure puoi scegliere **Accept all remaining** / **Reject all remaining** (accetta / rifiuta tutte le rimanenti) in una mossa sola.
 
-I conflitti bloccati portano un lucchetto e una nota sulla conseguenza, per esempio che accettare una cancellazione segna la scena OMITTED invece di rimuoverla. L'omissione è il modo in cui una sceneggiatura bloccata si libera delle scene mantenendo i numeri. Vedi [Blocco e revisioni](/it/guides/script-lock-and-revisions).
+I conflitti con materiale bloccato hanno un lucchetto e una nota sulla conseguenza, per esempio che accettare un'eliminazione marca la scena OMITTED invece di rimuoverla. Omettere è il modo in cui una sceneggiatura bloccata perde scene, così i numeri restano. Vedi [Blocco e revisioni](/it/guides/script-lock-and-revisions).
 
 ### Importare dentro una revisione
 
-Su una sceneggiatura con le pagine bloccate, la barra in alto aggiunge una destinazione di revisione: avvia un **nuovo** round di revisione con le modifiche, oppure **fondile** in quello corrente. Fondere in un round già distribuito comporta prima un avviso, perché le pagine distribuite non corrisponderebbero più a quelle inviate. Puoi anche saltare avanti a un colore successivo se questa produzione ha già consumato dei colori altrove.
+Su una sceneggiatura con le pagine bloccate, la barra superiore aggiunge una destinazione di revisione: apri un nuovo round di revisione con le modifiche (**New: Blue**, per esempio) o uniscile a quello in corso (**Merge Into White**). Unire a un round già distribuito mostra prima un avviso, perché le pagine distribuite non corrisponderebbero più a ciò che è stato inviato. Puoi anche saltare avanti a un colore successivo, se questa produzione ha già usato dei colori altrove.
 
 ## Adottare i numeri di scena del file
 
-Quando le tue scene sono bloccate e il file porta una numerazione di produzione vera (lettere, salti, buchi invece di un semplice 1, 2, 3), la barra in alto offre un interruttore: **Use the file's scene numbers**. Delle righe banner anticipano il risultato, tipo "Scene 12 will be renumbered to 14".
+Quando le tue scene sono bloccate e il file porta una vera numerazione di produzione (lettere, salti, buchi invece di un semplice 1, 2, 3), la barra superiore offre un interruttore: **Use the File's Scene Numbers** (usa i numeri di scena del file). Delle righe di avviso mostrano in anteprima il risultato, per esempio "Scene 12 will be renumbered to 14".
 
-Poiché rinumerare una sceneggiatura bloccata rompe ogni ordine del giorno e ogni piano di lavorazione che faceva riferimento ai vecchi numeri, CineLog lo conferma separatamente e in termini espliciti. Nessuna scena viene eliminata, le scene omesse mantengono le loro lapidi, cambiano solo i numeri. Questa è anche la via ufficiale per rinumerare una sceneggiatura bloccata, dal momento che lo sblocco non esiste.
+Poiché rinumerare una sceneggiatura bloccata rompe ogni ordine del giorno e ogni piano di lavorazione che faceva riferimento ai vecchi numeri, CineLog chiede una conferma separata e in parole chiare. Nessuna scena viene eliminata, le scene omesse conservano il loro segnaposto, cambiano solo i numeri. È anche il modo previsto per rinumerare una sceneggiatura bloccata, dato che lo sblocco non esiste.
 
 ## Applicare
 
-Il pulsante principale applica le tue decisioni: **Import** su un progetto nuovo, **Apply** altrimenti. Ricevi un messaggio di esito semplice, tipo "Import applied — 12 changes", oppure "Nothing applied — every change was rejected" se hai rifiutato tutto.
+Il pulsante principale applica le tue decisioni: **Import** su un progetto nuovo, **Apply** (applica) negli altri casi. Ricevi un messaggio di esito semplice, come "Import applied — 12 change(s).", oppure "Nothing applied — every change was rejected." se hai rifiutato tutto.
 
-Le importazioni passano dalla pipeline di editing dell'editor stesso, quindi i tag dello spoglio, le pagine bloccate e la cronologia delle scene sopravvivono a un'importazione invece di restare orfani.
+Le scene e le righe nuove entrano nell'ordine che hanno nel file, tra le scene che hai già.
+
+Le importazioni passano per lo stesso meccanismo di modifica dell'editor, quindi i tag di spoglio, le pagine bloccate e la cronologia delle scene sopravvivono a un'importazione invece di restare orfani.
 
 ## Se non funziona
 
-*"Cannot import" con una lista di formati.* L'estensione del file non è una dei cinque formati supportati. Esporta in FDX o Fountain dall'altro strumento e riprova.
+*"Cannot import" con un elenco di formati.* L'estensione del file non è tra i cinque formati supportati. Esporta in FDX o Fountain dall'altro programma e riprova.
 
-*"This file is identical to the current script."* Non c'è nulla da rivedere. Il messaggio è tutto qui.
+*"This file is identical to the current script."* Non c'è nulla da rivedere. Il messaggio dice tutto.
 
-*Il pulsante Apply è fermo su "Resolve N".* N righe che toccano materiale bloccato non hanno ancora né Accept né Reject. Usa **Resolve N** → **Review** per saltare alla prima.
+*Il pulsante Apply resta fermo su "Resolve N".* N righe che toccano materiale bloccato non hanno ancora né Accept né Reject. Usa **Resolve N** → **Review** per saltare alla prima.
 
-*Non vedo "Use the file's scene numbers".* Appare solo quando le tue scene sono bloccate e il file porta una numerazione in stile produzione. Un file numerato da 1 a n in una sequenza semplice non ha nulla da adottare.
+*Non vedo "Use the File's Scene Numbers".* Compare solo quando le tue scene sono bloccate e il file porta una numerazione in stile produzione. Un file numerato da 1 a n in sequenza semplice non ha nulla da adottare.
+
+*`Cmd / Ctrl + I` ha messo il mio testo in corsivo invece di importare.* L'importazione è passata a `Cmd / Ctrl + Shift + I` nella 2.0.0.
+
+*La pagina del titolo del mio file Fountain è finita tutta in Notes.* CineLog legge le chiavi della pagina del titolo in sei lingue, ma una chiave che non conosce va in Notes. Rinomina la chiave nel file con una di quelle abituali (Title, Credit, Author, Source, Contact, Copyright, Draft date, Notes, o le stesse parole in italiano, spagnolo, francese, tedesco o portoghese) e importa di nuovo.

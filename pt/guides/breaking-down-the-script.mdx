@@ -1,7 +1,7 @@
 ---
 title: Análise técnica do roteiro
-lastUpdated: 2026-08-10
-description: "Um guia de fluxo de trabalho para a Análise Técnica do Roteiro: bloqueie os números de cena, marque elementos na página, deixe o CineLog encontrar seu elenco, cace as exigências não escritas e entregue a cada departamento a sua lista."
+lastUpdated: 2026-12-08
+description: "Um guia de fluxo de trabalho para a Análise Técnica do Roteiro: bloqueie os números de cena, marque elementos na página, deixe o CineLog encontrar o seu elenco, cace as exigências não escritas e entregue a cada departamento a sua lista."
 ---
 import { Aside } from '@astrojs/starlight/components';
 
@@ -11,77 +11,83 @@ Este guia percorre o fluxo de trabalho do roteiro pronto até as folhas de anál
 
 ## Comece com um roteiro bloqueado
 
-Abra seu roteiro e pressione **Breakdown** na barra de menu superior do editor. No celular, ela está no sheet **More**, logo abaixo do Editor de Roteiro.
+Abra o seu roteiro e pressione **Breakdown** na barra de menu superior do editor. No celular, toque no ícone Breakdown na barra superior do editor, ou encontre **Breakdown** no sheet **More**, logo abaixo de **Script Editor**. A análise técnica precisa do seu roteiro de verdade: um projeto que ainda tem só o roteiro de exemplo manda você de volta com "Write or import your script before starting a breakdown." (escreva ou importe o seu roteiro antes de começar uma análise técnica).
 
-Na primeira vez que você abre, o CineLog pede para bloquear seus números de cena. Diga sim, porque uma análise técnica prende cada elemento a um número de cena, e esses números precisam parar de se mexer. Uma análise técnica que diz "o revólver está na cena 12" não vale nada no dia em que a cena 12 vira cena 13. A partir do bloqueio, cenas novas ganham números com letra, como 78A, e cenas removidas viram OMITIDA em vez de desaparecer. Suas páginas continuam fluindo e você pode continuar escrevendo. Nada no bloqueio interrompe a escrita.
+Na primeira vez que você abre, o CineLog pede para bloquear os seus números de cena. Diga sim, porque uma análise técnica prende cada elemento a um número de cena, e esses números precisam parar de se mexer. Uma análise técnica que diz "o revólver está na cena 12" não vale nada no dia em que a cena 12 vira cena 13. A partir do bloqueio, cenas novas ganham números com letra, como 78A, e cenas removidas viram OMITTED (omitidas) em vez de desaparecer. As suas páginas continuam fluindo e você pode continuar escrevendo. Nada no bloqueio interrompe a escrita.
 
-## Marque seu primeiro elemento
+## Marque o seu primeiro elemento
 
 Vamos pegar um exemplo prático e levá-lo por todo este guia. Digamos que estamos fazendo a análise técnica de um curta sobre um fotógrafo chamado John, e a cena 4 diz: "John pega o revólver da gaveta."
 
-Selecione a palavra "revólver" arrastando, ou simplesmente dê um duplo clique nela. O editor de marcação abre sozinho assim que a seleção se estabiliza. Em dispositivos de toque, selecione o texto e pressione **Tag** na pequena barra de ferramentas que aparece sobre ele.
+Selecione a palavra "revólver" arrastando, ou simplesmente dê um duplo clique nela. O editor de marcação abre sozinho assim que a seleção se estabiliza. Em dispositivos de toque, selecione o texto e pressione **Tag** (marcar) na pequena barra de ferramentas que aparece sobre ele.
 
-O editor mostra uma grade com doze categorias, um campo **Element** pré-preenchido com o texto selecionado e um campo **Qty**. Escolha **Props** (Objetos de Cena) e pressione **Tag**. É esse o movimento inteiro. A palavra fica sublinhada em roxo na página, e "Revólver" agora existe como um elemento no seu projeto.
+O editor mostra uma grade com doze categorias, um campo **Element** (elemento) preenchido com o texto selecionado e um campo **Qty** (quantidade). Escolha **Props** (objetos de cena) e pressione **Tag**. É esse o movimento inteiro. A palavra fica sublinhada em roxo na página, e "Revólver" agora existe como um elemento no seu projeto.
 
 Duas regras para saber sobre as seleções. Elas precisam ficar dentro de uma única linha e precisam cair dentro de uma cena bloqueada, então a página de título não pode ser marcada.
 
-Se você gosta do teclado, dá para ir bem rápido aqui: as teclas `1` a `9` escolhem as nove primeiras categorias, `Tab` pula para o campo Elemento com o texto selecionado e `Enter` salva. Marcar uma cena inteira vira um ritmo de selecionar, número, Enter.
+Se você gosta do teclado, dá para ir bem rápido aqui: as teclas `1` a `9` escolhem as nove primeiras categorias, `Tab` pula para o campo **Element** e `Enter` salva. Marcar uma cena inteira vira um ritmo de selecionar, número, Enter.
 
 ## Um elemento, muitas cenas
 
-Agora digamos que o revólver volta na cena 19. Marque lá também. O CineLog vê que já existe um elemento chamado "Revólver" em Objetos de Cena e avisa que vai usar o existente. Então você fica com um revólver que aparece em duas cenas, não dois revólveres, e a lista do contrarregra continua honesta.
+Agora digamos que o revólver volta na cena 19. Marque lá também. O CineLog vê que já existe um elemento chamado "Revólver" em Props e avisa que vai usar o existente. Então você fica com um revólver que aparece em duas cenas, não dois revólveres, e a lista do contrarregra continua honesta.
 
-Depois que você marca algo, o CineLog também procura as mesmas palavras em outras cenas e oferece todas em um único diálogo. Cada ocorrência mostra a cena e um trecho, as correspondências exatas já vêm marcadas, e você pressiona **Tag N** para aceitar todas de uma vez. Você pode rodar essa varredura de novo a qualquer momento pelo menu do elemento, com **Find similar…**. Se você recusar uma sugestão, o CineLog lembra do não e não vai oferecer aquele ponto de novo.
+Depois que você marca algo, o CineLog também procura as mesmas palavras no resto do roteiro e oferece todas em um único diálogo. Cada ocorrência mostra a cena e um trecho. As correspondências exatas já vêm selecionadas. As correspondências aproximadas, com o rótulo "Close match", e os pontos que você recusou antes, marcados como "dismissed before" (recusado antes), vêm sem seleção. Pressione **Tag** com a contagem para aceitar de uma vez as selecionadas. Você pode rodar essa passada de novo a qualquer momento pelo menu do elemento, com **Find Similar** (encontrar semelhantes).
 
 ## As categorias são os departamentos
 
-As doze categorias correspondem às pessoas que vão ler as suas folhas: Elenco, Dublês, dois tipos de Figurantes, Efeitos Especiais, Objetos de Cena, Veículos e Animais, Som e Música, Figurino, Maquiagem e Cabelo, Equipamento Especial e Notas de Produção como a categoria coringa.
+As doze categorias correspondem às pessoas que vão ler as suas folhas: Cast (elenco), Stunts (dublês), dois tipos de Extras (figurantes), Special Effects (efeitos especiais), Props, Vehicles & Animals (veículos e animais), Sound & Music (som e música), Wardrobe (figurino), Makeup & Hair (maquiagem e cabelo), Special Equipment (equipamento especial) e Production Notes (notas de produção) como a categoria coringa.
 
-As marcas na página seguem as convenções clássicas do papel. A maioria das categorias sublinha na sua cor, Figurino ganha um círculo na margem, Maquiagem e Cabelo ganha asteriscos ao redor das palavras, e Equipamento Especial ganha uma caixa. Um membro da equipe que aprendeu a fazer análise técnica à mão lê as suas páginas sem legenda, porque essas são as mesmas marcas que os lápis dele faziam.
+As marcas na página seguem as convenções clássicas do papel. A maioria das categorias sublinha na sua cor, Wardrobe ganha um laço desenhado em volta das palavras, Makeup & Hair ganha um asterisco de cada lado e Special Equipment ganha uma caixa em volta delas, as três em preto. Um membro da equipe que aprendeu a fazer análise técnica à mão lê as suas páginas sem legenda, porque essas são as mesmas marcas que os lápis dele faziam.
 
 <Aside type="note">
-As doze categorias são fixas nesta versão. Se algo não se encaixa em lugar nenhum, arquive em Notas de Produção, porque um elemento marcado na caixa errada ainda é melhor do que um não marcado na caixa de ninguém.
+As doze categorias são fixas nesta versão. Se algo não se encaixa em lugar nenhum, arquive em Production Notes, porque um elemento marcado na caixa errada ainda é melhor do que um não marcado na caixa de ninguém.
 </Aside>
 
 ## O elenco se encontra sozinho
 
 Elenco é a única categoria que você quase não marca à mão.
 
-Sempre que você bloqueia cenas, bloqueia páginas, inicia uma revisão ou importa, o CineLog marca a primeira deixa de cada personagem em toda cena. Essas marcações chegam confirmadas, porque uma deixa não é um palpite. Quando o nome de um personagem aparece nas linhas de ação, o CineLog marca também, mas assinala como aguardando revisão, com um sublinhado pontilhado, porque "JOHN" em uma rubrica pode ser outro John. Desmarque as erradas e elas não voltam. As certas não precisam de ação da sua parte, elas já contam.
+Sempre que você bloqueia cenas, bloqueia páginas, inicia uma revisão ou importa, o CineLog marca cada deixa de personagem em cada cena. Essas marcações chegam confirmadas, porque uma deixa não é um palpite. Quando o nome de um personagem aparece nas linhas de ação, o CineLog marca também, mas assinala como aguardando revisão, com um sublinhado pontilhado, porque "JOHN" em uma rubrica pode ser outro John. Desmarque as erradas e elas não voltam. As certas não precisam de ação da sua parte, elas já contam.
 
 O CineLog nunca mescla nomes parecidos por conta própria. MARIA e MARIE ficam separadas até você mesclá-las, porque só você sabe se aquilo é um erro de digitação ou duas pessoas.
 
-Cada personagem detectado também ganha uma **Talent slot** numerada em [Elenco e Equipe](/pt/castandcrew). O CineLog adivinha a função pelo tanto que o personagem trabalha. Um personagem que está em um terço ou mais das suas cenas entra como Principal, três cenas ou mais como Coadjuvante, e o resto como Diária (Day Player). Você pode mudar tudo isso depois e, se você já gerencia sua lista de elenco à mão, o CineLog percebe e deixa a sua lista em paz.
+Cada personagem detectado também ganha uma **Talent slot** (vaga de elenco) numerada em [Elenco e Equipe](/pt/castandcrew). O CineLog adivinha a função pelo tanto que o personagem trabalha. Um personagem que está em um terço ou mais das suas cenas entra como Principal, com três cenas ou mais como Supporting (coadjuvante), e o resto como Day Player (diária). Você pode mudar tudo isso depois e, se você já gerencia a sua lista de elenco à mão, o CineLog percebe e deixa a sua lista em paz.
+
+Quando você abre a marcação de um personagem, o editor de marcação também tem um campo **Description** (descrição). Escreva ali quem é o John. É a mesma descrição que as Project Settings (configurações do projeto) mostram para ele em **Characters** (personagens), na seção **Advanced** (avançado).
 
 ## Cace as exigências não escritas
 
-É aqui que a análise técnica deixa de ser trabalho burocrático e vira trabalho de detetive. O roteiro nunca lista tudo o que precisa. Ele dá pistas.
+É aqui que a análise técnica deixa de ser trabalho burocrático e vira trabalho de detetive. O roteiro nunca lista tudo de que precisa. Ele dá pistas.
 
 Digamos que uma cena diga: "Uma entregadora chega com as compras." O roteirista escreveu uma pessoa. A produção precisa da pessoa, das sacolas de compras que ela carrega, do uniforme que ela veste e talvez da van de entrega estacionada atrás dela. Nada disso são palavras que você pode selecionar na página.
 
-É para isso que serve o **Add new…** no fim de cada seção de categoria. Ele marca uma cena inteira sem sublinhar nenhum texto, para que as coisas implícitas também sejam contadas. Uma cena EXT. RUA - NOITE que claramente vai precisar de um equipamento de chuva ganha o dela do mesmo jeito. Uma boa passada aqui é o que separa uma análise técnica que sobrevive ao contato com a filmagem de uma que não sobrevive, então vá cena por cena e continue perguntando o que a página está presumindo que você vai levar.
+É para isso que serve a linha **Add** (adicionar) no fim de cada seção de categoria, com o nome da categoria, como **Add Props**. Ela marca uma cena inteira sem marcar nenhum texto, então as coisas implícitas também são contadas. Uma cena EXT. STREET - NIGHT que claramente vai precisar de um equipamento de chuva ganha um do mesmo jeito. Uma boa passada aqui é o que separa uma análise técnica que sobrevive ao contato com a filmagem de uma que não sobrevive, então vá cena por cena e continue perguntando o que a página está supondo que você vai levar.
 
 ## Mantenha a lista limpa
 
-O painel da direita (a página **Tags** no celular) é a sua lista de elementos, agrupada por categoria. Tocar em uma linha leva o roteiro até a próxima ocorrência dela, e as setas percorrem todas.
+O painel da direita (a página **Tags** nos celulares) é a sua lista de elementos, agrupada por categoria. Clicar em uma linha leva o roteiro à próxima ocorrência dela, e no computador as setas ao lado percorrem todas. No celular, o mesmo percurso está no topo do menu `⋯` de um elemento, como **Previous Occurrence** (ocorrência anterior) e **Next Occurrence** (próxima ocorrência).
 
-O menu `⋯` de cada elemento carrega a arrumação: **Edit…**, **Find similar…**, **Merge into…**, **Archive** e **Delete…**. Mesclar move todas as marcações para o elemento que você escolher, que é como MARIA e MARIE viram uma pessoa só. Arquivar tira um elemento de todas as cenas mas o mantém, o que é a escolha mais segura quando você não tem certeza. Excluir é para as coisas que nunca deveriam estar ali.
+O menu `⋯` de cada elemento cuida da arrumação: **Edit** (editar), **Find Similar**, **Merge Into** (mesclar em), **Archive** (arquivar) e **Delete** (excluir). Mesclar move todas as marcações para o elemento que você escolher, e é assim que MARIA e MARIE viram uma pessoa só. Arquivar tira um elemento de todas as cenas mas o guarda, que é a escolha mais segura quando você não tem certeza. **Archived** (arquivados) na barra lista o que você arquivou, e **Unarchive** (desarquivar) traz um de volta. Excluir é para as coisas que nunca deveriam ter estado ali.
 
-As linhas podem carregar avisos, cada um explicado no seu tooltip: marcações aguardando revisão, marcações que estão em uma cena que não existe mais e texto marcado que não pôde ser encontrado depois de edições. Um painel limpo antes de exportar vale dez minutos, porque cada aviso que você resolve agora é uma pergunta que ninguém vai te fazer no set.
+As linhas podem levar avisos, cada um explicado na dica de ferramenta: marcações aguardando revisão, marcações em uma cena que não existe mais e texto marcado que não pôde ser encontrado depois de edições. Um painel limpo antes da exportação vale dez minutos, porque cada aviso que você resolve agora é uma pergunta que ninguém faz a você no set.
+
+Para conferir uma palavra que você pode ter deixado passar, pressione `Cmd / Ctrl + F` no computador. Isso abre a mesma barra de busca do Editor de Roteiro, descrita em [Buscar texto](/pt/scripteditor#buscar-texto), então você pode percorrer cada "gaveta" do roteiro e marcar as que importam.
+
+Uma marcação errada nunca é um desastre. **Undo** (desfazer) e **Redo** (refazer) são os dois primeiros botões da barra da análise técnica, e `Cmd / Ctrl + Z` desfaz a última marcação ou ação de elemento. As exceções são os passos que também alteram Elenco e Equipe, como marcar um personagem totalmente novo ou mesclar dois. Veja [Desfazer e Atualizações](/pt/undo).
 
 ## Para onde o elenco vai depois
 
-O elenco marcado na análise técnica fica na própria cena, e tudo o que vem depois lê a partir da cena. **Populate Shot List**, na barra de ferramentas da análise técnica, semeia suas cenas e planos com o elenco delas. Esses mesmos números de elenco preenchem as tiras do [Cronograma](/pt/schedule) e, quando uma ordem do dia é gerada para um dia de filmagem, a seção Elenco dela se preenche com o elenco daquele dia, na ordem do número de elenco. Você marca uma vez e aparece em todo lugar.
+O elenco marcado na análise técnica cai na própria cena, e tudo o que vem depois lê a partir da cena. **Populate Shot List** (preencher a decupagem) na barra da análise técnica semeia as suas cenas e os seus planos com o elenco deles. Esses mesmos números de elenco preenchem as tiras do [Cronograma](/pt/schedule), e quando uma ordem do dia é gerada para um dia de filmagem, a seção Talent dela é preenchida com o elenco daquele dia em ordem de número de elenco. Você marca uma vez, e aparece em todo lugar.
 
 ## Exporte as folhas
 
-Pressione **Export** na barra de ferramentas da análise técnica. O diálogo oferece duas folhas, e você pode levar uma ou as duas:
+Pressione **Export** (exportar) na barra da análise técnica. O diálogo **Export Breakdown** oferece duas folhas, e você pode levar uma delas ou as duas:
 
-- **Breakdown Summary** é um bloco por cena, com os elementos dela por categoria, notas de cena e oitavos de página. É a folha que um chefe de departamento lê para preparar uma diária.
-- **Element List** é todos os elementos por categoria, com as cenas em que aparecem. É a folha que um chefe de departamento lê para orçar o projeto inteiro.
+- **Breakdown Summary** (resumo da análise técnica) é um bloco por cena, com os elementos dela por categoria, as notas de cena e os oitavos de página. É a folha que um chefe de departamento lê para preparar um dia.
+- **Element List** (lista de elementos) é cada elemento por categoria, com as cenas em que aparece. É a folha que um chefe de departamento lê para orçar a produção inteira.
 
-Há também a opção **Burn in a recipient**, que imprime o nome de uma pessoa escolhida e um carimbo de data/hora atravessando cada página com baixa opacidade, para quando uma cópia precisa ser rastreável.
+Em **Watermark** (marca d'água), **Burn in a Recipient** (gravar um destinatário) imprime um nome na diagonal, no meio de cada página, para quando uma cópia precisa ser rastreável. Digite-o em **Watermark Text** (texto da marca d'água) ou escolha uma pessoa com **Fill From Cast & Crew** (preencher a partir de Elenco e Equipe), e ligue **Watermark Date** (data da marca d'água) para acrescentar a data da exportação abaixo do nome.
 
 ## Agora monte o cronograma
 
-Agora que cada cena conhece seu elenco e seus elementos, as tiras têm o que dizer. Siga para [Montar o cronograma](/pt/guides/building-the-schedule) para distribuir essas cenas em dias de filmagem.
+Agora que cada cena conhece o seu elenco e os seus elementos, as tiras têm algo a dizer. Siga para [Montar o cronograma](/pt/guides/building-the-schedule) para distribuir essas cenas em dias de filmagem.

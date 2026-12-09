@@ -1,0 +1,149 @@
+---
+title: Creare un Pitch Deck
+lastUpdated: 2026-12-08
+description: "Da New Deck a un pitch deck finito per un film, usando ciò che il progetto contiene già: i dati nelle Project Settings, i frame dello storyboard, le inquadrature dello Script AV e il piano di lavorazione."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Questa guida costruisce un pitch deck per un film, da una pagina Pitch Deck vuota a un deck pronto da presentare. L'idea è lasciare che sia il progetto a scrivere. La logline, il team e i personaggi vengono dalle Project Settings, e i frame dello storyboard, le inquadrature dello Script AV e il piano di lavorazione vengono dagli strumenti che hai già compilato.
+
+Per costruirne uno ti serve l'accesso Edit al Pitch Deck (lo imposta il proprietario del progetto, vedi [Ruoli e accesso](/it/guides/roles-and-access)). Per un riferimento di ogni controllo, vedi [Pitch Deck](/it/pitchdeck). Questa guida dà per note [Le basi](/it/guides/introduction).
+
+## 1. Scrivi i dati del film
+
+I dati che un deck di solito ripete (logline, genere, regista, personaggi) vivono in un solo posto, la sezione **Advanced** (avanzate) delle **Project Settings** (impostazioni del progetto). Compilala una volta e ogni deck del progetto può usarla.
+
+<Steps>
+1. **Apri le Project Settings.** Su desktop o tablet, apri il selettore di progetto in cima alla sidebar e premi **Settings** accanto al progetto corrente. Su telefono, tocca **More**, poi **Project Settings**.
+2. **Apri Advanced.** Premi **Advanced** sotto il nome e la descrizione del progetto.
+3. **Script.** Title, Written By, Draft, Draft Date e Pages vengono dalla sceneggiatura. Title e Written By seguono la pagina del titolo della sceneggiatura finché non scrivi i tuoi. Il pulsante accanto a Title (Use a Different Title) permette al deck di usare un altro nome. Draft dice "Set after Page Lock" finché la sceneggiatura non ha superato il Page Lock.
+4. **Story.** Scrivi **Logline** e **Synopsis**, aggiungi fino a sei generi sotto **Genre** (scegli un suggerimento o scrivi il tuo, poi `Enter`) e compila **Format** e **Comparable Titles** (titoli di confronto).
+5. **Team.** **Director**, **Producer**, **Company** e **Contact Details**.
+6. **Budget.** L'importo, la valuta e una nota.
+7. **Characters.** Una riga per ogni personaggio che hai taggato come cast nello [Spoglio](/it/breakdown), con spazio per una riga o due su chi è. La descrizione è la stessa che mostra lo Spoglio, quindi scriverla qui la compila anche là.
+8. **Custom Fields.** **Add Field** (aggiungi campo) per qualsiasi altra cosa serva al deck: Short Text, Long Text o Image. Una richiesta di finanziamento, una tagline o una locandina sono casi tipici.
+</Steps>
+
+Ogni campo si salva un momento dopo che smetti di scrivere. Non c'è un pulsante Save.
+
+<Aside type="tip">
+Se il gruppo Characters dice "No characters yet. Tag them in the Breakdown.", apri prima lo [Spoglio](/it/breakdown) e tagga il tuo cast. L'elenco segue lo Spoglio.
+</Aside>
+
+## 2. Crea il deck
+
+<Steps>
+1. **Apri Pitch Deck.** È nella sidebar sinistra su desktop e tablet, subito sopra Script Editor, e sotto **More** su telefono.
+2. **Inizia un deck.** In un progetto che non ha ancora un deck, clicca **new deck** nella frase sulla pagina. Altrimenti premi **New Deck** all'estremità destra della barra superiore (il **+** in alto su telefono). Si apre la finestra **New Pitch Deck**.
+3. **Scegli la forma della slide.** **Slide Ratio** (formato della slide) in alto parte da 16:9, la forma della maggior parte degli schermi e dei proiettori. Cambialo se il deck verrà letto soprattutto su telefono, per esempio 9:16. Puoi cambiarlo più tardi: tutto ciò che sta sulle slide viene scalato per adattarsi.
+4. **Scegli un template.** Sotto **CineLog Templates**, premi **Film** per mostrare i deck per film, e clicca quello più vicino a ciò che vuoi. Le schede mostrano il nome del tuo progetto in copertina. **Blank Canvas** parte invece da una slide vuota.
+5. **Premi Create.** Se il template ha immagini, vengono prima copiate nella libreria media del progetto, con una barra sotto le schede ("Copying picture 2 of 5"). Il deck si apre sulla slide 1.
+6. **Dagli un nome.** Un nuovo deck si chiama "Untitled Deck". Premi **Display**, poi **Rename** (rinomina) sulla riga **Deck**, e dagli un nome che il tuo team riconoscerà, come "Deck investitori". Su telefono, tocca il nome del deck in alto, poi **Rename**.
+</Steps>
+
+Nel piano gratuito un progetto contiene un solo deck. Un secondo **New Deck** mostra invece un messaggio di upgrade. Vedi [Cosa include il piano gratuito](/it/guides/free-plan).
+
+## 3. Sostituisci il testo e le immagini del template
+
+Un template arriva con testo segnaposto e cornici immagine. Percorrilo slide per slide: premi **Slides** sulla barra per vederle tutte, oppure usa le frecce in fondo alla slide.
+
+- **Testo.** Fai doppio clic su un riquadro di testo e scrivi sopra. `Esc` termina.
+- **Una cornice immagine.** Clicca l'immagine, poi premi **Format** (un clic su un'immagine la seleziona senza aprire il pannello). Nella sezione **Image** premi **Replace** (sostituisci) e scegli dalla libreria media, carica un file, oppure usa **Find on /refs** per cercare nella libreria di fotogrammi di film [/refs](https://therefs.org) ([Frame di Riferimento](/it/referenceframes)). La nuova immagine prende il posto e la forma della cornice.
+- **Ritaglio.** Fai doppio clic su un'immagine per ritagliarla. Trascina le maniglie, poi premi **Done**, o `Enter`.
+- **Lo sfondo della slide.** Premi **Slide Settings** (il pulsante rotondo sopra l'angolo in alto a destra della slide). Scegli un colore sotto **Background**, oppure premi **Choose** accanto a **Image** per un'immagine dietro l'intera slide.
+
+Tutto ciò che non ti serve, selezionalo e premi `Delete`. Per rimuovere un'intera slide, clicca con il tasto destro su di essa nell'elenco delle slide e scegli **Delete**.
+
+## 4. Metti i dati del progetto sulle slide
+
+I dati del passo 1 finiscono su una slide da **Insert**.
+
+<Steps>
+1. **Vai alla slide** che deve portare la logline (o il team, o i personaggi).
+2. **Apri Insert, poi Project Info.** L'elenco mostra ogni dato. Quelli che non hai compilato sono in grigio.
+3. **Scegline uno.** **Logline**, per esempio, arriva come riquadro di testo nel colore del testo della slide (testo chiaro su una slide scura). Trascinalo al suo posto e dagli stile in Format come a qualsiasi testo.
+4. **Characters** apre un elenco dei tuoi personaggi. Ognuno arriva con il nome in maiuscolo sulla prima riga e la descrizione sotto.
+5. **Un campo Image personalizzato** arriva come immagine.
+</Steps>
+
+Ciò che arriva sulla slide è una copia del dato com'è adesso. Se più tardi cambi la logline nelle Project Settings, inseriscila di nuovo o modifica il testo sulla slide.
+
+## 5. Aggiungi lo storyboard
+
+Se hai messo immagini PreVis sulle tue inquadrature, lo storyboard può diventare slide di frame.
+
+<Steps>
+1. **Vai alla slide** dopo la quale deve iniziare lo storyboard. Le nuove slide vengono aggiunte dopo quella in cui ti trovi.
+2. **Apri Insert, poi From This Project, poi Storyboard.** Un selettore elenca le inquadrature del progetto sotto le loro scene.
+3. **Spunta le inquadrature.** La casella di una scena spunta l'intera scena. Shift-clic spunta una serie di inquadrature (su touch, tieni premuta una seconda inquadratura per spuntare tutto ciò che sta in mezzo).
+4. **Scegli Per Slide:** 4, 6 o 9 frame su ogni slide.
+5. **Premi Insert.** CineLog costruisce le slide e dice quante ne ha aggiunte.
+</Steps>
+
+Ogni frame mostra la prima immagine PreVis dell'inquadratura, con sotto descrizione, tipo di inquadratura e movimento. Un'inquadratura senza immagine PreVis mostra un frame vuoto: selezionalo e premi **Replace** nella sezione **Frame** di Format per dargli un'immagine. La sezione **Frame** attiva anche il numero dell'inquadratura, e attiva o disattiva descrizione, tipo di inquadratura e movimento. Fai doppio clic su una descrizione per riscriverla sulla slide.
+
+I frame sono copie. Cambiare in seguito un'inquadratura nella lista delle inquadrature non cambia le slide, e cambiare una slide non tocca l'inquadratura. Se lo storyboard cambia molto, elimina quelle slide e inserisci di nuovo. Un solo Undo rimuove tutto ciò che un singolo inserimento ha aggiunto.
+
+## 6. Aggiungi righe dello Script AV
+
+Per uno spot, un videoclip o la sequenza chiave di un film, le righe dello Script AV mettono l'immagine accanto alle parole.
+
+<Steps>
+1. **Apri Insert, poi From This Project, poi AV Script.** È lo stesso selettore dello storyboard, con le inquadrature nell'ordine dello Script AV.
+2. **Spunta le inquadrature** e scegli **Per Slide**: 1, 2, 3 o 6 righe.
+3. **Premi Insert.**
+</Steps>
+
+Ogni riga mostra il frame dell'inquadratura con durata, VO e descrizione. Seleziona una riga e usa la sezione **Shot** di Format per mostrare altro, come Dialogue, SFX, MX o GFX, o per nascondere ciò che non ti serve. La durata è il tempo progressivo al momento dell'inserimento.
+
+## 7. Aggiungi il piano di lavorazione
+
+Investitori e produttori vogliono spesso vedere che le riprese sono pianificate. Se hai costruito i giorni di riprese nel [Piano di Lavorazione](/it/schedule), diventano una tabella.
+
+<Steps>
+1. **Apri Insert, poi From This Project, poi Shooting Schedule.**
+2. **Spunta i giorni** che vuoi. All'inizio sono tutti spuntati.
+3. **Scegli le Columns:** Day, Date, Location, Scenes, Pages e Cast. Pages è disponibile solo dopo lo Scene Lock.
+4. **Lascia attivo Summary Line** per una riga sopra la tabella con il numero di giorni di riprese, il primo giorno e la fine delle riprese.
+5. **Premi Insert.** I giorni arrivano come tabella su nuove slide. Un piano lungo prosegue su quante slide servono, con la riga di intestazione ripetuta.
+</Steps>
+
+Ogni giorno mostra la data del suo ordine del giorno quando ne ha uno, e "Day 3" altrimenti.
+
+Se il selettore dice "No shoot days yet. Build them in the Schedule.", non ci sono ancora giorni da mostrare.
+
+## 8. Aggiungi un video
+
+Un teaser, un mood reel o un lavoro precedente del regista possono stare su una slide come video. Premi **Insert**, poi **Video Link**, e incolla un link di YouTube o Vimeo. CineLog recupera il titolo e la locandina del video e lo mette al centro della slide. Come e dove viene riprodotto (dentro la slide su alcuni dispositivi, nel browser su altri) è spiegato in [Pitch Deck](/it/pitchdeck#video-link).
+
+## 9. Fallo sembrare un unico deck
+
+- **Allinea le cose.** Il trascinamento si aggancia ai bordi e al centro della slide e agli altri elementi. Per allineare più elementi, selezionali e usa **Align** e **Distribute** nella sezione **Arrange** di Format.
+- **Conserva i tuoi colori.** In qualsiasi campo colore, premi **+** sotto **Saved** per conservare il colore per questo deck, così il colore del titolo sulla slide 2 corrisponde a quello della slide 9. Il contagocce accanto a **Hex** preleva un colore dalla slide, per esempio un tono da un fotogramma.
+- **Ripeti un aspetto.** Clicca con il tasto destro su un titolo con il suo stile e scegli **Copy Style**, poi clic destro su un altro e scegli **Paste Style**.
+- **Font.** Scegli una famiglia nel menu **Font** della sezione Text, oppure scrivi per cercarne altre.
+- **Blocca lo sfondo.** È più facile lavorare sopra un'immagine a tutta slide una volta bloccata: clicca con il tasto destro su di essa e scegli **Lock**.
+
+## 10. Metti le slide in ordine
+
+Premi **Slides** sulla barra. Tieni premuta una slide nell'elenco e trascinala al suo posto. Clicca con il tasto destro per **Duplicate** o **Delete**. Cmd / Ctrl-clic o Shift-clic selezionano prima più slide. Una slide che vuoi tenere ma non mostrare (un'appendice, una pagina di budget per un pubblico diverso) può essere nascosta invece che eliminata: vedi [Nascondere una slide](/it/guides/pitch-deck/presenting-and-sharing#nascondere-una-slide).
+
+Hai sbagliato qualcosa da qualche parte? **Undo** è il primo pulsante della barra, oppure `Cmd / Ctrl + Z`.
+
+## 11. Salvalo come template (facoltativo)
+
+Se il layout di questo deck deve essere il punto di partenza del deck del tuo prossimo film, premi **Export**, poi **Save Template**, dagli un nome e premi **Save**. Compare sotto **Workspace Templates** nella finestra New Pitch Deck per tutti nel workspace. Il template conserva il layout e il testo ma nessuna delle immagini: le sue cornici immagine arrivano vuote. Salvare template richiede un piano a pagamento.
+
+## Prossimo passo
+
+Il deck è pronto da mostrare. [Presentare e condividere](/it/guides/pitch-deck/presenting-and-sharing) copre Present, il PDF, il link condiviso e i commenti.
+
+## Se non funziona
+
+*"Project Info è tutto in grigio."* Non è ancora compilato nulla. Apri le Project Settings, premi **Advanced** e compila i dati (passo 1).
+
+*"La sezione Advanced è in sola lettura."* Il tuo ruolo ha accesso View al Pitch Deck. Modificare i dati richiede Edit, che imposta il proprietario del progetto.
+
+*"La mia slide dello storyboard mostra un vecchio frame."* I frame inseriti sono copie. Usa **Replace** nella sezione Frame, oppure inserisci di nuovo lo storyboard.
+
+*"New Deck mostra un messaggio di upgrade."* Il piano gratuito contiene un deck per progetto. Elimina il vecchio deck o fai l'upgrade.

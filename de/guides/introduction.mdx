@@ -1,7 +1,7 @@
 ---
 title: Die Grundlagen
-lastUpdated: 2026-08-08
-description: "Vier Abschnitte über die App-Tour und die drei Dinge, die du immer wieder tust – Bearbeiten, Auswählen, Ziehen. Die Basis für jedes Feature-Guide."
+lastUpdated: 2026-12-08
+description: "Vier Abschnitte über die App-Tour und die drei Dinge, die du immer wieder tust – Bearbeiten, Auswählen, Ziehen. Die Basis für jede Funktionsanleitung."
 ---
 
 CineLog verwendet überall dieselben Muster. Dieselben Gesten verschieben Dinge, dieselbe Auswahlweise funktioniert in jeder Liste, dieselben Kürzel bearbeiten jedes Feld. Diese Muster einmal zu lernen ist der größte Sprung dabei, fließend mit der App umzugehen.
@@ -10,249 +10,321 @@ Vier Abschnitte: eine Tour durch die App, dann die drei Dinge, die du immer wied
 
 **Inhalt**
 
-1. [App-Tour: Wo alles lebt](#1-app-tour-where-everything-lives)
-2. [Felder bearbeiten](#2-editing-fields)
-3. [Zeilen auswählen](#3-selecting-rows)
-4. [Per Drag-and-Drop umordnen](#4-dragging-to-reorder)
+1. [App-Tour: Wo alles liegt](#1-app-tour-wo-alles-liegt)
+2. [Felder bearbeiten](#2-felder-bearbeiten)
+3. [Zeilen auswählen](#3-zeilen-auswählen)
+4. [Durch Ziehen umordnen](#4-durch-ziehen-umordnen)
 
 ---
 
-<h2 id="1-app-tour-where-everything-lives">1. App-Tour: Wo alles lebt</h2>
+## 1. App-Tour: Wo alles liegt
 
 ### Anmelden
 
-Die Anmeldung erfolgt ausschließlich per E-Mail. Du gibst deine Adresse ein, wir schicken dir einen Code, du gibst den Code ein. Kein Passwort. Jedes neue Konto startet mit einem Standardprojekt ("My First Project"), sodass du sofort in einem Workspace landest – bei späteren Starts im zuletzt geöffneten Projekt. Neue Produktionen bekommen ihr eigenes Projekt über den Button "Neues Projekt" (nur ein Name und eine Beschreibung – das Kürzel-Badge wird aus dem Namen generiert).
+Die Anmeldung erfolgt ausschließlich per E-Mail. Du gibst deine Adresse ein, wir schicken dir einen Code, du gibst den Code ein. Kein Passwort. Jedes neue Konto startet mit einem Standardprojekt ("My First Project"), sodass du sofort in einem Workspace landest, und bei späteren Starts im zuletzt geöffneten Projekt. Eine neue Produktion bekommt ihr eigenes Projekt: **New** (Neu) im Projekt-Umschalter oder **New Project** auf der Seite Projects fragt nach einem Namen und einer optionalen Beschreibung, und das Kürzel-Badge wird aus dem Namen gebildet.
 
-Die Planungs-Tools in der Seitenleiste leben alle innerhalb eines Projekts. Account-Ebene-Screens – Hilfe & Support, Roadmap, Abonnement, Konto – liegen außerhalb jedes Projekts. Auf dem Desktop hat Hilfe einen eigenen Button unten in der Seitenleiste, direkt neben dem Mehr-Button; der Rest liegt unter dem Mehr-Menü.
+Wenn du dich zum ersten Mal mit einem ganz neuen Konto anmeldest, stellt CineLog vier kurze Fragen, bevor es dich in ein Projekt lässt: welche Rolle du hast, wo du uns gefunden hast, was dich an der App gereizt hat und was in deiner Vorproduktion am schwersten zu managen ist. Bei der ersten und den letzten beiden kannst du so viele Antworten wählen, wie zutreffen. Die Antworten bestimmen, wo dich die App danach absetzt. Wer wegen des Drehbuchs gekommen ist, landet im Script Editor (Drehbuch-Editor), und wer wegen Pitch Decks gekommen ist, landet auf der Seite Pitch Deck statt auf einem leeren Board. Nach den Fragen sieht ein neues Konto eventuell ein Willkommensangebot für die bezahlten Tarife. **Start Free** (Kostenlos starten) geht ohne es weiter. Nichts davon passiert ein zweites Mal.
+
+Die Planungswerkzeuge in der Seitenleiste liegen alle innerhalb eines Projekts. Bildschirme auf Kontoebene liegen außerhalb jedes Projekts: Help & Support, Keyboard Shortcuts, Subscription, Workspace Access (für den Workspace-Inhaber) und dein Konto. Auf dem Desktop hat die Hilfe einen eigenen `?`-Button unten in der Seitenleiste, neben dem More-Button. Der Rest liegt im More-Menü.
 
 ### Das Desktop-Fenster
 
 Drei Bereiche, von oben nach unten:
 
-- Eine schmale **Titelleiste** mit der kombinierten Verbindungs-und-Sync-Anzeige links. Windows-Nutzer haben die Standardbuttons Minimieren / Maximieren / Schließen rechts.
-- Die **linke Seitenleiste** plus der **Inhaltsbereich** – Seitenleiste zur Navigation, Inhaltsbereich für die Arbeit.
-- Schwebende Elemente: Modals, Snackbars, der Hotkey-Dialog.
+- Eine schmale **Titelleiste**. An ihrem linken Ende sitzt der Button, der die Seitenleiste einklappt, dann die kombinierte Verbindungs- und Sync-Anzeige. Windows-Nutzer haben rechts die Standardbuttons Minimieren / Maximieren / Schließen.
+- Die **linke Seitenleiste** plus der **Inhaltsbereich**: Seitenleiste zur Navigation, Inhaltsbereich für die Arbeit. Jede Seite hat ihre eigene Leiste oben im Inhaltsbereich, und auf einer Seite, die du bearbeiten kannst, sind **Undo** (Rückgängig) und **Redo** (Wiederholen) die ersten beiden Buttons darauf.
+- Schwebende Elemente: Menüs, Dialoge, Snackbars, die Liste Keyboard Shortcuts.
 
 ### Die Seitenleiste
 
-Auf Desktop und Tablet immer präsent. Von oben nach unten: der Projekt-Umschalter, eine Liste der Funktionen und der Mehr-Button. Die Sync-Anzeige ist nicht in der Seitenleiste – sie lebt in der Titelleiste oben im Fenster.
+Auf Desktop und Tablet immer da. Von oben nach unten: der Projekt-Umschalter, die Liste der Werkzeuge und ganz unten der More-Button mit dem `?`-Hilfe-Button daneben. Die Sync-Anzeige ist nicht in der Seitenleiste. Sie liegt in der Titelleiste oben im Fenster.
 
-Die Funktionen:
+Die Werkzeuge, in der Reihenfolge der Seitenleiste:
 
-- **Drehbuch-Editor** — das Drehbuch schreiben. Solange du im Editor bist, erscheint darunter ein Untereintrag **Drehbuchauszug** – siehe [Drehbuchauszug](/de/breakdown).
-- **AV-Skript** — das zweispaltige Audio/Visual-Skript. Erscheint nur, wenn deine Rolle es sehen darf (jeder, der die Einstellungsliste sehen kann, kann das).
-- **Einstellungsliste** — Lineare und Drehtage-Ansichten jeder Einstellung, mit jedem Drehtag als Untereintrag.
-- **Storyboard** — visuelle Planung, mit gespeicherten Ansichten als Untereinträgen.
-- **Dispositionen** — tägliche Dispositionen (Dispo), mit jedem Drehtag als Untereintrag.
-- **Cast & Crew** — das Personenverzeichnis des Projekts, mit gespeicherten Ansichten.
+- **Updates**: der Änderungsverlauf des Projekts, in dem du auch eine einzelne ältere Änderung zurücknehmen kannst. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
+- **Pitch Deck**: die Decks des Projekts. Solange es geöffnet ist, steht jedes Deck mit seinem Namen darunter. Erscheint, wenn deine Rolle es umfasst. Siehe [Pitch Deck](/de/pitchdeck).
+- **Script Editor**: das Drehbuch schreiben. Solange du im Editor bist, erscheint darunter ein Untereintrag **Breakdown** (Drehbuchauszug). Siehe [Drehbuchauszug](/de/breakdown).
+- **AV Script**: das zweispaltige Audio/Visual-Skript. Erscheint nur, wenn deine Rolle es sehen darf.
+- **Shot List** (bei ausgeklappter Seitenleiste steht dort **Linear Shot List**): jede Einstellung in Drehbuchreihenfolge, mit jedem Drehtag als Untereintrag, der die Produktionsansicht dieses Tages öffnet.
+- **Storyboard**: visuelle Planung, mit **Grid View** (Rasteransicht) als Untereintrag.
+- **Schedule**: der Drehplan als Stripboard. Erscheint, wenn er für deine Version eingeschaltet ist und deine Rolle ihn sehen darf. Siehe [Drehplan](/de/schedule).
+- **Call Sheets**: die Tagesdispositionen, mit jedem Drehtag als Untereintrag.
+- **Cast & Crew**: die Personen des Projekts, mit **Contacts** (Kontakte) als Untereintrag.
 
-**Updates** (Änderungsverlauf) erscheint nur, wenn deine Rolle es erlaubt. **Medien-Explorer** lebt im Mehr-Menü.
+**Media Explorer** (Medien-Explorer) liegt im More-Menü.
+
+Im kostenlosen Tarif steht über dem More-Button ein Hinweis "You're on the Free plan." mit **Upgrade**, das die Seite Subscription öffnet. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
 
 ### Der Projekt-Umschalter
 
-Oben in der Seitenleiste auf dem Desktop. Zeigt Name und Badge des aktuellen Projekts. Klicke darauf, um Projekte zu wechseln – das Overlay listet das aktuelle Projekt, alle ausstehenden Einladungen, bis zu drei zuletzt verwendete Projekte, einen "Neu"-Button und einen "Alle anzeigen"-Link.
+Oben in der Seitenleiste auf dem Desktop: Badge und Name des aktuellen Projekts. Klicke darauf, um den Umschalter zu öffnen. Ganz oben steht das aktuelle Projekt mit einem **Settings**-Button (Project Settings, siehe unten), dann alle ausstehenden Einladungen, dann **Projects** mit **Show All** (Alle anzeigen) und **New**, und bis zu drei zuletzt verwendete Projekte.
 
-Auf dem Smartphone zeigt die obere App-Leiste stattdessen ein kompaktes Badge mit dem Kürzel des Projekts (z.B. "ST13") und einen farbigen Verbindungsstreifen – nicht den Projektnamen. Tippe darauf, um das Projekte-Sheet zu öffnen: die vollständige Projektliste plus einen Projekt-erstellen-Button.
+Klicke auf ein Projekt, und es öffnet sich sofort, auf seiner Einstellungsliste. Ein Projekt, das auf diesem Gerät noch nie geöffnet war, lässt sich offline nicht öffnen. CineLog sagt das, statt es zu versuchen.
 
-Das Wechseln von Projekten aktualisiert die gesamte Seitenleiste, sodass die Untereinträge, die du siehst, immer zum Projekt gehören, in dem du dich befindest.
+**Show All** öffnet die Seite Projects mit jedem Projekt, das dir gehört, jeder ausstehenden Einladung und jedem Projekt, das mit dir geteilt wurde. Das ⋯-Menü jedes Projekts enthält **Re-Sync Project** (Projekt neu synchronisieren) und für deine eigenen Projekte **Project Settings** und **Delete Project** (Projekt löschen).
+
+Auf dem Smartphone zeigt die obere Leiste der Hauptseiten ein kompaktes Badge mit dem Kürzel des Projekts (z. B. "ST13") und einen farbigen Verbindungspunkt, nicht den Projektnamen. Tippe darauf, um das Projects-Sheet zu öffnen: die vollständige Projektliste, mit **New Project** ganz oben. Tippe auf ein Projekt, um es zu öffnen.
+
+Das Wechseln des Projekts aktualisiert die gesamte Seitenleiste, sodass die Untereinträge, die du siehst, immer zu dem Projekt gehören, in dem du gerade bist.
+
+### Project Settings
+
+**Project Settings** (Projekteinstellungen) enthält Namen und Beschreibung des Projekts. Sie werden gespeichert, sobald du ein Feld verlässt. Darunter hält ein eingeklappter Abschnitt **Advanced** (Erweitert) die Fakten deines Films fest: das Drehbuch, die Geschichte (Logline, Synopsis, Genre, Format, Vergleichstitel), das Team, das Budget, die Figuren und eigene Felder, die du hinzufügst. Advanced speichert, während du tippst, und das [Pitch Deck](/de/pitchdeck) liest daraus, wenn du Projektinfos auf eine Folie setzt. **Done** (Fertig) schließt den Dialog.
+
+Öffne den Dialog über den **Settings**-Button im Projekt-Umschalter, über das ⋯-Menü eines Projekts auf der Seite Projects oder auf dem Smartphone über das More-Sheet.
 
 ### Sync vs Verbindung
 
 Eine Anzeige in der Titelleiste, zwei verschiedene Dinge:
 
-- Die **Verbindungshälfte** ist ein farbcodierter Punkt – grün / orange / rot – mit einer "Online"-, "Connecting"- oder "Offline"-Beschriftung, für die Echtzeit-Verbindung zum Server.
-- Die **Sync-Hälfte**, nach einem Trenner, informiert über deine lokale Bearbeitungswarteschlange per Symbol und Beschriftung: Cloud-Häkchen + "Synced" (Warteschlange leer), Cloud-Upload + "N pending" (Änderungen in der Warteschlange – das Symbol wechselt zu Cloud-Off, während du getrennt bist) und "Syncing…", während die Verbindung mit anstehenden Änderungen aufgebaut wird. Nichts dreht sich; die Symbole sind statisch.
+- Die **Verbindungshälfte** ist ein farbcodierter Punkt (grün, orange oder rot) mit der Beschriftung "Online", "Connecting" oder "Offline", für die Live-Verbindung zum Server.
+- Die **Sync-Hälfte**, ein Stück weiter, betrifft die Bearbeitungen auf diesem Gerät, die den Server noch nicht erreicht haben. Sie zeigt Symbol und Beschriftung: eine Wolke mit Häkchen und "Synced" (nichts wartet), eine Wolke mit Pfeil und "N pending" (Änderungen warten. Solange du offline bist, ist die Wolke durchgestrichen) und ein Spinner mit "Syncing", während die Verbindung mit wartenden Änderungen zurückkommt. Fahre mit dem Zeiger über die Anzeige, um den Zustand ausführlich zu sehen.
 
-Sie können sich widersprechen, und das ist okay. "Offline" + "Synced" = du bist getrennt, hattest aber nichts ausstehend. "Online" + "N pending" = du bist online und die Warteschlange wird abgearbeitet.
+Sie können sich widersprechen, und das ist in Ordnung. "Offline" + "Synced" = du bist getrennt, hattest aber nichts ausstehend. "Online" + "N pending" = du bist online und die Warteschlange wird abgearbeitet.
 
-Auf dem Smartphone wird nur der Verbindungsstatus angezeigt – der grün / orange / rot Streifen auf dem Badge in der oberen App-Leiste. Auf dem Smartphone gibt es keine Sync-Warteschlangen-Anzeige; ein Tippen auf das Badge öffnet den Projekt-Umschalter, nicht Sync-Details.
+Auf dem Smartphone wird nur der Verbindungsstatus angezeigt: der Punkt auf dem Projekt-Badge in der oberen Leiste. Eine Anzeige für die Sync-Warteschlange gibt es auf dem Smartphone nicht. Ein Tippen auf das Badge öffnet das Projects-Sheet, keine Sync-Details.
 
 ### Offline-Modus
 
-CineLog ist darauf ausgelegt, offline weiterzuarbeiten. Die erste Anmeldung braucht Internet; danach bleibt das Gerät eingeloggt. Offline gemachte Bearbeitungen werden in die lokale Datenbank des Geräts gespeichert und reihen sich in der Sync-Anzeige in die Warteschlange, bis du wieder online bist, woraufhin sie automatisch zum Server geleert werden.
+CineLog ist darauf ausgelegt, offline weiterzuarbeiten. Die erste Anmeldung braucht Internet. Danach ist das Gerät angemeldet und bleibt es. Offline gemachte Bearbeitungen werden auf dem Gerät gespeichert und warten in der Sync-Anzeige, bis du wieder online bist. Dann gehen sie automatisch an den Server.
 
-Deine Anmeldung hat kein festes Ablaufdatum, das dir normalerweise auffällt. Die App erneuert deine Session automatisch im Hintergrund, wann immer du online bist – meist ein paar Stunden, bevor sie ablaufen würde – sodass normale gemischte Online/Offline-Nutzung dich unbegrenzt angemeldet hält und du nie eine Anmeldeaufforderung siehst.
+Wenn du CineLog 2.0.0 zum ersten Mal öffnest, lädt es deine Projekte einmalig neu herunter, weil sich geändert hat, wie es sie auf dem Gerät speichert. Öffne es mit einer guten Verbindung und gib ihm eine Minute.
 
-Offline zu bleiben sperrt dich auch nicht aus: Die App arbeitet mit deinen lokalen Daten weiter, egal wie lange du getrennt bist. Nur wenn ein Gerät etwa 30 Tage komplett offline bleibt, läuft die Session schließlich ab. Beim nächsten Mal, wenn die App den Server erreicht, zeigt sie den Anmelde-Screen mit deiner bereits eingetragenen E-Mail. Deine Daten bleiben erhalten: Gib den an diese E-Mail gesendeten Code ein und du machst genau dort weiter, wo du aufgehört hast, mit allen wartenden Bearbeitungen.
+Deine Anmeldung hat kein festes Ablaufdatum, das dir normalerweise auffällt. Die App erneuert deine Session automatisch im Hintergrund, wann immer du online bist, meist ein paar Stunden bevor sie ablaufen würde. So hält dich normale gemischte Online/Offline-Nutzung unbegrenzt angemeldet, und du siehst nie eine Anmeldeaufforderung.
 
-### Das Mehr-Menü
+Offline zu bleiben sperrt dich auch nicht aus: Die App arbeitet mit deinen lokalen Daten weiter, egal wie lange du getrennt bist. Nur wenn ein Gerät etwa 30 Tage komplett offline bleibt, läuft die Session schließlich ab. Wenn die App das nächste Mal den Server erreicht, zeigt sie den Anmeldebildschirm mit deiner bereits eingetragenen E-Mail. Deine Daten bleiben, wo sie sind: Gib den an diese E-Mail gesendeten Code ein und du machst genau dort weiter, wo du aufgehört hast, mit allen wartenden Bearbeitungen.
 
-Unten in der Seitenleiste auf Desktop und Tablet; das rechteste Element in der unteren Navigationsleiste des Smartphones. Inhalte unterscheiden sich je nach Plattform:
+Wenn der Server deine Session ablehnt, während du arbeitest, steht in einem Streifen oben im Fenster "Your session has expired, so your changes stay on this device until you sign in again." mit einem Button **Sign In Again** (Erneut anmelden). Deine Bearbeitungen warten auf dem Gerät und werden synchronisiert, sobald du wieder angemeldet bist.
 
-- **Desktop:** Hotkeys, Roadmap, Abonnement, Theme-Toggle, Medien-Explorer (nur wenn ein Projekt geöffnet ist), Konto, Abmelden. Hilfe & Support ist nicht mehr im Menü – es ist der `?`-Button direkt neben dem Mehr-Button.
-- **Smartphone:** Drehbuch-Editor (mit Drehbuchauszug direkt darunter), AV-Skript (nur wenn deine Rolle es sehen darf), Updates, Hilfe & Support, Medien-Explorer, Theme-Toggle, Abonnement, Konto, Abmelden. Updates und Medien-Explorer erscheinen nur, wenn ein Projekt geöffnet ist.
+### Das More-Menü
 
-Drehbuch-Editor, AV-Skript und Updates sind im Mehr-Sheet des Smartphones, weil in der fünfteiligen unteren Leiste kein Platz dafür ist. Hotkeys und Roadmap werden auf dem Smartphone überhaupt nicht angezeigt.
+Auf Desktop und Tablet ist der More-Button das Zahnrad unten in der Seitenleiste. Sein Menü, von oben nach unten:
 
-Das Theme-Toggle ist auf dem Desktop auch an `Cmd / Ctrl + Shift + M` gebunden.
+- Dein Name und deine E-Mail, die dein Konto öffnen.
+- **Keyboard Shortcuts**, die Liste aller Tastenkürzel (siehe unten).
+- **Subscription** (Abonnement).
+- **Workspace Access**, für den Workspace-Inhaber: wer in deinem Workspace App-Zugriff hat, Projekt für Projekt. Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
+- Der Theme-Eintrag.
+- **Media Explorer**, wenn ein Projekt geöffnet ist.
+- **Log Out** (Abmelden), als Letztes.
+
+Help & Support ist nicht im Menü. Es ist der `?`-Button neben More. Project Settings auch nicht. Es ist der **Settings**-Button im Projekt-Umschalter.
+
+Auf dem Smartphone ist **More** das letzte Element der unteren Leiste und öffnet das More-Sheet. Siehe [Das Smartphone-Layout](#das-smartphone-layout) weiter unten.
+
+Der Theme-Eintrag nennt den Modus, in den er gleich wechselt, nicht den, in dem du bist. Er lautet also **Dark Mode**, solange du im hellen Theme bist, und **Light Mode**, solange du im dunklen bist. Er wechselt zwischen diesen beiden. Um wieder deinem Betriebssystem zu folgen, nutze den Befehl **Toggle Light / Dark** in Keyboard Shortcuts, der durch hell, dunkel und System schaltet. Er hat keine Taste, bis du ihm eine gibst.
+
+Was du wählst, wird in deinem Konto gespeichert und nicht nur auf diesem Gerät. Wenn du dich auf deinem Smartphone oder einem zweiten Computer anmeldest, kommt dein Theme also mit.
+
+### Abmelden
+
+**Log Out** ist der letzte Eintrag im More-Menü und im More-Sheet auf dem Smartphone. Wenn nichts auf die Synchronisierung wartet, fragt es einmal nach und meldet dich ab.
+
+Wenn dieses Gerät noch Änderungen hat, die den Server nicht erreicht haben, sagt der Dialog **Unsynced Changes** (Nicht synchronisierte Änderungen), wie viele es sind, und bietet zwei Möglichkeiten: **Sync Changes, Then Log Out**, das für dich vorausgewählt ist, oder **Log Out Without Syncing**, bei dem sie verloren gehen. Nach dem Synchronisieren sagt dir CineLog, wie es gelaufen ist. Wenn einige Änderungen nicht gesendet werden konnten, lautet der Button **Log Out Anyway** (Trotzdem abmelden). Du kannst also auch bleiben und es später noch einmal versuchen.
+
+### Undo und Redo
+
+Auf jeder Seite, die du bearbeiten kannst, sind **Undo** und **Redo** die ersten beiden Buttons auf der Leiste der Seite und auf dem Smartphone die ersten beiden Symbole in der oberen Leiste: im Drehbuch-Editor, im Drehbuchauszug, im AV-Skript, in der Einstellungsliste, im Storyboard, im Pitch Deck, im Drehplan, in den Dispositionen und in Cast & Crew. Die Tasten sind `Cmd / Ctrl + Z` und `Cmd / Ctrl + Shift + Z`. Unter Windows funktioniert auch `Ctrl + Y`. Jede Seite behält ihre eigenen Schritte. Undo im Drehplan nimmt also nie etwas zurück, das du in der Einstellungsliste getan hast. Wenn deine Rolle dich eine Seite nur ansehen lässt, sind die Buttons nicht da.
+
+Ältere Änderungen lassen sich einzeln über **Updates** zurücknehmen. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
 
 ### Die Seitenleiste einklappen
 
-Drücke `[`, um die Seitenleiste auf nur Symbole einzuklappen (oder wieder auszuklappen). Untereinträge sind in beiden Zuständen sichtbar – sie zeigen sich nur in einer verkürzten Form, wenn die Seitenleiste eingeklappt ist. Die Seitenleiste verschwindet auf dem Desktop nie vollständig.
+Der Button am linken Ende der Titelleiste klappt die Seitenleiste auf reine Symbole ein oder wieder aus. Das Kürzel ist `Cmd / Ctrl + \`. Untereinträge sind in beiden Zuständen sichtbar. Bei eingeklappter Seitenleiste zeigen sie sich nur in verkürzter Form. Auf dem Desktop verschwindet die Seitenleiste nie vollständig. Auf einem Tablet bleibt sie immer eingeklappt, und den Button gibt es dort nicht.
 
-Auf dem Smartphone gibt es keine Seitenleiste – die Navigation ist die untere Leiste.
+Auf dem Smartphone gibt es keine Seitenleiste. Die Navigation ist die untere Leiste.
 
 ### Das Smartphone-Layout
 
-Fünf Slots in der unteren Navigationsleiste:
+Fünf Elemente in der unteren Leiste:
 
-1. Einstellungsliste
+1. Shot List
 2. Storyboard
-3. Dispositionen
+3. Call Sheets
 4. Cast & Crew
-5. Mehr
+5. More
 
-Alles andere (Drehbuch-Editor, AV-Skript, Updates, Medien-Explorer, Konto…) befindet sich im Mehr-Sheet. Die obere App-Leiste zeigt das Kürzel-Badge des Projekts; tippe darauf, um Projekte zu wechseln.
+**More** öffnet das More-Sheet mit allem anderen. Von oben: der Hinweis zum kostenlosen Tarif, wenn er zutrifft, dann die Werkzeuge (**Pitch Deck**, **Script Editor**, **Breakdown**, **AV Script**, **Schedule**, **Updates**), dann **Help & Support**, **Project Settings**, **Media Explorer**, der Theme-Eintrag, **Subscription**, **Workspace Access** (für den Workspace-Inhaber), dein Name und deine E-Mail für dein Konto und als Letztes **Log Out**. Pitch Deck, AV Script und Schedule erscheinen, wenn deine Rolle sie umfasst, und Schedule erst, wenn es für deine Version eingeschaltet ist. Solange du in einem Werkzeug bist, das du aus dem Sheet geöffnet hast, bleibt **More** in der unteren Leiste hervorgehoben.
 
-### Der Hotkey-Dialog
+Die obere Leiste einer Seite zeigt das Projekt-Badge (tippe darauf, um das Projekt zu wechseln) und die Aktionen der Seite als Symbole, auf jeder Seite in derselben Reihenfolge: zuerst **Undo** und **Redo**, dann **Export**, dann die eigenen Aktionen der Seite, dann die, die etwas hinzufügen, dann **Display Settings** (Anzeigeeinstellungen) und als Letztes ein ⋯-Menü.
 
-`Cmd / Ctrl + K` auf Desktop oder Tablet öffnet ein Modal, das jedes Kürzel auflistet. Schließe es mit `Esc` oder `Cmd + K`. Nicht auf dem Smartphone verfügbar.
+Eine Seite mit mehr als einer Ansicht hat eine kleine schwebende Leiste nahe dem unteren Bildschirmrand, über der unteren Leiste: **Linear** und **Production** in der Einstellungsliste, **Linear** und **Grid** im Storyboard, **Cast & Crew** und **Contacts**, **Script** und **Tags** im Drehbuchauszug. Wo eine Seite jeweils einen Tag oder eine Szene zeigt, sagt die schwebende Leiste auch, welche ("Day 2"). Tippe darauf, um eine andere zu wählen. Die schwebende Leiste macht Platz, solange die Tastatur eingeblendet ist.
+
+Auf dem Smartphone öffnen sich die meisten Dialoge als Sheets vom unteren Bildschirmrand. Ein Sheet, das etwas bearbeitet, endet mit **Cancel** (Abbrechen) und **Save** (Speichern), und nichts wird geschrieben, bis du auf **Save** tippst. **Cancel**, ein Wischen nach unten oder ein Tippen außerhalb des Sheets verwirft die Änderung. Ein Sheet, in dem jedes Tippen sofort wirkt, etwa eine Liste von Schaltern, hat gar keine Buttons.
+
+Das More-Sheet hat keine Zeile Keyboard Shortcuts. Mit einer Hardware-Tastatur öffnet `Cmd / Ctrl + K` die Liste auch auf einem Smartphone, zum Lesen und zum Ausführen von Befehlen.
+
+### Keyboard Shortcuts
+
+**Keyboard Shortcuts** (Tastenkürzel) im More-Menü öffnet die Liste aller Kürzel. `Cmd / Ctrl + K` öffnet sie von überall auf Desktop oder Tablet. Die Seite, auf der du bist, kommt zuerst (**This Page**), dann **All Shortcuts**. Durchsuche die Liste, drücke `Enter`, um einen Befehl direkt daraus auszuführen, oder ändere jede Taste auf die, die deine Hände schon kennen. Deine Tasten werden in deinem Konto gespeichert und folgen dir so auf deine anderen Computer. Fahre mit dem Zeiger über einen Button, um seine Taste zu sehen. Schließe die Liste mit `Esc` oder noch einmal mit `Cmd / Ctrl + K`.
+
+Siehe [Tastenkürzel ändern](/de/guides/keyboard-shortcuts) und die [Tastenkürzel-Referenz](/de/keyboardshortcuts).
 
 ### Snackbars
 
-Kurze Nachrichten erscheinen unten am Bildschirm, wenn etwas erfolgreich ist, fehlschlägt oder fertig wird. Sie verschwinden nach ein paar Sekunden von selbst.
+Kurze Nachrichten erscheinen unten am Bildschirm, wenn etwas gelingt, fehlschlägt oder fertig wird. Sie verschwinden nach ein paar Sekunden von selbst.
 
-### Falls das nicht funktioniert
+### Wenn das nicht funktioniert
 
-*"Wo ist der Drehbuch-Editor auf meinem Smartphone hin?"* Im Mehr-Sheet, nicht auf der unteren Leiste.
+*"Wo ist der Script Editor auf meinem Smartphone hin?"* Im More-Sheet, nicht auf der unteren Leiste.
 
-*"Mein Verbindungspunkt und die Sync-Anzeige widersprechen sich."* Sie messen unterschiedliche Dinge. Der Punkt ist die Netzwerkverbindung; die Sync-Anzeige ist die lokale Bearbeitungswarteschlange. Beide können einzeln ungesund sein.
+*"Wo ist Edit Project?"* Das heißt jetzt **Project Settings**: der **Settings**-Button im Projekt-Umschalter, das ⋯-Menü eines Projekts auf der Seite Projects oder das More-Sheet auf dem Smartphone.
 
-*"Kann ich CineLog ohne Internet nutzen?"* Ja, nach der ersten Anmeldung. Offline-Bearbeitungen speichern sich lokal und synchronisieren sich, wenn du wieder verbunden bist. Die App erneuert deine Session automatisch, wann immer du online bist – so bleibst du bei normaler gemischter Online/Offline-Nutzung angemeldet. Nur ein Gerät, das etwa 30 Tage komplett offline bleibt, muss sich erneut anmelden – und offline zu sein meldet dich nie mitten im Dreh ab; der Anmelde-Screen erscheint erst, wenn du wieder verbunden bist.
+*"Die Taste für die Seitenleiste funktioniert nicht mehr."* Sie ist jetzt `Cmd / Ctrl + \`, oder der Button am linken Ende der Titelleiste.
 
-*"Die App hat mich am Drehort erneut zur Anmeldung aufgefordert."* Das ist der Reauthentifizierungs-Screen – der reguläre Anmelde-Screen mit deiner vorausgefüllten E-Mail – der erscheint, wenn du wieder online bist, nachdem deine Session während einer langen Offline-Strecke abgelaufen ist. Melde dich mit derselben E-Mail wieder an; deine ausstehenden Bearbeitungen bleiben erhalten und werden synchronisiert.
+*"Mein Verbindungspunkt und die Sync-Anzeige widersprechen sich."* Sie messen unterschiedliche Dinge. Der Punkt ist die Netzwerkverbindung, die Sync-Anzeige sind die Bearbeitungen, die auf diesem Gerät warten. Jede kann für sich allein gestört sein.
+
+*"Kann ich CineLog ohne Internet nutzen?"* Ja, nach der ersten Anmeldung. Offline-Bearbeitungen werden auf dem Gerät gespeichert und synchronisiert, wenn du wieder verbunden bist. Die App erneuert deine Session automatisch, wann immer du online bist. So bleibst du bei normaler gemischter Online/Offline-Nutzung angemeldet. Nur ein Gerät, das etwa 30 Tage komplett offline bleibt, muss sich erneut anmelden, und offline zu sein meldet dich nie mitten im Dreh ab. Der Anmeldebildschirm erscheint erst, wenn du wieder verbunden bist.
+
+*"Die App hat mich am Drehort erneut zur Anmeldung aufgefordert."* Das ist der Bildschirm zur erneuten Anmeldung, der reguläre Anmeldebildschirm mit deiner vorausgefüllten E-Mail. Er erscheint, wenn du wieder online bist, nachdem deine Session während einer langen Offline-Strecke abgelaufen ist. Melde dich mit derselben E-Mail wieder an. Deine wartenden Bearbeitungen bleiben erhalten und werden synchronisiert.
+
+*"CineLog lädt nach dem Update meine Projekte noch einmal herunter."* Das passiert einmal, wenn du 2.0.0 zum ersten Mal öffnest. Gib ihm eine Minute mit einer guten Verbindung.
 
 ---
 
-<h2 id="2-editing-fields">2. Felder bearbeiten</h2>
+## 2. Felder bearbeiten
 
 Klicke in eine Zelle. Die Zelle öffnet sich zum Bearbeiten. Auf dem Desktop ist das alles.
 
-Die Form des Editors hängt vom Feldtyp ab – ein Texteingabefeld für Text, ein Picker für Dropdowns, ein Sofort-Toggle für Checkboxen, ein Medien-Picker für Bildzellen. Sie commit immer ohne Speichern-Button.
+Die Form des Editors hängt vom Feldtyp ab: ein Texteingabefeld für Text, ein Picker für Dropdowns, ein Sofort-Schalter für Checkboxen, ein Medien-Picker für Bildzellen. Auf Desktop und Tablet öffnet er sich in einem kleinen Popup an der Zelle und braucht keinen Speichern-Button.
 
-### Auf dem Smartphone sind es zwei Taps
+### Auf dem Smartphone: tippen, dann doppeltippen
 
-Auf dem Smartphone bearbeitet ein einzelnes Tippen auf eine Zelle sie nicht direkt – erst tippst du auf die Zeile, um sie auszuklappen, dann tippst du auf das Feld in der ausgeklappten Ansicht. Dieser zweite Tipp öffnet ein Bottom Sheet für das Feld.
+Auf dem Smartphone bearbeitet ein Tippen auf eine Zeile sie nicht. Das erste Tippen klappt die Zeile aus. Doppeltippe dann auf ein Feld in der ausgeklappten Zeile, um ein Sheet für dieses Feld zu öffnen. Eine Auswahl aus einer Liste speichert und schließt das Sheet sofort. Ein Feld, in das du tippst, wartet auf **Save**, und **Cancel** verwirft, was du getippt hast.
 
-Auf dem Tablet bekommst du dasselbe Raster wie auf dem Desktop: Ein Tippen auf eine Zelle öffnet ihren Editor direkt, angezeigt als Dialog nahe dem oberen Bildschirmrand.
+Um jedes Feld einer Einstellung auf einer Seite zu sehen, wische eine geschlossene Zeile nach links und tippe auf den Stift. Es öffnet sich eine bildschirmfüllende Seite, die nach der Einstellung benannt ist, etwa **Edit Shot 1A**. Dasselbe Wischen zeigt neben dem Stift einen Löschen-Button.
 
-Wenn du auf dem Smartphone auf eine Zeile tippst und nichts editierbar wirkt, klappe sie erst auf.
+Auf dem Tablet bekommst du dasselbe Raster wie auf dem Desktop: Ein Tippen auf eine Zelle öffnet ihren Editor in einem Popup neben der Zelle.
 
-### Auto-Save
+Wenn du auf dem Smartphone auf eine Zeile tippst und nichts bearbeitbar wirkt, klappe sie zuerst aus und doppeltippe dann auf das Feld.
 
-CineLog speichert automatisch bei jedem Commit und in einem etwa 450-ms-Debounce, während du tippst. Es gibt nirgendwo einen Speichern-Button.
+### Automatisches Speichern
 
-Es gibt auch keine Abbrechen-Geste. Das Schließen des Editors – mit `Enter` oder durch Wegklicken – speichert immer alles, was du getippt hast, inklusive allem nach dem letzten Debounce-Auto-Save. Nichts, was du in einen Zellen-Editor tippst, wird je verworfen.
+Auf Desktop und Tablet speichert CineLog bei jedem Bestätigen und noch einmal kurz nachdem du aufgehört hast zu tippen. In einem Zellen-Editor gibt es keinen Speichern-Button.
+
+Das Schließen des Editors mit `Enter` oder durch Wegklicken speichert alles, was du getippt hast. `Esc` schließt ihn ebenfalls und behält, was du getippt hast, außer in **Description** (Beschreibung), wo `Esc` den Text wiederherstellt, den die Zelle beim Öffnen hatte. Der Editor für **Day** (Tag) ist die andere Ausnahme: Er speichert nur, wenn du **Confirm** (Bestätigen) oder `Enter` drückst, und Wegklicken oder `Esc` lässt den Tag, wie er war.
+
+Alles, was du zwischen dem Öffnen und dem Schließen des Editors änderst, zählt als ein Schritt für **Undo**, egal wie oft unterwegs gespeichert wurde.
 
 ### Tastatur im Editor
 
-- `Enter` committet und schließt.
-- `Esc` tut nichts, während du tippst – schließe mit `Enter` oder durch Klicken außerhalb. So oder so wird alles gespeichert.
-- Pfeiltasten funktionieren nur in den numerischen Editoren (Tag, Szenennummer): `↑` / `↓` erhöhen oder verringern die Zahl, und Halten der Taste wiederholt. Picker (Einstellungstyp, Objektiv und der Rest) funktionieren nur per Klick oder Tipp – keine Tastaturnavigation.
+- `Enter` bestätigt und schließt. Im Editor für Scene Number (Szenennummer) drückst du stattdessen **Confirm** oder klickst weg.
+- `Esc` schließt. Es behält, was du getippt hast, außer in **Description**, wo es den alten Text wiederherstellt, und in **Day**, wo der Tag bleibt, wie er war.
+- Pfeiltasten funktionieren nur in den numerischen Editoren (Day, Scene Number): `↑` / `↓` erhöhen oder verringern die Zahl, und Halten der Taste wiederholt. Picker (Einstellungsgröße, Objektiv und der Rest) funktionieren nur per Klick oder Tippen, ohne Tastaturnavigation.
 
-### Falls das nicht funktioniert
+### Wenn das nicht funktioniert
 
-*"Ich kann auf dem Smartphone nichts bearbeiten."* Tippe zuerst auf die Zeile, um sie auszuklappen, dann auf das bestimmte Feld. (Auf dem Tablet tippe direkt auf die Zelle, wie auf dem Desktop.)
+*"Ich kann auf dem Smartphone nichts bearbeiten."* Tippe zuerst auf die Zeile, um sie auszuklappen, und doppeltippe dann auf das gewünschte Feld. (Auf dem Tablet tippst du direkt auf die Zelle, wie auf dem Desktop.)
 
-*"Wo ist der Speichern-Button?"* Es gibt keinen – Auto-Save bei jedem Commit, plus ein 450-ms-Debounce, während du tippst.
+*"Meine Bearbeitung auf dem Smartphone ist nicht geblieben."* Ein Sheet, in das du tippst, speichert nur, wenn du auf **Save** tippst. Ein Wischen nach unten oder **Cancel** verwirft die Änderung.
+
+*"Wo ist der Speichern-Button?"* Auf Desktop und Tablet gibt es keinen: Der Editor speichert bei jedem Bestätigen und kurz nachdem du aufgehört hast zu tippen.
+
+*"Esc hat meine Beschreibung weggeworfen."* Das ist Absicht: In **Description** stellt `Esc` den Text wieder her, mit dem du angefangen hast. Schließe mit `Enter` oder durch Wegklicken, um deine Eingabe zu behalten.
+
+*"Der Tag, den ich eingetippt habe, ist nicht geblieben."* Der Day-Editor speichert nur bei **Confirm** oder `Enter`. Wegklicken schließt ihn, ohne den Tag zu ändern.
 
 ---
 
-<h2 id="3-selecting-rows">3. Zeilen auswählen</h2>
+## 3. Zeilen auswählen
 
-Eine Zeile auszuwählen ist die Art, sie zum Verschieben oder für eine Aktion zu markieren, die auf mehrere Zeilen gleichzeitig angewendet werden soll. Auswahl ist ein klebriger Modus, kein Hover – sobald eine Zeile ausgewählt ist, ist die Liste im Auswahlmodus, bis du ihn verlässt.
+Eine Zeile auszuwählen ist die Art, sie zum Verschieben oder für eine Aktion zu markieren, die auf mehrere Zeilen gleichzeitig angewendet werden soll. Auswahl ist ein bleibender Modus, kein Hover – sobald eine Zeile ausgewählt ist, ist die Liste im Auswahlmodus, bis du ihn verlässt.
 
 ### So gelangst du in den Auswahlmodus
 
 - **Desktop:** `Cmd / Ctrl + Klick` auf eine beliebige auswählbare Zeile.
 - **Mobil:** Lange auf eine beliebige auswählbare Zeile drücken.
 
-Nicht jede Zeile ist auswählbar. In der linearen Einstellungsliste können Szenen-Header-Zeilen nicht ausgewählt (oder gezogen) werden. In der Drehtage-Ansicht wählt das Auswählen eines Szenen-Headers die ganze Szene aus – Header plus alle seine Einstellungen – und solange eine Auswahl besteht, bleibt sie innerhalb dieser einen Szene: Zeilen in anderen Szenen werden ausgegraut, bis du die Auswahl aufhebst (Banner-Zeilen sind ausgenommen).
+Nicht jede Zeile ist auswählbar. In der linearen Einstellungsliste können Szenen-Header-Zeilen nicht ausgewählt (oder gezogen) werden. In der Produktionsansicht wählt das Auswählen eines Szenen-Headers die ganze Szene aus – Header plus alle ihre Einstellungen – und solange eine Auswahl besteht, bleibt sie innerhalb dieser einen Szene: Zeilen in anderen Szenen werden ausgegraut, bis du die Auswahl aufhebst (Banner-Zeilen sind ausgenommen).
 
-Die erste ausgewählte Zeile wird zum Anker für die Bereichsauswahl (nächste).
+Die erste ausgewählte Zeile wird zum Anker für die Bereichsauswahl (siehe unten).
 
 ### Mehr Zeilen hinzufügen
 
 Sobald du im Auswahlmodus bist:
 
-- **Desktop:** Ein einfacher Klick schaltet einzelne Zeilen in oder aus der Auswahl – klicke eine nicht ausgewählte Zeile an, um sie hinzuzufügen, klicke eine ausgewählte Zeile an, um sie zu entfernen. Ein Klick ersetzt die Auswahl nie durch nur eine Zeile; um neu zu beginnen, drücke `Esc` und `Cmd + Klick` auf die gewünschte Zeile. (Der Modifier wird nur benötigt, um in den Auswahlmodus zu gelangen.)
+- **Desktop:** Ein einfacher Klick nimmt einzelne Zeilen in die Auswahl auf oder heraus – klicke eine nicht ausgewählte Zeile an, um sie hinzuzufügen, klicke eine ausgewählte Zeile an, um sie zu entfernen. Ein Klick ersetzt die Auswahl nie durch nur eine Zeile. Um neu zu beginnen, drücke `Esc` und dann `Cmd + Klick` auf die gewünschte Zeile. (Die Zusatztaste wird nur gebraucht, um in den Auswahlmodus zu gelangen.)
 - **Mobil:** Ein einfaches Tippen schaltet jetzt die Auswahl um (außerhalb des Auswahlmodus klappt dasselbe Tippen die Zeile aus).
 
 ### Bereichsauswahl (nur Desktop)
 
-`Shift + Klick` wählt jede Zeile zwischen Anker und geklickter Zeile aus, inklusive. Der Anker wandert zur zuletzt geklickten Zeile, sodass aufeinanderfolgende `Shift + Klicks` den Bereich weiter ausdehnen.
+`Shift + Klick` wählt jede Zeile zwischen dem Anker und der geklickten Zeile aus, beide eingeschlossen. Der Anker wandert zur zuletzt geklickten Zeile, sodass aufeinanderfolgende `Shift + Klick`s den Bereich weiter ausdehnen.
 
-Es gibt kein mobiles Äquivalent – wähle eine Zeile nach der anderen.
+Ein mobiles Gegenstück gibt es nicht: Tippe die Zeilen einzeln an oder nutze **Select All** (Alle auswählen) in der Auswahlleiste.
+
+### Die Auswahlleiste
+
+Solange etwas ausgewählt ist, tritt eine Auswahlleiste an die Stelle der Leiste der Seite. Auf dem Desktop enthält sie **Delete Selected** (Auswahl löschen) mit der Anzahl, etwa **Delete Selected (3)**, dann **Select All** und **Unselect All** (Auswahl aufheben). Auf dem Smartphone steht in der oberen Leiste "3 selected", und sie zeigt dieselben Aktionen als Symbole, mit einem X zum Aufheben der Auswahl. **Delete Selected** erscheint nur, wenn deine Rolle dich die Seite bearbeiten lässt, und fragt nach, bevor es löscht.
 
 ### Verlassen
 
-- **Desktop:** `Esc`.
-- **Mobil:** Das Auswahl-aufheben-Steuerelement (X) in der Auswahl-Werkzeugleiste.
+- **Desktop:** `Esc` oder **Unselect All**.
+- **Mobil:** Das Steuerelement zum Aufheben der Auswahl (X) in der Auswahlleiste.
 
-Beides hebt die Auswahl auf und gibt die Liste zu ihren normalen Interaktionen zurück.
+Beides hebt die Auswahl auf und gibt der Liste ihre normalen Interaktionen zurück.
 
-### Falls das nicht funktioniert
+### Wenn das nicht funktioniert
 
-*"Ich kann nicht erkennen, ob ich im Auswahlmodus bin."* Die Auswahl-Werkzeugleiste erscheint oben in der Liste, sobald eine Zeile ausgewählt ist – diese Werkzeugleiste ist der Indikator. Ausgewählte Zeilen selbst bekommen einen leichten Farbton.
+*"Ich kann nicht erkennen, ob ich im Auswahlmodus bin."* Die Auswahlleiste ersetzt die Leiste der Seite, sobald eine Zeile ausgewählt ist. Diese Leiste ist der Indikator. Ausgewählte Zeilen selbst bekommen einen leichten Farbton.
 
-*"Tippen auf eine Zeile auf dem Smartphone wählt sie nicht aus."* Lange drücken, um in den Auswahlmodus zu gelangen; einfaches Tippen ist zum Ausklappen der Zeile da.
+*"Tippen auf eine Zeile auf dem Smartphone wählt sie nicht aus."* Lange drücken, um in den Auswahlmodus zu gelangen. Einfaches Tippen ist zum Ausklappen der Zeile da.
 
 ---
 
-<h2 id="4-dragging-to-reorder">4. Per Drag-and-Drop umordnen</h2>
+## 4. Durch Ziehen umordnen
 
-Sobald du eine Zeile (oder eine Mehrfachauswahl) markiert hast, ziehe eine davon, um das Ganze zu verschieben. Drag funktioniert überall in der App gleich – das Ziel ändert nur seine Bedeutung je nach Bildschirm.
+Sobald du eine Zeile (oder eine Mehrfachauswahl) markiert hast, ziehe eine davon, um alle zu verschieben. Ziehen funktioniert überall in der App gleich – nur das Ziel ändert je nach Bildschirm seine Bedeutung.
 
 ### Was du ziehen kannst
 
-Jede auswählbare Zeile, irgendwo am Körper – dieselben Zeilen, die du auswählen kannst (also keine Szenen-Header in der linearen Ansicht und keine Zeilen in anderen Szenen während einer aktiven Auswahl in der Drehtage-Ansicht). Es gibt keinen separaten Drag-Handle und keinen speziellen Hover-Cursor, nach dem du suchen müsstest – der Cursor wechselt auf `grabbing`, sobald ein Drag im Gange ist.
+Jede auswählbare Zeile, irgendwo an ihrer Fläche – dieselben Zeilen, die du auswählen kannst (also keine Szenen-Header in der linearen Ansicht und keine Zeilen in anderen Szenen während einer aktiven Auswahl in der Produktionsansicht). Es gibt keinen separaten Ziehgriff und keinen speziellen Hover-Cursor, nach dem du suchen müsstest – der Cursor wechselt auf `grabbing`, sobald ein Ziehvorgang läuft.
 
-### Den Drag starten
+### Das Ziehen starten
 
-Ein bloßes Drücken startet noch keinen Drag – und der Weg hinein hängt davon ab, ob die Zeile bereits ausgewählt ist:
+Ein bloßes Drücken startet noch kein Ziehen – und der Weg hinein hängt davon ab, ob die Zeile bereits ausgewählt ist:
 
-- **Eine Zeile, die bereits in der Auswahl ist:** einfach drücken und bewegen – etwa 3 Pixel Bewegung starten den Drag.
-- **Eine nicht ausgewählte Zeile:** Drücken-und-Bewegen allein zieht sie nicht, weder auf dem Desktop noch mobil. Lange drücken zuerst (auf dem Desktop klicken-und-halten); das wählt die Zeile aus und macht den Drag scharf, und dieselbe kleine Bewegung startet ihn dann.
+- **Eine Zeile, die bereits in der Auswahl ist:** einfach drücken und bewegen – etwa 3 Pixel Bewegung starten das Ziehen.
+- **Eine nicht ausgewählte Zeile:** Drücken und Bewegen allein zieht sie nicht, weder auf dem Desktop noch mobil. Drücke zuerst lange darauf (auf dem Desktop klicken und halten). Das wählt die Zeile aus und bereitet das Ziehen vor, und dieselbe kleine Bewegung startet es dann.
 
-Auf dem Smartphone gibt es zwei Wege:
+Auf Mobilgeräten gibt es zwei Wege hinein:
 
-- **Kalter Drag:** Lange auf eine nicht-ausgewählte Zeile drücken; sie ploppt unter deinem Finger hoch, weiter bewegen zum Ziehen.
-- **Warmer Drag:** Wenn die Zeile bereits Teil einer aktiven Auswahl ist, einfach berühren und ziehen – kein zweites Langdrücken nötig.
+- **Kaltes Ziehen:** Lange auf eine nicht ausgewählte Zeile drücken. Sie hebt sich unter deinem Finger ab, und du bewegst weiter, um zu ziehen.
+- **Warmes Ziehen:** Wenn die Zeile bereits Teil einer aktiven Auswahl ist, einfach berühren und ziehen – kein zweites langes Drücken.
 
 ### Wo du ablegen kannst
 
-Während du ziehst, öffnet sich zwischen Zeilen an der nächstgelegenen gültigen Position eine Lücke. Wenn der Punkt unter deinem Zeiger nicht erlaubt ist, springt die Lücke zum nächsten gültigen Slot, statt zu verschwinden – wo auch immer die Lücke angezeigt wird, dort landen die Zeilen beim Loslassen. Die Regeln, was gültig ist, variieren je nach Bildschirm (in den Feature-Guides behandelt); achte auf die Lücke, nicht den Zeiger, um zu wissen, wohin der Drop geht.
+Während du ziehst, öffnet sich zwischen den Zeilen an der nächstgelegenen gültigen Position eine Lücke. Wenn die Stelle unter deinem Zeiger nicht erlaubt ist, springt die Lücke zum nächsten gültigen Platz, statt zu verschwinden – wo die Lücke angezeigt wird, dort landen die Zeilen beim Loslassen. Die Regeln dafür, was gültig ist, unterscheiden sich je nach Bildschirm (in den Funktionsanleitungen behandelt). Achte auf die Lücke, nicht auf den Zeiger, um zu wissen, wo abgelegt wird.
 
 ### Eine Auswahl ziehen
 
-Wenn du eine Zeile ziehst, die Teil der aktuellen Auswahl ist, bewegt sich die gesamte Auswahl mit. Wenn du eine Zeile ziehst, die *nicht* Teil der Auswahl ist, wird sie zur Auswahl hinzugefügt und die gesamte vergrößerte Auswahl bewegt sich mit dem Drag. Um nur eine Zeile zu verschieben, hebe zuerst die Auswahl auf und ziehe dann diese Zeile allein.
+Wenn du eine Zeile ziehst, die Teil der aktuellen Auswahl ist, bewegt sich die gesamte Auswahl mit. Wenn du eine Zeile ziehst, die *nicht* Teil der Auswahl ist, wird sie zur Auswahl hinzugefügt und die gesamte vergrößerte Auswahl bewegt sich mit. Um nur eine Zeile zu verschieben, hebe zuerst die Auswahl auf und ziehe dann diese Zeile allein.
 
-Deshalb ist erst auszuwählen, dann zu ziehen, der vorhersehbare Workflow – du kannst bestätigen, was ausgewählt ist, bevor du dich festlegst.
+Deshalb ist erst auswählen, dann ziehen der vorhersehbare Workflow – du kannst prüfen, was ausgewählt ist, bevor du dich festlegst.
 
 ### Auto-Scroll an den Rändern
 
-Während des Ziehens scrollt die Liste auto-scrollend in Richtung des Randes, wenn du in die oberen oder unteren 100 Pixel der sichtbaren Liste fährst. Je näher am Rand, desto schneller (bis zu etwa 24 Pixel pro Frame). Zurück zur Mitte, um zu stoppen.
+Wenn du beim Ziehen in die oberen oder unteren 100 Pixel der sichtbaren Liste kommst, scrollt sie automatisch in Richtung dieses Randes. Je näher am Rand, desto schneller (bis zu etwa 24 Pixel pro Frame). Bewege dich zurück zur Mitte, um zu stoppen.
 
 ### Die Trackpad-Falle
 
-Auf dem Desktop **startet ein Zwei-Finger-Trackpad-Scroll keinen Drag** – er scrollt die Liste. Nur ein Ein-Finger-Drag (oder eine Maus-Drück-und-Bewege-Bewegung) ordnet um. Das ist der häufigste "Drag ist kaputt"-Bericht; wenn du zwei Finger benutzt hast, wechsle auf einen.
+Auf dem Desktop **startet ein Zwei-Finger-Scroll auf dem Trackpad kein Ziehen** – er scrollt die Liste. Nur ein Ziehen mit einem Finger (oder Drücken und Bewegen mit der Maus) ordnet um. Das ist die häufigste "Ziehen ist kaputt"-Meldung. Wenn du zwei Finger benutzt hast, wechsle auf einen.
 
-### Auto-Einklappen beim Auswahlmodus auf dem Smartphone
+### Automatisches Einklappen beim Wechsel in den Auswahlmodus auf Mobilgeräten
 
-Nur auf dem Smartphone klappen ausgeklappte Zeilen in die kompakte Ansicht zurück, sobald du in den Auswahlmodus wechselst. Das hält Zeilenhöhen einheitlich fürs Ziehen. Es geht nichts verloren; Ausklappen ist nur ein Anzeigezustand.
+Nur auf Mobilgeräten klappen ausgeklappte Zeilen in die kompakte Ansicht zurück, sobald du in den Auswahlmodus wechselst. Das hält die Zeilenhöhen fürs Ziehen einheitlich. Es geht nichts verloren. Ausklappen ist nur ein Anzeigezustand.
 
 ### Abbrechen
 
-Den Zeiger loszulassen oder den Finger zu heben legt die Auswahl immer an der angezeigten Lücke ab – es gibt kein Loslassen-zum-Abbrechen, und nichts springt zurück. Um einen Drag auf dem Desktop abzubrechen, drücke `Esc` mitten im Drag: Das bricht den Drag an Ort und Stelle ab und hebt die Auswahl auf.
+Den Zeiger loszulassen oder den Finger zu heben legt die Auswahl immer an der angezeigten Lücke ab – es gibt kein Loslassen zum Abbrechen, und nichts springt zurück. Um ein Ziehen auf dem Desktop abzubrechen, drücke mittendrin `Esc`: Das bricht das Ziehen an Ort und Stelle ab und hebt die Auswahl auf.
 
-### Falls das nicht funktioniert
+### Wenn das nicht funktioniert
 
-*"Drag tut nichts."* Entweder drückst-und-bewegst du eine nicht ausgewählte Zeile – lange drücken (klicken-und-halten) zuerst – oder du nutzt eine Zwei-Finger-Trackpad-Geste (die scrollt, nicht zieht).
+*"Ziehen tut nichts."* Entweder drückst und bewegst du eine nicht ausgewählte Zeile – drücke zuerst lange darauf (klicken und halten) – oder du nutzt eine Zwei-Finger-Geste auf dem Trackpad (die scrollt, nicht zieht).
 
-*"Meine Zeilen sind beim Auswählen eingeklappt."* Das ist das absichtliche Auto-Einklappen auf dem Smartphone – es macht Drag-Höhen einheitlich. Deine Daten sind intakt.
+*"Meine Zeilen sind beim Auswählen eingeklappt."* Das ist das beabsichtigte automatische Einklappen auf Mobilgeräten – es macht die Höhen fürs Ziehen einheitlich. Deine Daten sind unversehrt.
 
 ---
 
-Das ist das universelle Vokabular der App. Jeder Feature-Guide baut auf diesen Mustern auf; falls du jemals unsicher bist, wie ein bestimmter Bildschirm funktioniert, ist die Antwort fast immer "genauso wie jede andere Liste."
+Das ist das universelle Vokabular der App. Jede Funktionsanleitung baut auf diesen Mustern auf. Falls du einmal unsicher bist, wie ein bestimmter Bildschirm funktioniert, ist die Antwort fast immer "genauso wie jede andere Liste".
 
-**Wo es als Nächstes hingeht:** [Einstellungslisten-Grundlagen](/de/guides/shot-list/essentials) ist der häufigste nächste Schritt. [Lineare Ansicht vs Drehtage-Ansicht](/de/guides/shot-list/linear-vs-production) behandelt die Trennung zwischen Drehbuchreihenfolge und Drehreihenfolge – die meisten neuen Producer und ADs stolpern schnell darüber. [Tastenkürzel](/de/keyboardshortcuts) ist die Referenzseite, die ein Lesezeichen wert ist.
+**Wo es als Nächstes hingeht:** [Grundlagen der Einstellungsliste](/de/guides/shot-list/essentials) ist der häufigste nächste Schritt. [Lineare Ansicht vs Produktionsansicht](/de/guides/shot-list/linear-vs-production) behandelt die Trennung zwischen Drehbuchreihenfolge und Drehreihenfolge – die meisten neuen Producer und ADs stoßen schnell darauf. [Tastenkürzel](/de/keyboardshortcuts) ist die Referenzseite, die ein Lesezeichen wert ist.

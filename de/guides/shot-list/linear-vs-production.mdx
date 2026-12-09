@@ -1,84 +1,98 @@
 ---
-title: Lineare Ansicht vs Drehtage-Ansicht
-lastUpdated: 2026-07-11
-description: "Zwei Ansichten derselben Einstellungen – Drehbuchreihenfolge vs Drehtag-Reihenfolge. Behandelt die Teilszenen-Split-Regel, Banner, szenen-bezogene Auswahl, Auswahl des Szenen-Headers, Cross-View-Sync und wie sich das Löschen zwischen den beiden Ansichten unterscheidet."
+title: Lineare Ansicht vs Produktionsansicht
+lastUpdated: 2026-12-08
+description: "Zwei Ansichten derselben Einstellungen: Drehbuchreihenfolge und Drehtag-Reihenfolge. Behandelt den Wechsel der Ansichten, die Teilszenen-Split-Regel, die auf eine Szene begrenzte Auswahl, Banner, wie die beiden Ansichten einander aktualisieren, wie sich das Löschen zwischen ihnen unterscheidet, und den PDF-Export."
 ---
 
-Linear und Drehtage sind zwei Ansichten derselben Einstellungen. Linear ist in Drehbuchreihenfolge – so wie Regisseur und Script Supervisor sie lesen. Drehtage ist in Drehtag-Reihenfolge – so wie der 1st AD den Plan macht. Alles andere in diesem Guide handelt von den Unterschieden.
+Linear und Production sind zwei Ansichten derselben Einstellungen. Linear steht in Drehbuchreihenfolge, so wie Regie und Script Supervisor sie lesen. Production steht in Drehtag-Reihenfolge, so wie die 1. Regieassistenz den Drehplan plant. Alles Weitere in dieser Anleitung handelt von den Unterschieden.
 
-Dieser Guide setzt [Die Grundlagen](/de/guides/introduction) und [Einstellungslisten-Grundlagen](/de/guides/shot-list/essentials) voraus.
+Diese Anleitung setzt [Die Grundlagen](/de/guides/introduction) und [Grundlagen der Einstellungsliste](/de/guides/shot-list/essentials) voraus.
 
 ## Ansichten wechseln
 
-Nutze die linke Navigationsleiste: Klicke auf **Lineare Einstellungsliste** für die lineare Ansicht oder auf einen der **Drehtag N**-Einträge darunter für einen Drehtag. Auf dem Smartphone nutze stattdessen die untere Navigation. `Shift + L` wechselt nicht die Ansicht – es schaltet das Spalten-Layout um (fit ↔ scroll) innerhalb beider Ansichten, nützlich, wenn du mehr Spalten auf einmal sehen willst.
+Auf Desktop und Tablet nutzt du die Seitenleiste: Klicke auf **Linear Shot List** für die lineare Ansicht oder auf einen der Einträge **Production day** darunter, einen für jeden Tag, für einen Drehtag.
 
-Linear zeigt jede Einstellung im Projekt; Drehtage zeigt nur Einstellungen, die einem Drehtag zugewiesen sind. Für eingeplante Einstellungen zeigen beide Ansichten dieselbe Einstellung – Bearbeitungen in einer erscheinen sofort in der anderen.
+Auf dem Smartphone hat die schwebende Leiste am unteren Rand der Liste **Linear** und **Production**. In Production zeigt ein zweiter Button daneben den Tag, auf dem du bist. Tippe darauf, um in **Select Day** (Tag wählen) einen anderen Tag zu wählen. Dort steht jeder Tag mit der Anzahl seiner Einstellungen und mit seinem Datum, wenn die Disposition des Tages eines hat.
 
-## Die Teilszenen-Split-Regel (nur Drehtage)
+`Shift + L` wechselt nicht die Ansicht. Es schaltet die Spalten zwischen Einpassen ins Fenster und seitlichem Scrollen um, in beiden Ansichten. Das hilft, wenn du mehr Spalten auf einmal sehen willst.
 
-In der Drehtage-Ansicht ordnest du Einstellungen nach Drehtag um. Meistens verschiebst du ganze Szenenblöcke. Aber wenn du *Teile* einer Szene auf einen anderen Tag verschiebst, splittet CineLog die Szene an der Quelle: Die verschobenen Einstellungen werden ein separates Segment am Ziel, und die unverschobenen Einstellungen bleiben unter einem separaten Header, wo sie waren. Beide Segmente gehören narrativ noch zur selben Szene, werden aber unabhängig geplant.
+Linear zeigt jede Einstellung des Projekts. Production zeigt nur Einstellungen, die einem Drehtag zugewiesen sind. Bei eingeplanten Einstellungen zeigen beide Ansichten dieselbe Einstellung, und Änderungen in der einen erscheinen sofort in der anderen.
 
-Das ist die einzige Möglichkeit, wie der Plan "wir haben die Hälfte von Szene 14 am Dienstag und die andere Hälfte am Freitag gedreht" abbilden kann. Es kann beim ersten Mal wie ein Bug aussehen; ist es aber nicht.
+## Die Teilszenen-Split-Regel (nur Production)
 
-## Auswahl in der Drehtage-Ansicht
+In der Produktionsansicht ordnest du Einstellungen nach Drehtag neu. Meistens verschiebst du ganze Szenenblöcke. Ziehst du aber einen *Teil* einer Szene an eine andere Stelle im Tag, vor den Header einer anderen Szene oder hinter eine andere Szene, teilt CineLog die Szene: Die verschobenen Einstellungen bekommen dort, wo du sie abgelegt hast, einen eigenen Header, und die nicht verschobenen bleiben unter dem ursprünglichen Header, wo sie waren. Beide Teile gehören weiter zur selben Szene, sind aber unabhängig eingeplant. Ein Banner, das zwischen zwei Einstellungen einer Szene abgelegt wird, teilt sie genauso. Siehe [Banner](#banner).
 
-Die Drehtage-Ansicht erzwingt eine Szenen-Scope-Regel bei Mehrfachauswahl, um die Drehtag-Gruppierung zu schützen:
+So zeigt der Plan: "Wir drehen die erste Hälfte von Szene 14 am Vormittag und den Rest nach dem Mittagessen." Beim ersten Mal kann das wie ein Fehler aussehen. Es ist keiner.
 
-- Du kannst jede beliebige Teilmenge von Einstellungen **innerhalb einer einzelnen Szene** auswählen.
-- Du kannst einen oder mehrere **ganze** Szenenblöcke (mit ihren Headern) auswählen.
-- Du **kannst keine** Teilauswahlen aus verschiedenen Szenen mischen.
+Um einen Teil einer Szene an einem anderen Tag zu drehen, gib diesen Einstellungen im Feld Day den anderen Tag. Die Szene erscheint dann an beiden Tagen, mit den Einstellungen, die jeder Tag hat.
 
-Während du ziehst, springt die Drop-Lücke zum nächsten gültigen Slot – eine ungültige Position wird nie angeboten, es gibt also kein Zurückspringen beim Loslassen.
+## Auswählen in der Produktionsansicht
 
-**Die lineare Ansicht hat keine solche Einschränkung.** Mische frei.
+Die Produktionsansicht hält eine Mehrfachauswahl innerhalb eines Szenenblocks, um die Gruppierung des Drehtags zu schützen:
+
+- Du kannst jede Menge von Einstellungen **innerhalb eines einzelnen Szenenblocks** auswählen.
+- Die Auswahl eines Szenen-Headers wählt seinen ganzen Block, Header und Einstellungen. Wählst du jede Einstellung eines Blocks aus, wird auch sein Header ausgewählt.
+- Sobald etwas ausgewählt ist, verblassen die Zeilen anderer Szenenblöcke und können nicht dazukommen. **Banner** sind die Ausnahme: Ein Banner kann zu jeder Auswahl dazukommen.
+- **Select All** (Alle auswählen) in der Auswahlleiste nimmt den ganzen Tag. Du kannst diese Auswahl löschen, aber nicht ziehen.
+
+Die zwei Teile einer geteilten Szene zählen als zwei Blöcke. Auf Desktop und Tablet kann `Shift` + Klick einen Bereich über beide Teile einer geteilten Szene auswählen. Wie bei Select All lässt sich diese Auswahl löschen, aber nicht ziehen.
+
+Während du ziehst, öffnet sich eine Lücke nur dort, wo die Auswahl landen darf. Eine ungültige Position wird nie angeboten, es gibt also kein Zurückspringen beim Loslassen.
+
+**Die lineare Ansicht kennt keine solche Einschränkung.** Mische frei. Nur die Szenen-Header lassen sich dort nicht auswählen.
 
 ### Eine ganze Szene auswählen
 
-In der Drehtage-Ansicht wähle den Szenen-Header aus – das wählt seine ganze Szene aus. In der linearen Ansicht können Szenen-Header nicht ausgewählt werden; wähle stattdessen die Einstellungen selbst. Ziehe eine beliebige ausgewählte Zeile und der ganze Szenenblock bewegt sich gemeinsam.
+In der Produktionsansicht wählst du den Szenen-Header: Das wählt seinen ganzen Szenenblock. In der linearen Ansicht lassen sich Szenen-Header nicht auswählen. Wähle stattdessen die Einstellungen selbst. Ziehe eine beliebige ausgewählte Zeile, und der ganze Block bewegt sich mit.
 
 ## Banner
 
-Banner sind Nicht-Einstellungs-Zeilen, die Essenspausen, Company Moves, Wraps oder andere Plan-Markierungen anzeigen. Sie existieren nur in der Drehtage-Ansicht.
+Banner sind Zeilen ohne Einstellung, die Essenspausen, Motivwechsel, Drehschluss oder andere Planmarken kennzeichnen. Jedes Banner hat einen Typ (Lunch, Crew Call, Company Move und andere), einen Titel und eine Farbe. Es gibt sie nur in der Produktionsansicht.
 
-- **Banner hinzufügen.** In der Drehtage-Ansicht fügt `Cmd / Ctrl + N` einen Banner statt einer Einstellung hinzu (Tastenkürzel funktionieren auf Desktop- und Tablet-Layouts, nicht auf Smartphones). Oder nutze die **+ Banner hinzufügen**-Aktion im Dispositions-Plan – sie fügt zum selben Drehtag hinzu, zwischen ganzen Szenen.
-- **Banner verschieben.** Gleiche Drag-Mechanik wie bei Einstellungen.
-- **Banner löschen.** Rechtsklick → Löschen.
+- **Ein Banner hinzufügen.** Auf Desktop und Tablet klickst du in der Leiste auf **New Banner**: Das Banner landet in der Mitte der Zeilen auf dem Bildschirm. `Cmd / Ctrl + N` fügt eines am Ende des Tages hinzu. Auf dem Smartphone tippst du in der App-Leiste auf `+`, um **New Banner** zu öffnen, legst Typ, Titel und Farbe fest und tippst auf **Add Banner**. Es kommt an den Anfang des Tages. Du kannst auch **Add Banner** (`+`) im Zeitplan der Disposition nutzen, das ein Banner an den Anfang desselben Drehtags setzt.
+- **Ein Banner bearbeiten.** Auf Desktop und Tablet klickst du darauf, um Typ, Titel und Farbe zu ändern. Auf dem Smartphone tippst du doppelt darauf oder wischst es nach links und tippst auf den Stift. Das Sheet **Banner** endet mit **Cancel** (Abbrechen) und **Save** (Speichern).
+- **Ein Banner verschieben.** Dieselbe Ziehmechanik wie bei Einstellungen.
+- **Ein Banner löschen.** Auf dem Desktop klickst du darauf und nutzt den Button **Delete Banner** in seinem Editor. Auf Desktop und Tablet kannst du es auch auswählen und `Delete` / `Backspace` drücken. Auf dem Smartphone wischst du es nach links und tippst auf den Papierkorb, oder du nutzt das Papierkorb-Symbol oben in seinem Sheet **Banner**.
 
-Einen Banner mitten in eine Szene einzufügen, teilt die umgebende Szene am Banner: Einstellungen darüber bleiben unter dem ursprünglichen Header, Einstellungen darunter bekommen einen neuen Header über sich eingefügt. Einen Banner zu löschen, der zwischen zwei Segmenten derselben Szene sitzt, führt sie wieder zu einem zusammen.
+Ein Banner mitten in einer Szene teilt die umgebende Szene am Banner: Die Einstellungen darüber bleiben unter dem ursprünglichen Header, die Einstellungen darunter bekommen einen neuen Header über sich. Löschst du ein Banner, das zwischen zwei Teilen derselben Szene sitzt, werden sie wieder zu einer zusammengeführt.
 
-## Cross-View-Sync
+## Abgleich zwischen den Ansichten
 
-Bearbeitungen und Umordnungen sind innerhalb derselben Ansicht sofortig und bidirektional, aber die beiden Ansichten aktualisieren einander etwas anders:
+Änderungen erscheinen sofort in beiden Ansichten, aber die beiden Ansichten aktualisieren einander etwas unterschiedlich:
 
-- Die Beschreibung einer Einstellung in Linear bearbeiten → dieselbe Bearbeitung ist in Drehtage sichtbar.
-- Eine Einstellung in Linear hinzufügen → sie erscheint in Drehtage, sobald du sie einem Tag zuweist.
-- In Linear umordnen → ändert **nicht** den Drehtag-Plan; der Plan hat seine eigene Reihenfolge.
-- In Drehtage umordnen → ändert nur den Plan, nicht die Drehbuchreihenfolge in Linear.
+- Die Beschreibung einer Einstellung in Linear bearbeiten → dieselbe Änderung ist in Production sichtbar.
+- Eine Einstellung in Linear hinzufügen → sie erscheint in Production, sobald du sie einem Tag zuweist.
+- In Linear umordnen → ändert den Production-Plan **nicht**. Der Plan hat seine eigene Reihenfolge.
+- In Production umordnen → ändert nur den Plan, nicht die Drehbuchreihenfolge in Linear.
 
-## Löschen unterscheidet sich zwischen Ansichten
+## Löschen unterscheidet sich zwischen den Ansichten
 
-Das verwirrt neue Nutzer:
+Darüber stolpern neue Nutzer:
 
-- **Löschen in Linear** entfernt die Einstellung komplett aus dem Projekt. Sie verschwindet auch aus jedem Drehtag.
-- **Löschen in Drehtage** entfernt die Einstellung nur aus dem Plan für diesen Tag. Die Einstellung existiert noch in Linear und kann später neu eingeplant werden.
+- **Löschen in Linear** entfernt die Einstellung ganz aus dem Projekt. Sie verschwindet auch aus jedem Production-Tag. Die Bestätigung sagt es: "Delete this shot from every list and production day?"
+- **Löschen in Production** entfernt die Einstellung nur aus dem Plan dieses Tages. Die Einstellung existiert weiter in Linear und kann später neu eingeplant werden.
 
-Also bedeutet "Löschen in Linear" *entfernen*; "Löschen in Drehtage" bedeutet *aus dem Plan nehmen*.
+"Löschen in Linear" heißt also *entfernen*. "Löschen in Production" heißt *ausplanen*.
 
-## PDF-Export passt sich an die Ansicht an
+## Der PDF-Export passt sich der Ansicht an
 
-`Cmd / Ctrl + P` exportiert die aktive Ansicht als PDF. Das Rendering ist lokal – kein Upload, kein serverseitiges Rendering.
+**Export** in der Leiste oder `Cmd / Ctrl + P` öffnet **Export Shot List**. Es beginnt mit der Ansicht, in der du bist, und **Shot List Type** wechselt zwischen **Linear** und **Production**. Das PDF entsteht auf deinem Gerät. Nichts wird hochgeladen.
 
-- **Aus Linear** — eine PDF der ganzen Liste, nach Szene gruppiert in Drehbuchreihenfolge. Nützlich für den Script Supervisor.
-- **Aus Drehtage** — eine Ein-Tages-PDF: Gib die Tagesnummer im Export-Dialog ein, und die PDF enthält nur die Einstellungen dieses Tages. Um mehrere Tage zu exportieren, führe den Export einmal pro Tag aus. Nützlich für den 1st AD.
+- **Linear:** ein PDF der ganzen Liste, nach Szene in Drehbuchreihenfolge gruppiert. Nützlich für den Script Supervisor.
+- **Production:** ein PDF für einen einzelnen Tag. Gib die Tagesnummer unter **Day** ein (**Production Day** auf dem Smartphone), und das PDF enthält nur die Einstellungen dieses Tages. Um mehrere Tage zu exportieren, führe den Export einmal pro Tag aus. Nützlich für die 1. Regieassistenz.
 
-Große Medien an Einstellungen werden vor dem Export downsampelt.
+Große PreVis-Bilder werden vor dem Export verkleinert.
 
-## Falls das nicht funktioniert
+Jedes PDF von Einstellungsliste, Storyboard, AV-Skript und Drehplan druckt in seinem Kopf, wann es erstellt wurde, etwa `Exported 8/8/26 02:45 PM`, in denselben Datums- und Zeitformaten, auf die der Rest der App eingestellt ist. An einem Set, an dem drei Versionen desselben Dokuments kursieren, erkennt die Crew an dieser Zeile, welche die aktuelle ist.
 
-*"Meine Szene wurde gesplittet, als ich Teile davon neu eingeplant habe."* Das ist die Teilszenen-Split-Regel. Verschiebe den ganzen Szenenblock, um den Split zu vermeiden.
+## Wenn das nicht funktioniert
 
-*"Ich kann meine Mehrfachauswahl in der Drehtage-Ansicht nicht ziehen."* Deine Auswahl überspannt wahrscheinlich Szenen. Entweder grenze sie auf eine einzelne Szene ein oder wähle ganze Szenenblöcke (mit ihren Headern).
+*"Meine Szene wurde geteilt, als ich einen Teil davon umgeplant habe."* Das ist die Teilszenen-Split-Regel. Verschiebe den ganzen Szenenblock, um die Teilung zu vermeiden.
 
-*"Ich habe eine Einstellung in Drehtage gelöscht, aber sie kam zurück."* Du siehst sie in Linear, wo sie noch existiert. Löschen in Drehtage bedeutet aus dem Plan nehmen, nicht entfernen.
+*"Ich kann meine Mehrfachauswahl in der Produktionsansicht nicht ziehen."* Deine Auswahl umfasst wahrscheinlich mehr als einen Szenenblock, oder sie ist der ganze Tag aus **Select All**. Begrenze sie auf einen Szenenblock oder wähle einen Szenen-Header, um seinen ganzen Block zu nehmen.
 
-*"Mein Banner hat einen Szenen-Header gelöscht, als ich ihn entfernt habe."* Wenn ein Banner zwischen zwei Segmenten derselben Szene sitzt und du den Banner löschst, führen sich die Segmente wieder zusammen. Der Header, den du gesehen hast, war der des zweiten Segments; das ist erwartet.
+*"Ich kann keine Einstellung in einer anderen Szene auswählen."* Die Produktionsansicht hält eine Auswahl innerhalb eines Szenenblocks. Hebe die Auswahl mit `Esc` (oder **Unselect All**) auf und beginne in der anderen Szene neu.
+
+*"Ich habe eine Einstellung in Production gelöscht, aber sie ist wieder da."* Du siehst sie in Linear, wo sie weiter existiert. Löschen in Production heißt ausplanen, nicht entfernen.
+
+*"Mein Banner hat beim Entfernen einen Szenen-Header gelöscht."* Wenn ein Banner zwischen zwei Teilen derselben Szene sitzt und du das Banner löschst, werden die Teile wieder zusammengeführt. Der Header, den du gesehen hast, war der des zweiten Teils. Das ist erwartet.

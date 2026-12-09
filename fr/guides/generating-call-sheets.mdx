@@ -1,252 +1,282 @@
 ---
-title: Feuilles de service
-lastUpdated: 2026-08-10
-description: "Feuilles de service quotidiennes dans CineLog — en-tête et heure d'appel, lieux, planning avec cascade temporelle, météo, talents auto-remplis avec statuts, message équipe en texte riche, envoi et suivi de confirmation, export PDF."
+title: Feuilles de Service
+lastUpdated: 2026-12-08
+description: "Les feuilles de service quotidiennes dans CineLog : en-tête et heure de convocation, lieux, planning avec cascade des heures, météo, comédiens remplis automatiquement avec leurs statuts, envoi avec un message, suivi des confirmations, export PDF."
 ---
 
-Une feuille de service dans CineLog est le plan de production quotidien : le planning, le lieu, les personnes, la météo et le message qui part avec l'e-mail. Elle est étroitement couplée au reste du projet — le planning sont les mêmes données que la vue Production pour ce jour-là, et le personnel vient directement du Casting et Équipe.
+Une feuille de service dans CineLog est le plan de production d'une journée : le planning, le lieu, les personnes, la météo et le message qui part avec l'e-mail. Elle est étroitement liée au reste du projet. Le planning, ce sont les mêmes données que la vue Production pour ce jour, et les personnes viennent directement de Casting et Équipe.
 
-Ce guide suppose [Les bases](/fr/guides/introduction) et [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production).
+Ce guide suppose que tu as lu [Les bases](/fr/guides/introduction) et [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production).
 
 ## Créer une feuille de service
 
-Les feuilles de service sont basées sur le jour — une par Jour de production. Elles apparaissent automatiquement comme sous-entrées sous **Feuilles de Service** dans la barre latérale ; clique sur un jour pour ouvrir sa feuille de service.
+Les feuilles de service fonctionnent par jour : une par jour de production. Chaque jour qui a une feuille de service apparaît comme sous-entrée sous **Call Sheets** dans la barre latérale ; clique sur un jour pour ouvrir sa feuille de service.
 
-Lorsque tu crées une nouvelle feuille de service, CineLog l'amorce à partir de tes jours précédents plutôt que de partir d'une page blanche :
+La page **Call Sheets** affiche une carte par jour. Un jour de production du Découpage Technique qui n'a pas encore de feuille de service affiche une carte **+ Create** (créer). **New Call Sheet** (nouvelle feuille de service), dans la barre de la page, demande un **Production Day Number** (numéro du jour de production) ; sur téléphone, le + de la barre supérieure liste les jours qui n'ont pas encore de feuille de service, plus le prochain nouveau jour.
+
+Quand tu crées une nouvelle feuille de service, CineLog l'amorce à partir de tes jours précédents plutôt que de partir de zéro :
 
 - Si un jour précédent a utilisé **le même lieu**, ta nouvelle feuille de service commence avec l'équipe et les adresses de ce lieu déjà remplies.
 - Sinon, si tu as **trois feuilles de service précédentes ou plus** qui partagent la même équipe, ces affectations d'équipe sont reportées.
-- Sinon, la feuille de service **clone du jour immédiatement précédent**.
-- Si aucune de ces conditions ne s'applique (premier jour du projet), tu obtiens une feuille de service vide.
+- Sinon, la feuille de service est **clonée à partir du jour immédiatement précédent**.
+- Si aucun de ces cas ne s'applique (premier jour du projet), tu obtiens une feuille de service vide.
 
-Tu peux modifier tout ce qui a été amorcé ; c'est juste un point de départ.
+Tu peux modifier tout ce qui a été amorcé ; ce n'est qu'un point de départ.
+
+Avec le forfait gratuit, un projet peut avoir des feuilles de service pour cinq jours au plus ; les jours que tu as déjà restent. Voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
+
+## La barre de la feuille de service
+
+Sur ordinateur, la barre au-dessus d'une feuille de service contient **Undo** (annuler) et **Redo** (rétablir), puis **Export** (exporter), **Send** (envoyer) et **Confirmations**, avec **Display** (affichage) à l'extrémité droite.
+
+Sur téléphone, la barre supérieure indique "Day 3" avec une flèche de retour, puis **Undo**, **Redo**, **Export** et **Display Settings** sous forme d'icônes. Le menu ⋯ contient **Send** et **Confirmations**. Un petit bouton flottant près du bas de l'écran nomme le jour où tu te trouves ; touche-le pour choisir un autre jour.
+
+**Send**, **Display** et les boutons Undo n'apparaissent que si ton rôle te permet de modifier les feuilles de service. Avec un accès en lecture, tu peux ouvrir une feuille de service, l'exporter et voir Confirmations.
+
+### Annuler
+
+**Undo** annule les modifications de la feuille une étape à la fois : l'heure de convocation et la date, l'équipe clé, les lieux, les bannières et les lignes du planning, les personnes et leurs heures de convocation, les statuts et les notes, une actualisation de la météo, et l'ajout ou la suppression d'une feuille de service. L'envoi ne peut pas être annulé, pas plus que les modifications d'une société. Voir [Annuler et Mises à jour](/fr/undo).
 
 ## L'en-tête
 
-L'en-tête s'étend en haut et porte les informations clés du jour en un coup d'œil.
+L'en-tête s'étend en haut et porte les informations clés du jour, lisibles d'un coup d'œil.
 
-### Heure d'appel générale
+### Heure de convocation générale
 
-Le champ le plus important. Définit l'heure de début de base pour la journée (par exemple, 08:00). Clique pour l'éditer. Cette heure ancre la cascade temporelle du planning (ci-dessous) et est l'heure par défaut envoyée par e-mail à chaque destinataire, sauf s'il a une heure d'appel personnelle définie (voir [Personnel](#sections-personnel)).
+Le champ le plus important. Il fixe l'heure de début de base de la journée (par exemple 08:00). Clique dessus pour le modifier. Cette heure ancre la cascade des heures du planning (plus bas) et c'est l'heure par défaut envoyée par e-mail à chaque destinataire, sauf s'il a une heure de convocation personnelle (voir [Sections du personnel](#sections-du-personnel)).
+
+Chaque sélecteur d'heure d'une feuille de service suit le réglage 12 heures ou 24 heures de Display.
 
 ### Date
 
-La date de production. Optionnelle — elle est tirée du Jour de production du découpage technique, mais tu peux la définir ou la remplacer manuellement. Affichée dans l'en-tête et sur le PDF exporté.
+La date de tournage. Facultative : elle est tirée du jour de production du découpage technique, mais tu peux la régler ou la remplacer à la main. Elle s'affiche dans l'en-tête et sur le PDF exporté.
 
-### Branding de l'entreprise
+### Société
 
-Le côté gauche de l'en-tête porte le profil de ton entreprise (nom, adresse, téléphone) et le logo. Téléverse le logo une fois au niveau de l'espace de travail via la boîte de dialogue du profil d'entreprise ; il apparaît ensuite dans l'en-tête de chaque feuille de service et sur les PDF envoyés par e-mail.
+Un tiers de l'en-tête porte ta société (nom, adresse, téléphone) et son logo. Clique dessus pour ouvrir **Companies** (sociétés), la liste des sociétés de ton espace de travail. Choisis-en une, ou choisis **No Company** (aucune société) pour laisser le bloc société vide. Seul le propriétaire peut ajouter une société avec **New Company** (nouvelle société), en modifier une ou régler son logo. Toute personne qui peut modifier les feuilles de service peut en choisir une.
+
+Une feuille sans société est une vraie feuille. Si tu n'en as pas choisi, ce tiers de l'en-tête indique **ADD COMPANY** au lieu de rester là avec un air cassé, et le PDF exporté laisse simplement l'espace vide. Retirer le mauvais en-tête de société est donc une vraie option, pas quelque chose à contourner.
 
 ### Nom du projet
 
-Côté droit de l'en-tête. Tiré de l'entité projet — pas d'édition séparée ici.
+Côté droit de l'en-tête. Tiré du projet, sans modification séparée ici.
 
-### Paramètres d'affichage (comportement de l'en-tête)
+### Paramètres d'affichage
 
-Ouvre la fenêtre des paramètres d'affichage depuis le menu supérieur de la feuille de service pour basculer :
+**Display** dans la barre de la feuille de service (**Display Settings** sur téléphone) contient :
 
-- **Time format** (format de l'heure) — 12 heures (`8:00 AM`) ou 24 heures (`08:00`).
-- **Temperature unit** (unité de température) — °F ou °C.
+- **Temperature** : °F ou °C.
+- **Time Format** (format d'heure) : 12h (`8:00 AM`) ou 24h (`08:00`).
+- **Date Format** (format de date) : M/D/Y, D/M/Y ou Y-M-D.
+- **Profile Pictures** (photos de profil) : activées ou désactivées.
+- **Sections** : quelles sections s'affichent. Voir [Visibilité des sections](#visibilité-des-sections).
 
-Les deux choix sont par utilisateur et persistent à travers les sessions.
+Ce sont des réglages du projet, donc tout le monde y voit la même feuille. Time Format et Date Format sont les mêmes interrupteurs que dans les autres menus Display du projet, donc les changer ici les change là-bas aussi.
 
 ## Lieux
 
-Une liste réorganisable de lieux de tournage nommés pour la journée. Chaque lieu a les champs suivants :
+Une liste réordonnable de lieux de tournage nommés pour la journée. Chaque lieu a trois parties :
 
-- **Nom du décor et adresse.** Note optionnelle à côté.
-- **Stationnement.** Un nom de stationnement + champ de détail (où vont les camions, où l'équipe se gare).
-- **Hôpital.** Nom et adresse de l'hôpital le plus proche — important pour la sécurité/la logistique d'urgence.
+- **Set Location** (décor) : nom, adresse et une note facultative.
+- **Parking** (stationnement) : un nom et des détails (où vont les camions, où l'équipe se gare).
+- **Nearest Hospital** (hôpital le plus proche) : nom et adresse, pour la sécurité et la logistique d'urgence.
 
-Ajoute et modifie via la superposition de lieu. Sur bureau, tu peux maintenir l'appui sur une ligne de lieu et faire glisser pour réorganiser ; sur téléphone, double-tape une ligne pour ouvrir la superposition d'édition.
+Sur ordinateur, clique sur le décor, le stationnement ou l'hôpital pour modifier cette partie dans une petite carte à côté, puis **Save** (enregistrer). Sur téléphone, touche deux fois un lieu pour ouvrir un panneau avec les trois parties, qui se termine par **Cancel** (annuler) et **Save**. Sur ordinateur, tu peux faire un appui long sur une ligne de lieu et la faire glisser pour réordonner.
 
-**L'autocomplétion Google Places** est câblée dans le champ d'adresse du lieu de tournage. Commence à taper et tu verras des lieux suggérés ; en choisir un remplit l'adresse et stocke les coordonnées afin que la recherche météo (ci-dessous) ait un lieu sur lequel travailler.
+**Des suggestions d'adresse** apparaissent pendant que tu tapes dans le champ d'adresse du décor. En choisir une remplit l'adresse et enregistre où elle se trouve, pour que la recherche météo (plus bas) ait un lieu sur lequel travailler.
 
-Pour masquer toute la section des lieux de la feuille de service (par exemple, quand le lieu n'est pas encore verrouillé), utilise la bascule de visibilité de section dans les paramètres d'affichage.
+Pour masquer toute la section Locations de la feuille de service (par exemple quand le lieu n'est pas encore confirmé), ou seulement le bloc Nearest Hospital, utilise les interrupteurs de Display. Voir [Visibilité des sections](#visibilité-des-sections).
 
 ## Planning
 
-Le planning est la vue Production filtrée à ce jour. Il liste les scènes et les bannières — pas les plans individuels. Les scènes et bannières sur la feuille de service sont les **mêmes objets** que dans Production — les réorganiser ou les éditer ici revient à les réorganiser ou les éditer là-bas. La grammaire des gestes est identique à celle de n'importe où ailleurs dans l'application.
+Le planning est la vue Production filtrée sur ce jour. Il liste les scènes et les bannières, pas les plans individuels. Les scènes et les bannières de la feuille de service sont les **mêmes objets** que dans Production : les réordonner ou les modifier ici revient à les réordonner ou les modifier là-bas. Les gestes sont identiques à ceux du reste de l'application.
 
-Trois colonnes : **heure de début** | **scène** | **durée estimée**.
+Trois colonnes : **Start**, **Details** et **Estimate**. **EDIT**, en haut de la section, ouvre le jour dans la vue Production du Découpage Technique.
 
 ### Bannières
 
-Les bannières sont des lignes non-plan qui marquent les pauses repas, les déplacements d'équipe, les fins de journée ou d'autres marqueurs de planning. Elles n'existent qu'en vue Production et sur le planning. Ajoute une bannière depuis la barre d'outils (ou `Cmd / Ctrl + N` en Production) ; nomme-la (« Déjeuner », « Déplacement d'équipe »), définis sa durée.
+Les bannières sont des lignes qui ne sont pas des plans et qui marquent les pauses repas, les changements de décor, les fins de journée ou d'autres repères du planning. Elles n'existent que dans la vue Production et dans le planning. Le + en haut de la section Schedule (**Add Banner**) en ajoute une ; nomme-la ("Lunch", "Company move") et règle sa durée.
 
-Les bannières ajoutées depuis le planning se placent entre des scènes entières, donc elles ne peuvent pas diviser une scène ici. Pour diviser une scène avec une bannière, dépose-la entre les plans de la scène dans l'onglet Production — voir [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production) pour le comportement complet de division-et-fusion ; le planning affiche ensuite la division sous forme de lignes de scène distinctes.
+Les bannières ajoutées depuis le planning se placent entre des scènes entières, donc elles ne peuvent pas diviser une scène ici. Pour diviser une scène avec une bannière, dépose-la entre les plans de la scène dans la vue Production. Voir [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production) pour le comportement complet de division et de fusion ; le planning affiche alors la division sous forme de lignes de scène séparées.
 
-### La cascade temporelle
+### La cascade des heures
 
-Tu n'entres pas une heure de début pour chaque ligne. Le planning a un moteur temporel en cascade : il lit l'heure d'appel générale, puis descend la liste en ajoutant la durée estimée de chaque ligne pour calculer l'heure de début de la ligne suivante.
+Tu ne saisis pas une heure de début pour chaque ligne. Le planning a un moteur d'heures en cascade : il lit l'heure de convocation générale, puis descend la liste en ajoutant la durée estimée de chaque ligne pour calculer l'heure de début de la ligne suivante.
 
-Une scène à laquelle tu n'as pas donné de durée est estimée pour toi : l'écart jusqu'à la prochaine heure de début fixée, s'il y en a une ; sinon le total des plans de la scène dès qu'ils portent des durées dans la colonne **Estimated Time** (durée estimée) du Découpage Technique (désactivée par défaut, activée depuis **Display**) ; sinon une heure.
+Une scène à laquelle tu n'as pas donné de durée est estimée pour toi : l'écart jusqu'à la prochaine heure de début fixée quand il y en a une, sinon le total des plans de la scène une fois qu'ils portent des durées dans la colonne **Estimated Time** (durée estimée) du Découpage Technique (désactivée par défaut, activée depuis **Display**), sinon une heure.
 
-Si l'heure de début explicite d'une ligne tombe plus tôt que ce que l'horloge en cours indiquerait (un chevauchement), l'heure de début est mise en surbrillance **rouge**. Une surbrillance **jaune** signale une ligne avec une estimation de durée nulle. L'estimation elle-même est mise en surbrillance **rouge** et affiche le total des plans de la scène quand ce total dépasse ce que leur laisse l'écart jusqu'à la prochaine heure de début fixée ; le PDF imprime la durée qui tient. C'est la propre durée estimée de la ligne qui contrôle l'heure de début de la ligne suivante.
+Si l'heure de début explicite d'une ligne tombe plus tôt que là où l'horloge courante la placerait (un chevauchement), l'heure de début est surlignée en **rouge**. Un surlignage **jaune** signale une ligne dont l'estimation est de durée nulle. L'estimation elle-même est surlignée en **rouge**, et montre le total des plans de la scène, quand ce total dépasse ce que l'écart jusqu'à la prochaine heure de début fixée leur laisse ; le PDF imprime la durée qui tient. C'est la durée estimée de la ligne elle-même qui commande l'heure de début de la ligne suivante.
 
-### Réorganiser le planning
+### Réordonner le planning
 
-Bureau : maintiens l'appui sur une bannière ou une ligne de scène et fais glisser. Mobile : double-tape sur une ligne pour ouvrir la superposition d'édition (pas de glissement en ligne). Les réorganisations persistent jusque dans la vue Production, puisque ce sont les mêmes objets.
+Ordinateur : fais un appui long sur une ligne de bannière ou de scène et fais-la glisser. Téléphone : touche deux fois une ligne pour ouvrir son panneau (type, titre, heure de début, durée estimée, description de la scène), qui se termine par **Cancel** et **Save** ; il n'y a pas de glissement sur téléphone. Les réorganisations se répercutent dans la vue Production, puisque ce sont les mêmes objets.
 
-La section planning ne peut pas être masquée — elle est toujours affichée.
+La section du planning ne peut pas être masquée ; elle est toujours affichée.
 
 ## Météo
 
-Si la feuille de service a un lieu avec des coordonnées, CineLog récupère automatiquement la météo du jour lorsque tu ouvres la feuille de service pour la première fois. L'affichage montre :
+Si la feuille de service a un lieu choisi parmi les suggestions d'adresse, CineLog récupère automatiquement les prévisions du jour la première fois que tu ouvres la feuille. Touche le bloc météo pour ouvrir la carte complète.
 
-- Température, avec le maximum et le minimum du jour
-- Lever et coucher du soleil
-- Conditions
+La carte se divise en une colonne **Day** (jour) et une colonne **Night** (nuit), et chaque colonne porte les quatre mêmes relevés :
 
-L'unité de température suit le paramètre d'affichage (°F / °C). Pour remplacer ou saisir manuellement la météo (la prévision n'a pas été récupérée, ou tu veux utiliser une source différente), touche le bloc météo et édite. Le remplacement est stocké sur la feuille de service et réutilisé à chaque rechargement.
+- La température, avec la température ressentie en dessous
+- Les conditions, avec une icône
+- La probabilité de précipitations, nommée par type quand il y en a un, comme "Rain 40%"
+- La vitesse et la direction du vent, avec les rafales quand elles sont prévues, comme "12 mph NW · gusts 24"
 
-## Sections Personnel
+Sous les deux colonnes se trouvent trois relevés pour la journée entière : indice UV, couverture nuageuse et humidité. En dessous, **Sun** (soleil) et **Moon** (lune), chacun avec une heure de lever et une heure de coucher, et la phase de la lune écrite sous ses heures.
 
-Cinq sections distinctes, chacune avec son propre rôle et sa propre disposition. Les personnes viennent du [Casting et Équipe](/fr/guides/managing-cast-crew) du projet ; la feuille de service les référence, ne les copie pas.
+Toutes ces heures suivent ton réglage d'affichage 12h / 24h, donc une feuille réglée sur 24 heures imprime le lever du soleil comme 06:14 et non 6:14 AM. L'unité de température suit aussi le réglage d'affichage (°F / °C).
 
-### Équipe clé (ligne d'en-tête)
+Il n'y a pas de saisie manuelle de la météo. Ce que la carte montre est ce que les prévisions ont renvoyé, et la seule commande qu'elle porte est **Refresh Weather** (actualiser la météo), qui relance la récupération pour le même lieu et la même date. Les prévisions vont jusqu'à environ dix jours, donc une feuille datée plus loin que cela affiche une note au lieu de chiffres et se remplit d'elle-même une fois que la date entre dans la plage.
 
-Une liste de référence rapide dans la deuxième ligne de l'en-tête montrant les rôles clés du jour (Réalisateur, Directeur Photo, 1er AR, Producteur, etc.) avec noms et numéros de téléphone. Jusqu'à environ six emplacements. Clique sur le bouton d'édition pour choisir quels rôles apparaissent.
+## Sections du personnel
 
-### Talents
+Cinq sections distinctes, chacune avec son rôle et sa mise en page. Les personnes viennent de [Casting et Équipe](/fr/guides/managing-cast-crew) dans le projet ; la feuille de service y fait référence, elle ne les copie pas.
 
-Tableau à trois colonnes — **NAME**, **ROLE**, **CALL** (nom, rôle, heure d'appel). Une nouvelle feuille de service remplit cette section pour toi : elle lit quels comédiens jouent dans les scènes programmées ce jour-là, dans l'ordre des numéros de casting. C'est le bout de la chaîne qui commence dans le [Dépouillement du Scénario](/fr/breakdown) — tague le casting une seule fois, et la feuille de chaque jour appelle exactement les personnes dont ses scènes ont besoin. Retire quelqu'un d'une scène et il sort de la feuille de ce jour-là.
+### Key Crew (ligne d'en-tête)
 
-Les numéros de casting viennent de l'emplacement dans [Casting et Équipe](/fr/castandcrew) et sont lus en direct, donc renuméroter le casting met à jour chaque feuille. Un emplacement sans comédien encore engagé imprime **TBD**, avec le personnage qu'il représente porté sur le rôle, comme « PRINCIPAL - JOHN ».
+Une liste de référence rapide dans la deuxième ligne de l'en-tête, qui montre les fonctions clés du jour (Director, DP, 1st AD, Producer, etc.) avec les noms et les numéros de téléphone. Jusqu'à six emplacements environ. Clique sur le bouton de modification pour choisir quelles fonctions apparaissent.
 
-Tu peux toujours ajouter des personnes à la main, et une fois qu'une feuille existe, son ordre t'appartient — CineLog amorce les nouvelles feuilles dans l'ordre des numéros de casting mais ne réorganise jamais une feuille à laquelle tu as touché. Clique sur n'importe quelle ligne pour ajouter des notes, définir une heure d'appel ou définir un statut. Maintiens l'appui sur une ligne pour réorganiser.
+### Talent
+
+Tableau à trois colonnes : **NAME**, **ROLE**, **CALL**. Une nouvelle feuille de service remplit cette section pour toi : elle lit quels comédiens sont dans les scènes planifiées ce jour-là, dans l'ordre des numéros de casting. C'est le bout de la chaîne qui commence dans le [Dépouillement du Scénario](/fr/breakdown) : marque le casting une fois, et la feuille de chaque jour convoque exactement les personnes dont ses scènes ont besoin. Retire quelqu'un d'une scène et il sort de la feuille de ce jour.
+
+Les numéros de casting viennent de l'emplacement dans [Casting et Équipe](/fr/castandcrew) et sont lus en direct, donc renuméroter le casting met à jour toutes les feuilles. Un emplacement sans comédien encore engagé imprime **TBD**, avec le personnage qu'il représente porté sur le rôle, comme "PRINCIPAL - JOHN".
+
+Tu peux toujours ajouter des personnes à la main, et une fois qu'une feuille existe, son ordre t'appartient. CineLog amorce les nouvelles feuilles dans l'ordre des numéros de casting mais ne réarrange jamais une feuille que tu as touchée. Clique sur n'importe quelle ligne pour ajouter des notes, régler une heure de convocation ou régler un statut. Fais un appui long sur une ligne pour réordonner.
 
 ### Statut par personne
 
-Chaque personne peut porter un statut de travail, le même vocabulaire qu'utilise un Day Out of Days. Les talents ont l'ensemble complet : **Start, Work, Finish, Start/Work, Work/Finish, Hold, Day Off, Travel**. L'équipe et les clients ont l'ensemble réduit : Start, Work, Finish, Start/Work, Work/Finish.
+Chaque personne peut porter un statut de travail, le même vocabulaire que celui d'un Day Out of Days. Les comédiens ont le jeu complet : **Start, Work, Finish, Start/Work, Work/Finish, Hold, Day Off, Travel**. L'équipe et les clients ont le jeu réduit : Start, Work, Finish, Start/Work, Work/Finish.
 
-### Équipe
+### Crew
 
-La plus grande section, groupée par département. Sur bureau, une grille multi-colonnes ; sur téléphone, une liste verticale de cartes. Chaque membre de l'équipe affiche avatar, nom, rôle et (si défini) heure d'appel et téléphone. Même modèle d'édition que Talents.
+La plus grande section, groupée par département. Sur ordinateur, une grille à plusieurs colonnes ; sur téléphone, une liste verticale de cartes. Chaque membre de l'équipe affiche son avatar, son nom, sa fonction et (si elles sont renseignées) son heure de convocation et son téléphone. Même mode de modification que pour Talent.
 
-### Clients / Agence
+### Clients / Agency
 
-Tableau à trois colonnes pour les représentants clients, les producteurs d'agence, les cadres — toute personne extérieure à l'équipe de production qui doit être sur la feuille. Même modèle d'édition que Talents.
+Tableau à trois colonnes pour les représentants du client, les producteurs d'agence, les dirigeants : toute personne extérieure à l'équipe de production qui doit figurer sur la feuille. Même mode de modification que pour Talent.
 
-### Figurants
+### Extras / Background
 
-Grille ou liste extensible d'interprètes d'arrière-plan. Pas d'avatars dans cette section (intentionnel — garde la mise en page serrée quand il y a beaucoup de figurants).
+Grille ou liste dépliable de figurants. Pas d'avatars dans cette section, volontairement, ce qui garde la mise en page serrée quand il y a beaucoup de figurants.
 
 ### Notes par personne
 
-Chaque ligne de personne dans Talents, Équipe ou Clients peut porter des notes. Elles s'affichent sur la feuille de service ainsi que sur le PDF exporté et envoyé par e-mail, visibles par tous ceux qui reçoivent cette feuille — utilise-les donc pour des instructions partagées (« se garer à l'entrée latérale », « essayage de costumes avant l'appel »), pas pour des messages privés.
+Chaque ligne de personne dans Talent, Crew ou Clients peut porter des notes. Elles s'affichent sur la feuille de service et sur le PDF exporté et envoyé par e-mail, visibles par tous ceux qui reçoivent cette feuille. Utilise-les pour des consignes partagées ("park at side entrance," "wardrobe fitting before call"), pas pour des messages privés.
 
-### Heure d'appel par personne
+### Heure de convocation par personne
 
-Chaque personne peut aussi avoir une heure d'appel personnelle qui remplace l'heure d'appel générale. Lorsque tu envoies la feuille de service, l'e-mail et le PDF de chaque destinataire mettent en surbrillance leur heure personnelle. Les personnes sans heure personnelle obtiennent l'heure d'appel générale.
+Chaque personne peut aussi avoir une heure de convocation personnelle qui remplace l'heure de convocation générale. Quand tu envoies la feuille de service, l'e-mail et le PDF de chaque destinataire mettent en évidence son heure personnelle. Les personnes sans heure personnelle reçoivent l'heure de convocation générale.
 
 ### Photos de profil
 
-Chaque personne contrôle sa propre photo de profil depuis son écran Compte — le propriétaire du projet ne peut pas en téléverser une au nom d'un contact. Jusqu'à ce que quelqu'un téléverse sa propre photo, il est affiché avec un avatar d'initiales codé par couleur (déterministe à partir de son ID utilisateur, donc la même personne obtient toujours la même couleur sur chaque feuille de service).
+Chaque personne contrôle sa propre photo de profil depuis son écran Account. Le propriétaire du projet ne peut pas en téléverser une à la place d'un contact. Tant que quelqu'un n'a pas téléversé sa propre photo, il est affiché avec un avatar à initiales coloré, et la même personne reçoit toujours la même couleur sur toutes les feuilles de service.
 
-Pour les contacts qui n'ont pas encore rejoint CineLog (tu les as ajoutés à Casting et Équipe mais ils n'ont pas accepté l'invitation), l'avatar d'initiales est la seule option. Une fois qu'ils se connectent et téléversent leur propre photo, elle se propage partout où ils sont référencés — y compris sur les feuilles de service passées sur lesquelles ils figuraient.
+Sur ton propre écran Account, toucher ton avatar te donne **Change photo** (changer de photo), **Reposition** (recadrer) et **Remove** (retirer). Reposition rouvre l'outil de recadrage sur la photo d'origine que tu as téléversée et non sur la petite version que l'application dessine, donc tu peux recadrer la même image autant de fois que tu veux sans qu'elle perde en netteté à chaque passage.
 
-Désactive « Profile Pictures » (photos de profil) dans les paramètres d'affichage si tu veux des avatars d'initiales uniquement, peu importe.
+Pour les contacts qui n'ont pas encore rejoint CineLog (tu les as ajoutés à Casting et Équipe mais ils n'ont pas accepté l'invitation), l'avatar à initiales est la seule option. Une fois qu'ils se connectent et téléversent leur propre photo, elle s'affiche partout où ils sont référencés, y compris sur les anciennes feuilles de service où ils figuraient.
+
+Désactive **Profile Pictures** dans Display si tu veux des avatars à initiales pour tout le monde dans tous les cas.
 
 ### Visibilité des sections
 
-Chaque section (Lieux, Clients, Talents, Équipe, Figurants) peut être masquée de la feuille de service via la fenêtre des paramètres d'affichage. La bascule masque la section à la fois de l'UI et du PDF exporté.
+Sous **Sections** dans Display, chaque section (Locations, Clients, Talent, Crew, Extras) a un interrupteur. Une section masquée disparaît de la feuille, du PDF exporté et du PDF qui part par e-mail.
 
-## Notes de production
+**Nearest Hospital** se trouve sous Locations et masque seulement le bloc de l'hôpital, sur la feuille et dans les deux PDF ; Set Location et Parking se partagent alors l'espace. Il est grisé tant que Locations est désactivé. Le masquer ne supprime rien : réactive-le et l'hôpital est toujours là.
 
-Un champ en pied de page pour les notes à l'échelle de la production, les rappels de sécurité, les protocoles COVID ou tout ce que tu veux en bas du PDF de chaque destinataire. Apparaît centré, en majuscules.
+## Diffusion
 
-## Distribution
+Faire parvenir la feuille de service terminée aux personnes qui y figurent : choisir les destinataires, le message qui l'accompagne, l'envoi lui-même, et le suivi de la remise et des confirmations. La modification du contenu de la feuille est traitée plus haut ; ici, c'est le côté sortant.
 
-Faire parvenir la feuille de service terminée aux personnes qui y figurent : le message partagé qui part avec elle, le choix des destinataires, l'envoi lui-même, et le suivi de la livraison et des confirmations. L'édition du contenu de la feuille est traitée ci-dessus ; ici, c'est le côté sortant.
+### Envoyer
 
-### Message équipe
+Quand la feuille de service est prête, **Send** dans la barre (dans le menu ⋯ sur téléphone) ouvre **Send Call Sheet** (envoyer la feuille de service). Deux étapes :
 
-Un bloc en texte enrichi pour le message qui part aux côtés du PDF de la feuille de service. Même message pour tous les destinataires — pour les instructions individuelles, utilise les notes par personne ci-dessus.
+1. **Recipients** (destinataires). Une liste groupée en Talent, Crew, Extras et Clients & Agency, triée par département et par fonction. Chaque ligne montre la fonction de la personne et son heure, comme "Call 7:00 AM", ou "General Call" pour quelqu'un qui vient à l'heure de convocation générale ; l'heure suit ton réglage 12h / 24h. Toutes les personnes qui ont à la fois une heure de convocation sur la feuille et un e-mail sont cochées au départ. Au-dessus de la liste, "N of M selected" avec **Select All** (tout sélectionner) et **Unselect All** (tout désélectionner), et une case à cocher sur chaque en-tête de section prend toute la section.
 
-La barre d'outils de l'éditeur prend en charge :
+   Avant l'envoi, la boîte de dialogue te dit qui peut recevoir un e-mail. Une personne sans e-mail dans Casting et Équipe est listée en grisé avec "No email" et ne peut pas être cochée, et une ligne sous le décompte dit combien peuvent recevoir un e-mail, comme "2 of 3 can be emailed." Si personne sur la feuille n'a d'e-mail, la boîte de dialogue indique "Add an email in Cast & Crew to send them the call sheet." avec un lien vers Casting et Équipe. **Next** (suivant) reste désactivé tant qu'aucune personne avec un e-mail n'est cochée.
+2. **Add a Message** (ajouter un message). Un message facultatif pour cet envoi, avec **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** et **Clear Formatting**. Text Color propose huit échantillons : White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage et Parchment. Insert Image prend une image de 1 Mo au plus, qui s'affiche dans le corps de l'e-mail. **Back** (retour) revient à la liste, et **Send to N** envoie.
 
-- **Bold, italic, underline.** (gras, italique, souligné)
-- **Color.** Huit échantillons soignés (Blanc, Or, Cuivre, Rose, Lavande, Verre marin, Sauge, Parchemin).
-- **Image embed.** Clique sur le bouton image, choisis une image. JPEG / PNG / WebP, jusqu'à 1 Mo — l'application redimensionne automatiquement les images volumineuses. L'URL de l'image est intégrée dans le message et apparaît dans le corps de l'e-mail.
-- **Clear formatting.** (effacer la mise en forme)
+Le message est le même pour tous les destinataires ; pour des consignes individuelles, utilise les notes par personne ci-dessus.
 
-L'e-mail rendu applique le même formatage côté destinataire. Le serveur assainit le message avant l'envoi — seules les balises de formatage autorisées passent.
+Avec le forfait gratuit, un projet peut envoyer des feuilles de service trois fois ; chaque appui sur **Send to N** compte pour une fois. Voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
 
-### Envoi
-
-Lorsque la feuille de service est prête, **Send** (envoyer) dans la barre de menu supérieure ouvre la boîte de dialogue d'envoi. Deux étapes :
-
-1. **Destinataires.** Une liste groupée par section (Talents, Équipe, Figurants, Clients), triée par département et rôle. Toute personne avec une heure d'appel sur la feuille est présélectionnée par défaut. Des bascules en masse permettent de sélectionner ou désélectionner toute une section à la fois.
-2. **Message.** Message optionnel supplémentaire spécifique à cet envoi, superposé au message équipe.
-
-### Ce que les destinataires reçoivent
+### Ce que reçoivent les destinataires
 
 Chaque destinataire reçoit :
 
-- Un PDF personnalisé avec son heure d'appel mise en surbrillance.
-- Le message équipe (texte enrichi) plus tout message optionnel que tu as ajouté.
-- Toutes les notes par personne présentes sur la feuille, qui s'impriment sur le PDF de la feuille de service lui-même (elles font partie de la feuille que reçoit toute personne sur cette heure d'appel).
-- Un **lien de confirmation** — une URL unique protégée par jeton à `links.cinelog.com/confirm-call-sheet/<token>`. Ouvrir le lien enregistre sa confirmation automatiquement — aucun compte requis, rien à toucher.
+- Un PDF personnalisé avec son heure de convocation mise en évidence.
+- Le message que tu as écrit, avec sa mise en forme.
+- Les notes par personne de la feuille, qui s'impriment sur le PDF de la feuille de service lui-même (elles font partie de la feuille que tout le monde reçoit).
+- Un **lien de confirmation** qui lui est propre. Ouvrir le lien enregistre sa confirmation automatiquement, sans compte requis et sans rien à toucher.
 
 ### Page Confirmations
 
-Ouvre la page **Confirmations** avec le bouton du menu supérieur de la feuille de service (ou navigue vers `…/call-sheets/<day>/sendouts`) pour voir à qui la feuille de service a été envoyée. Les destinataires sont groupés par **lot d'envoi** — chaque pression sur Send crée un nouveau lot, donc renvoyer après modifications préserve l'historique complet. Chaque en-tête de lot affiche un décompte « N / M confirmés ».
+**Confirmations** dans la barre (dans le menu ⋯ sur téléphone) ouvre la liste des personnes à qui la feuille de service a été envoyée. Les destinataires sont groupés par **lot d'envoi** : chaque envoi crée un nouveau lot, donc renvoyer après des modifications garde tout l'historique. Chaque en-tête de lot affiche un décompte "N / M confirmed".
 
-Chaque ligne de destinataire affiche :
+Chaque ligne de destinataire montre :
 
-- **Delivery status** (statut de livraison) — l'un de :
-  - **queued** — remis au fournisseur de messagerie, pas encore envoyé.
-  - **delivered** — accepté par le serveur de messagerie du destinataire.
-  - **opened** — le client de messagerie du destinataire a ouvert le message.
-  - **bounced** — le serveur de messagerie du destinataire l'a rejeté (mauvaise adresse, boîte aux lettres pleine).
-  - **failed** — le fournisseur de messagerie n'a pas pu envoyer.
-- **Confirmation timestamp** (horodatage de confirmation) — une fois qu'il clique sur son lien.
+- **L'état de remise**, parmi :
+  - **Queued** : transmis au service de messagerie, pas encore envoyé.
+  - **Delivered** : accepté par le serveur de messagerie du destinataire.
+  - **Opened** : l'application de messagerie du destinataire a ouvert le message.
+  - **Bounced** : le serveur de messagerie du destinataire l'a rejeté (mauvaise adresse, boîte pleine).
+  - **Spam** : le destinataire l'a marqué comme spam.
+  - **Failed** : le service de messagerie n'a pas pu envoyer.
+- **L'heure de confirmation**, une fois qu'il a ouvert son lien.
 
-La livraison et la confirmation sont indépendantes : un e-mail peut être livré sans être confirmé (le destinataire ne l'a pas ouvert ou n'a pas encore cliqué), ou confirmé rapidement (il était sur sa messagerie quand il est arrivé).
+La remise et la confirmation sont indépendantes : un e-mail peut être remis sans être confirmé (le destinataire ne l'a pas encore ouvert ou n'a pas encore cliqué), ou confirmé rapidement (il était sur sa messagerie quand il est arrivé).
 
 ### Renvois et modifications
 
-Tu peux renvoyer la même feuille de service après l'avoir modifiée (un changement de scénario, un changement d'équipe, une note de costumes). Le nouvel envoi crée un lot frais sur la page Confirmations ; les lots précédents restent intacts pour la traçabilité.
+Tu peux renvoyer la même feuille de service après l'avoir modifiée (un changement de scénario, un remplacement dans l'équipe, une note costumes). Le nouvel envoi crée un nouveau lot sur la page Confirmations ; les lots précédents restent intacts pour mémoire.
 
 ## Export PDF
 
-Deux façons d'obtenir un PDF, selon le cas d'usage :
+Deux façons d'obtenir un PDF, selon le besoin :
 
-### Export local depuis la barre d'outils
+### Exporter depuis la barre
 
-Le bouton **Export** (exporter) dans le menu supérieur ouvre la boîte de dialogue d'export — il n'y a pas de raccourci clavier ici (l'export `Cmd / Ctrl + P` fonctionne sur le découpage technique, le Storyboard et le Script AV, pas sur les feuilles de service). Tu peux définir les marges de page (haut, bas, gauche, droite en points), puis exporter. Le rendu est local — pas de téléversement, pas de rendu côté serveur — donc fonctionne hors-ligne. Utile quand tu veux un PDF à distribuer en dehors du flux e-mail (Slack, WhatsApp, remise en main propre).
+**Export** dans la barre ouvre **Export Call Sheet** (exporter la feuille de service). Il n'y a pas de raccourci clavier ici (l'export `Cmd / Ctrl + P` fonctionne sur les écrans Découpage Technique, Storyboard et Script AV, pas sur les feuilles de service). Règle les **Page Margins** (marges de page : haut, bas, gauche, droite, en points), puis exporte. Le PDF est créé sur ton appareil, donc l'export fonctionne hors ligne. Utile quand tu veux un PDF à partager en dehors du circuit e-mail (une application de messagerie, une remise en main propre).
 
 ### PDF par destinataire au moment de l'envoi
 
-Lorsque tu appuies sur Send, le serveur génère un PDF personnalisé pour chaque destinataire avec son heure d'appel mise en surbrillance et ses notes personnelles attachées. Tu ne les déclenches pas directement — c'est un effet secondaire de l'envoi.
+Quand tu envoies, chaque destinataire reçoit son propre PDF avec son heure de convocation mise en évidence et les notes par personne dessus. Tu ne les fabriques pas toi-même ; ils partent avec l'envoi.
 
-Les deux voies d'export respectent les paramètres d'affichage : les sections masquées restent masquées, l'unité de température et le format de l'heure sont appliqués. Le PDF imprime le planning sous forme de lignes de texte avec les heures — il ne contient aucun média de plan, et le casting et l'équipe apparaissent toujours avec des avatars d'initiales, jamais de photos.
+Les deux voies d'export suivent Display : les sections masquées (et un Nearest Hospital masqué) restent masquées, et l'unité de température et le format d'heure sont appliqués. Le PDF imprime le planning sous forme de lignes de texte avec les heures. Il ne contient aucun média de plan, et le casting et l'équipe apparaissent toujours avec des avatars à initiales, jamais des photos.
 
-Les scripts internationaux (arabe, hébreu, devanagari, CJK, thaï) sont rendus correctement via les replis de police.
+Les écritures internationales (arabe, hébreu, devanagari, CJC, thaï) s'affichent correctement grâce aux polices de repli.
 
-## Permissions
+## Autorisations
 
-L'édition et l'envoi des feuilles de service sont régis par la ressource ACL `call_sheets` du projet. Les visualiseurs peuvent voir les feuilles de service auxquelles ils ont accès ; seuls les rôles avec permission d'édition peuvent modifier le planning, les personnes ou le message ; l'envoi requiert la même permission d'édition.
+Ce que tu peux faire avec les feuilles de service suit ton rôle dans le projet. Avec un accès en lecture, tu peux ouvrir les feuilles de service, les exporter et voir Confirmations. Avec un accès en modification, tu peux aussi changer le planning, les personnes et les lieux, changer Display et envoyer. Choisir une société fait partie de la modification ; créer ou modifier une société revient au propriétaire. Voir [Rôles et accès](/fr/guides/roles-and-access).
 
-## Comportement hors-ligne
+## Comportement hors ligne
 
-L'édition des feuilles de service fonctionne hors-ligne — les modifications sont enregistrées dans la base de données locale et synchronisées à la reconnexion, comme tout le reste dans CineLog. **Sending** (l'envoi) requiert la connectivité (c'est un flux d'e-mail sortant). **Local PDF export** (l'export PDF local) fonctionne hors-ligne.
+La modification des feuilles de service fonctionne hors ligne. Les changements s'enregistrent sur l'appareil et se synchronisent quand tu te reconnectes, comme tout le reste dans CineLog. **L'envoi** a besoin d'une connexion (c'est un e-mail sortant). **L'export** fonctionne hors ligne.
 
 ## Si ça ne marche pas
 
-*« Ma nouvelle feuille de service s'est pré-remplie avec des choses que je n'ai pas demandées. »* C'est le comportement d'amorçage intelligent. CineLog copie depuis une feuille de service précédente correspondante (même lieu → même équipe + lieux, sinon le jour immédiatement précédent) pour que tu ne commences pas avec une page blanche chaque jour. Modifie ou efface ce que tu ne veux pas.
+*« Ma nouvelle feuille de service s'est préremplie avec des choses que je n'ai pas demandées. »* C'est l'amorçage. CineLog copie à partir d'une feuille de service précédente qui correspond (même lieu → même équipe + mêmes lieux, sinon le jour immédiatement précédent) pour que tu ne partes pas d'une feuille vide chaque jour. Modifie ou efface ce que tu ne veux pas, ou appuie sur **Undo**.
 
-*« L'ordre de mon planning ne correspond pas à la vue Production. »* Il devrait — ce sont les mêmes données. S'ils diffèrent, l'indicateur de synchronisation a probablement des changements en attente. Attends qu'il se vide.
+*« Je ne peux pas ajouter un sixième jour. »* Le forfait gratuit autorise des feuilles de service pour cinq jours par projet. Voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
 
-*« Comment changer la photo de profil d'un membre d'équipe ? »* Tu ne peux pas — les photos de profil sont contrôlées par chaque utilisateur depuis son propre écran Compte. En tant que propriétaire de projet, tu ne peux pas en téléverser une en son nom. Les personnes qui n'ont pas encore rejoint CineLog affichent l'avatar d'initiales ; une fois qu'elles se connectent et téléversent, leur photo apparaît sur chaque feuille de service sur laquelle elles figurent.
+*« L'ordre de mon planning ne correspond pas à la vue Production. »* Il devrait, puisque ce sont les mêmes données. S'ils diffèrent, l'indicateur de synchronisation a probablement des changements en attente. Attends qu'il se vide.
 
-*« L'heure du planning est mise en surbrillance rouge / jaune. »* Rouge sur une heure de début signifie que l'heure de début de la ligne tombe avant la fin de la ligne précédente (un chevauchement). Jaune signale une ligne avec une estimation de durée nulle. Ajuste les durées ou l'heure de début pour réconcilier. Rouge sur une estimation, c'est autre chose : elle affiche le total des plans de la scène, et ce total dépasse le temps que le planning laisse avant la prochaine heure de début fixée. Décale la prochaine heure de début, réduis les durées des plans, ou fixe l'estimation que tu peux réellement donner à la scène.
+*« Comment changer la photo de profil d'un membre de l'équipe ? »* Tu ne peux pas. Les photos de profil sont contrôlées par chaque utilisateur depuis son propre écran Account, et en tant que propriétaire du projet tu ne peux pas en téléverser une à sa place. Les personnes qui n'ont pas encore rejoint CineLog affichent l'avatar à initiales ; une fois qu'elles se connectent et téléversent, leur photo apparaît sur toutes les feuilles de service où elles figurent.
 
-*« La météo ne s'est pas chargée. »* L'auto-récupération a besoin d'un lieu avec coordonnées. Définis un lieu via l'autocomplétion Google Places (pour que la lat/lng soit capturée), puis recharge la feuille de service. Tu peux aussi saisir la météo manuellement.
+*« L'heure du planning est surlignée en rouge / jaune. »* Du rouge sur une heure de début veut dire que l'heure de début de la ligne tombe avant la fin de la ligne précédente (un chevauchement). Le jaune signale une ligne dont l'estimation est de durée nulle. Ajuste les durées ou l'heure de début pour les accorder. Du rouge sur une estimation, c'est autre chose : elle montre le total des plans de la scène, et c'est plus de temps que le planning n'en laisse avant la prochaine heure de début fixée. Repousse la prochaine heure de début, réduis les durées des plans, ou fixe l'estimation que tu peux vraiment donner à la scène.
 
-*« Un membre d'équipe dit qu'il n'a pas reçu la feuille de service. »* Ouvre la page Confirmations pour ce jour et trouve sa ligne. **delivered** ou **opened** signifie qu'elle a quitté CineLog et a été acceptée par son fournisseur de messagerie — le problème est en aval (dossier spam, règles de boîte aux lettres, supprimé par accident). **bounced** ou **failed** signifie que l'e-mail ne lui est jamais parvenu ; vérifie l'adresse dans Casting et Équipe et renvoie. **queued** signifie qu'il est encore en route ; attends une minute.
+*« La météo ne s'est pas chargée. »* La récupération automatique a besoin de savoir où se trouve le lieu, donc règle l'adresse en choisissant l'une des suggestions plutôt qu'en la tapant librement. Puis rouvre la feuille de service. Si c'est toujours vide, touche le bloc météo et appuie sur **Refresh Weather**. Une date à plus d'une dizaine de jours n'a pas encore de prévisions, et la carte le dit au lieu de te laisser deviner.
 
-*« Le décompte des confirmés n'augmente pas. »* La confirmation requiert que le destinataire clique sur le lien dans l'e-mail. La livraison seule ne suffit pas.
+*« Quelqu'un n'est pas coché dans Send Call Sheet. »* Les personnes ne sont cochées au départ que si elles ont une heure de convocation sur la feuille et un e-mail. Une ligne grisée avec "No email" n'a pas d'adresse dans Casting et Équipe ; ajoutes-en une là-bas et rouvre Send.
 
-*« L'image de mon message équipe ne s'est pas téléversée. »* Vérifie le fichier : JPEG / PNG / WebP, jusqu'à 1 Mo (les images volumineuses sont redimensionnées automatiquement). Les autres formats sont rejetés.
+*« Un membre de l'équipe dit qu'il n'a pas reçu la feuille de service. »* Ouvre Confirmations pour ce jour et trouve sa ligne. **Delivered** ou **Opened** veut dire que l'e-mail a quitté CineLog et a été accepté par son fournisseur de messagerie ; le problème est de son côté (dossier spam, règles de boîte, suppression par accident). **Spam** veut dire que la personne ou son application de messagerie l'a marqué comme spam. **Bounced** ou **Failed** veut dire que l'e-mail ne lui est jamais parvenu ; vérifie l'adresse dans Casting et Équipe et renvoie. **Queued** veut dire qu'il est encore en route ; laisse-lui une minute.
+
+*« Le nombre de confirmations n'augmente pas. »* La confirmation demande que le destinataire ouvre le lien dans l'e-mail. La remise seule ne suffit pas.
+
+*« L'image de mon message ne s'est pas téléversée. »* L'image doit faire 1 Mo ou moins.
+
+*« Display n'est pas dans la barre de ma feuille de service. »* Display, Send et Undo ne s'affichent que pour les personnes qui peuvent modifier les feuilles de service.

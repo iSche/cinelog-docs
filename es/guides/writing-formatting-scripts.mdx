@@ -1,98 +1,130 @@
 ---
-title: Escribir y formatear guiones
-lastUpdated: 2026-08-08
-description: "Escribe sobre páginas reales de tamaño US Letter con formato Fountain en vivo: la portada, cómo la tecla Return te mueve entre elementos, los saltos de página con (MORE) y (CONT'D), el zoom, las analíticas y la exportación."
+title: Escritura y formato de guiones
+lastUpdated: 2026-12-08
+description: "Escribe sobre páginas reales US Letter con formato Fountain en vivo: la portada, cómo la tecla Return te mueve entre elementos, las teclas de elemento, negrita, cursiva y subrayado, la búsqueda de texto, Deshacer, los saltos de página con (MORE) y (CONT'D), el zoom, las analíticas y la exportación."
 ---
 
-Esta guía da por supuesto [Lo básico](/es/guides/introduction). La importación tiene ya su propia pantalla de revisión y su propia guía: [Importar guiones](/es/guides/importing-scripts). El bloqueo y las revisiones viven en [Bloqueo y revisiones](/es/guides/script-lock-and-revisions).
+Esta guía da por supuesto [Conceptos básicos](/es/guides/introduction). La importación tiene ya su propia pantalla de revisión y su propia guía: [Importar guiones](/es/guides/importing-scripts). El bloqueo y las revisiones están en [Bloqueo y revisiones](/es/guides/script-lock-and-revisions).
 
-El Editor de Guion escribe sobre páginas reales. Lo que ves es una pila de tarjetas de página US Letter, Courier de 12 pt, con el número de página en la esquina superior derecha y los saltos de página cayendo exactamente donde caerán al imprimir. Las páginas del editor y el PDF exportado salen del mismo diseño. La página que estás mirando es la página.
+El Editor de Guion escribe sobre páginas reales. Lo que ves es una pila de tarjetas de página US Letter, Courier de 12 pt, con el número de página en la esquina superior derecha y los saltos de página cayendo exactamente donde caerán al imprimir. Las páginas del editor y el PDF exportado salen de la misma maquetación. La página que estás mirando es la página.
 
-Tampoco hay botón Guardar. Cada cambio se guarda en tu dispositivo en aproximadamente medio segundo y se sincroniza con la nube en segundo plano.
+Tampoco hay botón de guardar. Cada cambio se guarda en tu dispositivo en aproximadamente medio segundo y se sincroniza con la nube en segundo plano.
 
 ## La portada
 
 Todo guion empieza con una portada, y la editas ahí mismo. Tiene ocho campos: Title, Credit, Author, Source, Contact, Copyright, Draft date y Notes. Los campos vacíos muestran un marcador de posición en gris y no imprimen nada.
 
-`Tab` pasa al siguiente campo con su valor preseleccionado, así que puedes escribir directamente encima. `Shift + Tab` vuelve atrás. `Tab` en el último campo te deja caer en el cuerpo del guion. Return dentro de un campo añade una línea dentro de ese campo, y cada campo tiene un presupuesto de líneas para que la portada se quede siempre en exactamente una página.
+`Tab` pasa al siguiente campo con su valor preseleccionado, así que puedes escribir directamente encima. `Shift + Tab` vuelve atrás. `Tab` en el último campo te lleva al cuerpo del guion. Return dentro de un campo añade una línea dentro de ese campo, y cada campo tiene un límite de líneas para que la portada ocupe siempre exactamente una página.
 
-Un documento nuevo llega con un pequeño guion inicial y una portada sembrada, con tu nombre ya puesto en el campo Author. Escribe encima de lo que quieras.
+Un documento nuevo llega con un pequeño guion inicial y una portada ya rellenada, con tu nombre puesto en el campo Author. Escribe encima de lo que quieras.
 
-## Teclear un guion
+## Escribir un guion
 
-CineLog usa las convenciones de **Fountain** por debajo, pero no necesitas saber Fountain para escribir. Teclea con naturalidad y el editor clasifica cada línea sobre la marcha.
+CineLog usa las convenciones de **Fountain** por debajo, pero no necesitas saber Fountain para escribir. Escribe con naturalidad y el editor clasifica cada línea sobre la marcha.
 
 La tecla Return se ocupa de casi todo el movimiento entre elementos:
 
 - Después de un encabezado de escena, Return te da acción.
 - Después de un nombre de personaje, Return te da diálogo.
-- Después de diálogo, Return te da **más diálogo**, así que una intervención crece párrafo a párrafo. Para terminar la intervención, pulsa Return otra vez sobre la línea vacía y esa línea se convierte en acción en el sitio. Así que la salida de una intervención es Return, Return.
+- Después de diálogo, Return te da **más diálogo**, así que una intervención crece párrafo a párrafo. Para terminar la intervención, pulsa Return otra vez sobre la línea vacía y esa línea se convierte en acción ahí mismo. Así que la salida de una intervención es Return, Return.
 - Después de una transición, Return te da un encabezado de escena.
-- `Shift + Return` rompe una línea dentro del mismo elemento.
+- `Shift + Return` parte una línea dentro del mismo elemento.
 
 ### Elementos de Fountain
 
 También puedes forzar cualquier elemento con los caracteres de sintaxis de Fountain:
 
 - **Encabezados de escena**: empieza una línea con `INT.` o `EXT.`, o fuerza uno con un punto inicial (`.`).
-- **Acción**: el texto estándar es acción. Fuérzala con una exclamación inicial (`!`).
+- **Acción**: el texto normal es acción. Fuérzala con una exclamación inicial (`!`).
 - **Personajes**: escribe el nombre en MAYÚSCULAS, o fuérzalo con una arroba inicial (`@`).
 - **Diálogo**: escribe en la línea siguiente a un nombre de personaje.
-- **Acotaciones**: envuelve el texto entre paréntesis `(así)`.
+- **Acotaciones**: pon el texto entre paréntesis `(así)`.
 - **Transiciones**: finales estándar en MAYÚSCULAS como `CUT TO:`, o fuerza una con un `>` inicial.
 - **Texto centrado**: `> Centra este texto <`.
 - **Énfasis**: `*cursiva*`, `**negrita**`, `_subrayado_`.
 
-Todavía no compatibles en el editor: el diálogo dual (`^`), los boneyards (`/* */`), las secciones (`#`) y las sinopsis (`=`), y las notas en línea (`[[ ]]`).
+Todavía no compatibles con el editor: el diálogo dual (`^`), los boneyards (`/* */`), las secciones (`#`) y las sinopsis (`=`), y las notas en línea (`[[ ]]`). Un archivo Fountain que importas es otra historia: ahí, una línea de sección que contiene un encabezado de escena se convierte en ese encabezado de escena. Consulta [Importar guiones](/es/guides/importing-scripts#qué-trae-un-archivo-fountain).
 
-### Atajos de anulación manual
+### Fijar el elemento a mano
 
-Cuando la detección se equivoca, fija tú mismo el tipo de elemento:
+Cuando la detección se equivoca, fija tú el tipo de elemento. En un ordenador o una tablet, hay una columna de botones a la izquierda de la página. Pon el cursor en la línea y haz clic en **Scene Heading** (encabezado de escena), **Action** (acción), **Character** (personaje), **Parenthetical** (acotación), **Dialogue** (diálogo), **Transition** (transición), **Lyrics** (letra de canción) o **Centered** (centrado). En una ventana estrecha los botones usan nombres más cortos.
 
-- `Cmd / Ctrl + 1`: Encabezado de Escena
-- `Cmd / Ctrl + 2`: Personaje
-- `Cmd / Ctrl + 3`: Diálogo
-- `Cmd / Ctrl + 4`: Acción
-- `Cmd / Ctrl + 5`: Acotación
-- `Cmd / Ctrl + 6`: Transición
-- `Cmd / Ctrl + 7`: Letra de canción
-- `Cmd / Ctrl + E`: Centrado
+Cada botón tiene una tecla, con `Cmd / Ctrl` pulsado, numerada en el orden en que los botones bajan por la columna, que es el orden en que avanza un guion:
+
+- `Cmd / Ctrl + 1`: Scene Heading
+- `Cmd / Ctrl + 2`: Action
+- `Cmd / Ctrl + 3`: Character
+- `Cmd / Ctrl + 4`: Parenthetical
+- `Cmd / Ctrl + 5`: Dialogue
+- `Cmd / Ctrl + 6`: Transition
+- `Cmd / Ctrl + 7`: Lyrics
+- `Cmd / Ctrl + E`: Centered
+
+Deja el ratón sobre un botón y su tecla aparece al lado. Estas teclas cambiaron en la 2.0.0. Si tus manos conocen las antiguas (`2` Character, `3` Dialogue, `4` Action, `5` Parenthetical), puedes recuperarlas en la lista Keyboard Shortcuts (atajos de teclado): [Cambiar los atajos de teclado](/es/guides/keyboard-shortcuts#volver-a-poner-las-teclas-antiguas-del-guion) lo explica paso a paso.
+
+`Cmd / Ctrl + Alt + T` (Color Theming) tiñe cada tipo de elemento con su propio color en la página, lo que hace fácil detectar un elemento equivocado. Púlsalo otra vez para quitar los colores.
+
+## Negrita, cursiva y subrayado
+
+Selecciona unas palabras y haz clic en **Bold** (negrita), **Italic** (cursiva) o **Underline** (subrayado) en la columna de botones, o pulsa `Cmd / Ctrl + B`, `Cmd / Ctrl + I` o `Cmd / Ctrl + U`. Sin selección, se da formato a la palabra donde está el cursor. Pulsa el mismo botón o la misma tecla otra vez para quitar el formato, en toda la selección o solo en una parte.
+
+El formato se guarda con el guion como marcas de Fountain, así que sigue ahí después de cerrar la app, llega a tus colaboradores y sale en las exportaciones a PDF y Fountain. Los nombres de personaje, la portada y las escenas omitidas no admiten formato.
+
+## Buscar texto
+
+Pulsa `Cmd / Ctrl + F` y se abre una barra de búsqueda sobre la página. Escribe una palabra o una frase, y la barra resalta todas las coincidencias y las cuenta, como "3 of 17". Pulsa `Enter` o `Cmd / Ctrl + G` para la coincidencia siguiente, y `Shift + Enter` o `Cmd / Ctrl + Shift + G` para la anterior. `Esc` cierra la barra y devuelve el cursor a donde estaba.
+
+La búsqueda ignora mayúsculas, acentos, puntuación y las marcas de negrita y cursiva de Fountain, así que no necesitas escribir una línea con exactitud. Se salta la portada y las escenas omitidas. Hay más detalle en la página del [Editor de Guion](/es/scripteditor#buscar-texto).
+
+## Deshacer y Rehacer
+
+**Undo** (deshacer) y **Redo** (rehacer) son los dos primeros botones del extremo izquierdo de la barra de menú superior, y `Cmd / Ctrl + Z` y `Cmd / Ctrl + Shift + Z` hacen lo mismo. Mantén la tecla pulsada y sigue avanzando paso a paso. Un cambio hecho en el Editor de Guion también se puede revertir más tarde desde Updates (actualizaciones). Consulta [Deshacer y Actualizaciones](/es/undo).
 
 ## Cómo se cortan las páginas
 
-Una página contiene 54 líneas, el recuento estándar de la industria. Cuando un párrafo no cabe, se parte en la última frase que entra y el resto continúa a la vuelta, en lugar de saltar el párrafo entero a la página siguiente. Una intervención que continúa al otro lado del corte imprime **(MORE)** abajo y repite el nombre del personaje con **(CONT'D)** arriba, y CineLog mantiene al menos dos líneas a cada lado de una partición para que nunca te quede una línea suelta.
+Una página tiene 54 líneas, la cuenta estándar de la industria. Cuando un párrafo no cabe, se parte en la última frase que cabe y el resto continúa en la página siguiente, en lugar de que el párrafo entero salte a la página siguiente. Una intervención que continúa al otro lado del salto imprime **(MORE)** abajo y repite el nombre del personaje con **(CONT'D)** arriba, y CineLog mantiene al menos dos líneas a cada lado de un corte para que nunca te quede una línea suelta.
 
-El editor, el contador de páginas y el PDF exportado funcionan todos sobre este mismo diseño, así que no pueden discrepar.
+El editor, el contador de páginas y el PDF exportado funcionan con esta única maquetación, así que no pueden discrepar.
 
 ## Zoom
 
-El grupo de zoom está en el centro de la barra de menú superior: menos, el porcentaje actual, más. El zoom va del 50 % al 200 % en pasos del 25 %, y hacer clic en el porcentaje lo restablece para ajustarlo al ancho de la ventana. `Cmd / Ctrl + =` y `Cmd / Ctrl + -` acercan y alejan, `Cmd / Ctrl + 0` ajusta al ancho, y `Cmd / Ctrl + scroll` o un pellizco hacen lo mismo sobre el puntero. El zoom escala la página entera, así que las líneas siempre cortan por los mismos caracteres sea cual sea el nivel, y el número de páginas nunca se mueve por haber hecho zoom.
+El grupo de zoom está en el centro de la barra de menú superior: menos, el porcentaje actual, más. El zoom va del 50% al 200% en pasos del 25%, y al hacer clic en el porcentaje vuelve a ajustarse al ancho de la ventana. `Cmd / Ctrl + =` y `Cmd / Ctrl + -` acercan y alejan, `Cmd / Ctrl + 0` muestra la página al 100%, y `Cmd / Ctrl + Alt + 0` ajusta al ancho, como hacer clic en el porcentaje. `Cmd / Ctrl + scroll` o un pellizco también hacen zoom. El zoom escala la página entera, así que las líneas siempre saltan en los mismos caracteres sea cual sea el nivel, y el número de páginas nunca cambia porque hayas hecho zoom.
 
 ## Analíticas
 
-La barra lateral de analíticas mantiene totales en vivo mientras escribes: el número de páginas en octavos de guion (como 12 3/8), escenas, líneas, palabras y caracteres. Selecciona algo de texto y aparecen dos filas más, que muestran el recuento de caracteres de la selección y su tamaño en octavos de página. Esa es la forma más rápida de responder a "cuánto dura esta escena", porque los octavos de página son la unidad que habla el plan de rodaje.
+La barra lateral de analíticas mantiene totales en vivo mientras escribes: el número de páginas en octavos de guion (como 12 3/8), escenas, líneas, palabras y caracteres. Selecciona algo de texto y aparecen dos filas más, que muestran el número de caracteres de la selección y su tamaño en octavos de página. Es la forma más rápida de responder a "cuánto dura esta escena", porque los octavos de página son la unidad que usa el plan de rodaje.
 
-## Escribir en el teléfono
+## Escribir en un teléfono
 
-El editor de teléfono es un editor completo, no un visor. El guion se reajusta a la pantalla a un tamaño de lectura cómodo en lugar de encoger una página Letter, y unos separadores finos etiquetados **PAGE 7** marcan exactamente dónde se cortan las páginas impresas. Los números de página coinciden con los de escritorio y los del PDF, porque salen de la misma paginación.
+El editor del teléfono es un editor completo, no un visor. El guion se redistribuye en la pantalla a un tamaño de lectura cómodo en lugar de encoger una página Letter, y unos divisores finos con la etiqueta **PAGE 7** marcan exactamente dónde se cortan las páginas impresas. Los números de página coinciden con el escritorio y con el PDF, porque salen de la misma paginación.
 
 ## Exportar
 
-Haz clic en **Export**, el primer botón de la barra de menú superior. Elige un formato:
+Haz clic en **Export** (exportar) cerca del extremo izquierdo de la barra de menú superior, después de Undo y Redo. Se abre el diálogo **Export Script**. Elige un **Format** (formato):
 
-- **PDF Document (.pdf)** — paginado y con formato de industria, cortando exactamente donde corta el editor.
-- **Fountain Script (.fountain)** — marcado en texto plano para máxima compatibilidad.
-- **FDX (.fdx)** — para llevar el guion a otro software de producción.
-- **Plain Text (.txt)** — una copia de lectura sencilla.
-- **JSON Data (.json)** — datos estructurados para integraciones y herramientas propias.
-- **Scene Report (.csv)** — un listado tabular de escenas para hojas de cálculo.
+- **PDF Document (.pdf)**: paginado y con formato de la industria, cortando exactamente donde corta el editor.
+- **Fountain Script (.fountain)**: marcado de texto plano para la máxima compatibilidad.
+- El formato `.fdx`, para llevar el guion a otro software de guion y de producción.
+- **Plain Text (.txt)**: una copia de lectura sencilla.
+- **JSON Data (.json)**: datos estructurados para integraciones y herramientas propias.
+- **Scene Report (.csv)**: un listado de escenas en tabla para hojas de cálculo.
 
-En un guion bloqueado con una ronda de revisión abierta, el PDF gana dos opciones: **Revised pages only** exporta la portada más las páginas que ha tocado la ronda actual, que es el conjunto que una producción distribuye realmente, y **Revision paper color** rellena cada página revisada con su color de revisión. Deja el color desactivado cuando vayas a imprimir en papel de color real. Ver [Bloqueo y revisiones](/es/guides/script-lock-and-revisions).
+La negrita, la cursiva y el subrayado salen en el PDF y en el archivo Fountain.
+
+Un PDF puede llevar una marca de agua. Activa **Burn in a Recipient** (grabar un destinatario) para imprimir un nombre en diagonal en el centro de cada página, de modo que una copia filtrada se pueda rastrear. **Fill From Cast & Crew** elige un nombre entre las personas del proyecto, o escríbelo en **Watermark Text**. **Watermark Date** añade la fecha de exportación en una segunda línea bajo el nombre.
+
+En un guion bloqueado con una ronda de revisión abierta, el PDF gana dos opciones más: **Revised Pages Only** (solo páginas revisadas) exporta la portada más las páginas que tocó la ronda actual, que es el juego que una producción distribuye de verdad, y **Revision Paper Color** (color del papel de revisión) rellena cada página revisada con su color de revisión. Deja el color desactivado cuando imprimas en papel de color real. Consulta [Bloqueo y revisiones](/es/guides/script-lock-and-revisions).
 
 ## Si esto no funciona
 
-*Return no me saca del diálogo.* Púlsalo dos veces: una para abrir una línea de continuación vacía y otra más para convertir esa línea en acción.
+*Return no me saca del diálogo.* Púlsalo dos veces: una para abrir una línea de continuación vacía y otra para convertir esa línea en acción.
 
-*El número de páginas se ve distinto al de mi borrador antiguo.* CineLog pagina 54 líneas por página, el recuento estándar de la industria, con partición real de párrafos. Las estimaciones anteriores a la v1.5.0 usaban un cálculo más laxo.
+*`Cmd / Ctrl + 2` crea acción, no un personaje.* Las teclas de elemento cambiaron en la 2.0.0 para seguir el orden de la página. Puedes recuperar las antiguas: consulta [Cambiar los atajos de teclado](/es/guides/keyboard-shortcuts#volver-a-poner-las-teclas-antiguas-del-guion).
 
-*No puedo escribir en una escena marcada como OMITTED.* Es una escena omitida en un guion bloqueado. Restáurala primero. Ver [Bloqueo y revisiones](/es/guides/script-lock-and-revisions).
+*`Cmd / Ctrl + I` ya no importa.* Es Italic. Importar es `Cmd / Ctrl + Shift + I`, o el botón **Import**.
+
+*La negrita no se aplica a un nombre de personaje.* Los nombres de personaje no admiten negrita, cursiva ni subrayado. Da formato al diálogo o a la acción.
+
+*El número de páginas se ve distinto al de mi borrador antiguo.* CineLog pagina a 54 líneas por página, la cuenta estándar de la industria, con división real de párrafos. Las estimaciones anteriores a la v1.5.0 usaban un cálculo menos estricto.
+
+*No puedo escribir en una escena marcada OMITTED.* Es una escena omitida en un guion bloqueado. Restáurala primero. Consulta [Bloqueo y revisiones](/es/guides/script-lock-and-revisions).

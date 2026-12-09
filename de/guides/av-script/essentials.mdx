@@ -1,88 +1,93 @@
 ---
 title: AV-Skript-Grundlagen
-lastUpdated: 2026-07-10
-description: "Die AV-Skript-Tabelle Zeile für Zeile – woher Zeilen kommen, Audio und GFX schreiben, Rich Text, Timing gegen ein Ziel, Anzeige-Einstellungen, das Smartphone-Layout, PDF-Export und Offline-Verhalten."
+lastUpdated: 2026-12-08
+description: "Die AV-Skript-Tabelle Zeile für Zeile: woher Zeilen kommen, Audio und GFX schreiben, Rich Text, Timing gegenüber einem Ziel, Rückgängig und Wiederholen, Anzeigeeinstellungen, das Smartphone-Layout, PDF-Export und Offline-Verhalten."
 ---
 
-Das AV-Skript ist das zweispaltige Skript für Commercials und andere getimte Spots: links, was das Publikum hört, rechts, was es sieht, eine Zeile pro Einstellung, mit einer laufenden Gesamtdauer gegen deine Ziellänge. Dieser Guide behandelt die alltägliche Mechanik beim Aufbau. Für die Funktionsübersicht siehe [AV-Skript](/de/avscript); für Review-Runden mit einem Kunden siehe [Kundenfreigabe](/de/guides/av-script/client-review).
+Das AV-Skript ist das zweispaltige Skript für Werbespots und andere Spots mit fester Länge: links, was das Publikum hört, rechts, was es sieht, eine Zeile pro Einstellung, mit einer laufenden Gesamtdauer gegenüber deiner Ziellänge. Dieser Guide behandelt die alltägliche Mechanik beim Aufbau. Den Funktionsüberblick findest du unter [AV-Skript](/de/avscript), Review-Runden mit einem Kunden unter [Kundenfreigabe](/de/guides/av-script/client-review).
 
-Dieser Guide setzt [Die Grundlagen](/de/guides/introduction) voraus. Das Klick-Tipp-Drag-Vokabular ist dasselbe wie überall sonst in der App.
+Dieser Guide setzt [Die Grundlagen](/de/guides/introduction) voraus. Das Vokabular aus Klicken, Tippen und Ziehen ist dasselbe wie überall in der App.
 
 ## Woher Zeilen kommen
 
-Erstelle Zeilen direkt im AV-Skript mit **Add row** oder plane Einstellungen in der linearen Einstellungsliste – so oder so landest du bei denselben Zeilen: Das AV-Skript und die lineare Einstellungsliste bleiben synchron, in derselben Reihenfolge. Szenen-Header werden nicht als Zeilen dargestellt; die Tabelle ist eine flache Abfolge von Einstellungen. Einstellungen, die nur auf einem Grid-Board existieren, erscheinen nicht im AV-Skript – es folgt der linearen Liste (siehe [Linear vs Drehtage](/de/guides/shot-list/linear-vs-production) für den Unterschied).
+Erstelle Zeilen direkt im AV-Skript mit **Add row** (Zeile hinzufügen) in der Leiste (oder `Cmd / Ctrl + N`), oder plane Einstellungen in der linearen Einstellungsliste. So oder so landest du bei denselben Zeilen: Das AV-Skript und die lineare Einstellungsliste bleiben synchron, in derselben Reihenfolge. Szenenköpfe werden nicht als Zeilen dargestellt, die Tabelle ist eine flache Folge von Einstellungen. Einstellungen, die es nur auf einem Raster-Board gibt, erscheinen nicht im AV-Skript, weil es der linearen Liste folgt (zum Unterschied siehe [Linear vs Produktion](/de/guides/shot-list/linear-vs-production)).
 
-Weil die beiden synchron bleiben, schreiben Bearbeitungen in beide Richtungen durch:
+Weil die beiden synchron bleiben, wirken Bearbeitungen in beide Richtungen:
 
-- **Add row** auf einer leeren Tabelle erstellt direkt eine erste Einstellung in Szene 1. Auf einer Tabelle mit Zeilen öffnet es den Add-New-Shot-Dialog der Einstellungsliste, damit du die Szene wählst.
-- **Ziehe eine Zeile zum Umordnen** – die neue Reihenfolge wird als lineare Reihenfolge der Einstellungsliste gespeichert.
-- **Zeilen löschen löscht Einstellungen.** Wähle Zeilen aus und drücke **Delete selected**; die Bestätigung warnt dich: *"This removes the shots from the Shot List too."* Ein Löschen nur im AV-Skript gibt es nicht.
+- **Add row** in einer leeren Tabelle erstellt direkt eine erste Einstellung in Szene 1. In einer Tabelle mit Zeilen öffnet es den Dialog **Add New Shot** (Neue Einstellung hinzufügen) der Einstellungsliste, sodass du die Szene wählst.
+- **Ziehe Zeilen, um sie umzuordnen.** Wähle Zeilen mit `Cmd / Ctrl`-Klick (`Shift`-Klick für einen Bereich) oder langem Drücken aus und ziehe sie dann. Die neue Reihenfolge wird zur linearen Reihenfolge der Einstellungsliste.
+- **Zeilen löschen löscht Einstellungen.** Sind Zeilen ausgewählt, wird die Leiste zur Auswahlleiste. Drücke **Delete Selected** (Auswahl löschen), es zeigt die Anzahl, etwa **Delete Selected (3)**. Die Bestätigung warnt dich: *"This removes the shots from the Shot List too."* Ein Löschen nur im AV-Skript gibt es nicht. `Esc` hebt die Auswahl auf.
 
-Eine leere Tabelle sagt es selbst: *"No shots yet. Use “Add row”, or add shots in the Shot List — they appear here automatically."* Wenn du bereits eine Einstellungsliste gebaut hast, ist dein AV-Skript in dem Moment vorbefüllt, in dem du es öffnest. Siehe [Einstellungslisten-Grundlagen](/de/guides/shot-list/essentials) für die Bausteine auf Einstellungs-Ebene.
+Eine leere Tabelle sagt *"Start by adding a new shot."*, und ein Klick auf **new shot** fügt die erste Zeile hinzu. Wenn du schon eine Einstellungsliste gebaut hast, ist dein AV-Skript in dem Moment vorausgefüllt, in dem du es öffnest. Die Bausteine auf Ebene der Einstellung stehen in den [Grundlagen der Einstellungsliste](/de/guides/shot-list/essentials).
 
 ## Die Tabelle
 
 Fünf Spalten:
 
-- **Row** — die Einstellungsnummer über einer `MM:SS`-Dauer-Pille. Klicke auf die Nummer, um die Einstellung in eine andere Szene zu verschieben; klicke auf die Pille, um die Dauer der Zeile zu setzen.
-- **Audio** — eine Zeile pro aktiviertem Audio-Tag mit Text (`VO: …`, `SFX: …`), als Rich Text dargestellt.
-- **Visual** — eine Meta-Zeile aus Chips (INT/EXT · Einstellungsgröße · Kamerabewegung, jeweils einzeln klickbar), die Einstellungs-Beschreibung, etwaige GFX-Zeilen und rechts ein PreVis-Thumbnail, wenn Show PreVis an ist.
-- **Status** — der Review-Status der Zeile: Draft, Review, Approved oder Rewrite. Du kannst ihn manuell über das Status-Menü überschreiben (eine Bestätigung warnt dich, dass du überschreibst), aber normalerweise werden die Status von Review-Runden gesteuert – siehe [Kundenfreigabe](/de/guides/av-script/client-review).
-- **Comments** — eine Randspalte, die den letzten Kommentar und die Anzahl pro Zeile zeigt; klicke darauf, um das Thread-Panel der Zeile zu öffnen.
+- **Row**: die Einstellungsnummer über einer Dauer-Pille im Format `MM:SS`. Klicke auf die Nummer, um die Einstellung in eine andere Szene zu verschieben, und auf die Pille, um die Dauer der Zeile zu setzen.
+- **Audio**: eine Zeile pro eingeschaltetem Audio-Eintrag, der Text hat (`VO: …`, `SFX: …`), dargestellt als Rich Text.
+- **Visual**: eine Meta-Zeile aus Chips (INT/EXT · Einstellungsgröße · Kamerabewegung, jeder einzeln anklickbar), die Einstellungsbeschreibung, eventuelle GFX-Zeilen und rechts eine PreVis-Miniatur, wenn **Show PreVis** (PreVis anzeigen) eingeschaltet ist.
+- **Status**: der Review-Zustand der Zeile, DRAFT, REVIEW, APPROVED oder REWRITE. Du kannst ihn von Hand über das Status-Menü setzen, nach einer Bestätigung **Set Status?**, aber normalerweise kommen die Status aus Review-Runden, und das Bearbeiten einer freigegebenen Zeile setzt sie zurück auf REWRITE. Siehe [Kundenfreigabe](/de/guides/av-script/client-review).
+- **Comments**: eine Randspalte, die den neuesten Kommentar und die Anzahl jeder Zeile zeigt. Klicke darauf, um das Thread-Panel der Zeile zu öffnen.
 
-Zwei Felder verdienen einen Warnhinweis. **INT/EXT ist szenenbezogen** – es über den Chip einer Zeile zu ändern, ändert es für jede Einstellung in dieser Szene, hier und in der Einstellungsliste. Und die **Beschreibung ist die geteilte Einstellungs-Beschreibung** – dasselbe Feld, das die Einstellungsliste zeigt; sie hier umzuformulieren, formuliert sie überall um.
+Zwei Felder verdienen einen Warnhinweis. **INT/EXT gilt auf Szenenebene**: Wenn du es am Chip einer Zeile änderst, ändert es sich für jede Einstellung dieser Szene, hier und in der Einstellungsliste. Und die **Beschreibung ist die gemeinsame Einstellungsbeschreibung**, dasselbe Feld, das die Einstellungsliste zeigt. Wenn du sie hier umformulierst, ist sie überall umformuliert.
 
 ## Audio schreiben
 
-Klicke auf die Audio-Zelle einer Zeile, um den Editor zu öffnen. Vier Toggle-Chips – **VO**, **SFX**, **MX**, **DIALOGUE** – sitzen oben, und jeder Tag besitzt seinen eigenen Rich Text. Chip-Verhalten:
+Klicke auf die Audio-Zelle einer Zeile, um den Editor zu öffnen. Oben sitzen vier Chips, **VO**, **SFX**, **MX** und **DIALOGUE**, und jeder hat seinen eigenen Rich Text. Ist keiner eingeschaltet, sagt der Editor *"Turn on a type (VO, SFX, …) to write its audio."* So verhalten sich die Chips:
 
-- Tippe auf einen **deaktivierten** Chip, um den Tag zu aktivieren und darin zu schreiben.
-- Tippe auf einen **aktivierten, aber inaktiven** Chip, um zum Text dieses Tags zu wechseln.
-- Tippe auf den **aktiven** Chip, um den Tag auszuschalten. Sein Text wird versteckt, nicht gelöscht – aktiviere den Chip wieder und er ist zurück.
+- Tippe auf einen Chip, der **aus** ist, um ihn einzuschalten und darin zu schreiben.
+- Tippe auf einen Chip, der **an ist, aber nicht der, in dem du gerade schreibst**, um zu seinem Text zu wechseln.
+- Tippe auf den **aktiven** Chip, um ihn auszuschalten. Sein Text wird ausgeblendet, nicht gelöscht: Schalte den Chip wieder ein, und er ist da.
 
-Die schreibgeschützte Zelle rendert eine Zeile pro aktiviertem Tag mit Text; aktivierte, aber leere Tags rendern nichts. Eine einzelne Zeile kann alle vier tragen – eine Voice-over-Zeile über einem Musik-Cue über einer Effekt-Notiz.
+Die Zelle zeigt eine Zeile pro Chip, der an ist und Text hat, beschriftet wie `DIALOGUE:`. Ein Chip, der an, aber leer ist, zeigt nichts. Eine einzelne Zeile kann alle vier tragen: eine Voice-over-Zeile über einem Musikeinsatz über einer Effektnotiz.
 
 ## GFX-Overlays
 
-Grafiken leben im Visual-Editor. Öffne ihn, drücke **+ GFX** und wähle einen Typ: **Lower Third**, **Super**, **Full Screen**, **Bug** oder **End Card**. Jeder Eintrag bekommt seinen eigenen Chip und seinen eigenen Rich Text, eine Zeile kann mehrere Einträge tragen (Duplikate desselben Typs eingeschlossen), und Einträge werden unter der Beschreibung als beschriftete Zeilen gerendert (`SUPER: 30% off this week`). Zum Entfernen mach den Chip aktiv und drücke das ✕, das darauf erscheint.
+Grafiken sitzen im Visual-Editor. Öffne ihn, und du siehst einen Chip **Description** für die Einstellungsbeschreibung, dann einen Link **GFX** mit einem Pluszeichen. Drücke ihn und wähle einen Typ: **Lower Third**, **Super**, **Full Screen**, **Bug** oder **End Card** (Auf dem Smartphone erscheinen sie in einem Sheet **Add Graphic**). Jeder Eintrag bekommt einen eigenen Chip und eigenen Rich Text, eine Zeile kann mehrere Einträge tragen (auch zwei desselben Typs), und Einträge erscheinen unter der Beschreibung als beschriftete Zeilen (`SUPER: 30% off this week`). Um einen zu entfernen, mache seinen Chip aktiv und drücke das ✕ darauf, **Remove Graphic** (Grafik entfernen).
 
 ## Rich Text
 
-Audio- und GFX-Text unterstützt genau drei Formate: **fett**, *kursiv* und Links. Um einen Link hinzuzufügen, markiere Text und nutze den Link-Button der Werkzeugleiste – der **Add link**-Dialog nimmt eine URL (`https://example.com`). Steht der Cursor auf einem bestehenden Link, öffnet sich derselbe Dialog vorausgefüllt als **Edit link** – wende dort eine leere URL an, um den Link zu entfernen. Klickt jemand auf einen Link in der Tabelle, fragt die App *"Open this link?"*, bevor der Browser startet.
+Text in Audio und GFX unterstützt genau drei Formate: **fett**, *kursiv* und Links. Um einen Link hinzuzufügen, wähle Text aus und drücke den Link-Button der Werkzeugleiste. Der Dialog **Add Link** (Link hinzufügen) nimmt eine URL in seinem Feld **Link** (`https://example.com`). Drücke **Apply** (Anwenden). Steht der Cursor auf einem bestehenden Link, öffnet sich derselbe Dialog als **Edit Link**, ausgefüllt, mit **Remove Link**, um den Link zu entfernen. Wenn jemand in der Tabelle auf einen Link klickt, fragt die App **Open Link?**, bevor sie den Browser öffnet.
 
-Die **Clear**-Aktion der Werkzeugleiste (das Backspace-Icon) löscht den aktiven Text komplett – sie ist ein Alles-auf-null-Button, kein Formatierung-entfernen-Button.
+Der Button **Clear** der Werkzeugleiste (das Rücktasten-Symbol am rechten Ende) löscht den aktiven Text vollständig. Er macht reinen Tisch und ist kein Button zum Entfernen der Formatierung.
 
 ## Den Spot timen
 
-Jede Zeile trägt ihre eigene `MM:SS`-Dauer – klicke auf die Pille unter der Einstellungsnummer, um sie zu setzen. Das Badge oben in der Mitte zeigt die Summe aller Zeilen.
+Jede Zeile trägt ihre eigene Dauer. Klicke auf die Pille unter der Einstellungsnummer und tippe sie in die Felder **Minutes** und **Seconds**. Sekunden ab 60 werden in Minuten übertragen, aus 1 Minute 90 Sekunden wird also 2:30, und eine Dauer endet bei 99:59. Die Anzeige in der Mitte der Leiste zeigt die Summe aller Zeilen.
 
-Klicke auf das Badge, um ein Ziel zu setzen: **No target**, ein Preset (15s, 30s, 45s, 60s, 90s) oder **Custom…** für ein exaktes `MM:SS`. Mit gesetztem Ziel zeigt das Badge `Gesamtdauer / Ziel`, und die Gesamtdauer wird rot, sobald die Zeilen mehr ergeben als das Ziel – dein Signal zu kürzen.
+Klicke auf die Anzeige, um ein Ziel zu setzen: **No Target** (Kein Ziel), eine Voreinstellung (15s, 30s, 45s, 60s, 90s) oder **Custom** für eine exakte Länge in Minuten und Sekunden. Mit gesetztem Ziel zeigt die Anzeige `total / target`, und die Summe wird rot, sobald die Zeilen zusammen mehr ergeben als das Ziel. Das ist dein Zeichen zum Kürzen.
 
-## Anzeige-Einstellungen
+## Anzeigeeinstellungen
 
-Das **Display**-Popup (Desktop) und das Anzeige-Einstellungen-Bottom-Sheet (Smartphone) bieten dieselben drei Optionen:
+Das Popup **Display** auf einem Computer und das Sheet **Display Settings** auf dem Smartphone bieten dieselben vier Optionen:
 
-- **Show PreVis** — schaltet die PreVis-Thumbnails in der Visual-Spalte um.
-- **PreVis aspect ratio** — die Rahmenform, auf die die Thumbnails zugeschnitten werden; nur sichtbar, solange PreVis an ist.
-- **Shot numbers** — US (`1A, 1B, 1C`), EU (`1.1, 1.2, 2.1`) oder UK (`1, 2, 3`).
+- **Shot Numbers**: US (`1A, 1B, 1C`), EU (`1.1, 1.2, 2.1`) oder UK (`1, 2, 3`).
+- **Show PreVis**: blendet die PreVis-Miniaturen in der Visual-Spalte ein oder aus.
+- **Date Format**: die Reihenfolge, in der Datumsangaben geschrieben werden, dieselbe Einstellung, die sich alle Seiten teilen.
+- **PreVis Aspect Ratio**: die Bildform, auf die Miniaturen zugeschnitten werden. Wird nur angezeigt, solange PreVis an ist.
 
-Das Seitenverhältnis und das Format der Einstellungs-Nummerierung werden **mit der Einstellungsliste geteilt** – eines davon in einem der beiden Tools zu ändern, ändert es in beiden. Siehe [Anzeige-Einstellungen](/de/guides/shot-list/display-settings) für die Einstellungslisten-Seite dieser Optionen.
+Das Seitenverhältnis und das Format der Einstellungsnummern sind **mit der Einstellungsliste gemeinsam**: Wenn du eines davon in einem der beiden Werkzeuge änderst, ändert es sich in beiden. Die Seite der Einstellungsliste zu diesen Einstellungen steht in [Anzeigeeinstellungen](/de/guides/shot-list/display-settings).
 
 ## Auf dem Smartphone
 
-Das Smartphone-Layout ist eine Karte pro Zeile – wische horizontal, um zwischen Zeilen zu wechseln, wie beim Durchblättern der [Storyboards](/de/storyboards). Auf jeder Karte:
+Das Smartphone-Layout ist eine Karte pro Zeile. Wische seitwärts, um zwischen Zeilen zu wechseln, wie beim Blättern durch [Storyboards](/de/storyboards). Die obere Leiste enthält **Undo** (Rückgängig) und **Redo** (Wiederholen), dann **Export**, **Add Row** und **Display Settings**, als Symbole. **Add Row** öffnet den Dialog **Add New Shot** für die Szene, die du gerade ansiehst, und blättert zur neuen Zeile, sobald sie hinzugefügt ist. Auf jeder Karte:
 
-- **Doppeltippe auf einen beliebigen Block, um ihn zu bearbeiten** – die Szenennummer, die Dauer, den Status, den AUDIO-Block, den VISUAL-Block, INT/EXT, Einstellungsgröße, Kamerabewegung. Jeder öffnet einen Bottom-Sheet-Editor mit derselben Semantik wie am Desktop.
-- Die schwebende **Scene N**-Pille (sichtbar, wenn das Projekt mehr als eine Szene hat) springt direkt zur ersten Zeile einer Szene.
-- Der **Kommentar-Button** öffnet den Thread der Zeile als Bottom Sheet. Am Smartphone kannst du den Thread lesen und neue Top-Level-Kommentare hinzufügen; halte einen deiner eigenen Kommentare gedrückt, um ihn zu löschen.
-- Der PreVis-Slot der Karte ist zugleich ein Uploader – tippe auf den Platzhalter, um einer Einstellung ohne Bild eines hinzuzufügen.
+- **Tippe doppelt auf einen Block, um ihn zu bearbeiten**: die Einstellungsnummer, Dauer, Status, den AUDIO-Block, den VISUAL-Block, INT/EXT, Einstellungsgröße, Kamerabewegung. Jeder öffnet ein Sheet mit denselben Auswahlmöglichkeiten wie auf einem Computer. Ein Sheet endet mit **Cancel** und **Save**, und nur **Save** behält die Bearbeitung. **Cancel**, ein Wisch nach unten oder ein Tippen oberhalb des Sheets verwirft sie. Die Einstellungsnummer ist die Ausnahme: Ein Doppeltippen darauf öffnet ein Sheet, das nach der Einstellung benannt ist, etwa **Move Shot 1A**, in dem du eine andere **Scene Number** tippst und **Move** drückst.
+- Die schwebende Pille **Scene N** (sichtbar, wenn das Projekt mehr als eine Szene hat) öffnet **Select Scene**, das direkt zur ersten Zeile einer Szene springt.
+- Der **Kommentar-Button** öffnet den Thread der Zeile als Sheet am unteren Rand. Auf dem Smartphone kannst du den Thread lesen und neue Kommentare der obersten Ebene hinzufügen. Drücke lange auf einen deiner eigenen Kommentare, um ihn zu löschen.
+- Der PreVis-Platz der Karte dient auch als Uploader: Tippe auf den Platzhalter, um einer Einstellung ohne Bild eines hinzuzufügen.
 
-## PDF exportieren
+## Ein PDF exportieren
 
-Öffne **Share** – der Dialog öffnet sich auf dem **Export**-Tab (`Cmd / Ctrl + P` bringt dich auch dorthin) – und drücke **Export PDF**. Das Ergebnis ist ein A4-Hochformat-Dokument: Projektname und Gesamtdauer (mit Ziel, falls gesetzt) im Header, dann die Tabelle mit den Spalten **Row**, **Audio**, **Visual** und **PreVis**. Fett, kursiv und Links überleben den Export – Links sind in der PDF klickbar.
+Drücke **Share** in der Leiste (auf dem Smartphone das Symbol **Export**). Der Dialog öffnet sich auf **Export**, und `Cmd / Ctrl + P` bringt dich ebenfalls dorthin. Drücke **Export PDF**. Das Ergebnis ist ein Dokument im A4-Hochformat: Projektname und Gesamtdauer (mit dem Ziel, falls gesetzt) im Kopf, dann die Tabelle mit den Spalten **Row**, **Audio**, **Visual** und **PreVis**. Fett, Kursiv und Links überstehen den Export, und Links sind im PDF anklickbar.
 
-Status und Kommentare sind bewusst **nicht** in der PDF. Sie ist eine saubere Lesefassung des Skripts, kein Review-Protokoll – für Feedback schick stattdessen einen Review-Link ([Kundenfreigabe](/de/guides/av-script/client-review)).
+Status und Kommentare stehen bewusst **nicht** im PDF. Es ist eine saubere Lesefassung des Skripts, kein Review-Protokoll. Für Feedback sendest du stattdessen einen Review-Link ([Kundenfreigabe](/de/guides/av-script/client-review)).
+
+## Rückgängig und Wiederholen
+
+**Undo** und **Redo** sind die ersten beiden Symbole am linken Ende der Leiste und die ersten beiden in der oberen Leiste auf dem Smartphone. `Cmd / Ctrl + Z` und `Cmd / Ctrl + Shift + Z` tun dasselbe. Das Schließen eines Zellen-Editors ist ein Schritt, egal wie viel du darin getippt hast, und das Setzen des Ziels ebenso. Das Löschen eines Kommentars ist die Ausnahme: Die Bestätigung sagt, dass es sich nicht rückgängig machen lässt. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
 
 ## Offline-Verhalten
 
-Bearbeiten funktioniert komplett offline – Zeilen, Dauern, Audio, GFX, Status und Kommentare werden alle lokal gespeichert und syncen, sobald du wieder verbunden bist, wie alles andere in CineLog. Was eine Verbindung braucht: Review-Links erstellen, senden oder widerrufen (das sind Server-Operationen) und die Review-Website selbst.
+Bearbeiten funktioniert offline. Zeilen, Dauern, Audio, GFX, Status und Kommentare werden alle auf dem Gerät gespeichert und synchronisieren sich, sobald du wieder verbunden bist, wie alles andere in CineLog. Was eine Verbindung braucht: Review-Links erstellen, senden oder widerrufen (das sind Server-Vorgänge) und die Review-Website selbst.

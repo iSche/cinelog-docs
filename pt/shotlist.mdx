@@ -1,102 +1,117 @@
 ---
 title: Decupagem
-lastUpdated: 2026-09-04
-description: "Planeje e organize seus planos com informações detalhadas, incluindo ângulos de câmera, escolhas de lentes e requisitos de cena."
+lastUpdated: 2026-12-08
+description: "Planeje e organize seus planos com informações detalhadas, incluindo ângulos de câmera, escolhas de lente e necessidades de cada cena. Adicione planos à mão, importe uma planilha ou preencha a partir do roteiro."
 ---
-import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-O sistema de decupagem é o recurso mais abrangente do CineLog, oferecendo dois modos de visualização distintos e gerenciamento sofisticado de dados para fluxos de trabalho de produção cinematográfica. Organize planos sequencialmente ou agende por dias de produção.
+A decupagem é onde vive a maior parte da sua pré-produção. Ela oferece duas visualizações dos mesmos planos: uma na ordem do roteiro, para montar a lista, e outra na ordem dos dias de filmagem, para planejar os dias. Por baixo são os mesmos planos, então uma alteração em uma visualização é uma alteração nas duas, e você nunca precisa manter dois documentos em dia à mão.
 
 ## Duas visualizações principais
 
 ### Decupagem Linear
 
-A visualização principal para construir sua decupagem. Os planos são organizados em ordem sequencial com uma estrutura hierárquica de cena → plano, identificados como `1A`, `1B`, `2A`. Perfeito para planejamento inicial de planos e decupagem técnica do roteiro. **A numeração de cenas e planos é atualizada automaticamente** conforme você faz alterações.
+A visualização principal para montar sua decupagem. Os planos ficam na ordem do roteiro, em uma estrutura cena → plano, identificados como `1A`, `1B`, `2A`. Use-a para o planejamento inicial dos planos e para a análise técnica do roteiro. **A numeração de cenas e planos é atualizada automaticamente** conforme você faz alterações.
 
 ### Dias de Produção
 
-Organize seus planos pelo cronograma de filmagem em vez da ordem narrativa. Cada dia de produção mostra apenas os planos que você precisa capturar naquele dia, com uma barra lateral dedicada para navegação rápida entre os dias. O sistema lida inteligentemente com cenários complexos de agendamento, mantendo **as relações de cena e a organização de planos automaticamente**.
+Organize seus planos pelo cronograma de filmagem em vez da ordem da história. Cada dia de produção mostra apenas os planos que você precisa filmar naquele dia. A visualização mantém **as relações entre cenas e a organização dos planos** enquanto você rearranja o dia.
+
+## Preencher a lista
+
+Um projeto novo começa com a lista vazia. Você pode preenchê-la de três formas, e misturá-las:
+
+- **New Shot** (novo plano) adiciona planos à mão. Ele abre **Add New Shot**, onde você escolhe o número da cena. Um número que ainda não existe inicia uma cena nova.
+- **Import** (importar) lê uma decupagem que você já tem, de um arquivo Excel, CSV, TSV ou JSON. Veja [Importar uma decupagem](/pt/guides/shot-list/importing).
+- **Populate Shot List** (preencher a decupagem), na página de Análise Técnica do Roteiro, monta uma primeira versão a partir do seu roteiro: as cenas, um master para cada uma, os planos que o roteiro pede e a cobertura dos personagens que falam. Veja [Preenchimento automático](/pt/guides/shot-list/populate).
+
+No plano gratuito, um projeto comporta até 50 planos e 25 cenas. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
+
+## A barra
+
+No desktop e no tablet, a barra da visualização Linear começa com **Undo** (desfazer) e **Redo** (refazer), os dois botões de seta, depois **Script** (roteiro), **Export** (exportar) e **Import**. **New Shot** e **Display** (exibição) ficam na ponta direita. A barra de um dia de produção tem **Undo**, **Redo**, **Export** e **Call Sheet Day** com o número do dia, que abre a ordem do dia daquele dia, e **New Banner** (novo banner) e **Display** na ponta direita. Em uma janela estreita, alguns botões ficam só com o ícone.
+
+No celular, as mesmas ações são ícones na barra do app: Undo, Redo, Export, Import, `+` para um novo plano (um novo banner em um dia de produção) e Display Settings. Uma barra flutuante na parte inferior da lista alterna entre **Linear** e **Production** (produção).
+
+Undo, Redo, Import, New Shot, New Banner e Display aparecem apenas para quem pode editar a decupagem. Qualquer pessoa que consiga abri-la pode exportá-la. Veja [Funções e acesso](/pt/guides/roles-and-access).
 
 ## Como usar a Decupagem Linear
 
-A visualização linear é seu ponto de partida para construir a decupagem. Use-a para adicionar cenas e planos, editar detalhes de planos e estabelecer a estrutura básica da sua produção.
+A visualização Linear é seu ponto de partida para montar a decupagem. Use-a para adicionar cenas e planos, editar os detalhes dos planos e definir a estrutura básica da sua produção.
 
-Adicionar Cenas e Planos
+### Adicionar cenas e planos
 
-Crie novas cenas e planos em ordem sequencial. Cada plano é numerado automaticamente (1A, 1B, 2A) com base em sua cena e posição.
+Crie novas cenas e planos em ordem sequencial. Cada plano é numerado automaticamente (1A, 1B, 2A) com base em sua cena e posição. O estilo de numeração, US, EU ou UK, é uma escolha em [Configurações de exibição](/pt/guides/shot-list/display-settings).
 
-Editar Detalhes de Planos
+### Editar os detalhes do plano
 
-Em dispositivos Desktop e Tablet, a decupagem se comporta como uma planilha profissional — basta um **toque único** em qualquer célula para editá-la diretamente. Em celulares, toque em um plano para expandir seus detalhes e depois dê um **toque** em qualquer propriedade específica.
+No desktop e no tablet, a decupagem se comporta como uma planilha: **clique** em qualquer célula e o editor dela abre ao lado. Campos de lista como Shot Type e Lens abrem uma lista em que você pode buscar, ou acrescentar um valor novo digitando. Status, Sound e VFX ligam e desligam com um clique.
 
-Reorganizar com Arrastar e Soltar
+No celular, toque em um plano para expandir seus detalhes e depois dê um **toque duplo** em um valor para editá-lo em um sheet. Escolher em uma lista salva na hora. Um sheet em que você digita termina em **Cancel** (cancelar) e **Save** (salvar), e só Save grava. Deslize um plano para a esquerda e toque no lápis para abrir **Edit Shot** (editar plano), com todos os campos em uma página.
 
-Arraste planos para reorganizá-los dentro ou entre cenas. O sistema lida automaticamente com as atualizações de numeração de cenas e letras de planos.
+Os detalhes de cada editor estão em [O essencial da decupagem](/pt/guides/shot-list/essentials#editar-os-campos-do-plano).
 
-Atribuir Dias de Produção
+### Reordenar com arrastar e soltar
 
-Toque no campo de dia de produção de qualquer plano para agendá-lo. Use "Aplicar a todos os planos da cena" para agendar cenas inteiras rapidamente.
+Arraste planos para reordená-los dentro de uma cena ou entre cenas. O CineLog atualiza os números das cenas e as letras dos planos para você.
+
+### Atribuir dias de produção
+
+Abra o campo Day de qualquer plano para agendá-lo. Quando a cena tem mais de um plano, **Apply to All Shots in Scene** (aplicar a todos os planos da cena) dá a todos o mesmo dia.
+
+### Ler o roteiro ao lado da lista
+
+**Script** na barra, ou `Shift + S`, abre o roteiro em um painel ao lado da lista Linear, no desktop e no tablet. Conforme você rola a lista, o roteiro acompanha até a cena que você está vendo. Em Display Settings, **Script Width** (largura do roteiro) define a largura do painel, e **Script Auto-scroll** (rolagem automática do roteiro) liga ou desliga esse acompanhamento.
 
 ## Como usar Dias de Produção
 
-A visualização Dias de Produção transforma sua decupagem sequencial em um cronograma de filmagem, com ferramentas sofisticadas para lidar com a complexidade das restrições reais da produção.
+A visualização Dias de Produção transforma sua decupagem sequencial em um cronograma de filmagem, com ferramentas para as restrições de um dia de filmagem real.
 
-Navegar entre Dias
+### Navegar entre os dias
 
-Use a barra lateral para alternar entre diferentes dias de produção. Cada dia mostra apenas os planos agendados para aquele dia específico.
+No desktop e no tablet, cada dia aparece abaixo de **Linear Shot List** na barra lateral como **Production day** (dia de produção) com seu número. No celular, toque em **Production** na barra flutuante e depois no botão do dia ao lado para escolher outro dia em **Select Day** (selecionar dia). Cada dia mostra apenas os planos agendados para ele.
 
-Reorganizar Dentro do Dia
+### Reordenar dentro do dia
 
-Arraste planos dentro do mesmo dia de produção para definir sua ordem de filmagem. Mova planos entre cenas ou divida cenas em diferentes momentos do dia conforme necessário.
+Arraste planos dentro do mesmo dia de produção para definir a ordem de filmagem. Selecione um cabeçalho de cena para mover juntos todos os planos daquela cena. Os números de cena e de plano ficam como estão.
 
-Multi-Seleção para Operações em Lote
+### Selecionar várias linhas
 
-Pressione e segure qualquer plano para entrar no modo de seleção, depois toque em planos adicionais para selecionar vários. Pressione e segure os cabeçalhos de cena para selecionar cenas inteiras.
+No desktop e no tablet, `Cmd / Ctrl` + clique adiciona uma linha à seleção e `Shift` + clique seleciona um intervalo. Em qualquer dispositivo, pressionar e segurar uma linha a seleciona e, enquanto houver linhas selecionadas, um toque adiciona ou remove uma. Em um dia de produção, selecionar um cabeçalho de cena seleciona o bloco inteiro, e uma seleção fica dentro de um único bloco de cena. Os banners podem entrar em qualquer seleção. **Select All** (selecionar tudo) pega o dia inteiro, que você pode excluir mas não arrastar. Veja [Linear vs Produção](/pt/guides/shot-list/linear-vs-production).
 
-Divisão Inteligente de Cenas
+### Divisão inteligente de cenas
 
-Quando você move alguns planos de uma cena para posições diferentes dentro do mesmo dia de produção, o sistema cria automaticamente seções de cena separadas. Isso permite agendar partes da mesma cena em momentos diferentes do dia, mantendo uma organização clara.
+Quando você move alguns planos de uma cena para outro lugar no mesmo dia de produção, o CineLog divide a cena em seções separadas. Assim você filma partes de uma cena em momentos diferentes do dia e ainda vê a qual cena cada parte pertence.
 
-### Operações de Dias de Produção
+### Banners dos dias de produção
 
-#### Operações Dentro da Cena
+Adicione pausas e notas de cronograma a qualquer dia de produção com banners: intervalos de almoço, trocas de equipamento, mudanças de locação ou qualquer outra coisa que ajude a organizar o dia de filmagem. Use **New Banner** na barra ou `Cmd / Ctrl + N`. No celular, toque em `+`.
 
-Arraste planos dentro de uma cena para reordená-los — **os números de cena e plano são preservados**.
+## Desfazer e refazer
 
-#### Operações Parciais de Cena
-
-Quando você move alguns planos de uma cena para posições diferentes dentro do mesmo dia de produção, o sistema cria automaticamente seções de cena separadas. Isso permite agendar partes da mesma cena em momentos diferentes do dia, mantendo uma organização clara.
-
-#### Operações de Cena Inteira
-
-Selecione um cabeçalho de cena para mover todos os planos daquela cena juntos para uma posição diferente dentro do mesmo dia de produção.
-
-#### Banners de Dias de Produção
-
-Adicione pausas e informações de agendamento a qualquer dia de produção com banners personalizados. Inclua intervalos para refeições, trocas de equipamento, mudanças de locação ou qualquer nota de agendamento que ajude a organizar a linha do tempo do seu dia de filmagem.
+As alterações que você faz na lista, uma importação inclusive, podem ser desfeitas com **Undo** na barra ou `Cmd / Ctrl + Z`, e trazidas de volta com **Redo** ou `Cmd / Ctrl + Shift + Z`. A visualização Linear e a visualização Produção guardam passos separados. Veja [Desfazer e Atualizações](/pt/undo).
 
 ## Recursos adicionais
 
 ### Exibição e personalização da decupagem
 
-Personalize sua visualização de decupagem com **modos de exibição compacto/expandido** para controle da densidade de informações. Escolha entre **layout ajustado** (todas as colunas visíveis) ou **layout com rolagem** (rolagem horizontal para mais colunas). **Alterne a visibilidade das colunas** para campos embutidos opcionais (Status, Plano e Dia permanecem travados) e adicione **colunas personalizadas** para rastrear informações específicas da sua produção. Uma das colunas opcionais é **Estimated Time** (tempo estimado), minutos por plano e desligada por padrão; o Cronograma e as Ordens do Dia somam esses minutos por cena sempre que a estimativa de uma cena fica em **Auto**.
+Defina o **tamanho das linhas**, escolha entre **Fit** (todas as colunas na janela) ou **Scroll** (rolagem horizontal para mais colunas) e **mostre ou oculte** as colunas embutidas opcionais (Status, Shot e Day sempre ficam). Adicione suas próprias **colunas personalizadas** para acompanhar informações específicas da sua produção. Uma das colunas opcionais é **Estimated Time** (tempo estimado), em minutos por plano e desligada por padrão. O Cronograma e as ordens do dia somam esses minutos por cena sempre que a estimativa de uma cena fica em **Auto**. Veja [Configurações de exibição](/pt/guides/shot-list/display-settings).
 
 ### Compartilhar e exportar
 
-Gere documentos profissionais e prontos para produção diretamente da sua decupagem. Crie **Planos de Ação em PDF** paginados para toda a equipe, com cobertura organizada por ordem de roteiro ou por cronograma de produção. Personalize exportações filtrando colunas e selecionando layouts de imagem distintos.
+Gere PDFs prontos para a produção diretamente da sua decupagem. **Export** na barra, ou `Cmd / Ctrl + P`, abre **Export Shot List** (exportar decupagem), onde você escolhe a lista Linear ou um dia de produção, as colunas e como as imagens de PreVis são dispostas.
 
 ### Sincronização local-first
 
-O CineLog funciona **offline-first** com sincronização automática em tempo real entre todos os seus dispositivos e membros da equipe quando conectado. Faça alterações em qualquer lugar, a qualquer momento — tudo permanece sincronizado sem perder nada. Perfeito para ajustes em set e planejamento colaborativo onde a conectividade pode ser instável.
+O CineLog funciona **offline-first** e sincroniza entre todos os seus dispositivos e membros da equipe quando há conexão. Faça alterações em qualquer lugar, a qualquer momento, e tudo fica em dia. Isso ajuda no set e onde quer que a internet vá e volte.
 
 ### Valores de produção personalizados
 
-Defina suas próprias opções para **Tipos de Plano**, **Ângulos de Câmera**, **Equipamento**, **Movimento**, **Frame Rate** e **Aspect Ratio**. Crie menus dropdown padronizados que se ajustem às necessidades específicas da sua produção, garantindo consistência em toda a equipe.
+Adicione suas próprias opções para **Shot Type** (tipo de plano), **Camera Angle** (ângulo de câmera), **Equipment** (equipamento), **Movement** (movimento), **Lens** (lente), **Frame Rate** e **Aspect Ratio**. Digite um valor novo em **Search or add** (buscar ou adicionar) no editor do campo e ele entra na lista em **Custom** (personalizados), para que a equipe toda escolha entre os mesmos valores.
 
 ### Atalhos de teclado
 
-Trabalhe mais rápido com atalhos de teclado abrangentes para navegação, criação de planos, troca de visualizações e operações em lote. **[Veja a referência completa de atalhos](/pt/keyboardshortcuts)** com a lista de comandos que economizam tempo. Otimize seu fluxo com acesso rápido a todas as funções principais sem precisar do mouse.
+As teclas da decupagem incluem `Cmd / Ctrl + N` para um novo plano, `Shift + S` para o painel do roteiro, `Shift + D` para Display Settings e `Cmd / Ctrl + P` para exportar. Pressione `Cmd / Ctrl + K` para ver todas no app. **[Veja a referência completa de atalhos](/pt/keyboardshortcuts)**, ou [altere qualquer tecla](/pt/guides/keyboard-shortcuts).
 
 ### Organização visual
 
-Organize visualmente com **cores atribuíveis a cenas**, **células individuais de planos** e **fundos de banners**. Crie sistemas de codificação visual para locações, necessidades de equipamento, níveis de complexidade ou qualquer categorização que ajude sua equipe de produção a identificar e organizar planos rapidamente. Construa esquemas de cores personalizados que se ajustem ao seu fluxo de produção.
+Organize visualmente com **cores atribuíveis às cenas**, a **células individuais dos planos** e aos **fundos dos banners**. Defina códigos de cor para locações, necessidades de equipamento, complexidade ou qualquer categoria que ajude sua equipe a localizar e organizar os planos rapidamente.

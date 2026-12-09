@@ -1,0 +1,152 @@
+---
+title: Importare una lista delle inquadrature
+lastUpdated: 2026-12-08
+description: "Porta in CineLog una lista delle inquadrature da un foglio di calcolo: Excel, CSV, TSV o JSON. Abbina le tue colonne, controlla come sono state lette scene e inquadrature, aggiungi alla tua lista o sostituiscila, e metti i fogli giornalieri di una cartella di lavoro nei loro giorni di riprese."
+---
+
+Questa guida presuppone [Le basi](/it/guides/introduction) e [Fondamenti della lista delle inquadrature](/it/guides/shot-list/essentials).
+
+Molte liste delle inquadrature nascono in un foglio di calcolo. L'importazione della Lista delle Inquadrature legge quel file, ti mostra come lo ha interpretato e ti lascia correggere gli errori prima che venga scritto qualcosa. Nel tuo progetto non cambia nulla fino all'ultimo pulsante. Annulla a qualsiasi passo e il progetto resta com'era.
+
+## Avviare un'importazione
+
+Su desktop e tablet, clicca su **Import** (importa) nella barra superiore della Lista delle Inquadrature Lineare, tra Export e i pulsanti a destra. Su un telefono, è l'icona di importazione nella barra dell'app, subito dopo Export. In una lista delle inquadrature vuota, anche la frase al centro della pagina ha un link: "Start by adding a new shot or **import a shot list**." (inizia aggiungendo una nuova inquadratura o importa una lista delle inquadrature).
+
+Import non è nella barra di un giorno di produzione. Le inquadrature importate vanno nella lista Lineare, e sei tu a scegliere se vanno anche in un giorno di riprese (vedi [Giorni di riprese](#giorni-di-riprese) più sotto).
+
+Solo i membri che possono modificare la Lista delle Inquadrature vedono Import. Non ha una scorciatoia da tastiera predefinita. È elencato in **Keyboard Shortcuts** (`Cmd / Ctrl + K`) come **Import**, dove puoi eseguirlo o dargli un tasto tuo. Vedi [Modificare le scorciatoie da tastiera](/it/guides/keyboard-shortcuts).
+
+Per prima cosa si apre il selettore di file del tuo sistema. Scegli il file e la finestra di importazione, **Import Shot List**, si apre sul suo primo passo. Su un telefono la finestra è uno sheet alto con gli stessi passi.
+
+## I file che legge
+
+| File | Come viene letto |
+|---|---|
+| Cartella di lavoro Excel (`.xlsx`) | Da Excel, o dall'esportazione Excel di qualsiasi app per fogli di calcolo. Una cartella di lavoro con più fogli ha un primo passo in più, [Choose Sheets](#cartelle-di-lavoro-con-diversi-fogli). |
+| CSV (`.csv`, `.txt`) | Virgola, punto e virgola, tabulazione o barra verticale tra i valori. CineLog capisce da solo quale usa il file. |
+| TSV (`.tsv`) | Tabulazione tra i valori. |
+| JSON (`.json`) | Un elenco di oggetti, uno per inquadratura, ciascuno con le stesse chiavi. Vengono letti anche i valori annidati. |
+
+CineLog riconosce il tipo di file da quello che contiene, non dal nome, quindi una cartella di lavoro che qualcuno ha rinominato in `.csv` viene comunque letta come cartella di lavoro.
+
+Alcuni file vengono rifiutati, ciascuno con un messaggio che dice cosa fare:
+
+- Un vecchio file Excel (`.xls`): salvalo come `.xlsx` o CSV, poi importalo.
+- Una cartella di lavoro salvata con una password: salvane una copia senza password.
+- Qualsiasi altra cosa, come un file `.numbers` o un documento: salvalo prima come `.xlsx` o CSV.
+
+### Limiti che potresti raggiungere
+
+- **2.000 righe** in una sola importazione. Per una cartella di lavoro, è la somma di tutti i fogli che spunti.
+- **60 colonne** e **20 fogli**.
+- **5 MB** per un file CSV, TSV o JSON. Una cartella di lavoro può essere molto più grande, fino a 200 MB, perché le immagini al suo interno non vengono mai lette.
+- **2.000 caratteri** in una cella. Un valore più lungo viene tralasciato, e il Summary lo conta.
+- **15 nuove colonne** in una sola importazione (più avanti i dettagli sulle nuove colonne).
+
+### La riga di intestazione
+
+CineLog cerca la tua riga di intestazione tra le prime dieci righe del file: la riga le cui celle danno un nome alle colonne, come "Scene", "Shot", "Description". Le righe di titolo sopra di essa, come il nome del progetto o una data, vengono saltate. Se il file non ha alcuna riga di intestazione, le sue colonne entrano come "Column 1", "Column 2" e così via, e il primo passo offre un interruttore, **First Row Is a Header** (la prima riga è un'intestazione), nel caso CineLog abbia indovinato male.
+
+## Cartelle di lavoro con diversi fogli
+
+Molte liste delle inquadrature tengono un foglio per ogni giorno di riprese. Quando una cartella di lavoro ha più di un foglio con righe, il primo passo è **Choose Sheets** (scegli i fogli): una riga per foglio, con una casella di controllo, i nomi delle colonne del foglio e quante righe contiene.
+
+CineLog spunta i fogli che si leggono come liste delle inquadrature. Un elenco di oggetti di scena o un elenco del cast accanto a loro resta senza spunta, e puoi spuntarlo a mano. Anche un foglio che ripete le inquadrature di un foglio precedente resta senza spunta, e lo dice sotto il suo nome, per esempio "Same shots as DAY 1" (stesse inquadrature di DAY 1). **Select All** e **Unselect All** stanno sopra l'elenco.
+
+Ogni foglio che spunti fa parte di un'unica importazione. Abbini le colonne una volta sola per tutti, poi controlli scene e inquadrature foglio per foglio: il nome del passo dice quale, come "Scenes and Shots · Day 2 (2 of 4)". L'intera importazione, con tutti i fogli, si annulla insieme.
+
+## Passo 1: Match Columns
+
+Ogni colonna del tuo file ha una riga. A sinistra, sotto **In Your File** (nel tuo file), la sua intestazione e i suoi primi valori. A destra, sotto **In CineLog**, la colonna a cui va. CineLog sceglie un abbinamento per ciascuna prima che tu cominci, in base al nome dell'intestazione o ai valori stessi: una colonna di `CU`, `MS`, `WS` viene abbinata a Shot Type comunque si chiami.
+
+Apri il selettore su qualsiasi riga per cambiarlo. Le scelte sono in tre gruppi:
+
+- **Shot:** Scene and Shot (una cella come "12A"), Shot, Description, Notes, Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate, Aspect Ratio, Estimated Time, Sound, VFX, Status.
+- **Scene:** Scene (il numero), Scene Heading (come "INT. KITCHEN - DAY"), Location, INT/EXT, Time of Day.
+- **Custom:** le colonne personalizzate del tuo progetto.
+
+**Skip** (salta) in alto lascia fuori una colonna. La maggior parte delle colonne di CineLog prende una sola colonna del tuo file. Se ne scegli una già occupata, questa si sposta, e il selettore dice quale colonna la aveva ("Used by Size"). Description, Notes e le colonne personalizzate possono prendere più colonne tue insieme. I loro valori vengono uniti su righe separate, e in Notes ogni parte mantiene davanti la sua intestazione, come "Gear: Dolly".
+
+### Colonne che CineLog non ha
+
+Una tua colonna che non corrisponde a nulla ma contiene valori, come "Talent" o "Props", parte su **New column "Talent"** (nuova colonna). L'importazione aggiunge allora alla tua lista delle inquadrature una colonna di testo con quel nome, così nulla di quello che hai scritto va perso. Se il nome è già usato, la nuova colonna riceve un numero dopo il nome. Imposta la riga su **Skip** se preferisci lasciare fuori la colonna. Una sola importazione può aggiungere fino a 15 nuove colonne.
+
+Sotto l'elenco, una riga conta ciò che è abbinato, come "124 rows · 9 of 12 columns matched". **Next** (avanti) resta disattivato finché non è abbinata almeno una colonna. **Choose Another File** (scegli un altro file) ricomincia da capo con un file diverso.
+
+### Aggiunta o sostituzione
+
+Se il progetto ha già una lista delle inquadrature, sopra le colonne c'è un selettore: **Add to Shot List** (aggiungi alla lista) o **Replace Shot List** (sostituisci la lista). All'inizio è selezionato Add. Cosa fa ciascuno è spiegato in [Aggiungere o sostituire](#aggiungere-o-sostituire) più sotto.
+
+## Passo 2: Scenes and Shots
+
+Questo passo mostra ogni riga del tuo file come l'importazione l'ha letta: una scena, un'inquadratura o una riga tralasciata. Ogni riga ha un piccolo menu con **Scene**, **Shot** e **Leave Out** (tralascia), così puoi cambiare il modo in cui viene letta qualsiasi riga. Cambiare una riga aggiorna subito le righe sotto di essa.
+
+- **Le righe di scena** sono le righe tra le inquadrature che avviano una scena, come `SCENE 5`, `5. INT. KITCHEN - DAY`, o un'intestazione da sola. Una riga di scena mostra il suo numero in un campo che puoi cambiare, l'intestazione che la scena riceverà (come "INT. KITCHEN · Day") e un'etichetta: **New** per una scena che l'importazione crea, **Exists** per una scena che la tua lista delle inquadrature ha già (le inquadrature vi si uniscono), oppure **No Shots** quando sotto non c'è nulla, e quindi non viene creato nulla.
+- **Le righe di inquadratura** mostrano il nome che il file dà all'inquadratura, l'inizio della sua descrizione e, in un campo, il nome che avrà in CineLog, come `12A`. La lettera di un'inquadratura viene mantenuta (`12C` resta `12C`), un numero diventa la lettera in quella posizione (`3.2` diventa `3B`), e un'inquadratura senza un nome utilizzabile riceve la prossima lettera libera. Se il nome è già occupato, viene usata la prossima lettera libera e la riga lo dice, per esempio "3A is taken." Puoi digitare tu stesso qualsiasi nome.
+- **Le righe tralasciate** riportano il motivo: Empty, Header again (un'intestazione ripetuta da un'interruzione di pagina), Total, Day break (righe come `LUNCH` o `COMPANY MOVE`, o una riga di programma con un orario), oppure Note. Una riga tralasciata può essere trasformata in un'inquadratura o in una scena.
+
+Sopra le righe, un conteggio come "118 shots · 12 scenes · 9 rows left out", e un filtro: **All**, **Unsure**, **Renamed**, **Left Out**. Quando l'importazione non era sicura di alcune righe, il passo si apre su Unsure e ti dice quante ce ne sono da guardare.
+
+Alcune impostazioni compaiono sopra le righe quando il tuo file ne ha bisogno:
+
+- **Scene for Shots With No Scene:** dove vanno le inquadrature quando il file non dice mai in quale scena si trovano.
+- **New Scene When Location Changes:** per un file con una colonna Location ma senza numeri di scena. Attiva per impostazione predefinita, avvia una nuova scena ogni volta che la location cambia da un'inquadratura alla successiva, e una location a cui il file ritorna torna alla sua scena.
+- **Continue Scene Numbers Across Sheets:** per una cartella di lavoro i cui fogli giornalieri fanno partire ciascuno le proprie scene da 1. Attiva, le scene di ogni foglio sono numerate dopo quelle dei fogli precedenti. Disattivata, lo stesso numero significa la stessa scena.
+
+### Giorni di riprese
+
+Il passo di ogni foglio ha un menu **Shooting Day** (giorno di riprese). Parte su **No Day**, che mette le inquadrature solo nella lista Lineare. Scegli un giorno ("Day 1", "Day 2" e così via) e le inquadrature di quel foglio vanno anche in quel giorno del programma, nell'ordine delle righe del foglio, dopo tutto ciò che il giorno contiene già. Un giorno che ha già inquadrature mostra accanto quante sono. Scegliere un giorno che il progetto non ha ancora lo crea.
+
+È così che una cartella di lavoro con un foglio per giorno di riprese arriva sui suoi giorni in un colpo solo: imposta lo Shooting Day di ogni foglio mentre li percorri. Un semplice CSV ha lo stesso menu.
+
+Le righe di programma nel foglio, come `CREW CALL` o `LUNCH`, restano tralasciate. Non diventano banner.
+
+## Passo 3: Check Values
+
+Questo passo compare solo quando alcuni valori non sono stati letti, per esempio un tipo di inquadratura scritto come `HERO` o un movimento scritto come `STATIC / WHIP PAN`. Ogni valore diverso ha una riga, raggruppata per colonna, con il numero di inquadrature che lo riportano.
+
+Per ogni valore, scegli una delle opzioni di CineLog, un suggerimento, **Skip** (la cella resta vuota e l'inquadratura viene comunque importata), oppure **Add** per crearlo come nuova opzione di quella colonna, come **Add "Tracking-ish"**. **Skip All** e **Add All as New** rispondono a tutte le righe insieme. Le nuove opzioni entrano nell'elenco della colonna come se le avessi digitate in una cella.
+
+## Passo 4: Summary
+
+Il Summary (riepilogo) dice in righe semplici cosa sta per fare l'importazione: quante inquadrature in quante scene, quali fogli, quali giorni di riprese, nuove opzioni e nuove colonne, valori lasciati vuoti e righe tralasciate. Con Replace, la prima riga dice cosa viene eliminato.
+
+Clicca su **Import** per scrivere. Con Replace il pulsante riporta **Replace and Import**, e CineLog chiede ancora una volta, **Replace Shot List?**, prima di cominciare. Una barra di avanzamento scorre mentre l'importazione scrive. Quando ha finito, la finestra si chiude, un messaggio dice quante inquadrature sono entrate, come "Imported 124 shots.", e la lista scorre fino alla prima.
+
+## Aggiungere o sostituire
+
+- **Add to Shot List** mantiene tutto quello che hai. Le nuove scene vengono create. Le inquadrature di una scena che hai già vi si uniscono dopo la sua ultima inquadratura, e l'intestazione di quella scena non viene cambiata.
+- **Replace Shot List** svuota prima la lista delle inquadrature: ogni inquadratura, scena e banner. Le inquadrature portano con sé i loro frame di storyboard (le immagini restano nella tua libreria media), le loro righe dello Script AV e i loro posti nei giorni di riprese. Gli ordini del giorno restano ma perdono il loro programma, e il Summary ti dice quanti sono. La tua sceneggiatura, il suo spoglio, le tue colonne con le loro opzioni e Cast & Troupe non vengono toccati.
+
+## Annulla
+
+L'intera importazione è un solo passo nell'**Undo** della Lista delle Inquadrature, qualunque sia il numero di fogli letti, Replace compreso. Undo rimette la vecchia lista, con le inquadrature che aveva messo nei giorni di riprese. Vedi [Annulla e Aggiornamenti](/it/undo).
+
+Un'importazione molto grande, con più di 5.000 modifiche, non si può annullare. In quel caso il Summary e la domanda di Replace terminano entrambi con "This cannot be undone." (questa operazione non si può annullare).
+
+## Nel piano gratuito
+
+Il piano gratuito include fino a 50 inquadrature e 25 scene per progetto, e l'importazione conta per entrambi i limiti (vedi [Cosa include il piano gratuito](/it/guides/free-plan)). Quando un'importazione supererebbe un limite, il Summary dice quante ce ne stanno, per esempio "Your free plan includes up to 50 shots per project. The first 10 of 124 shots fit.", e offre **Import First 10** e **Upgrade**. Import First mantiene le prime inquadrature, nell'ordine del file, che rientrano in entrambi i limiti.
+
+## Cosa non viene importato
+
+- Una colonna Day. Metti invece interi fogli in un giorno con [Shooting Day](#giorni-di-riprese).
+- Cast & Crew e immagini PreVis. Aggiungili dopo nella lista delle inquadrature.
+- I nomi delle inquadrature del tuo file. Le inquadrature ricevono nomi CineLog, come mostrato nel Passo 2.
+- Stacchi di giornata e righe di programma. Vengono tralasciati, non trasformati in banner.
+
+## Se qualcosa non funziona
+
+*"This file has no rows to import."* Il file, o il foglio, è vuoto, oppure tutto il suo contenuto è in bianco. Controlla di aver scelto il file giusto.
+
+*"Old Excel files (.xls) cannot be read."* Apri il file nella tua app per fogli di calcolo e salvalo come `.xlsx` o CSV.
+
+*"This file has 2,431 rows."* Una sola importazione accetta fino a 2.000 righe. Dividi il file, oppure togli la spunta ad alcuni fogli e importali separatamente.
+
+*Next è disattivato in Match Columns.* Nessuna colonna è ancora abbinata. Abbinane almeno una, di solito Description o Scene and Shot.
+
+*Next è disattivato in Scenes and Shots.* Il nome di un'inquadratura va corretto ("2 names need fixing."), oppure nessuna riga è ancora un'inquadratura. Usa il filtro Renamed, poi digita un numero di scena e una lettera, come `3B`.
+
+*È finito tutto nella scena 1.* Il tuo file non dice mai in quale scena si trova un'inquadratura. Imposta **Scene for Shots With No Scene**, contrassegna le righe di scena come Scene oppure, se il file ha le location, attiva **New Scene When Location Changes**.
+
+*"The shot list changed while the import was open."* Qualcuno ha modificato la Lista delle Inquadrature su un altro dispositivo mentre stavi importando. Controlla di nuovo il Summary e importa.

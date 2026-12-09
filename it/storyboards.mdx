@@ -1,72 +1,82 @@
 ---
 title: Storyboard
-lastUpdated: 2026-07-11
-description: "Strumenti di pianificazione visiva per aiutarti a mappare le scene e visualizzare la tua visione creativa."
+lastUpdated: 2026-12-08
+description: "Strumenti di pianificazione visiva per aiutarti a mappare le scene e a visualizzare la tua idea creativa."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-La funzionalità Storyboard di CineLog è un'estensione visiva della tua Lista delle Inquadrature Lineare. Offre uno spazio di lavoro dedicato per pianificare, sequenziare e rivedere la composizione visiva della tua produzione attraverso layout intuitivi. Gli storyboard non sono un insieme di dati separato—sono una presentazione visiva degli stessi identici dati delle inquadrature. Ogni pannello dello storyboard è legato 1:1 a un'inquadratura della tua Lista delle Inquadrature Lineare.
+La funzionalità Storyboard di CineLog è un'estensione visiva della tua Lista delle Inquadrature Lineare. Offre uno spazio di lavoro dedicato per pianificare, mettere in sequenza e rivedere la composizione visiva della tua produzione attraverso layout intuitivi. Gli storyboard non sono un insieme di dati separato: sono una presentazione visiva degli stessi identici dati delle inquadrature. Ogni pannello dello storyboard è legato 1:1 a un'inquadratura della tua Lista delle Inquadrature Lineare.
 
 ## Capacità principali
 
 <CardGrid>
-<Card title="Layout multi-prospettiva">
-  Visualizza il tuo storyboard orizzontalmente (Vista Lineare), raggruppato per scena (Vista Scena/Griglia), o a tutto schermo su dispositivi mobile.
+<Card title="Layout con più prospettive">
+  Guarda il tuo storyboard in orizzontale (Linear View), raggruppato per scena (Scene/Grid View), o a schermo intero sui dispositivi mobili.
 </Card>
 
-<Card title="Pannelli rich media">
-  Supporto per caricamenti multipli di immagini per pannello inquadratura. La prima immagine funge da copertina, con le alternative a uno swipe di distanza.
+<Card title="Pannelli ricchi di media">
+  Più immagini per ogni pannello di inquadratura, caricate, scelte dalla tua libreria media o trovate su /refs. La prima immagine fa da copertina, e le alternative sono a uno scorrimento di distanza.
 </Card>
 
-<Card title="Sequenziamento drag-and-drop">
-  Riordina le inquadrature visivamente. Le modifiche vengono sincronizzate immediatamente alla Lista delle Inquadrature.
+<Card title="Sequenza con trascinamento">
+  Riordina le inquadrature visivamente. Le modifiche si sincronizzano subito con la tua Lista delle Inquadrature.
 </Card>
 
 <Card title="Presentazione personalizzabile">
-  Tramite le Impostazioni di Visualizzazione, personalizza in profondità il rendering dei pannelli. In modalità Griglia, regola esplicitamente il numero di colonne (da 1 a 10). In modalità Lineare, definisci la larghezza esatta del pannello. Puoi anche regolare globalmente la spaziatura tra i pannelli.
+  Con le Display Settings (impostazioni di visualizzazione) personalizzi a fondo il modo in cui vengono mostrati i pannelli. In modalità Grid, regoli esplicitamente il numero di colonne (da 1 a 10). In modalità Linear, definisci la larghezza esatta del pannello. Puoi anche regolare globalmente la spaziatura tra i pannelli.
 </Card>
 </CardGrid>
 
 ## Utilizzo dettagliato e flussi di lavoro
 
-### Caricare e gestire i contenuti
+### Aggiungere e gestire le immagini
 
-Tap per caricare
+Aggiungere un'immagine
 
-Tocca l'area immagine di un pannello per caricare media. Si apre il selettore di immagini del tuo dispositivo — galleria fotografica su telefono, browser dei file su desktop — e le immagini vengono caricate direttamente su quell'inquadratura.
+Tocca l'area immagine di un pannello vuoto. CineLog chiede da dove viene l'immagine, in un piccolo menu nel punto in cui hai cliccato (uno sheet su telefono):
 
-Scorri tra le sequenze
+- **Choose from Media Library** (scegli dalla libreria media) apre la finestra di dialogo PreVis dell'inquadratura sulla scheda **Library**, con l'intera libreria del tuo workspace. Scegli immagini da qualsiasi progetto o cartella e premi **Choose**.
+- **Upload from Computer** (carica dal computer) apre il selettore del tuo dispositivo (dice Phone, Tablet o Device in base a ciò che stai usando). Le immagini vengono caricate su quell'inquadratura e compaiono in [Esplora Media](/it/mediaexplorer) del progetto.
+- **Find on /refs** (trova su /refs) cerca nella libreria di fotogrammi di film [/refs](https://therefs.org), e i fotogrammi che aggiungi diventano le immagini dell'inquadratura. Vedi [Frame di Riferimento](/it/referenceframes).
 
-Se carichi più immagini su un singolo pannello, tocca vicino ai bordi del pannello per scorrere la sequenza, o tocca il centro per aprire la vista espansa.
+Un'immagine è un solo file nella tua libreria, quindi la stessa può stare su più inquadrature, e in altri progetti, senza un secondo caricamento.
+
+Gestire le immagini di un pannello
+
+Su un pannello che ha già delle immagini, tocca il centro dell'immagine per aprire la vista espansa, e premi **Manage PreVis** (gestisci PreVis). Su telefono, tocca due volte l'immagine. La finestra di dialogo PreVis mostra le immagini dell'inquadratura in una scheda e la **Library** nell'altra, con il pulsante di caricamento e **Find on /refs** in alto. Tieni premuta un'immagine per trascinarla in un nuovo ordine. **Unassign Selected (N)** toglie le immagini dall'inquadratura e le lascia nella libreria.
+
+Scorrere le sequenze
+
+Se carichi più immagini su un singolo pannello, tocca vicino ai bordi del pannello per scorrere la sequenza, oppure tocca il centro per aprire la vista espansa.
 
 Immagine di copertina
 
-La prima immagine nell'ordine di un pannello è la copertina mostrata nella vista Griglia e inclusa nelle esportazioni PDF. Riordina le immagini di un pannello per cambiare quale di esse fa da copertina.
+La prima immagine nell'ordine di un pannello è la copertina mostrata nella vista Grid e inclusa nelle esportazioni PDF. Riordina le immagini di un pannello nella finestra di dialogo PreVis per cambiare quale fa da copertina.
 
 ### Lavorare con le viste
 
 #### Vista Lineare (Desktop/Tablet)
 
-Una timeline orizzontale. Puoi regolare lo zoom per vedere circa 2 pannelli grandi o circa 4 pannelli più piccoli sullo schermo. La vista Lineare serve a rivedere la sequenza — il riordino tramite trascinamento si fa nella vista Griglia, non qui.
+Una timeline orizzontale. Puoi regolare lo zoom per vedere a schermo ~2 pannelli grandi o ~4 pannelli più piccoli. La vista Lineare serve a rivedere la sequenza. Il riordino con trascinamento si fa nella vista Griglia, non qui.
 
 #### Vista Scena / Griglia
 
-Apre una griglia verticale (fino a 10 colonne) delle inquadrature dell'intero progetto, raggruppate per scena con marcatori tra le scene. Offre un'eccellente panoramica ad alto livello della tua copertura, ed è dove avviene il riordino — fai long-press su una card e trascinala, rilasciandola nella sezione di un'altra scena per spostarla lì. Il riordino si applica alle inquadrature sottostanti, quindi le lettere delle inquadrature si aggiornano di conseguenza.
+Apre una griglia verticale (fino a 10 colonne) con le inquadrature di tutto il progetto, raggruppate per scena con marcatori tra una scena e l'altra. Offre un'ottima panoramica d'insieme della tua copertura, ed è qui che avviene il riordino: tieni premuta una scheda e trascinala, rilasciandola nella sezione di un'altra scena per spostarla lì. Il riordino si applica alle inquadrature sottostanti, quindi le lettere delle inquadrature si aggiornano di conseguenza.
 
-## Consigli pro e specifiche di piattaforma
+## Consigli e specifiche di piattaforma
 
 ### Carosello Lineare su telefono
 
-Sui telefoni, la vista Lineare si trasforma in un carosello a pagina intera scorrevole con swipe. Lo swipe direttamente sull'**area immagine** scorre tra le immagini multiple caricate per quella specifica inquadratura. Lo swipe sull'**area metadati** in fondo naviga all'inquadratura successiva o precedente.
+Sui telefoni, la vista Lineare diventa un carosello a tutta pagina che si sfoglia con il dito. Scorrere direttamente sull'**area immagine** fa passare tra le varie immagini caricate su quella specifica inquadratura. Scorrere sull'**area dei metadati** in basso porta all'inquadratura successiva o precedente.
 
-### Doppio tap per modificare (Mobile)
+### Doppio tocco per modificare (Mobile)
 
-Sui telefoni, tutti i campi toccabili richiedono un **doppio tap** per essere modificati, in modo da prevenire modifiche accidentali durante lo swipe. Tablet e Desktop si affidano a un singolo tap.
+Sui telefoni, tutti i campi toccabili richiedono un **doppio tocco** per la modifica, per evitare cambiamenti accidentali mentre scorri. Tablet e desktop usano un tocco singolo.
 
-### Rapporti d'aspetto delle pre-visualizzazioni
+### Formati del PreVis
 
-Le viste storyboard mostrano automaticamente le tue immagini nel loro rapporto d'aspetto effettivo selezionato dall'utente, inclusi formati verticali alti come 9:16 (formato TikTok/Reels) senza ritagli.
+Le viste dello storyboard mostrano automaticamente le tue immagini nel formato reale scelto da te, compresi i formati verticali alti come il 9:16, senza ritagli.
 
 ### Esportazione PDF professionale
 
-Genera fogli PDF puliti e pronti per la produzione direttamente dalle tue viste storyboard. Premi `Cmd+P` per configurare un'esportazione PDF, con controlli per rapporto d'aspetto, adattamento dell'immagine, colonne per pagina, formato pagina, intervallo di scene e spaziatura. Ogni pannello rende la propria immagine insieme ai suoi metadati dell'inquadratura.
+Genera fogli PDF puliti e pronti per la produzione direttamente dalle viste dello storyboard. **Export** (esporta) sulla barra, o `Cmd / Ctrl + P`, apre **Export Storyboard**, con controlli per formato, adattamento dell'immagine, colonne per pagina, orientamento della pagina, intervallo di scene e spaziatura. Ogni pannello mostra la sua immagine insieme ai metadati dell'inquadratura.

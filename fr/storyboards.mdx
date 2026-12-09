@@ -1,72 +1,82 @@
 ---
 title: Storyboards
-lastUpdated: 2026-07-11
-description: "Outils de planification visuelle pour t'aider à cartographier les scènes et à visualiser ta vision créative."
+lastUpdated: 2026-12-08
+description: "Des outils de planification visuelle pour t'aider à cartographier tes scènes et à visualiser ta vision créative."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-La fonctionnalité Storyboard de CineLog est une extension visuelle de ton Découpage Technique Linéaire. Elle offre un espace de travail dédié pour planifier, séquencer et réviser la composition visuelle de ta production grâce à des mises en page intuitives. Les storyboards ne sont pas un ensemble de données séparé — ce sont une présentation visuelle des mêmes données de plans. Chaque panneau du storyboard est lié 1:1 à un plan de ton Découpage Technique Linéaire.
+La fonctionnalité Storyboard de CineLog est une extension visuelle de ton découpage technique linéaire. Elle offre un espace de travail dédié pour planifier, ordonner et revoir la composition visuelle de ta production à travers des dispositions intuitives. Les storyboards ne sont pas un jeu de données séparé : ils sont une présentation, centrée sur l'image, des mêmes données de plans exactement. Chaque case du storyboard est liée 1:1 à un plan de ton découpage technique linéaire.
 
 ## Capacités principales
 
 <CardGrid>
-<Card title="Multiples mises en page">
-  Visualise ton storyboard horizontalement (vue Linéaire), groupé par scène (vue Scène/Grille), ou en plein écran sur les appareils mobiles.
+<Card title="Plusieurs dispositions">
+  Affiche ton storyboard à l'horizontale (vue Linéaire), regroupé par scène (vue Scène/Grille), ou en plein écran sur les appareils mobiles.
 </Card>
 
-<Card title="Panneaux médias riches">
-  Support de plusieurs téléversements d'images par panneau de plan. La première image sert de couverture, les alternatives restant à portée de glissement.
+<Card title="Cases riches en médias">
+  Plusieurs images par case de plan, téléversées, choisies dans ta bibliothèque de médias ou trouvées sur /refs. La première image sert de couverture, et les autres sont à un glissement.
 </Card>
 
-<Card title="Séquencement par glisser-déposer">
-  Réorganise les plans visuellement. Les changements se synchronisent immédiatement avec ton Découpage Technique.
+<Card title="Ordonnancement par glisser-déposer">
+  Réordonne les plans visuellement. Les changements se synchronisent immédiatement vers ton Découpage Technique.
 </Card>
 
 <Card title="Présentation personnalisable">
-  Grâce aux Paramètres d'affichage, personnalise en profondeur le rendu des panneaux. En mode Grille, ajuste explicitement le nombre de colonnes (de 1 à 10). En mode Linéaire, définis la largeur exacte des panneaux. Tu peux également ajuster globalement l'espacement entre les panneaux.
+  Avec les paramètres d'affichage, personnalise en profondeur le rendu des cases. En mode Grille, règle explicitement le nombre de colonnes (de 1 à 10). En mode Linéaire, définis la largeur exacte des cases. Tu peux aussi régler l'espacement entre les cases de façon globale.
 </Card>
 </CardGrid>
 
 ## Utilisation détaillée et flux de travail
 
-### Téléverser et gérer le contenu
+### Ajouter et gérer des images
 
-Toucher pour téléverser
+Ajouter une image
 
-Touche la zone image d'un panneau pour téléverser un média. Le sélecteur d'images de ton appareil s'ouvre — galerie photo sur téléphone, explorateur de fichiers sur bureau — et les images sont téléversées directement sur ce plan.
+Touche la zone d'image d'une case vide. CineLog demande d'où vient l'image, dans un petit menu à l'endroit où tu as cliqué (un panneau sur un téléphone) :
 
-Faire défiler les séquences
+- **Choose from Media Library** (choisir dans la bibliothèque de médias) ouvre la boîte de dialogue PreVis du plan sur son onglet **Library** (bibliothèque), avec toute la bibliothèque de ton espace de travail. Choisis des images de n'importe quel projet ou dossier et appuie sur **Choose** (choisir).
+- **Upload from Computer** (téléverser depuis l'ordinateur) ouvre le sélecteur de ton appareil (il indique Phone, Tablet ou Device selon l'appareil sur lequel tu es). Les images sont téléversées sur ce plan et apparaissent dans l'[Explorateur de Médias](/fr/mediaexplorer) du projet.
+- **Find on /refs** (trouver sur /refs) cherche dans la bibliothèque d'images de films [/refs](https://therefs.org), et les images que tu ajoutes deviennent les images du plan. Voir [Images de Référence](/fr/referenceframes).
 
-Si tu téléverses plusieurs images dans un seul panneau, touche près des bords du panneau pour parcourir la séquence, ou touche le centre pour ouvrir la vue étendue.
+Une image est un seul fichier dans ta bibliothèque, donc la même peut se trouver sur plusieurs plans, et dans d'autres projets, sans deuxième téléversement.
+
+Gérer les images d'une case
+
+Sur une case qui a déjà des images, touche le centre de l'image pour ouvrir la vue agrandie, et appuie sur **Manage PreVis** (gérer les PreVis). Sur un téléphone, touche l'image deux fois. La boîte de dialogue PreVis affiche les images propres au plan sur un onglet et la **Library** sur l'autre, avec le bouton de téléversement et **Find on /refs** en haut. Maintiens l'appui sur une image pour la faire glisser dans un nouvel ordre. **Unassign Selected (N)** (désattribuer la sélection) retire des images du plan et les laisse dans la bibliothèque.
+
+Parcourir les séquences d'images
+
+Si tu téléverses plusieurs images sur une même case, touche près des bords de la case pour faire défiler la séquence, ou touche le centre pour ouvrir la vue agrandie.
 
 Image de couverture
 
-La première image dans l'ordre d'un panneau est la couverture affichée dans la vue Grille et incluse dans les exports PDF. Réorganise les images d'un panneau pour changer laquelle sert de couverture.
+La première image dans l'ordre d'une case est la couverture affichée en vue Grille et incluse dans les exports PDF. Réordonne les images d'une case dans la boîte de dialogue PreVis pour changer celle qui sert de couverture.
 
 ### Travailler avec les vues
 
-#### Vue Linéaire (Ordinateur/Tablette)
+#### Vue Linéaire (ordinateur/tablette)
 
-Une chronologie horizontale. Tu peux ajuster le zoom pour voir environ 2 grands panneaux ou environ 4 panneaux plus petits à l'écran. La vue Linéaire sert à réviser la séquence — la réorganisation par glisser se fait en vue Grille, pas ici.
+Une frise horizontale. Tu peux régler le zoom pour voir environ 2 grandes cases ou environ 4 cases plus petites à l'écran. La vue Linéaire sert à revoir la séquence : le réordonnancement par glissement se fait en vue Grille, pas ici.
 
 #### Vue Scène / Grille
 
-Ouvre une grille verticale (jusqu'à 10 colonnes) des plans de tout ton projet, groupés par scène avec des repères entre les scènes. Cela fournit une excellente vue d'ensemble de haut niveau de ta couverture, et c'est là que se fait la réorganisation — maintiens un appui long sur une carte et fais-la glisser, en la déposant dans la section d'une autre scène pour l'y déplacer. La réorganisation s'applique aux plans sous-jacents, donc les lettres de plan se mettent à jour en conséquence.
+Ouvre une grille verticale (jusqu'à 10 colonnes) des plans de tout ton projet, regroupés par scène avec des repères entre les scènes. Cela donne une excellente vue d'ensemble de ta couverture, et c'est là que se fait le réordonnancement : fais un appui long sur une carte et fais-la glisser, en la déposant dans la section d'une autre scène pour l'y déplacer. Le réordonnancement s'applique aux plans sous-jacents, donc les lettres des plans se mettent à jour en conséquence.
 
-## Astuces de pro et spécificités de plateforme
+## Astuces et particularités des plateformes
 
 ### Carrousel Linéaire sur téléphone
 
-Sur téléphone, la vue Linéaire se transforme en un carrousel défilable pleine page. Glisser directement sur la **zone image** parcourt les multiples images téléversées sur ce plan spécifique. Glisser sur la **zone métadonnées** en bas navigue entièrement vers le plan suivant ou précédent.
+Sur les téléphones, la vue Linéaire se transforme en carrousel pleine page que tu fais défiler d'un glissement. Glisser directement sur la **zone d'image** fait défiler les différentes images téléversées sur ce plan précis. Glisser sur la **zone des métadonnées** en bas passe entièrement au plan suivant ou précédent.
 
-### Double-tap pour éditer (mobile)
+### Double-tap pour modifier (mobile)
 
-Sur téléphone, tous les champs cliquables nécessitent un **double-tap** pour éditer afin d'éviter les changements accidentels lors du glissement. Les tablettes et ordinateurs reposent sur un seul tap.
+Sur les téléphones, tous les champs que l'on peut toucher demandent un **double-tap** pour être modifiés, afin d'éviter les changements accidentels pendant que tu fais défiler. Les tablettes et les ordinateurs se contentent d'un seul tap.
 
-### Formats de prévisualisation
+### Formats d'image des PreVis
 
-Les vues du storyboard rendent automatiquement tes images dans leur format réel sélectionné par l'utilisateur, y compris les formats verticaux longs comme 9:16 (format TikTok/Reels) sans recadrage.
+Les vues du storyboard affichent automatiquement tes images dans leur vrai format, celui que tu as choisi, y compris les formats verticaux hauts comme le 9:16, sans recadrage.
 
 ### Export PDF professionnel
 
-Génère des fiches PDF propres et prêtes pour la production directement depuis tes vues storyboard. Appuie sur `Cmd+P` pour configurer un export PDF, avec des contrôles pour le format d'image, l'ajustement de l'image, le nombre de colonnes par page, la taille de page, la plage de scènes et l'espacement. Chaque panneau rend son image accompagnée des métadonnées de son plan.
+Génère des planches PDF propres et prêtes pour la production directement depuis tes vues de storyboard. **Export** dans la barre, ou `Cmd / Ctrl + P`, ouvre **Export Storyboard** (exporter le storyboard), avec des réglages pour le format d'image, l'ajustement de l'image, le nombre de colonnes par page, l'orientation de la page, la plage de scènes et l'espacement. Chaque case affiche son image accompagnée des métadonnées de son plan.

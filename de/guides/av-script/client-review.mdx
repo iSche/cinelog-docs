@@ -1,117 +1,120 @@
 ---
 title: Kundenfreigabe
-lastUpdated: 2026-07-11
-description: "Ein AV-Skript zur Kundenfreigabe senden – Share-Links und Zugangscodes, Review-Runden, Zeilen-Status, was der Kunde sieht, Kommentare über Runden hinweg, die Feedback-E-Mail und was nach der Freigabe passiert."
+lastUpdated: 2026-12-08
+description: "Sende ein AV-Skript zur Freigabe an einen Kunden: Share-Links und Zugangscodes, Review-Runden, Zeilenstatus, was der Kunde sieht, Kommentare über mehrere Runden, die Feedback-E-Mail und was nach der Freigabe passiert."
 ---
 
-Das [AV-Skript](/de/avscript) hat einen eingebauten Kundenfreigabe-Flow: Du schickst einen Link, der Kunde gibt Zeile für Zeile frei oder fordert Rewrites an, und seine Antworten kommen als Zeilen-Status und Kommentare zurück in die App. Dieser Guide behandelt den ganzen Loop – den Link, die Runden, die Status und was dein Kunde tatsächlich sieht.
+Das [AV-Skript](/de/avscript) hat einen eingebauten Ablauf für die Kundenfreigabe. Du sendest einen Link, der Kunde gibt Zeile für Zeile frei oder bittet um Überarbeitungen, und seine Antworten kommen als Zeilenstatus und Kommentare in die App zurück. Dieser Guide behandelt die ganze Schleife: den Link, die Runden, die Status und was dein Kunde tatsächlich sieht.
 
 Dieser Guide setzt die [AV-Skript-Grundlagen](/de/guides/av-script/essentials) voraus.
 
 ## Der Review-Link
 
-Jedes Projekt hat ein AV-Skript und einen Review-Link. Öffne **Share** in der oberen Leiste des AV-Skripts, wechsle zum **Share link**-Tab und du siehst den Link-Flow.
+Jedes Projekt hat ein AV-Skript und einen Review-Link. Drücke **Share** in der Leiste des AV-Skripts (auf dem Smartphone das Symbol **Export** in der oberen Leiste) und schalte den Dialog dann von **Export** auf **Share Link** um. Der Titel des Dialogs wird zu **Share AV Script**.
 
 Bevor du den Link erstellst, wähle seine Optionen:
 
-- **Zugriffslevel** — **View only** (der Kunde kann das Skript lesen, aber nicht antworten) oder **Comment & Approve** (der volle Review-Flow: Freigabe/Rewrite pro Zeile, Kommentare und Dokument-Freigabe).
-- **Require access code** — eine optionale Sperre; siehe den nächsten Abschnitt.
+- **Link Access** (Link-Zugriff): **View Only** (der Kunde kann das Skript lesen, aber nicht antworten) oder **Comment & Approve** (das volle Review: jede Zeile freigeben oder zur Überarbeitung geben, Kommentare und Freigabe des ganzen Dokuments).
+- **Require Access Code** (Zugangscode verlangen): eine optionale Schranke, siehe den nächsten Abschnitt.
 
-Dann drücke **Create link**. Der Link ist eine stabile URL auf `share.cinelog.com/av/…` – das Zugriffslevel oder den Code-Toggle später zu ändern, aktualisiert dieselbe URL an Ort und Stelle, ein Link, den du bereits gemailt hast, funktioniert also mit den neuen Einstellungen weiter. Dein Kunde braucht kein CineLog-Konto; der Link selbst ist der Zugangsnachweis.
+Drücke dann **Create Link** (Link erstellen). Der Link ist eine feste Adresse unter `share.cinelog.com/av/`. Wenn du **Link Access** oder den Code-Schalter später änderst, wird derselbe Link aktualisiert, und die App meldet "Link settings updated.". Ein Link, den du schon gemailt hast, funktioniert also mit den neuen Einstellungen weiter. Dein Kunde braucht kein CineLog-Konto, der Link selbst ist der Schlüssel.
 
-**Revoke link** macht die URL unbrauchbar – wer sie danach öffnet, sieht "This review link is invalid or has expired." Danach kannst du einen frischen Link (neue URL) erstellen.
+Sobald der Link existiert, zeigt der Dialog ihn als **Review Link** (oder **View-Only Link**) mit einem Kopier-Button, den Zugangscode, falls du einen eingeschaltet hast, das Feld **Recipient Email** (E-Mail des Empfängers) und unten **Revoke Link** (Link widerrufen).
+
+**Revoke Link** schaltet den Link sofort ab, ohne Nachfrage. Wer ihn danach öffnet, sieht "This review link is invalid or has expired." **Create Link** erstellt dann einen frischen Link mit neuer Adresse.
 
 ## Der Zugangscode
 
-Schalte **Require access code** ein und der Link öffnet sich auf eine Sperre statt auf das Skript: Der Kunde gibt einen kurzen Code ein, um hineinzukommen.
+Schalte **Require Access Code** ein, und der Link öffnet sich auf eine Schranke statt auf das Skript: Der Kunde tippt einen kurzen Code, um hineinzukommen.
 
-- Der Code hat **6 Zeichen**, Groß-/Kleinschreibung spielt keine Rolle.
-- Wenn du den Link aus dem Share-Dialog mailst, ist der Code **in derselben E-Mail** enthalten, in einem eigenen Block unter dem Link – der Kunde bekommt alles in einer Nachricht.
-- Der Code ist **24 Stunden ab erster Verwendung** gültig. Danach läuft er ab und der Kunde sieht an der Sperre eine Abgelaufen-Meldung.
-- Der Kunde kann den Code nicht selbst erneuern. Wenn er abläuft, öffne den Share-Dialog erneut – ein abgelaufener Code wird automatisch durch einen frischen ersetzt, den du zusammen mit dem Link für deinen Kunden kopieren kannst. Die E-Mail erneut zu senden, liefert den frischen Code ebenfalls, aber bei einem **Comment & Approve**-Link startet dieses Drücken von **Send for review** eine neue Runde und zählt gegen die Runden des Free-Plans (siehe unten) – das Kopieren ist die runden-freie Lösung.
+- Der Code hat **6 Zeichen**, und Groß- und Kleinbuchstaben funktionieren beide.
+- Wenn du den Link aus dem Dialog mailst, steht der Code **in derselben E-Mail**, in einem eigenen Block unter dem Link, sodass der Kunde alles in einer Nachricht bekommt.
+- Der Code funktioniert **24 Stunden ab seiner ersten Verwendung**. Danach weist die Schranke ihn als abgelaufen zurück.
+- Der Browser des Kunden merkt sich einen angenommenen Code etwa eine Stunde lang, ein Neuladen der Seite fragt also nicht noch einmal.
+- Der Kunde kann sich nicht selbst einen neuen Code holen. Wenn er abgelaufen ist, öffne den Share-Dialog noch einmal: Der abgelaufene Code wird durch einen frischen ersetzt, der unter **Access Code** zum Kopieren bereitsteht. Den Link noch einmal zu mailen liefert den frischen Code ebenfalls, aber bei einem Link mit **Comment & Approve** startet dieser Druck auf **Send for Review** eine neue Runde und zählt auf das Limit des kostenlosen Tarifs (siehe unten). Das Kopieren des Codes tut das nicht.
 
-Wenn du den Link kopierst und selbst verschickst (Chat, eigene E-Mail), hängt der Code nicht dran – schick ihn über einen zweiten Kanal, getrennt vom Link.
+Wenn du den Link kopierst und selbst verschickst (in einem Chat oder aus deinem eigenen E-Mail-Programm), hängt der Code nicht daran. Schick ihn getrennt, so wie der Dialog es vorschlägt.
 
 ## Eine Review-Runde starten
 
-Gib mit einem **Comment & Approve**-Link die E-Mail-Adresse des Kunden im Share-Dialog ein und drücke **Send for review**. Das tut zwei Dinge auf einmal:
+Tippe bei einem Link mit **Comment & Approve** die Adresse des Kunden in **Recipient Email** und drücke **Send for Review** (Zur Freigabe senden). Die Zeile über dem Button sagt es: "Sending begins a fresh review round." Das tut zwei Dinge auf einmal:
 
-1. **Mailt den Link** (und den Zugangscode, falls aktiviert) an den Empfänger.
-2. **Startet eine neue Review-Runde** – der Status jeder Zeile wird auf **Review** zurückgesetzt und der Runden-Zähler rückt vor. Die Seite des Kunden und die Feedback-E-Mail an dein Team zeigen beide diese Rundennummer.
+1. **Startet eine neue Review-Runde.** Der Status jeder Zeile wird auf REVIEW zurückgesetzt, und die Rundennummer steigt. Die Seite des Kunden und die Feedback-E-Mail an das Team zeigen beide diese Rundennummer.
+2. **Mailt den Link** (und den Zugangscode, falls eingeschaltet) an diese Adresse.
 
-Mit einem **View only**-Link heißt der Button **Send link** und mailt ihn nur – keine Runde startet, keine Status ändern sich.
+Die App bestätigt mit "New round started — review link sent to" und der Adresse.
 
-Im Free-Plan bekommt jedes Projekt **3 Send-for-review-Runden**; bezahlte Pläne sind unbegrenzt. **Jedes Drücken von Send for review verbraucht eine Runde** – auch das erneute Senden des Links per E-Mail. Den Link zu kopieren oder Link-Optionen zu ändern verbraucht nie eine. Wenn du das Limit erreichst, bietet dir die App ein Upgrade an.
+Bei einem Link mit **View Only** lautet der Button **Send Link** und mailt nur den Link. Es startet keine Runde, und kein Status ändert sich.
 
-## Zeilen-Status
+Im kostenlosen Tarif kann jedes Projekt sein AV-Skript 3-mal zur Freigabe senden, bezahlte Tarife haben kein Limit. Jeder Druck auf **Send for Review** zählt, auch wenn du denselben Link noch einmal sendest. **Send Link**, das Kopieren des Links und das Ändern seiner Optionen zählen nie. Am Limit sagt die App das und bietet **Upgrade** an. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
 
-Jede Zeile trägt einen von vier Status, angezeigt in der **Status**-Spalte:
+## Zeilenstatus
 
-- **Draft** — noch nicht zum Review gesendet.
-- **Review** — an den Kunden gesendet, Antwort steht aus. Darauf wird jede Zeile zurückgesetzt, wenn eine Runde startet.
-- **Approved** — der Kunde (oder dein Team) hat die Zeile freigegeben.
-- **Rewrite** — Änderungen angefordert.
+Jede Zeile trägt einen von vier Status, angezeigt als Tag in der Spalte **Status**:
+
+- **DRAFT**: noch nicht zur Freigabe gesendet.
+- **REVIEW**: an den Kunden gesendet und wartet auf Antwort. Jede Zeile wird darauf zurückgesetzt, wenn eine Runde startet.
+- **APPROVED**: Der Kunde (oder dein Team) hat die Zeile abgenommen.
+- **REWRITE**: Änderungen angefordert.
 
 Was eine Zeile zwischen ihnen bewegt:
 
-- Die **Approve**- und **Rewrite**-Buttons des Kunden auf der Review-Site setzen Approved und Rewrite direkt.
-- **Jeder neue Kommentar oder jede Antwort – vom Kunden oder aus deinem Team – schaltet die Zeile auf Rewrite.** Das schließt zuvor freigegebene Zeilen ein: Ein Kommentar gilt als Feedback, das eingearbeitet werden muss, die Freigabe wird also zurückgezogen.
-- **Den Inhalt einer freigegebenen Zeile zu bearbeiten** – ihre Dauer, Audio, GFX oder Beschreibung – zieht die Freigabe ebenfalls zurück und schaltet die Zeile auf Rewrite. Der Kunde hat freigegeben, was er gesehen hat; es zu ändern, macht das ungültig.
-- Dein Team kann den Status jeder Zeile über die Status-Zelle **manuell überschreiben**. Ein Bestätigungsdialog fragt nach, bevor die Überschreibung wirksam wird.
+- Die Buttons **Approve** (Freigeben) und **Rewrite** (Überarbeiten) des Kunden auf der Review-Seite setzen APPROVED und REWRITE.
+- **Ein neuer Kommentar oder eine Antwort, vom Kunden oder von deinem Team, setzt die Zeile auf REWRITE.** Das gilt auch für Zeilen, die APPROVED waren: Ein Kommentar zählt als Feedback, das bearbeitet werden muss, also wird die Freigabe zurückgezogen.
+- **Das Bearbeiten von Dauer, Audio, GFX oder Visual-Text einer freigegebenen Zeile** zieht die Freigabe ebenfalls zurück und setzt REWRITE. Der Kunde hat freigegeben, was er gesehen hat. Eine Änderung hebt das auf.
+- Dein Team kann den Status jeder Zeile von Hand über ihre Status-Zelle setzen. **Set Status?** fragt vorher nach, weil der Status sonst für dich gesetzt wird.
 
-Die obere Leiste der App zeigt ein Badge auf Dokument-Ebene, das sich aus den Zeilen ableitet: Jedes Rewrite macht das Dokument Rewrite, sonst macht jedes Review es Review, sonst macht jeder Draft es Draft; Approved zeigt es nur, wenn jede Zeile freigegeben ist. Ist jede Zeile freigegeben, aber der Kunde hat nie das ganze Dokument freigegeben, erscheint ein bernsteinfarbenes Warn-Icon neben dem Badge – der Kunde hat Zeile für Zeile abgesegnet, ohne finale Freigabe des Dokuments selbst.
+Die Leiste zeigt einen Status für das ganze Skript, ermittelt aus den Zeilen: Jede REWRITE-Zeile macht ihn zu REWRITE, sonst macht ihn jede REVIEW-Zeile zu REVIEW, sonst jede DRAFT-Zeile zu DRAFT. APPROVED steht dort nur, wenn jede Zeile freigegeben ist. Wenn jede Zeile freigegeben ist, der Kunde das Dokument als Ganzes aber nie freigegeben hat, erscheint daneben **Sign-Off Pending** (Abnahme ausstehend): Der Kunde hat Zeile für Zeile abgenommen, ohne das ganze Skript abschließend freizugeben.
 
 ## Was dein Kunde sieht
 
-Die Review-Site ist eine einzelne Seite. Der Header zeigt den **Projektnamen**, die **Rundennummer** mit der **Gesamtdauer** des Skripts und eine Status-Pille für das Dokument (zum Beispiel "IN REVIEW"). Darunter die Zeilen – dieselben Zeilen wie deine lineare Einstellungsliste, mit denselben Einstellungsnummern, Dauern, Audio, Visuals, GFX und PreVis-Bildern (GFX und PreVis teilen sich eine Spalte, die nur erscheint, solange **Show PreVis** in deinen Anzeige-Einstellungen an ist).
+Die Review-Seite ist eine einzelne Seite. Der Kopf zeigt den **Projektnamen**, die **Rundennummer** mit der **Gesamtdauer** des Skripts ("Round 2 · Total 0:30") und den Status des Dokuments (zum Beispiel "IN REVIEW"). Darunter stehen die Zeilen, dieselben Zeilen wie in deiner linearen Einstellungsliste, mit denselben Einstellungsnummern, Dauern, Audio und Visuals. Ein Visual beginnt mit einer kurzen Zeile für INT/EXT, die Einstellungsgröße und die Kamerabewegung. GFX und PreVis-Bilder teilen sich eine Spalte, die nur erscheint, solange **Show PreVis** im Menü **Display** des AV-Skripts eingeschaltet ist.
 
-Auf einem **Comment & Approve**-Link hat jede Zeile:
+Bei einem Link mit **Comment & Approve** hat jede Zeile:
 
-- **Approve**- und **Rewrite**-Toggles. Entweder–oder; ein Tipp auf den aktiven macht ihn rückgängig und setzt die Zeile zurück auf Review.
-- Einen **Kommentar-Thread**, standardmäßig hinter einer "N comments"-Aufklappung eingeklappt. Zeilen ohne Kommentare zeigen einen **Add comment**-Link. Antworten gehen eine Ebene tief.
+- Die Buttons **Approve** und **Rewrite**. Entweder oder. Ein weiterer Druck auf den aktiven ("Approved", "Rewrite requested") bringt die Zeile zurück auf REVIEW.
+- **Kommentare**, eingeklappt hinter "N comments", bis der Kunde sie öffnet. Eine Zeile ohne Kommentare zeigt **Add comment** (Kommentar hinzufügen). Antworten gehen eine Ebene tief. Sobald eine Zeile freigegeben ist, klappen ihre Kommentare ein, und sie nimmt keine neuen an.
 
-Der Kunde sieht nur **die Kommentare der aktuellen Runde**. Kommentare früherer Runden – auch seine eigenen – verschwinden von der Site, wenn du eine neue Runde startest; dein Team behält die komplette Historie in der App (siehe nächsten Abschnitt).
+Der Kunde sieht nur **die Kommentare der aktuellen Runde**, seine eigenen und die deines Teams. Die Kommentare deines Teams tragen den Namen des Mitglieds, die eigenen des Kunden zeigen nur, wann sie geschrieben wurden. Kommentare früherer Runden verschwinden von der Seite, wenn du eine neue Runde startest, während dein Team den vollständigen Verlauf in der App behält (siehe den nächsten Abschnitt).
 
-Eine Zeile gilt als *bearbeitet*, sobald der Kunde sie freigegeben, einen Rewrite angefordert oder sie kommentiert hat. Wenn jede Zeile bearbeitet ist, erscheint ein **All rows reviewed**-Hinweis, der das Senden anbietet. Zwei Aktionen schließen das Review ab:
+Eine Zeile gilt als beantwortet, sobald der Kunde sie freigegeben, um eine Überarbeitung gebeten oder sie kommentiert hat. Immer wenn jede Zeile beantwortet ist, bietet ein Hinweis **All rows reviewed** (Alle Zeilen geprüft) das Senden an (oder **Keep reviewing**, weiter prüfen). Zwei Buttons am Ende der Seite schließen das Review ab:
 
-- **Send responses** — schickt das Feedback des Kunden an dein Team. Blockiert, bis jede Zeile bearbeitet ist; der Dialog listet die noch offenen Zeilen.
-- **Approve entire document** — jederzeit verfügbar, unabhängig vom Zustand der einzelnen Zeilen. Gibt jede Zeile und das gesamte Dokument in einem Schritt frei und sperrt den Review-Link schreibgeschützt.
+- **Send responses** (Antworten senden) schickt das Feedback des Kunden an dein Team. Das geht erst, wenn jede Zeile beantwortet ist. Bis dahin listet der Dialog die Zeilen auf, die noch warten ("Rows 3, 5 are not approved or commented.").
+- **Approve entire document** (Ganzes Dokument freigeben) funktioniert jederzeit, egal was in den Zeilen steht. Nach **Approve this AV Script?** und **Approve document** gibt es jede Zeile und das ganze Dokument in einem Schritt frei und macht die Seite schreibgeschützt. Wenn jede Zeile schon freigegeben ist, ist es der einzige Button, der bleibt.
 
-Auf einem **View only**-Link zeigt die Seite ein "This link is view-only"-Banner und keines der Bedienelemente – keine Toggles, keine Eingabefelder, kein Footer.
+Bei einem Link mit **View Only** zeigt die Seite "This link is view-only." und keines der Bedienelemente: keine Buttons, keine Kommentarfelder.
 
 ## Kommentare und Runden
 
-Jeder Kommentar ist mit der Runde getaggt, in der er geschrieben wurde. Die Review-Site zeigt dem Kunden nur die aktuelle Runde; die App zeigt deinem Team **alle Kommentare aus allen Runden** – nichts, was der Kunde je geschrieben hat, geht also verloren; eine neue Runde bewegt nur die Unterhaltung auf Kundenseite weiter.
+Jeder Kommentar gehört zu der Runde, in der er geschrieben wurde. Die Review-Seite zeigt dem Kunden nur die aktuelle Runde. Die App zeigt deinem Team **alle Kommentare aus allen Runden**, sodass nichts verloren geht, was der Kunde je geschrieben hat. Eine neue Runde bringt das Gespräch nur auf der Seite des Kunden weiter.
 
-Die Zuordnung funktioniert so:
+Namen in der App:
 
-- Kunden-Kommentare zeigen die E-Mail-Adresse, an die der Link gesendet wurde (oder "Client", wenn der Link nur kopiert und nie gemailt wurde).
-- Team-Kommentare zeigen den Namen des Mitglieds; deine eigenen erscheinen als "You".
+- Kundenkommentare zeigen die Adresse, an die der Link gesendet wurde, oder "Client", wenn der Link immer nur kopiert und nie gemailt wurde.
+- Teamkommentare zeigen den Namen des Mitglieds, deine eigenen erscheinen als "You".
 
-**Resolve** ist eine Team-only-Aktion in der App – die Review-Site hat kein Resolve-Bedienelement; nutze es also, um intern zu tracken, welches Feedback du erledigt hast. Nur der Autor eines Kommentars kann ihn löschen, Kunden-Kommentare lassen sich aus der App also gar nicht löschen.
+**Mark as resolved** (Als erledigt markieren) ist nur für dein Team, in der App. Die Review-Seite hat kein solches Bedienelement, nutze es also, um zu verfolgen, welches Feedback du bearbeitet hast. Nur wer einen Kommentar geschrieben hat, kann ihn löschen, Kundenkommentare lassen sich also aus der App gar nicht löschen.
 
 ## Die Feedback-E-Mail
 
-Wenn der Kunde **Send responses** oder **Approve entire document** drückt, mailt CineLog deinem Team: *"The client finished an AV Script review."* Sie geht an den Projekt-Owner plus alle, deren Rolle AV-Skript-Zugriff gewährt, und enthält die Rundennummer sowie die Anzahl der freigegebenen und der Rewrite-Zeilen.
+Wenn der Kunde **Send responses** drückt oder das ganze Dokument freigibt, mailt CineLog deinem Team: "The client finished an AV Script review". Die E-Mail geht an den Projektinhaber und an alle, deren Rolle das AV-Skript bearbeiten darf, und nennt die Rundennummer, wie viele Zeilen freigegeben wurden und wie viele Änderungen brauchen, mit einem Link zum Review.
 
-Die E-Mail feuert **einmal pro Runde**. Macht der Kunde nach dem Senden weitere Änderungen, sagt ihm die Site, dass das Team bereits benachrichtigt wurde und seine neuesten Änderungen sichtbar sind – keine doppelten E-Mails. Das nächste **Send for review** aktiviert sie für die neue Runde wieder.
+Die E-Mail geht **einmal pro Runde** raus. Wenn der Kunde nach dem Senden weiter Änderungen macht, sagt ihm die Seite "The team was already notified for this round — your latest changes are visible to them." Das nächste **Send for Review** startet eine neue Runde und mit ihr eine neue E-Mail.
 
 ## Nach der Freigabe
 
-Sobald der Kunde das gesamte Dokument freigibt:
+Sobald der Kunde das ganze Dokument freigegeben hat:
 
-- Der **Review-Link wird schreibgeschützt**. Der Kunde kann ihn weiterhin öffnen und alles lesen – Zeilen und Kommentare –, aber nicht mehr freigeben, Rewrites anfordern oder kommentieren.
-- **Dein Team kann in der App weiterarbeiten** wie gewohnt; die Freigabe sperrt auf deiner Seite nichts.
-- Das nächste **Send for review** öffnet das Review wieder: Eine neue Runde startet, die Zeilen werden auf Review zurückgesetzt und der Link wird wieder beschreibbar.
+- Die **Review-Seite wird schreibgeschützt**, mit "This AV Script has been approved and is now read-only." Der Kunde kann sie weiter öffnen und alles lesen, Zeilen und Kommentare, aber nicht mehr freigeben, um Überarbeitungen bitten oder kommentieren.
+- **Dein Team kann weiter bearbeiten**, in der App wie gewohnt. Die Freigabe sperrt auf deiner Seite nichts.
+- Das nächste **Send for Review** öffnet das Review wieder: Eine neue Runde startet, die Zeilen werden auf REVIEW zurückgesetzt, und die Seite nimmt wieder Antworten an.
 
-## Berechtigungen
+## Wer senden darf
 
-Das Teilen ist über dieselbe Berechtigung geregelt, die auch das Skript bearbeitet. Den Review-Link erstellen, aktualisieren, senden und widerrufen – und Runden starten – erfordert alles die **Shot List edit**-Berechtigung im Projekt. Das AV-Skript anzusehen erfordert Shot List view oder eine eigenständige AV-Skript-View-Berechtigung – nützlich für eine Rolle, die Kundenfreigaben verfolgen soll, ohne den Rest der Einstellungsliste zu sehen. Rollen und Berechtigungen leben in [Cast & Crew](/de/castandcrew).
+Den Review-Link zu erstellen, zu ändern, zu widerrufen und zu senden und damit Runden zu starten, braucht **Edit** für die Shot List, und das ist dasselbe Edit wie das des AV-Skripts. Das AV-Skript zu lesen braucht View für die Shot List oder View nur für das AV-Skript, was zu jemandem passt, der Kundenfreigaben verfolgen soll, ohne den Rest der Einstellungsliste zu sehen. Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
 
 ## Offline-Verhalten
 
-Auf deiner Seite funktioniert Zeilen bearbeiten und Kommentare schreiben komplett offline – Änderungen werden lokal gespeichert und syncen, sobald du wieder verbunden bist, wie alles andere in CineLog. Die Link-Verwaltung nicht: Den Link erstellen, aktualisieren, widerrufen und senden erfordert alles eine Verbindung.
+Auf deiner Seite funktionieren das Bearbeiten von Zeilen und das Schreiben von Kommentaren offline. Änderungen werden auf dem Gerät gespeichert und synchronisieren sich, sobald du wieder verbunden bist, wie alles andere in CineLog. Die Link-Verwaltung nicht: Den Link zu erstellen, zu ändern, zu widerrufen und zu senden braucht jeweils eine Verbindung.
 
-**Die Seite deines Kunden funktioniert offline überhaupt nicht.** Die Review-Website ist eine gewöhnliche Webseite: Dein Kunde braucht eine Internetverbindung, um den Link zu öffnen, das Skript zu lesen, zu kommentieren und freizugeben. Nichts, was er tut, wird zwischengespeichert oder offline gesichert – bricht die Verbindung mitten im Review ab, schlägt seine nächste Aktion einfach fehl, bis er wieder online ist.
-
-Eine Feinheit: Ein Kommentar, den du offline schreibst, wird mit der Runde getaggt, die **beim Syncen aktuell** ist. Sendet jemand aus deinem Team eine neue Runde, während du offline bist, landet dein Kommentar in dieser neuen Runde.
+**Die Seite deines Kunden funktioniert offline überhaupt nicht.** Die Review-Seite ist eine gewöhnliche Webseite: Dein Kunde braucht eine Internetverbindung, um den Link zu öffnen, das Skript zu lesen, zu kommentieren und freizugeben. Nichts von dem, was er tut, wird für später gespeichert. Wenn die Verbindung mitten im Review abbricht, schlägt seine nächste Aktion fehl, bis er wieder online ist.

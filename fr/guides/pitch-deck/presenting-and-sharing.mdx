@@ -1,0 +1,141 @@
+---
+title: Présenter et partager
+lastUpdated: 2026-12-08
+description: "Montre un pitch deck en plein écran avec Present, exporte-le en PDF avec des liens qui fonctionnent, envoie un lien qui s'ouvre dans n'importe quel navigateur avec commentaires et code d'accès, réponds aux commentaires, et masque des diapositives dans les trois."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Un deck terminé quitte CineLog de l'une de trois façons : tu le présentes toi-même, tu envoies un PDF, ou tu envoies un lien qui ouvre le deck dans n'importe quel navigateur. Ce guide couvre les trois, les commentaires qui reviennent, et comment garder une diapositive en dehors avec Hide Slide.
+
+Il suppose un deck que tu as déjà construit. Voir [Créer un Pitch Deck](/fr/guides/pitch-deck/building-a-deck). Toute personne qui a accès au Pitch Deck peut présenter et commenter. Exporter le PDF, partager le lien et masquer des diapositives demandent l'accès Edit (modification), que le propriétaire du projet règle ([Rôles et accès](/fr/guides/roles-and-access)).
+
+## Présenter
+
+**Present** (présenter) est le bouton de lecture sur la barre, après Share. Il montre le deck en plein écran sur fond noir, à partir de la diapositive sur laquelle tu es. Pour partir de la première diapositive, fais un Option-clic dessus (Alt-clic sur Windows). Sur un téléphone, c'est **Present** dans le menu **⋯**. Le raccourci clavier est `Cmd + Option + P` (`Ctrl + Alt + P` sur Windows), avec Shift en plus pour partir de la première diapositive.
+
+Se déplacer dans le deck :
+
+- **Diapositive suivante :** la flèche droite, la flèche bas, `Space`, `Enter`, `Page Down`, un clic de souris, ou un tap sur les deux tiers droits de l'écran.
+- **Diapositive précédente :** la flèche gauche, la flèche haut, `Backspace` (`Delete` sur un Mac), `Page Up`, ou un tap sur le tiers gauche.
+- **Première et dernière diapositive :** `Home` et `End`.
+- **Une diapositive par son numéro :** tape le numéro, puis `Enter`.
+- **Un écran vide :** `B` pour noir, `W` pour blanc. N'importe quelle touche ou un clic fait revenir la diapositive.
+- **La liste des touches :** `?` ou `/`.
+- **Quitter :** `Esc`, ou le bouton de fermeture.
+
+Sur un téléphone ou une tablette, tu peux aussi balayer. Les commandes en bas (précédente, le compteur de diapositives, suivante, fermer) s'estompent après quelques secondes et reviennent quand tu bouges le pointeur ou tapes près du bas.
+
+Les liens fonctionnent pendant que tu présentes. Un clic sur des mots avec lien ou sur une image avec lien ouvre le lien dans ton navigateur et laisse la diapositive où elle est. Un clic sur une vidéo la lit dans son cadre dans le navigateur sur app.cinelog.com et sur iPhone, iPad et Android. Sur Mac et Windows, et dans Firefox, il ouvre à la place la vidéo dans ton navigateur.
+
+L'apparence sur chaque appareil :
+
+- **Mac et Windows :** la fenêtre passe en plein écran, et revient comme elle était quand tu quittes.
+- **Le navigateur :** la page passe en plein écran et garde l'écran allumé. Quitter le plein écran du navigateur (son propre `Esc`) quitte aussi Present.
+- **Téléphone et tablette :** tourne l'appareil en mode paysage pour une diapositive plus grande.
+
+Il n'y a pas de transitions entre les diapositives. Les diapositives masquées sont sautées (voir [Masquer une diapositive](#masquer-une-diapositive)), et si toutes les diapositives sont masquées, Present indique "Every slide in this deck is hidden." et ne démarre pas.
+
+## Exporter un PDF
+
+<Steps>
+1. **Appuie sur Export, puis PDF.** Sur un téléphone, ouvre **⋯**, puis **Export**, puis **PDF**. La boîte de dialogue **Export PDF** s'ouvre.
+2. **Choisis la qualité des images.** **4K** (meilleure qualité, fichier plus lourd) ou **HD** (fichier plus léger). Le texte, les formes et les tableaux sont nets dans les deux cas. Seules les images diffèrent. CineLog retient ton choix.
+3. **Choisis les diapositives.** Laisse **Slides** vide pour toutes, ou tape des numéros et des plages de diapositives tels que la liste des diapositives les numérote, comme `1, 2, 5-8`.
+4. **Les diapositives masquées.** Si le deck a des diapositives masquées, elles sont laissées de côté sauf si tu coches **Include hidden slides** (inclure les diapositives masquées). La case est décochée au départ à chaque fois.
+5. **Appuie sur Export.** Une barre affiche "Exporting slide 3 of 12", avec **Cancel** (annuler).
+6. **Enregistre le fichier.** Il porte le nom du deck. Sur un ordinateur, tu choisis où l'enregistrer, sur un téléphone le panneau de partage s'ouvre, et dans le navigateur il se télécharge.
+</Steps>
+
+Ce que contient le PDF :
+
+- Une page par diapositive, dans la forme propre au deck. Le texte reste du vrai texte qui peut être sélectionné et copié.
+- **Les liens fonctionnent.** Les mots et les images avec lien ouvrent leurs liens depuis un lecteur PDF, et une vidéo est son affiche avec un bouton de lecture qui ouvre la vidéo.
+- Les polices sortent comme sur la diapositive, avec quelques exceptions dont la boîte de dialogue te prévient avant que tu exportes : les polices en couleur perdent leurs couleurs, et des écritures comme l'arabe, l'hébreu, les écritures indiennes et le thaï ne sont pas composées correctement dans un PDF.
+
+Si une image n'a pas pu être chargée, elle est laissée sous forme de cadre gris et un message après l'export te dit combien.
+
+## Partager un lien
+
+Un lien partagé ouvre le deck dans n'importe quel navigateur. Les personnes à qui tu l'envoies n'ont pas besoin de compte CineLog.
+
+<Steps>
+1. **Appuie sur Share.** C'est l'icône de partage sur la barre, après Export (sur un téléphone, **⋯**, puis **Share**). La boîte de dialogue **Share Deck** s'ouvre.
+2. **Appuie sur Create Link.** Le lien apparaît avec **Copy Link** (copier le lien) à côté. Sur iPhone, iPad et Android, il y a aussi un bouton de partage pour tes applications de messagerie.
+3. **Décide pour les commentaires.** **Allow Comments** (autoriser les commentaires) est activé au départ. Quand il est activé, les personnes qui ont le lien peuvent lire les commentaires du deck, ceux de ton équipe compris, et ajouter les leurs. Désactive-le pour un lien qui ne montre que les diapositives.
+4. **Décide pour un code.** Active **Require a Code** (exiger un code) et le lien demande un court code avant d'ouvrir le deck. **Copy Code** (copier le code) le copie.
+5. **Envoie le lien.** Envoie le code séparément, dans un autre message ou une autre application, pour que le lien seul ne suffise pas.
+6. **Appuie sur Done.** Chaque changement s'enregistre au moment où tu le fais.
+</Steps>
+
+Changer Allow Comments ou Require a Code plus tard garde le même lien, donc un lien que tu as déjà envoyé continue de fonctionner avec les nouveaux réglages. La boîte de dialogue montre aussi combien de fois le lien a été ouvert ("Opened 4 times", avec la dernière date), ou "Not opened yet".
+
+**Le code** change 24 heures après sa première utilisation. Un navigateur retient un code qu'il a accepté pendant environ une heure, donc recharger la page ne le redemande pas. Quand quelqu'un a besoin du nouveau code, ouvre à nouveau **Share Deck** : la boîte de dialogue affiche le code actuel, prêt à être copié.
+
+**Révoquer.** **Revoke Link** (révoquer le lien) demande d'abord confirmation, puis fait cesser le lien de fonctionner pour tous ceux qui l'ont, immédiatement. Cela ne peut pas être annulé : **Create Link** crée ensuite un nouveau lien avec une adresse différente, qu'il te faudrait renvoyer.
+
+**Modifications après le partage.** Le lien ouvre toujours le deck tel qu'il est maintenant. Les changements que tu fais après l'avoir envoyé apparaissent la prochaine fois que la page est ouverte ou rechargée.
+
+Créer et modifier le lien demande une connexion. Hors ligne, la boîte de dialogue indique "Sharing needs a connection." avec **Try Again** (réessayer).
+
+### Ce que voient les personnes qui ont le lien
+
+La page affiche le nom du projet et le titre du deck en haut, avec le nombre de diapositives, **Present**, et **Comments** quand le lien autorise les commentaires. En dessous se trouvent la diapositive avec des boutons précédente et suivante, et une bande de miniatures.
+
+- **Parcourir les diapositives :** les boutons, les miniatures, ou les touches fléchées, `Page Up`, `Page Down`, `Home` et `End`. Ajouter `#3` à la fin du lien l'ouvre sur la diapositive 3.
+- **Présenter :** **Present**, ou `F`, montre le deck en plein écran avec les mêmes touches que dans l'application. Sur un téléphone tenu en mode portrait, la page suggère de le tourner en mode paysage.
+- **Les vidéos** sont lues directement sur la page quand on clique dessus. **Les liens** s'ouvrent dans un nouvel onglet.
+- **Les commentaires,** quand ils sont autorisés : les personnes qui ont le lien lisent les commentaires de chaque diapositive et du deck dans son ensemble, écrivent un nouveau commentaire sur la diapositive qu'elles regardent, et répondent à n'importe quel commentaire. Elles ne peuvent pas résoudre ou supprimer des commentaires, et elles ne peuvent pas démarrer un commentaire sur le deck entier. Les membres de ton équipe apparaissent par leur nom.
+
+Les personnes qui ont le lien ne peuvent rien modifier, et il n'y a pas de téléchargement : si elles ont besoin d'un fichier, envoie-leur le PDF.
+
+Si le lien demande un code, elles voient d'abord "Enter the access code you were given to view this deck." Un mauvais code donne "That code was not accepted. Check it and try again." Un code expiré donne "This code has expired. Ask the sender for a new one." Un lien révoqué donne "This link is not available."
+
+## Lire les commentaires et y répondre
+
+Les commentaires viennent de deux endroits : ton équipe, dans l'application, et les personnes qui ont le lien partagé.
+
+<Steps>
+1. **Appuie sur Comments.** C'est l'icône de bulle à droite de la barre, avec le nombre de commentaires ouverts sur son coin (sur un téléphone, **⋯**, puis **Comments**). Les commentaires s'ouvrent dans une colonne sur le bord droit.
+2. **Choisis ce que tu lis.** **This Slide** (cette diapositive) affiche les commentaires de la diapositive sur laquelle tu es, puis ceux du deck entier. **All Slides** (toutes les diapositives) liste tout, diapositive par diapositive. La miniature de chaque diapositive dans la liste des diapositives affiche aussi son compteur.
+3. **Écris un commentaire.** La zone du bas commente la diapositive sur laquelle tu es. `Cmd / Ctrl + Enter` l'envoie. `Enter` seul commence une nouvelle ligne.
+4. **Réponds.** Appuie sur **Reply** (répondre) sous un commentaire. Les réponses n'ont qu'un seul niveau.
+5. **Résous.** Appuie sur **Resolve** (résoudre) quand un commentaire a été traité. Il disparaît de la vue jusqu'à ce que tu actives **Show Resolved** (afficher les résolus), et **Reopen** (rouvrir) le fait revenir.
+</Steps>
+
+Les commentaires venant du lien partagé sont marqués "Viewer · via link". Les tiens apparaissent comme "You", et ceux de tes coéquipiers par leur nom. Tu peux supprimer tes propres commentaires, et le propriétaire du projet peut supprimer ceux de n'importe qui, y compris ceux des personnes qui ont le lien. Un commentaire supprimé ne peut pas être récupéré.
+
+<Aside type="note">
+CineLog n'envoie ni e-mail ni notification quand quelqu'un commente. Surveille le nombre sur le bouton Comments.
+</Aside>
+
+## Masquer une diapositive
+
+Hide Slide garde une diapositive dans le deck tout en la laissant hors de tout ce que tu montres. Cela convient à une diapositive de secours, à une page budget destinée à un seul public, ou à une diapositive qui n'est pas encore finie.
+
+**Pour masquer une diapositive**, utilise l'un de ces moyens :
+
+- Appuie sur **Slide Settings** (le bouton rond au-dessus du coin supérieur droit de la diapositive) et active **Hide Slide**. La ligne en dessous indique "Left out of the shared link, Present and PDF export".
+- Fais un clic droit sur la diapositive dans la liste des diapositives (appuie sur **Slides** pour l'ouvrir) et choisis **Hide Slide**. Avec plusieurs diapositives sélectionnées, il les masque toutes.
+- Sur un téléphone, ouvre **All Slides** depuis la bande de diapositives, puis le **⋯** de la diapositive, puis **Hide Slide**.
+
+**Ce dont une diapositive masquée est exclue :**
+
+- **Le lien partagé.** La diapositive n'est pas du tout sur la page, et les commentaires qu'elle porte non plus. La page ne numérote que les diapositives qu'elle montre, donc la diapositive 3 d'un lecteur peut être ta diapositive 4.
+- **Present.** Il saute la diapositive.
+- **Le PDF.** Elle est laissée de côté sauf si tu coches **Include hidden slides** dans la boîte de dialogue Export PDF.
+
+**Ce qui ne change pas :** la diapositive est toujours dans l'éditeur et dans la liste des diapositives, avec son propre numéro. Sa miniature est atténuée avec un œil barré, et tant qu'elle est à l'écran un petit marqueur en forme d'œil se trouve à côté du bouton Slide Settings ("Hidden on shared link"). Le nombre de diapositives du deck la compte toujours, et ton équipe peut toujours la commenter dans l'application. Le duplicata d'une diapositive masquée est masqué lui aussi.
+
+**Pour l'afficher à nouveau**, utilise les mêmes endroits : l'interrupteur, ou **Show Slide** (afficher la diapositive) dans les menus. Masquer et afficher comptent chacun pour une étape d'Undo.
+
+## Si ça ne marche pas
+
+*« Il n'y a pas de bouton Share ou Export. »* Ton rôle a l'accès View (lecture) au Pitch Deck. Partager et exporter demandent Edit, que le propriétaire du projet règle.
+
+*« La personne à qui j'ai envoyé le lien ne peut pas commenter. »* **Allow Comments** est désactivé pour le lien, ou le commentaire portait sur une diapositive que tu as masquée depuis.
+
+*« Le code ne marche plus. »* Il change 24 heures après sa première utilisation. Ouvre Share Deck et copie le code actuel.
+
+*« Il manque une diapositive dans mon PDF. »* Elle est masquée. Coche **Include hidden slides**, ou affiche à nouveau la diapositive.
+
+*« Present n'ouvre rien. »* Toutes les diapositives du deck sont masquées.

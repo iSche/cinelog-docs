@@ -1,102 +1,117 @@
 ---
 title: Découpage Technique
-lastUpdated: 2026-09-04
-description: "Planifie et organise tes plans avec des informations détaillées incluant angles de caméra, choix d'objectifs et exigences de scène."
+lastUpdated: 2026-12-08
+description: "Planifie et organise tes plans avec des informations détaillées : angles de caméra, choix d'objectifs et besoins de chaque scène. Ajoute des plans à la main, importe un tableur ou remplis la liste depuis le scénario."
 ---
-import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Le système de découpage technique est la fonctionnalité la plus complète de CineLog, offrant deux modes de visualisation distincts et une gestion sophistiquée des données pour les flux de travail de production cinématographique. Organise les plans de manière séquentielle ou planifie par jours de tournage.
+Le découpage technique est l'endroit où vit l'essentiel de ta préproduction. Il te donne deux vues des mêmes plans : une dans l'ordre du scénario pour construire la liste, une dans l'ordre des jours de tournage pour planifier les journées. Ce sont les mêmes plans en dessous, donc une modification dans une vue est une modification dans les deux, et tu n'as jamais deux documents à tenir à jour à la main.
 
 ## Deux vues principales
 
 ### Découpage Technique Linéaire
 
-La vue principale pour construire ton découpage technique. Les plans sont organisés dans un ordre séquentiel avec une structure hiérarchique scène → plan, identifiés comme `1A`, `1B`, `2A`. Parfait pour la planification initiale des plans et le dépouillement de scénario. **La numérotation des scènes et des plans se met à jour automatiquement** au fur et à mesure de tes modifications.
+La vue principale pour construire ton découpage technique. Les plans sont organisés dans l'ordre du scénario avec une structure scène → plan, identifiés comme `1A`, `1B`, `2A`. Utilise-la pour la première planification des plans et le dépouillement du scénario. **La numérotation des scènes et des plans se met à jour automatiquement** au fil de tes modifications.
 
 ### Jours de production
 
-Organise tes plans par planning de tournage plutôt que par ordre narratif. Chaque jour de production affiche uniquement les plans à capturer ce jour-là, avec une barre latérale dédiée pour une navigation rapide entre les jours. Le système gère intelligemment les scénarios de planning complexes tout en maintenant **les relations entre scènes et l'organisation des plans automatiquement**.
+Organise tes plans selon le planning de tournage plutôt que selon l'ordre de l'histoire. Chaque jour de production n'affiche que les plans à tourner ce jour-là. La vue garde **les liens entre scènes et l'organisation des plans** en place pendant que tu réorganises la journée.
+
+## Remplir la liste
+
+Un nouveau projet commence avec une liste vide. Tu peux la remplir de trois façons, et les combiner :
+
+- **New Shot** (nouveau plan) ajoute des plans à la main. Il ouvre **Add New Shot** (ajouter un nouveau plan), où tu choisis le numéro de scène ; un numéro qui n'existe pas encore crée une nouvelle scène.
+- **Import** (importer) lit un découpage technique que tu as déjà, depuis un fichier Excel, CSV, TSV ou JSON. Voir [Importer un découpage technique](/fr/guides/shot-list/importing).
+- **Populate Shot List** (remplir le découpage technique), sur la page Dépouillement, construit une première passe à partir de ton scénario : les scènes, un plan maître pour chacune, les plans que le scénario demande et la couverture des personnages qui parlent. Voir [Remplissage automatique](/fr/guides/shot-list/populate).
+
+Avec le forfait gratuit, un projet contient jusqu'à 50 plans et 25 scènes ; voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
+
+## La barre
+
+Sur ordinateur et tablette, la barre de la vue Linéaire commence par **Undo** (annuler) et **Redo** (rétablir), les deux boutons fléchés, puis **Script** (scénario), **Export** (exporter) et **Import**. **New Shot** et **Display** (affichage) sont à l'extrémité droite. La barre d'un jour de production contient **Undo**, **Redo**, **Export** et **Call Sheet Day** (feuille de service du jour) avec le numéro du jour, qui ouvre la feuille de service de ce jour, puis **New Banner** (nouvelle bannière) et **Display** à l'extrémité droite. Dans une fenêtre étroite, certains boutons ne gardent que leur icône.
+
+Sur téléphone, les mêmes actions sont des icônes dans la barre de l'application : Undo, Redo, Export, Import, `+` pour un nouveau plan (une nouvelle bannière sur un jour de production) et Display Settings. Une barre flottante en bas de la liste bascule entre **Linear** (linéaire) et **Production**.
+
+Undo, Redo, Import, New Shot, New Banner et Display ne s'affichent que pour les personnes qui peuvent modifier le découpage technique. Toute personne qui peut l'ouvrir peut l'exporter. Voir [Rôles et accès](/fr/guides/roles-and-access).
 
 ## Comment utiliser le Découpage Technique Linéaire
 
-La vue Linéaire est ton point de départ pour construire le découpage technique. Utilise-la pour ajouter des scènes et des plans, modifier les détails des plans et établir la structure de base de ta production.
+La vue Linéaire est ton point de départ pour construire le découpage technique. Utilise-la pour ajouter des scènes et des plans, modifier les détails des plans et poser la structure de base de ta production.
 
-Ajouter scènes et plans
+### Ajouter des scènes et des plans
 
-Crée de nouvelles scènes et de nouveaux plans dans l'ordre séquentiel. Chaque plan est automatiquement numéroté (1A, 1B, 2A) selon sa scène et sa position.
+Crée de nouvelles scènes et de nouveaux plans dans l'ordre. Chaque plan est numéroté automatiquement (1A, 1B, 2A) selon sa scène et sa position. Le style de numérotation, US, EU ou UK, se choisit dans les [Paramètres d'affichage](/fr/guides/shot-list/display-settings).
 
-Modifier les détails des plans
+### Modifier les détails d'un plan
 
-Sur les ordinateurs et tablettes, le découpage technique se comporte comme un tableur professionnel — il suffit de **toucher une fois** n'importe quelle cellule pour l'éditer directement sur place. Sur les téléphones, touche un plan pour étendre ses détails, puis **touche** une propriété spécifique.
+Sur ordinateur et tablette, le découpage technique se comporte comme un tableur : **clique** sur n'importe quelle cellule et son éditeur s'ouvre à côté. Les champs à liste comme Shot Type et Lens ouvrent une liste dans laquelle tu peux chercher, ou que tu peux compléter en tapant une nouvelle valeur. Status, Sound et VFX s'activent et se désactivent d'un clic.
 
-Réorganiser par glisser-déposer
+Sur téléphone, touche un plan pour déplier ses détails, puis **touche deux fois** une valeur pour la modifier dans un panneau. Choisir dans une liste enregistre tout de suite ; un panneau où tu tapes du texte se termine par **Cancel** (annuler) et **Save** (enregistrer), et seul Save enregistre. Fais glisser un plan vers la gauche et touche le crayon pour ouvrir **Edit Shot** (modifier le plan), avec tous les champs sur une seule page.
 
-Fais glisser les plans pour les réorganiser au sein d'une scène ou entre les scènes. Le système gère automatiquement la mise à jour de la numérotation des scènes et du lettrage des plans.
+Le détail de chaque éditeur se trouve dans [Les essentiels du Découpage Technique](/fr/guides/shot-list/essentials#modifier-les-champs-dun-plan).
 
-Attribuer des jours de production
+### Réorganiser par glisser-déposer
 
-Touche le champ jour de production de n'importe quel plan pour le planifier. Utilise « Appliquer à tous les plans de la scène » pour planifier rapidement des scènes entières ensemble.
+Fais glisser les plans pour les réorganiser au sein d'une scène ou entre les scènes. CineLog met à jour les numéros de scène et les lettres des plans pour toi.
+
+### Attribuer des jours de production
+
+Ouvre le champ Day de n'importe quel plan pour le planifier. Quand la scène compte plus d'un plan, **Apply to All Shots in Scene** (appliquer à tous les plans de la scène) leur donne à tous le même jour.
+
+### Lire le scénario à côté de la liste
+
+**Script** dans la barre, ou `Shift + S`, ouvre le scénario dans un volet à côté de la liste Linéaire, sur ordinateur et tablette. Quand tu fais défiler la liste, le scénario suit jusqu'à la scène que tu regardes. Dans les Paramètres d'affichage, **Script Width** (largeur du scénario) règle la largeur du volet, et **Script Auto-scroll** (défilement automatique du scénario) active ou désactive ce suivi.
 
 ## Comment utiliser les Jours de production
 
-La vue Jours de production transforme ton découpage technique séquentiel en un planning de tournage, avec des outils sophistiqués pour gérer la complexité des contraintes réelles de production.
+La vue Jours de production transforme ton découpage technique séquentiel en planning de tournage, avec des outils pour les contraintes d'une vraie journée de tournage.
 
-Naviguer entre les jours
+### Naviguer entre les jours
 
-Utilise la barre latérale pour basculer entre les différents jours de production. Chaque jour n'affiche que les plans planifiés pour ce jour spécifique.
+Sur ordinateur et tablette, chaque jour est listé sous **Linear Shot List** dans la barre latérale, sous le nom **Production day** suivi de son numéro. Sur téléphone, touche **Production** dans la barre flottante, puis le bouton du jour à côté pour choisir un autre jour dans **Select Day** (choisir un jour). Chaque jour n'affiche que les plans planifiés pour lui.
 
-Réorganiser au sein d'une journée
+### Réorganiser au sein d'une journée
 
-Fais glisser les plans à l'intérieur du même jour de production pour définir ton ordre de tournage. Déplace les plans entre les scènes ou divise des scènes à différents moments de la journée selon les besoins.
+Fais glisser les plans à l'intérieur du même jour de production pour fixer ton ordre de tournage. Sélectionne un en-tête de scène pour déplacer ensemble tous les plans de cette scène. Les numéros de scène et de plan restent tels quels.
 
-Multi-sélection pour opérations groupées
+### Sélectionner plusieurs lignes
 
-Maintiens un appui long sur n'importe quel plan pour entrer en mode sélection, puis touche d'autres plans pour en sélectionner plusieurs. Maintiens un appui long sur les en-têtes de scène pour sélectionner des scènes entières.
+Sur ordinateur et tablette, `Cmd / Ctrl` + clic ajoute une ligne à la sélection et `Shift` + clic sélectionne une plage. Sur tous les appareils, un appui long sur une ligne la sélectionne, et tant que des lignes sont sélectionnées, un toucher en ajoute ou en retire une. Sur un jour de production, sélectionner un en-tête de scène sélectionne tout son bloc, et une sélection reste à l'intérieur d'un seul bloc de scène ; les bannières peuvent rejoindre n'importe quelle sélection. **Select All** (tout sélectionner) prend toute la journée, que tu peux supprimer mais pas faire glisser. Voir [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production).
 
-Division intelligente des scènes
+### Division intelligente des scènes
 
-Lorsque tu déplaces certains plans d'une scène vers différentes positions au sein du même jour de production, le système crée automatiquement des sections de scène séparées. Cela te permet de planifier des parties de la même scène à différents moments de la journée tout en maintenant une organisation claire.
+Quand tu déplaces certains plans d'une scène vers un autre endroit du même jour de production, CineLog divise la scène en sections séparées. Tu peux ainsi tourner des parties d'une même scène à différents moments de la journée et toujours voir à quelle scène chaque partie appartient.
 
-### Opérations sur les Jours de production
+### Bannières des Jours de production
 
-#### Opérations au sein d'une scène
+Ajoute des pauses et des notes de planning à n'importe quel jour de production avec des bannières : pauses déjeuner, changements de matériel, déplacements entre décors, ou tout ce qui aide à organiser la journée de tournage. Utilise **New Banner** dans la barre ou `Cmd / Ctrl + N` ; sur téléphone, touche `+`.
 
-Fais glisser les plans dans une scène pour les réorganiser — **les numéros de scènes et plans persistent**.
+## Annuler et rétablir
 
-#### Opérations partielles de scène
-
-Lorsque tu déplaces certains plans d'une scène vers différentes positions au sein du même jour de production, le système crée automatiquement des sections de scène séparées. Cela te permet de planifier des parties de la même scène à différents moments de la journée tout en maintenant une organisation claire.
-
-#### Opérations sur scène entière
-
-Sélectionne un en-tête de scène pour déplacer tous les plans de cette scène ensemble vers une position différente au sein du même jour de production.
-
-#### Bannières des Jours de production
-
-Ajoute des pauses et des informations de planning à n'importe quel jour de production avec des bannières personnalisées. Inclus des pauses déjeuner, des changements d'équipement, des déplacements de lieux ou toute note de planning qui aide à organiser la chronologie de ta journée de tournage.
+Les modifications que tu fais dans la liste, import compris, s'annulent avec **Undo** dans la barre ou `Cmd / Ctrl + Z`, et se rétablissent avec **Redo** ou `Cmd / Ctrl + Shift + Z`. La vue Linéaire et la vue Production gardent chacune leurs propres étapes. Voir [Annuler et Mises à jour](/fr/undo).
 
 ## Fonctionnalités supplémentaires
 
 ### Affichage et personnalisation du Découpage Technique
 
-Personnalise ton affichage de découpage technique avec des **modes d'affichage compact/étendu** pour le contrôle de la densité d'information. Choisis entre la **mise en page ajustée** (toutes les colonnes visibles) ou la **mise en page défilante** (défilement horizontal pour plus de colonnes). **Bascule la visibilité des colonnes** pour les champs intégrés optionnels (Statut, Plan et Jour restent verrouillés), et ajoute tes propres **colonnes personnalisées** pour suivre les informations spécifiques à ta production. Une des colonnes optionnelles est **Estimated Time**, des minutes par plan, désactivée par défaut ; le Plan de Travail et les Feuilles de Service en font la somme par scène dès qu'une scène garde son estimation sur **Auto**.
+Règle la **taille des lignes**, choisis entre **Fit** (toutes les colonnes dans la fenêtre) et **Scroll** (défilement horizontal pour plus de colonnes), et **affiche ou masque** les colonnes intégrées optionnelles (Status, Shot et Day restent toujours). Ajoute tes propres **colonnes personnalisées** pour suivre les informations propres à ta production. L'une des colonnes optionnelles est **Estimated Time** (durée estimée), en minutes par plan et désactivée par défaut ; le Plan de Travail et les feuilles de service additionnent ces minutes par scène dès que l'estimation d'une scène reste sur **Auto**. Voir [Paramètres d'affichage](/fr/guides/shot-list/display-settings).
 
 ### Partage et export
 
-Génère des documents professionnels prêts pour la production directement depuis ton découpage technique. Crée des **Plans d'action PDF** paginés pour toute l'équipe avec une couverture organisée par ordre de scénario ou par planning de production. Personnalise les exports en filtrant les colonnes et en sélectionnant des dispositions d'image distinctes.
+Génère des PDF prêts pour le tournage directement depuis ton découpage technique. **Export** dans la barre, ou `Cmd / Ctrl + P`, ouvre **Export Shot List** (exporter le découpage technique), où tu choisis la liste Linéaire ou un jour de production, les colonnes, et la disposition des images PreVis.
 
 ### Synchronisation local-first
 
-CineLog fonctionne **hors ligne d'abord** avec une synchronisation automatique en temps réel sur tous tes appareils et avec les membres de ton équipe lorsque tu es connecté. Effectue des modifications n'importe où, n'importe quand — tout reste synchronisé sans manquer un battement. Parfait pour les ajustements sur le plateau et la planification collaborative lorsque la connectivité Internet peut être peu fiable.
+CineLog fonctionne **hors ligne d'abord** et se synchronise sur tous tes appareils et avec les membres de ton équipe dès qu'une connexion est disponible. Fais des modifications n'importe où, n'importe quand, et tout reste aligné. C'est utile sur le plateau et partout où la connexion Internet va et vient.
 
 ### Valeurs de production personnalisées
 
-Définis tes propres options pour les **Types de plans**, **Angles de caméra**, **Équipement**, **Mouvement**, **Fréquence d'images** et **Format d'image**. Crée des menus déroulants standardisés qui correspondent aux besoins spécifiques de ta production et à ton flux de travail, garantissant la cohérence dans toute ton équipe.
+Ajoute tes propres options pour **Shot Type**, **Camera Angle**, **Equipment**, **Movement**, **Lens**, **Frame Rate** et **Aspect Ratio**. Tape une nouvelle valeur dans **Search or add** (chercher ou ajouter) dans l'éditeur du champ et elle rejoint la liste sous **Custom**, pour que toute l'équipe choisisse parmi les mêmes valeurs.
 
 ### Raccourcis clavier
 
-Travaille plus rapidement grâce à des raccourcis clavier complets pour la navigation, la création de plans, le changement de vue et les opérations groupées. **[Voir la référence complète des raccourcis](/fr/keyboardshortcuts)** pour la liste complète des commandes pour gagner du temps. Fluidifie ton flux de travail avec un accès rapide à toutes les fonctions principales sans toucher à la souris.
+Les touches du découpage technique comprennent `Cmd / Ctrl + N` pour un nouveau plan, `Shift + S` pour le volet du scénario, `Shift + D` pour les Paramètres d'affichage et `Cmd / Ctrl + P` pour exporter. Appuie sur `Cmd / Ctrl + K` pour les voir tous dans l'application. **[Voir la référence complète des raccourcis](/fr/keyboardshortcuts)**, ou [change n'importe quelle touche](/fr/guides/keyboard-shortcuts).
 
 ### Organisation visuelle
 
-Organise visuellement avec des **couleurs assignables aux scènes**, des **cellules de plans** individuelles et des **arrière-plans de bannières**. Crée des systèmes de codage visuel pour les lieux, les besoins en équipement, les niveaux de complexité ou toute catégorisation qui aide ton équipe de production à identifier et organiser rapidement les plans. Construis des schémas de couleurs personnalisés qui correspondent à ton flux de travail de production.
+Organise visuellement avec des **couleurs attribuables aux scènes**, aux **cellules de plans** individuelles et aux **fonds de bannières**. Mets en place des codes couleur pour les décors, les besoins en matériel, la complexité, ou toute catégorie qui aide ton équipe à repérer et organiser rapidement les plans.

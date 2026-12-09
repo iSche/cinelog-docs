@@ -1,0 +1,149 @@
+---
+title: Tastenkürzel ändern
+lastUpdated: 2026-12-08
+description: "Öffne die Liste Keyboard Shortcuts, durchsuche sie, führe einen Befehl daraus aus, gib jedem Kürzel die Taste, die deine Hände schon kennen, und setze Tasten auf ihren Standard zurück. Deine Tasten werden in deinem Konto gespeichert."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Jedes Tastenkürzel in CineLog ist ein Befehl mit einer Taste, und die Taste kannst du ändern. Wenn du von einem anderen Drehbuch- oder Produktionswerkzeug kommst und deine Finger nach dessen Tasten greifen, kannst du CineLog darauf einstellen. Die Tasten, die du festlegst, werden in deinem Konto gespeichert. Der nächste Computer, an dem du dich anmeldest, hat sie also auch.
+
+Die vollständige Tabelle der Standardtasten steht auf der Seite [Tastenkürzel](/de/keyboardshortcuts).
+
+## Die Liste öffnen
+
+Es gibt zwei Wege hinein, und beide zeigen dieselbe Liste.
+
+- Drücke `Cmd / Ctrl + K` auf einer beliebigen Seite. Ein Dialog namens **Keyboard Shortcuts** (Tastenkürzel) öffnet sich über der Seite. Drücke noch einmal `Cmd / Ctrl + K`, `Esc` oder **Close** (Schließen), um ihn zu verlassen.
+- Öffne das **More**-Menü (das Zahnrad unten in der Seitenleiste) und wähle **Keyboard Shortcuts**. Das öffnet die Liste als eigene Seite.
+
+Der Dialog hat oben einen Schalter. **This Page** (Diese Seite) zeigt die Kürzel der Seite, auf der du ihn geöffnet hast, dann die unter General, die überall funktionieren. **All Shortcuts** (Alle Kürzel) zeigt jedes Kürzel, nach Seite gruppiert. Die Seite Keyboard Shortcuts zeigt immer alle.
+
+Jede Zeile hat den Namen des Kürzels, eine Zeile dazu, was es tut, und am rechten Ende seine Tasten. Ein Kürzel ohne Taste zeigt **None**. Auf einem Mac werden Tasten mit den Mac-Symbolen geschrieben: ⌘ für Cmd, ⇧ für Shift, ⌥ für Option und ⌃ für Control.
+
+## Ein Kürzel finden
+
+Das Suchfeld hat den Tastaturfokus, sobald sich der Dialog öffnet. Fang also einfach an zu tippen. Die Suche trifft die Wörter im Namen eines Kürzels, in seiner Beschreibung und in seiner Seite. "column" findet also die Spaltenbefehle der Einstellungsliste und "scene" findet Scene Heading.
+
+Du kannst auch nach Tasten suchen, um herauszufinden, was eine Taste tut. Tippe die Tasten als Wörter oder Symbole, etwa `cmd shift p`, `ctrl+alt` oder `⇧⌘G`. Unter Windows und Linux wird `cmd` als `Ctrl` gelesen.
+
+## Einen Befehl aus der Liste ausführen
+
+Der Dialog funktioniert auch als Befehlsmenü. Das hilft, wenn du dich an eine Taste nicht erinnerst.
+
+<Steps>
+
+1. Drücke `Cmd / Ctrl + K` und tippe einen Teil des Befehlsnamens.
+
+2. Gehe mit `↑` und `↓` zu der Zeile, oder klicke sie an.
+
+3. Drücke `Enter` oder doppelklicke die Zeile. Der Dialog schließt sich, und der Befehl läuft auf deiner Seite.
+
+</Steps>
+
+Eine Zeile, die auf der Seite, auf der du gerade bist, nicht laufen kann, ist abgedunkelt, und `Enter` tut auf ihr nichts. Ihre Taste kannst du trotzdem ändern. Von der Seite Keyboard Shortcuts im More-Menü aus läuft nichts, weil keine Seite darunter liegt.
+
+## Eine Taste ändern
+
+<Steps>
+
+1. Öffne die Liste und suche das Kürzel.
+
+2. Fahre mit dem Zeiger über seine Zeile oder wähle sie mit den Pfeiltasten aus. Ein kleiner Stift-Button, **Change Shortcut** (Kürzel ändern), erscheint neben seinen Tasten. Klicke darauf.
+
+3. Die Zeile wartet jetzt auf eine Taste. Drücke die neue Taste zusammen mit ihren Zusatztasten, zum Beispiel `Cmd / Ctrl + Alt + N`.
+
+4. Wenn nichts anderes auf dieser Seite die Taste nutzt, wird sie sofort gespeichert, und die Zeile zeigt sie.
+
+</Steps>
+
+Die neue Taste ersetzt alle Tasten des Kürzels. Redo zum Beispiel hat unter Windows zwei Tasten. Nach einer Änderung hat es nur die, die du gedrückt hast.
+
+Um abzubrechen, während die Zeile wartet, drücke `Esc` oder klicke irgendwo außerhalb der Zeile. Eine Taste zu drücken, die das Kürzel schon hat, ändert nichts.
+
+### Tasten, die die Liste nicht annimmt
+
+Manche Tasten würden das Tippen oder das Navigieren stören. Die Zeile lehnt sie also ab und sagt unter der Zeile, warum. Drücke eine andere Kombination.
+
+- Eine Zusatztaste allein, etwa `Shift` oder `Cmd`.
+- Ein Buchstabe, eine Ziffer oder eine Satzzeichentaste allein, weil sie tippt.
+- Die Pfeile, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Home`, `End`, `Page Up` und `Page Down` ohne `Cmd / Ctrl` oder `Alt` (oder `Control` auf einem Mac).
+- Bei einem Kürzel, das auch funktioniert, während du tippst, wie denen des Drehbuchs: `Shift` mit einem Buchstaben oder einer Ziffer, weil das einen Großbuchstaben oder ein Symbol tippt. Auf einem Mac wird bei diesen auch `Option` mit einem Buchstaben abgelehnt, weil es ein Zeichen tippt.
+
+Die Funktionstasten, `F1` bis `F12`, gehen mit oder ohne Zusatztaste.
+
+### Wenn ein anderes Kürzel die Taste schon hat
+
+Wenn die Taste, die du drückst, zu einem anderen Kürzel auf derselben Seite gehört oder zu einem unter General, warnt dich die Zeile und nennt es, zum Beispiel "⌘B is already used by Bold (Script)." auf einem Mac oder "Ctrl+B is already used by Bold (Script)." unter Windows.
+
+- **Replace** (Ersetzen) nimmt dem anderen Kürzel die Taste und gibt sie diesem. Das andere Kürzel behält alle anderen Tasten, die es hat. Wenn das seine einzige Taste war, hat es jetzt keine. Du gibst ihm also vielleicht als Nächstes eine neue.
+- **Cancel** (Abbrechen) lässt alles, wie es war, und die Zeile wartet auf eine andere Taste.
+
+Manche Kürzel lassen sich nicht ändern, und eine Taste, die sie halten, lässt sich nicht nehmen. Die Warnung sagt das dann und bietet nur **Cancel**.
+
+Kürzel auf zwei verschiedenen Seiten kommen sich nie in die Quere. Deshalb kann `Cmd / Ctrl + N` gleichzeitig New Shot in der Einstellungsliste und New Row im AV-Skript sein.
+
+### Tasten, die ein Browser behält
+
+Im Browser unter app.cinelog.com erreichen ein paar Tasten die Seite nie, weil der Browser sie für seine eigenen Fenster und Tabs nutzt: `Cmd / Ctrl + N`, `T`, `W`, `Shift + N` und `Shift + T`, und `Cmd + Q` auf einem Mac. Wenn du eine davon im Browser aufnimmst, sagt die Zeile "Browsers keep this one. It works in the desktop app." **Save** (Speichern) behält die Taste trotzdem, für die Arbeit in der App außerhalb des Browsers, und mit **Cancel** wählst du eine andere.
+
+## Die alten Drehbuch-Tasten zurückstellen
+
+Vor 2.0.0 waren die Element-Tasten `1` Scene Heading, `2` Character, `3` Dialogue, `4` Action und `5` Parenthetical, bei gehaltenem `Cmd / Ctrl`. Jetzt folgen sie der Reihenfolge der Seite: `1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue. Um die alten zurückzubekommen, öffne die Liste aus dem Script Editor und ändere vier Zeilen unter **Script**, in dieser Reihenfolge:
+
+<Steps>
+
+1. **Character**: Drücke `Cmd / Ctrl + 2`, dann **Replace**. Action verliert die Taste.
+
+2. **Dialogue**: Drücke `Cmd / Ctrl + 3`. Sie ist jetzt frei.
+
+3. **Action**: Drücke `Cmd / Ctrl + 4`, dann **Replace**. Parenthetical verliert die Taste.
+
+4. **Parenthetical**: Drücke `Cmd / Ctrl + 5`. Sie ist jetzt frei.
+
+</Steps>
+
+Die Element-Buttons neben der Seite behalten ihre Reihenfolge, aber jeder zeigt die Taste, die du ihm gegeben hast.
+
+## Tasten zurücksetzen
+
+- **Ein Kürzel.** Eine Zeile, deren Tasten vom Standard abweichen, zeigt beim Darüberfahren einen zweiten Button neben dem Stift, **Reset to Default** (Auf Standard zurücksetzen). Klicke darauf, und das Kürzel hat wieder seine Standardtasten.
+- **Alles.** **Reset All to Defaults** (Alle auf Standard zurücksetzen) steht neben **Close** unten im Dialog und am Ende der Seite Keyboard Shortcuts. Es fragt zuerst nach ("Reset All Shortcuts?") und sagt, wie viele Kürzel sich ändern. Klicke zum Bestätigen auf **Reset All**. Der Button ist ausgegraut, solange jede Taste schon der Standard ist.
+
+<Aside type="tip">
+Wenn eine Taste etwas tut, das du nicht erwartet hast, suche in der Liste nach der Taste selbst. Die Zeile, die sie hält, sagt dir, was sie tut, und Reset to Default ist gleich daneben, falls du sie versehentlich geändert hast.
+</Aside>
+
+## Deine Tasten auf deinen anderen Computern
+
+Eine Änderung wirkt in dem Moment, in dem du sie machst. CineLog speichert sie auf dem Gerät, das du nutzt, und schickt sie an dein Konto. Deine anderen Computer und Tablets übernehmen die Tasten des Kontos, wenn du dich dort das nächste Mal anmeldest oder die App öffnest.
+
+Wenn du eine Taste änderst, während du offline bist, bleibt sie auf dem Gerät und wird gesendet, wenn du dich das nächste Mal anmeldest. Reset All erreicht auch deine anderen Geräte.
+
+Ein Satz Tasten gilt für jede Plattform. Ein Kürzel, das du auf einem Mac auf `Cmd + Shift + D` legst, ist unter Windows `Ctrl + Shift + D`.
+
+## Die Taste eines Buttons sehen
+
+Du brauchst die Liste nicht, um eine Taste zu lernen. Lass die Maus auf einem Button ruhen, der ein Kürzel hat, etwa **Import** im Script Editor oder **Add row** im AV Script, und ein kleines Badge mit seiner Taste wächst aus dem Button heraus. Dasselbe passiert, wenn du mit `Tab` zu dem Button gehst. Menüzeilen zeigen ihre Taste am rechten Ende. Beide zeigen immer deine aktuellen Tasten. Eine Änderung erscheint also sofort.
+
+Badges erscheinen nicht auf Touchscreens, und ein deaktivierter Button zeigt keines.
+
+## Was sich nicht ändern lässt
+
+- Im Pitch Deck sind Bold, Italic und Underline in einem Textfeld und die Tasten des Präsentationsmodus aufgeführt, damit du sie kennst, aber sie haben keinen Button Change Shortcut.
+- Tasten, die zu einem einzelnen Bedienelement gehören, sind keine Kürzel und stehen nicht in der Liste: `Shift + Return` für einen Zeilenumbruch im Drehbuch, `Tab` zwischen den Feldern der Titelseite, die Pfeile und `Enter` in der Suchleiste und die Zifferntasten im Tag-Editor des Drehbuchauszugs. Die Seite [Tastenkürzel](/de/keyboardshortcuts#tasten-die-nicht-in-der-liste-stehen) führt sie auf.
+
+## Auf einem Tablet oder Smartphone
+
+Auf einem iPad oder einem Android-Tablet mit Hardware-Tastatur funktioniert alles auf dieser Seite genauso. Ein iPad nutzt `Cmd`.
+
+Auf einem Smartphone mit Hardware-Tastatur funktionieren die Kürzel, und `Cmd / Ctrl + K` öffnet die Liste. Dort ist die Liste aber nur zum Lesen und zum Ausführen von Befehlen da: Sie hat kein Change Shortcut, Reset to Default oder Reset All to Defaults. Dasselbe gilt in jedem Fenster, das so schmal ist wie ein Smartphone. Ändere deine Tasten auf einem Computer oder Tablet, und das Smartphone übernimmt sie aus deinem Konto.
+
+## Wenn das nicht funktioniert
+
+*Ein Kürzel tut nichts.* Prüfe, ob du auf der richtigen Seite bist: Die Kürzel einer Seite funktionieren nur dort, und Breakdown ist eine eigene Seite. Öffne dann die Liste mit `Cmd / Ctrl + K` und sieh dir die Zeile an. Wenn sie abgedunkelt ist, hat der Befehl hier gerade nichts, worauf er wirken kann, zum Beispiel Delete Selected, wenn nichts ausgewählt ist.
+
+*`Cmd / Ctrl + N` öffnet ein neues Browserfenster.* Der Browser behält diese Taste. Gib New Shot, New Row oder New Banner in der Liste eine andere Taste oder nutze den Button.
+
+*Ich habe eine Taste auf meinem Laptop geändert, aber mein Desktop-Rechner hat noch die alte.* Der Desktop-Rechner übernimmt deine Tasten, wenn du dort das nächste Mal die App öffnest oder dich anmeldest.
+
+*Auf einer Zeile ist kein Stift.* Entweder bist du auf einem Smartphone, wo die Liste zum Lesen da ist, oder diese Taste lässt sich nicht ändern.

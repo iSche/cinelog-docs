@@ -1,76 +1,135 @@
 ---
 title: Explorador de Medios
-lastUpdated: 2026-06-22
-description: "Sube, organiza y gestiona imágenes de previsualización y medios de referencia para los planos de tu producción."
+lastUpdated: 2026-12-08
+description: "La biblioteca de medios de tu espacio de trabajo: los archivos pertenecen al espacio de trabajo y cada proyecto usa lo que necesita. Carpetas, selección, el visor, dónde se usa un archivo, eliminar, restaurar y compartir."
 ---
-import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 
-Manejar gigabytes de fotos de localización, vídeos de referencia y fotogramas de storyboard es crucial para la producción cinematográfica. El Explorador de Medios de CineLog proporciona capacidades completas de gestión de archivos, impulsadas por un motor de subida inteligente diseñado para que sigas trabajando con fluidez incluso cuando tu conexión a internet es deficiente.
+El Explorador de Medios contiene los archivos de tu producción: fotos de localizaciones, fotogramas de referencia, imágenes de PreVis y de storyboard, PDF, audio y vídeo. Los archivos pertenecen a tu espacio de trabajo, no a un proyecto. Cada proyecto usa los archivos que necesita, así que una foto que subiste para una película puede ir a la siguiente sin subirla otra vez.
 
-## Capacidades principales
+Ábrelo desde el menú **More** (más) mientras hay un proyecto abierto. En un teléfono está en el panel **More**.
 
-<CardGrid>
-<Card title="Enfoque de pantalla dual">
-  Accede a tus medios a través del completo Explorador de Medios global del proyecto o de la Pantalla Simplificada de Medios contextual de cada funcionalidad.
-</Card>
+## Project y Workspace
 
-<Card title="Procesamiento local instantáneo">
-  Antes de enviar nada a la nube, las imágenes se procesan en miniaturas de forma local en tu dispositivo, garantizando que tengas referencia visual inmediata sin esperar a que se completen las subidas.
-</Card>
+Un interruptor **Project** / **Workspace** (proyecto / espacio de trabajo) en la parte superior del panel de carpetas elige lo que ves.
 
-<Card title="Subidas en segundo plano resistentes">
-  Las transferencias de archivos ocurren totalmente en segundo plano. Si pierdes la conexión a mitad de una subida, el archivo se vuelve a poner en cola y un servicio en segundo plano lo vuelve a subir por ti, la próxima vez que te reconectes o reabras la app.
-</Card>
+- **Project** muestra los archivos que usa el proyecto abierto, en las carpetas de ese proyecto. El explorador se abre aquí.
+- **Workspace** muestra toda la biblioteca a la que tienes acceso. Su carpeta **Projects** contiene una carpeta por proyecto, y **Companies** y las carpetas que crees en este nivel están a su lado. Los archivos del nivel superior de la vista Workspace no están todavía en ningún proyecto.
 
-<Card title="Analíticas de almacenamiento">
-  Cálculo en tiempo real del espacio de almacenamiento usado por proyecto con desgloses por funcionalidad y tipo de archivo.
-</Card>
-</CardGrid>
+El propietario del espacio de trabajo ve toda la biblioteca. Los demás miembros ven los archivos de sus proyectos y lo que el propietario haya compartido con ellos (consulta [Compartir](#compartir)).
 
-## Uso detallado y flujos de trabajo
+En un ordenador o una tablet las carpetas son un panel a la izquierda. **Folders** (carpetas) en la barra de herramientas lo muestra o lo oculta, y la ruta que hay a su lado abre cualquier carpeta por encima de aquella en la que estás. En un teléfono, toca el nombre de la parte superior de la pantalla (dice **All Files**, todos los archivos, en el nivel superior) para abrir las carpetas como un panel inferior, con el mismo interruptor arriba.
 
-### Subidas de archivos inteligentes
+## Subir archivos
 
-Disponibilidad instantánea (Previsualización)
+**Upload** (subir) en la barra de herramientas abre un menú:
 
-Como CineLog prioriza tu dispositivo local, la app genera al instante una miniatura local optimizada para que puedas seguir ordenando, viendo y organizando tus Planos inmediatamente. Nunca tienes que esperar a que termine una subida para seguir trabajando.
+- **Upload Files** (subir archivos) elige archivos de tu dispositivo.
+- **Upload Folder** (subir carpeta) elige una carpeta y sube todas las imágenes, los vídeos, los archivos de audio y los PDF que contiene, subcarpetas incluidas. Todo lo demás se salta. No se ofrece en el navegador.
+- **Find on /refs** (buscar en /refs) busca en la biblioteca de fotogramas de películas [/refs](https://therefs.org) y añade los que elijas. Consulta [Fotogramas de Referencia](/es/referenceframes).
 
-Sincronización en segundo plano
+En un teléfono, el botón de subida pregunta por **Files** (archivos), **Photo Library** (fototeca) o **Find on /refs**. **Photo Library** trae las imágenes con el tamaño con el que las hizo la cámara.
 
-La app transmite de forma segura el archivo original pesado directamente al almacenamiento en la nube en segundo plano.
+Los archivos nuevos llegan a la carpeta que tienes abierta. Si no puedes añadir archivos a esa carpeta, Upload aparece atenuado y su texto de ayuda dice por qué.
 
-Recuperación
+Las subidas se ejecutan en segundo plano, así que puedes seguir trabajando mientras avanzan. Un archivo cuya subida se cortó por una pérdida de conexión se sube de nuevo la próxima vez que estás en línea o abres la app. Cada archivo lleva dos pequeñas marcas en su esquina: una se ilumina cuando el archivo está en este dispositivo (**Available offline**, disponible sin conexión), la otra cuando está guardado en la nube (**Synced to cloud**, sincronizado con la nube).
 
-Si pierdes la conexión a mitad de una subida, CineLog pone el archivo en cola. Un servicio especializado en segundo plano recupera automáticamente las transferencias interrumpidas de forma silenciosa entre sesiones.
+El botón **Storage** (almacenamiento) de la barra de herramientas muestra cuánto ocupa la carpeta en pantalla y, para el propietario del espacio de trabajo, cuánto almacenamiento del espacio de trabajo se ha usado. Cada archivo cuenta para el almacenamiento del espacio de trabajo, que es de 50 MB en el plan gratuito y de 3 GB, 20 GB o 60 GB en los planes Filmmaker, Production Company y Studio, y cuando está lleno las subidas nuevas se rechazan hasta que liberes espacio o mejores el plan (consulta [Qué incluye el plan gratuito](/es/guides/free-plan)).
 
-### Operando las interfaces
+## Carpetas
 
-#### Explorador de Medios completo
+**New Folder** (nueva carpeta) en la barra de herramientas crea una carpeta dentro de la que tienes abierta. En un teléfono es el botón pequeño del final del título del panel de carpetas.
 
-Se accede a través del menú "MÁS" en la navegación principal del proyecto. Esta es tu interfaz completa de gestión de archivos a nivel de proyecto. Incluye filtrado global (por funcionalidad o estado), operaciones por lotes (eliminar varios seleccionados) y límites generales de analíticas de almacenamiento.
+Haz clic derecho en una carpeta, en el panel o como mosaico en la cuadrícula, para ver su menú: **New Folder**, **Rename** (renombrar), **Move To** (mover a), **Share** (el propietario, en carpetas del espacio de trabajo) y **Delete** (eliminar). En una pantalla táctil, mantén pulsada una carpeta en el panel. En un teléfono, cada mosaico de carpeta tiene un botón **Folder Actions** (acciones de carpeta). `F2` renombra la carpeta seleccionada, o aquella en la que estás.
 
-#### Pantalla simplificada de medios
+Las carpetas se quedan en su lado de la biblioteca. Una carpeta dentro de la carpeta de un proyecto pertenece a ese proyecto y se queda dentro de él, una carpeta en el nivel del espacio de trabajo se queda fuera de los proyectos, y **Projects** y **Companies** se quedan donde están.
 
-Se accede directamente desde funcionalidades individuales (p. ej. haciendo clic en el botón de previsualización de un plano). Esta es una vista ligera y enfocada, prefiltrada a ese elemento específico. Puedes subir, reordenar o eliminar archivos específicamente asociados a ese ítem sin perder el contexto.
+Eliminar una carpeta no elimina sus archivos. Se quedan en la biblioteca y pasan al nivel superior del proyecto de la carpeta, o del espacio de trabajo. Sus subcarpetas se eliminan con ella, y la confirmación dice cuántas.
 
-## Estados visuales y conciencia offline
+### Mover archivos
 
-Cada miniatura de medio siempre muestra una insignia de estado en la esquina inferior derecha con dos iconos que indican disponibilidad:
+Con un ratón o un trackpad, arrastra un archivo sobre un mosaico de carpeta o sobre una carpeta del panel. Una selección se mueve junta cuando arrastras cualquier archivo de ella. Una carpeta que no puede recibir lo que arrastras no acepta que lo sueltes.
 
-#### Pin offline
+En una pantalla táctil, selecciona los archivos y pulsa **Move to folder** (mover a carpeta) en la barra de selección (**Move to Folder** en un teléfono). Se abre una lista de carpetas. Las que no pueden recibir los archivos aparecen atenuadas, con el motivo al pasar el cursor. Elige una y pulsa **Move** (mover). Las carpetas se mueven de las mismas maneras.
 
-Siempre visible en la insignia de la esquina inferior derecha. Aparece brillante cuando el archivo está disponible en tu dispositivo, atenuado cuando no está almacenado localmente.
+Soltar un archivo sobre la carpeta de otro proyecto lo añade a ese proyecto y lo deja donde estaba: un archivo nunca se saca de un proyecto, solo se añade a más proyectos. El propietario del espacio de trabajo puede hacerlo con cualquier proyecto. Los demás miembros pueden hacerlo con el proyecto que tienen abierto.
 
-#### Nube completada
+## Seleccionar
 
-Siempre visible en la insignia de la esquina inferior derecha, junto al pin offline. Aparece brillante cuando está sincronizado con el CDN en la nube, atenuado cuando aún no se ha subido.
+Cómo se comporta una pulsación depende de con qué pulsas, no del dispositivo.
 
-## Consejos avanzados y particularidades por plataforma
+**Con un ratón o un trackpad:**
 
-### Exploración offline
+- Un clic selecciona un archivo o una carpeta. Un clic con `Cmd / Ctrl` añade un elemento o lo quita. Un clic con `Shift` selecciona todo desde el elemento en el que hiciste clic por última vez.
+- Un doble clic abre: un archivo en el visor, una carpeta entrando en ella.
+- Pulsar en el espacio vacío entre los mosaicos y arrastrar dibuja un recuadro. Todo lo que toca queda seleccionado. Mantén `Shift` para añadir a lo ya seleccionado, o `Cmd / Ctrl` para invertir cada mosaico que toca. Cerca del borde superior o inferior la cuadrícula se desplaza, y `Esc` durante el arrastre deja la selección como estaba.
+- Un clic en el espacio vacío limpia la selección.
 
-Si tomas fotos de exploración de localizaciones sin conexión a internet, puedes subirlas completamente dentro de CineLog. La app las almacena localmente, las vincula a tus escenas y pondrá en cola la subida en segundo plano automáticamente una vez que llegues a una zona con cobertura.
+**Con un dedo:**
 
-### Filtrado con selección múltiple
+- Un toque abre. Una pulsación larga empieza a seleccionar, y desde entonces un toque añade o quita.
+- **Select** (seleccionar; el icono de la casilla) empieza a seleccionar sin nada elegido. Está siempre en la barra de un teléfono, y en la barra de herramientas de una tablet mientras usas el modo táctil. La barra del teléfono dice entonces **Select Items** (seleccionar elementos).
+- Mientras seleccionas, arrastra de lado sobre los mosaicos para barrer: cada mosaico, desde el primero hasta el que está bajo tu dedo, queda seleccionado. Empieza en un mosaico seleccionado y el barrido quita mosaicos. Arrastra hacia atrás para deshacer parte de un barrido. Un arrastre hacia arriba o hacia abajo sigue desplazando.
+- **Cancel** (cancelar), **Unselect All** (deseleccionar todo) o **Clear Selection** (limpiar la selección) lo terminan.
 
-Al gestionar grandes cantidades de recursos descartados en el Explorador de Medios completo, usa la capacidad de selección múltiple para eliminar por lotes los archivos no utilizados de una sola vez y liberar tu cuota de almacenamiento.
+**Con el teclado**, una vez que has hecho clic en la cuadrícula: las teclas de flecha seleccionan el archivo o la carpeta siguiente, `Shift` con una flecha amplía la selección, `Cmd / Ctrl + A` selecciona todo lo que hay en la carpeta, `Enter` o `Space` abre, y `Esc` limpia. Estas teclas se pueden cambiar: consulta [Cambiar los atajos de teclado](/es/guides/keyboard-shortcuts).
+
+Con algo seleccionado, la barra de herramientas se convierte en la barra de selección: **Delete Selected (N)** (eliminar lo seleccionado), **Remove from project (N)** (quitar del proyecto), **Move to folder (N)**, **Share (1)** para un archivo de la biblioteca (el propietario, en la vista Workspace), **Download Selected (N)** (descargar lo seleccionado), **Select All** (seleccionar todo) y **Unselect All**. Cada una se muestra solo donde tienes permiso para hacerlo. Hacer clic derecho en un archivo abre las mismas acciones como un menú: **Open** (abrir), **Share**, **Download** (descargar), **Move to Folder**, **Remove from Project** y **Delete**.
+
+**Download** guarda los archivos en un ordenador y abre el panel de compartir en un teléfono o una tablet. En el navegador, descarga los archivos de uno en uno.
+
+## El visor
+
+Abrir un archivo lo muestra a pantalla completa, con el resto de la carpeta alrededor. **Previous** (anterior) y **Next** (siguiente) a los lados, o las teclas de flecha, pasan de uno a otro. **Close** (cerrar), `Esc` o un toque fuera de la imagen salen. Los vídeos, los archivos de audio y los PDF muestran el icono de su tipo y no se reproducen aquí.
+
+Los botones de la esquina superior derecha actúan sobre el archivo en pantalla: **Info**, **Share**, **Download**, **Move to Folder**, y después **Delete**, un poco apartado. Cada uno se muestra solo donde tienes permiso para usarlo.
+
+**Info** lista el nombre del archivo, **Type** (tipo), **Size** (tamaño), **Dimensions** (dimensiones), cuándo se subió (**Uploaded**), **Uploaded By** (subido por) y **Used In** (usado en): cada proyecto que usa el archivo y qué lo usa dentro de él, como "Rooftop: 2 shots, 1 pitch deck". En una ventana ancha es un panel junto a la imagen que se queda abierto mientras pasas de un archivo a otro. En un teléfono es un panel inferior.
+
+## Dónde se usa un archivo
+
+Antes de hacer limpieza, comprueba qué está haciendo un archivo.
+
+- Un archivo usado en dos o más proyectos lleva una etiqueta en su esquina, como **Used in 3 projects**.
+- **Info** en el visor lista cada proyecto y qué usa el archivo ahí.
+- **Display** (visualización) y después el filtro **Used In** reducen la cuadrícula: **This project only** (solo este proyecto), **Also elsewhere** (también en otros sitios), o **Unattached** (sin asignar) para los archivos que no están en ningún plano, diapositiva u otro elemento de ningún proyecto.
+
+**Display** también contiene el orden (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), los filtros **Type** y **Status**, **Include Subfolders** (incluir subcarpetas), el **Aspect Ratio** (relación de aspecto) de los mosaicos y el **Date Format** (formato de fecha). En un teléfono, Display es un botón de la barra.
+
+## Eliminar
+
+Selecciona los archivos y pulsa **Delete Selected (N)**, o pulsa `Delete`. Dentro de un proyecto, CineLog pregunta a qué te refieres:
+
+- **Remove from this project** (quitar de este proyecto) saca los archivos de este proyecto. Se quedan en la biblioteca y en cualquier otro sitio donde se usen.
+- **Delete file everywhere** (o **Delete files everywhere**, eliminar el archivo en todas partes) los elimina de todos los proyectos, objetos y diapositivas en los que se usan.
+
+Para el propietario del espacio de trabajo, y para cualquiera con acceso de edición a la biblioteca, el diálogo también lista bajo **Used In** dónde se usa cada archivo, así que puedes ver qué se llevaría una eliminación antes de pulsar. **Remove from project (N)** en la barra de selección abre el mismo diálogo con Remove ya elegido.
+
+Los demás miembros pueden eliminar un archivo en todas partes solo mientras ningún otro proyecto lo usa y no está archivado en una carpeta del espacio de trabajo. Si no, la opción aparece atenuada con el motivo, como "used in 1 other project", y **Remove from this project** es el camino. En la vista Workspace, fuera de todos los proyectos, no hay proyecto del que quitar, así que una eliminación ahí es siempre una eliminación en todas partes.
+
+### Recuperar un archivo
+
+Un archivo eliminado desde dentro de un proyecto, y que solo usaba ese proyecto, se puede recuperar durante 30 días. Abre la página **Updates** (actualizaciones) del proyecto, busca la eliminación y reviértela: el archivo vuelve al proyecto y a los planos en los que estaba. Undo (`Cmd / Ctrl + Z`) no recupera archivos. Consulta [Deshacer y Actualizaciones](/es/undo).
+
+Un archivo que quitaste de un proyecto sigue en la biblioteca, así que puedes añadirlo otra vez desde ahí. Un archivo eliminado en la vista Workspace, o eliminado en todas partes mientras otro proyecto también lo usaba, no se puede recuperar.
+
+## Compartir
+
+El propietario del espacio de trabajo puede compartir partes de la biblioteca con personas que no la tienen a través de sus proyectos.
+
+En la vista **Workspace**, abre una carpeta del nivel del espacio de trabajo (fuera de **Projects**) y pulsa **Share** en la barra de herramientas, o haz clic derecho en la carpeta y elige **Share**. En lo más alto de la vista Workspace, **Share** comparte toda la biblioteca. Para compartir un archivo, selecciónalo y pulsa **Share (1)**, o usa **Share** en el visor.
+
+En el panel, elige **View** (ver) o **Edit** (editar), escribe un nombre, un correo o un rol bajo **Add People or Roles** (añadir personas o roles), y elige el resultado. **View** les deja ver los archivos. **Edit** les deja además cambiarlos y eliminarlos. Compartir con un rol llega a todos los que tienen ese rol en cualquiera de los proyectos del espacio de trabajo, mientras lo tengan. Cada persona o rol que has añadido tiene su propio interruptor View / Edit y un botón **Remove Access** (quitar acceso), y cada cambio se guarda en el momento en que lo haces.
+
+Las carpetas de proyecto no se comparten desde aquí. Quién ve los archivos de un proyecto lo fijan los roles de ese proyecto: consulta [Roles y acceso](/es/guides/roles-and-access).
+
+## La misma biblioteca en los selectores
+
+No necesitas tener abierto el Explorador de Medios para reutilizar un archivo.
+
+- **Choose from Media Library** (elegir de la biblioteca de medios) en un hueco de PreVis vacío abre el diálogo de PreVis del plano en su pestaña **Library** (biblioteca). Muestra toda la biblioteca, empezando por la carpeta del proyecto. Elige archivos de cualquier carpeta y pulsa **Choose** (elegir): van al plano, y un archivo de fuera del proyecto se añade al proyecto al mismo tiempo.
+- El selector de archivos que se abre cuando eliges una imagen en un [pitch deck](/es/pitchdeck) tiene el mismo interruptor **Project** / **Workspace** sobre sus carpetas. Elige desde cualquiera de las dos vistas y pulsa **Choose**. Un archivo de otro sitio se añade al proyecto en el momento en que lo eliges.
+
+<Aside type="tip">
+En [La biblioteca de medios](/es/guides/media-library) hay un recorrido para reutilizar un archivo, organizar carpetas, hacer limpieza y compartir.
+</Aside>

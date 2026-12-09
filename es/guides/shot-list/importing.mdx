@@ -1,0 +1,152 @@
+---
+title: Importar una lista de planos
+lastUpdated: 2026-12-08
+description: "Trae a CineLog una lista de planos desde una hoja de cálculo: Excel, CSV, TSV o JSON. Empareja tus columnas, comprueba cómo se leyeron las escenas y los planos, añade a tu lista o reemplázala, y pon las hojas por día de un libro en sus días de rodaje."
+---
+
+Esta guía da por sabidos los [Conceptos básicos](/es/guides/introduction) y los [Fundamentos de la lista de planos](/es/guides/shot-list/essentials).
+
+Muchas listas de planos nacen en una hoja de cálculo. La importación de la Lista de Planos lee ese archivo, te muestra cómo lo entendió y te deja corregir lo que entendió mal antes de que se escriba nada. Nada cambia en tu proyecto hasta el último botón. Cancela en cualquier paso y el proyecto se queda como estaba.
+
+## Iniciar una importación
+
+En escritorio y tablet, haz clic en **Import** (importar) en la barra superior de la lista de planos Lineal, entre Export y los botones de la derecha. En un teléfono, es el icono de importar de la barra de la app, justo después de Export. En una lista de planos vacía, la frase del centro de la página también tiene un enlace: "Start by adding a new shot or **import a shot list**." (empieza añadiendo un plano nuevo o importa una lista de planos).
+
+Import no está en la barra de un día de producción. Los planos importados van a la lista Lineal, y tú eliges si además van a un día de rodaje (consulta [Días de rodaje](#días-de-rodaje) más abajo).
+
+Solo los miembros que pueden editar la Lista de Planos ven Import. No trae atajo de teclado de fábrica. Aparece en **Keyboard Shortcuts** (atajos de teclado, `Cmd / Ctrl + K`) como **Import**, donde puedes ejecutarlo o darle una tecla propia. Consulta [Cambiar los atajos de teclado](/es/guides/keyboard-shortcuts).
+
+Primero se abre el selector de archivos de tu sistema. Elige el archivo y el diálogo de importación, **Import Shot List** (importar lista de planos), se abre en su primer paso. En un teléfono el diálogo es un panel alto con los mismos pasos.
+
+## Archivos que lee
+
+| Archivo | Cómo se lee |
+|---|---|
+| Libro de Excel (`.xlsx`) | De Excel, o de la exportación a Excel de cualquier app de hojas de cálculo. Un libro con varias hojas tiene un primer paso adicional, [Choose Sheets](#libros-con-varias-hojas). |
+| CSV (`.csv`, `.txt`) | Coma, punto y coma, tabulador o barra vertical entre valores. CineLog averigua cuál usa el archivo. |
+| TSV (`.tsv`) | Tabulador entre valores. |
+| JSON (`.json`) | Una lista de objetos, uno por plano, todos con las mismas claves. Los valores anidados también se leen. |
+
+CineLog reconoce el tipo de archivo por lo que hay dentro, no por su nombre, así que un libro que alguien renombró a `.csv` se sigue leyendo como libro.
+
+Algunos archivos se rechazan, cada uno con un mensaje que dice qué hacer:
+
+- Un archivo de Excel antiguo (`.xls`): guárdalo como `.xlsx` o CSV y luego impórtalo.
+- Un libro guardado con contraseña: guarda una copia sin la contraseña.
+- Cualquier otra cosa, como un archivo `.numbers` o un documento: guárdalo primero como `.xlsx` o CSV.
+
+### Límites con los que puedes toparte
+
+- **2.000 filas** en una importación. En un libro, son todas las hojas que marcas, sumadas.
+- **60 columnas** y **20 hojas**.
+- **5 MB** para un archivo CSV, TSV o JSON. Un libro puede ser mucho más grande, hasta 200 MB, porque las imágenes que contiene nunca se leen.
+- **2.000 caracteres** en una celda. Un valor más largo se deja fuera, y el Summary (resumen) lo cuenta.
+- **15 columnas nuevas** en una importación (más abajo hay más sobre las columnas nuevas).
+
+### La fila de encabezado
+
+CineLog busca tu fila de encabezado entre las diez primeras filas del archivo: la fila cuyas celdas nombran columnas, como "Scene", "Shot", "Description". Las filas de título que hay encima, como el nombre del proyecto o una fecha, se saltan. Si el archivo no tiene ninguna fila de encabezado, sus columnas entran como "Column 1", "Column 2" y así sucesivamente, y el primer paso ofrece un interruptor, **First Row Is a Header** (la primera fila es un encabezado), por si CineLog se equivocó.
+
+## Libros con varias hojas
+
+Muchas listas de planos tienen una hoja por día de rodaje. Cuando un libro tiene más de una hoja con filas, el primer paso es **Choose Sheets** (elegir hojas): una fila por hoja, con una casilla, los nombres de las columnas de la hoja y cuántas filas contiene.
+
+CineLog marca las hojas que se leen como listas de planos. Una lista de atrezo o una lista de elenco que estén al lado se quedan sin marcar, y puedes marcarlas a mano. Una hoja que repite los planos de una hoja anterior también se queda sin marcar, y lo dice debajo de su nombre, por ejemplo "Same shots as DAY 1" (los mismos planos que DAY 1). **Select All** (seleccionar todo) y **Unselect All** (deseleccionar todo) están encima de la lista.
+
+Cada hoja que marcas forma parte de una sola importación. Emparejas las columnas una vez para todas, y luego compruebas escenas y planos hoja por hoja: el nombre del paso dice cuál, como "Scenes and Shots · Day 2 (2 of 4)". La importación entera, con todas las hojas, se deshace de una vez.
+
+## Paso 1: Match Columns
+
+Cada columna de tu archivo tiene una fila. A la izquierda, bajo **In Your File** (en tu archivo), su encabezado y sus primeros valores. A la derecha, bajo **In CineLog** (en CineLog), la columna a la que va. CineLog elige una correspondencia para cada una antes de que empieces, por el nombre del encabezado o por los propios valores: una columna con `CU`, `MS`, `WS` se empareja con Shot Type se llame como se llame.
+
+Abre el selector de cualquier fila para cambiarla. Las opciones vienen en tres grupos:
+
+- **Shot:** Scene and Shot (una celda como "12A"), Shot, Description, Notes, Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate, Aspect Ratio, Estimated Time, Sound, VFX, Status.
+- **Scene:** Scene (el número), Scene Heading (como "INT. KITCHEN - DAY"), Location, INT/EXT, Time of Day.
+- **Custom:** las columnas personalizadas de tu proyecto.
+
+**Skip** (omitir), arriba del todo, deja fuera una columna. La mayoría de las columnas de CineLog admiten una sola columna de tu archivo. Si eliges una que ya está ocupada, se mueve, y el selector dice qué columna la tenía ("Used by Size"). Description, Notes y las columnas personalizadas pueden recibir varias de tus columnas a la vez. Sus valores se unen en líneas separadas, y en Notes cada parte lleva delante su encabezado, como "Gear: Dolly".
+
+### Columnas que CineLog no tiene
+
+Una columna tuya que no coincide con nada pero contiene valores, como "Talent" o "Props", empieza en **New column "Talent"** (columna nueva). La importación añade entonces a tu lista de planos una columna de texto con ese nombre, para que no se pierda nada de lo que escribiste. Si el nombre ya está ocupado, la columna nueva recibe un número detrás. Pon la fila en **Skip** si prefieres dejar fuera la columna. Una importación puede añadir hasta 15 columnas nuevas.
+
+Debajo de la lista, una línea cuenta lo que está emparejado, como "124 rows · 9 of 12 columns matched". **Next** (siguiente) permanece desactivado hasta que hay al menos una columna emparejada. **Choose Another File** (elegir otro archivo) empieza de nuevo con un archivo distinto.
+
+### Añadir o reemplazar
+
+Si el proyecto ya tiene una lista de planos, hay un selector encima de las columnas: **Add to Shot List** (añadir a la lista de planos) o **Replace Shot List** (reemplazar la lista de planos). De entrada está seleccionado Add. Lo que hace cada uno se explica en [Añadir a la lista o reemplazarla](#añadir-a-la-lista-o-reemplazarla) más abajo.
+
+## Paso 2: Scenes and Shots
+
+Este paso muestra cada fila de tu archivo tal como la leyó la importación: una escena, un plano o una fila que se deja fuera. Cada fila tiene un menú pequeño con **Scene**, **Shot** y **Leave Out** (dejar fuera), para que puedas cambiar cómo se lee cualquier fila. Cambiar una fila actualiza enseguida las filas que tiene debajo.
+
+- **Las filas de escena** son las líneas entre planos que inician una escena, como `SCENE 5`, `5. INT. KITCHEN - DAY`, o un encabezado suelto. Una fila de escena muestra su número en un campo que puedes cambiar, el encabezado que tendrá la escena (como "INT. KITCHEN · Day") y una etiqueta: **New** para una escena que la importación crea, **Exists** para una escena que tu lista de planos ya tiene (los planos se unen a ella), o **No Shots** cuando no hay nada debajo, así que no se crea nada.
+- **Las filas de plano** muestran el nombre que el archivo da al plano, el principio de su descripción y, en un campo, el nombre que tendrá en CineLog, como `12A`. La letra de un plano se conserva (`12C` sigue siendo `12C`), un número se convierte en la letra de esa posición (`3.2` pasa a ser `3B`), y un plano sin nombre utilizable recibe la siguiente letra libre. Si el nombre ya está ocupado, se usa la siguiente letra libre y la fila lo dice, por ejemplo "3A is taken." (3A está ocupado). Puedes escribir tú cualquier nombre.
+- **Las filas que se dejan fuera** llevan su motivo: Empty, Header again (un encabezado repetido por un salto de página), Total, Day break (líneas como `LUNCH` o `COMPANY MOVE`, o una línea de horario con una hora), o Note. Una fila que se deja fuera se puede convertir en plano o en escena.
+
+Encima de las filas hay un recuento como "118 shots · 12 scenes · 9 rows left out", y un filtro: **All**, **Unsure**, **Renamed**, **Left Out**. Cuando la importación no estaba segura de algunas filas, el paso se abre en Unsure (dudosas) y te dice cuántas hay que revisar.
+
+Encima de las filas aparecen algunos ajustes cuando tu archivo los necesita:
+
+- **Scene for Shots With No Scene** (escena para los planos sin escena): adónde van los planos cuando el archivo nunca dice en qué escena están.
+- **New Scene When Location Changes** (escena nueva cuando cambia la localización): para un archivo con una columna Location pero sin números de escena. Activado por defecto, inicia una escena nueva cada vez que la localización cambia de un plano al siguiente, y una localización a la que el archivo vuelve regresa a su escena.
+- **Continue Scene Numbers Across Sheets** (continuar los números de escena entre hojas): para un libro cuyas hojas por día empiezan cada una sus escenas en 1. Activado, las escenas de cada hoja se numeran a continuación de las hojas anteriores. Desactivado, el mismo número significa la misma escena.
+
+### Días de rodaje
+
+El paso de cada hoja tiene un menú **Shooting Day** (día de rodaje). Empieza en **No Day** (sin día), que pone los planos solo en la lista Lineal. Elige un día ("Day 1", "Day 2" y así sucesivamente) y los planos de esa hoja van también a ese día del calendario, en el orden de filas de la hoja, después de lo que el día ya contenga. Un día que ya tiene planos muestra al lado cuántos. Elegir un día que el proyecto todavía no tiene lo crea.
+
+Así es como un libro con una hoja por día de rodaje cae en sus días de una sola vez: fija el Shooting Day de cada hoja a medida que pasas por ellas. Un CSV simple tiene el mismo menú.
+
+Las líneas de horario de la hoja, como `CREW CALL` o `LUNCH`, se quedan fuera. No se convierten en banners.
+
+## Paso 3: Check Values
+
+Este paso aparece solo cuando algunos valores no se pudieron leer, por ejemplo un tipo de plano escrito como `HERO` o un movimiento escrito como `STATIC / WHIP PAN`. Cada valor distinto tiene una fila, agrupada por columna, con cuántos planos lo llevan.
+
+Para cada valor, elige una de las opciones de CineLog, una sugerencia, **Skip** (la celda se queda vacía, y el plano se importa igualmente) o **Add** (añadir) para crearlo como opción nueva de esa columna, como **Add "Tracking-ish"**. **Skip All** (omitir todo) y **Add All as New** (añadir todo como nuevo) responden a todas las filas a la vez. Las opciones nuevas se suman a la lista de la columna como si las hubieras escrito en una celda.
+
+## Paso 4: Summary
+
+El Summary dice en líneas sencillas lo que la importación está a punto de hacer: cuántos planos en cuántas escenas, qué hojas, qué días de rodaje, opciones nuevas y columnas nuevas, valores que se dejan vacíos y filas que se dejan fuera. Con Replace, la primera línea dice lo que desaparece.
+
+Haz clic en **Import** para escribirlo. Con Replace el botón dice **Replace and Import** (reemplazar e importar), y CineLog pregunta una vez más, **Replace Shot List?**, antes de empezar. Una barra de progreso avanza mientras la importación escribe. Cuando termina, el diálogo se cierra, un mensaje dice cuántos planos entraron, como "Imported 124 shots.", y la lista se desplaza hasta el primero.
+
+## Añadir a la lista o reemplazarla
+
+- **Add to Shot List** conserva todo lo que tienes. Se crean las escenas nuevas. Los planos de una escena que ya tienes se unen a ella después de su último plano, y el encabezado de esa escena no cambia.
+- **Replace Shot List** vacía primero la lista de planos: todos los planos, escenas y banners. Los planos se llevan consigo sus fotogramas de storyboard (las imágenes se quedan en tu biblioteca de medios), sus filas del Guion AV y sus lugares en los días de rodaje. Las órdenes de rodaje se quedan pero pierden su horario, y el Summary te dice cuántas. Tu guion, su desglose, tus columnas y sus opciones, y Elenco y Equipo no se tocan.
+
+## Deshacer
+
+La importación entera es un solo paso en el **Undo** de la Lista de Planos, por muchas hojas que haya leído, Replace incluido. Undo repone la lista anterior, con los planos que había puesto en días de rodaje. Consulta [Deshacer y Actualizaciones](/es/undo).
+
+Una importación muy grande, con más de 5.000 cambios, no se puede deshacer. En ese caso el Summary y la pregunta de Replace terminan los dos con "This cannot be undone." (esto no se puede deshacer).
+
+## En el plan gratuito
+
+El plan gratuito incluye hasta 50 planos y 25 escenas por proyecto, y la importación cuenta para los dos límites (consulta [Qué incluye el plan gratuito](/es/guides/free-plan)). Cuando una importación superaría un límite, el Summary dice cuántos caben, por ejemplo "Your free plan includes up to 50 shots per project. The first 10 of 124 shots fit.", y ofrece **Import First 10** (importar los 10 primeros) y **Upgrade** (mejorar el plan). Import First conserva los primeros planos, en el orden del archivo, que caben en los dos límites.
+
+## Lo que no se importa
+
+- Una columna Day. En su lugar, pon hojas enteras en un día con [Shooting Day](#días-de-rodaje).
+- Elenco y Equipo y las imágenes de PreVis. Añádelos después en la lista de planos.
+- Los nombres de plano propios de tu archivo. Los planos reciben nombres de CineLog, como se muestra en el Paso 2.
+- Los cortes de día y las líneas de horario. Se dejan fuera, no se convierten en banners.
+
+## Si esto no funciona
+
+*"This file has no rows to import."* El archivo, o la hoja, está vacío, o todo lo que contiene está en blanco. Comprueba que elegiste el archivo correcto.
+
+*"Old Excel files (.xls) cannot be read."* Abre el archivo en tu app de hojas de cálculo y guárdalo como `.xlsx` o CSV.
+
+*"This file has 2,431 rows."* Una importación admite hasta 2.000 filas. Divide el archivo, o desmarca algunas hojas e impórtalas por separado.
+
+*Next está atenuado en Match Columns.* Todavía no hay ninguna columna emparejada. Empareja al menos una, normalmente Description o Scene and Shot.
+
+*Next está atenuado en Scenes and Shots.* Hay un nombre de plano que corregir ("2 names need fixing."), o ninguna fila es todavía un plano. Usa el filtro Renamed y luego escribe un número de escena y una letra, como `3B`.
+
+*Todo cayó en la escena 1.* Tu archivo nunca dice en qué escena está un plano. Fija **Scene for Shots With No Scene**, marca las filas de escena como Scene o, si el archivo tiene localizaciones, activa **New Scene When Location Changes**.
+
+*"The shot list changed while the import was open."* Alguien cambió la Lista de Planos en otro dispositivo mientras importabas. Revisa el Summary otra vez e importa.

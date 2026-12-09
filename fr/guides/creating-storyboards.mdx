@@ -1,44 +1,48 @@
 ---
 title: Storyboards
-lastUpdated: 2026-07-11
-description: "Planification visuelle de tout ton projet, regroupée par scène — cadres de prévisualisation par plan, disposition linéaire ou en grille, export en PDF. Réorganiser un storyboard réorganise les plans sous-jacents."
+lastUpdated: 2026-12-08
+description: "La planification visuelle de tout ton projet, regroupée par scène : images PreVis par plan, disposition linéaire ou en grille, export en PDF. Réordonner un storyboard réordonne les plans sous-jacents."
 ---
 
-Un storyboard dans CineLog est une vue visuelle des plans de tout ton projet, regroupés par scène, avec des cadres de prévisualisation attachés. Ce n'est pas une copie distincte des données — il se superpose au découpage technique, donc réorganiser un storyboard réorganise les plans sous-jacents.
+Un storyboard dans CineLog est une vue visuelle des plans de tout ton projet, regroupés par scène, avec des images PreVis attachées. Ce n'est pas une copie séparée des données : il repose sur le découpage technique, donc réordonner un storyboard réordonne les plans sous-jacents.
 
 Ce guide suppose [Les bases](/fr/guides/introduction).
 
 ## Ce qu'est un storyboard
 
-Une vue des plans de tout ton projet, regroupés par scène, montrant les cadres de prévisualisation et les principaux champs des plans. Les deux dispositions font défiler toutes les scènes dans une seule vue continue, avec des repères de scène entre les scènes — le sélecteur de scène dans la barre d'outils saute vers une scène plutôt que de filtrer dessus. Il ne duplique pas les plans ; c'est une couche au-dessus du découpage technique.
+Une vue des plans de tout ton projet, regroupés par scène, qui montre les images PreVis et les principaux champs des plans. Les deux dispositions font défiler toutes les scènes dans une seule vue continue, avec des repères entre les scènes : le sélecteur de scène de la barre d'outils saute à une scène au lieu de filtrer sur elle. Il ne duplique pas les plans. C'est une couche au-dessus du découpage technique.
 
 ## Dispositions
 
 Deux modes d'affichage :
 
-- **Linéaire** — une bande horizontale de panneaux de plans côte à côte sur bureau et tablette ; sur téléphone, un carrousel plein écran montrant un plan à la fois. Idéal pour les présentations de révision.
-- **Grille** — plusieurs plans côte à côte dans une grille redimensionnable. Idéal pour une référence d'un coup d'œil.
+- **Linear** (linéaire) : une bande horizontale de cases de plans côte à côte sur ordinateur et tablette. Sur téléphone, un carrousel plein écran qui montre un plan à la fois. Bien pour les présentations de revue.
+- **Grid** (grille) : plusieurs plans côte à côte dans une grille redimensionnable. Bien pour une référence en un coup d'œil.
 
-Bascule depuis l'entrée Storyboard dans la barre latérale sur bureau (Linéaire est le mode par défaut ; choisis « Grid View » pour basculer). Sur téléphone, utilise la pastille Linéaire/Grille en bas de l'écran.
+Change de mode depuis l'entrée Storyboard de la barre latérale sur ordinateur (Linear est le mode par défaut, choisis "Grid View" pour changer). Sur téléphone, utilise la pastille Linear/Grid en bas de l'écran.
 
-## Ajouter des cadres de prévisualisation
+## Ajouter des images PreVis
 
-Touche une cellule de prévisualisation vide sur un plan. Le sélecteur d'images de ton appareil s'ouvre — galerie photo sur téléphone, explorateur de fichiers sur bureau. Les images que tu sélectionnes sont téléversées directement sur ce plan, et elles apparaissent dans la bibliothèque de médias du projet sous celui-ci.
+Touche une cellule PreVis vide sur un plan. CineLog demande d'où vient l'image :
 
-Les cadres appartiennent à leur plan — un cadre n'est jamais partagé entre plans, donc modifier les cadres d'un plan n'affecte jamais un autre. Pour ajouter, remplacer ou supprimer des cadres sur un plan qui a déjà une prévisualisation, utilise la boîte de dialogue Manage PreVis Files depuis la superposition de prévisualisation du découpage technique.
+- **Choose from Media Library** (choisir dans la bibliothèque de médias) ouvre la boîte de dialogue PreVis du plan sur son onglet **Library** (bibliothèque), qui affiche toute la bibliothèque de ton espace de travail. Choisis des images de n'importe quel projet ou dossier et appuie sur **Choose** (choisir).
+- **Upload from Computer** (téléverser depuis l'ordinateur, il indique Phone, Tablet ou Device selon l'appareil sur lequel tu es) ouvre le sélecteur de ton appareil. Les images sont téléversées sur ce plan et apparaissent dans l'[Explorateur de Médias](/fr/mediaexplorer) du projet.
+- **Find on /refs** (trouver sur /refs) cherche dans la bibliothèque d'images de films [/refs](https://therefs.org), et les images que tu ajoutes deviennent les PreVis du plan. Voir [Images de Référence](/fr/referenceframes).
 
-## Réorganiser les cadres
+Une image est un seul fichier dans ta bibliothèque, attaché aux plans qui l'utilisent. La même image peut se trouver sur deux plans, ou dans deux projets, sans deuxième téléversement, et la retirer d'un plan la laisse sur les autres. Pour ajouter, réordonner ou retirer des images sur un plan qui a déjà des PreVis, ouvre sa boîte de dialogue PreVis : **Manage PreVis Files** (gérer les fichiers PreVis) dans la superposition PreVis du découpage technique, ou **Manage PreVis** dans la vue agrandie du storyboard. Là, **Unassign Selected (N)** (désattribuer la sélection) retire des images du plan et les garde dans la bibliothèque. **Delete Selected (N)** (supprimer la sélection) demande s'il faut retirer les fichiers du projet ou les supprimer partout.
 
-En disposition Grille, fais glisser les plans pour réorganiser — la disposition Linéaire et le carrousel du téléphone ne prennent pas en charge la réorganisation par glisser. La réorganisation s'applique aux plans sous-jacents — il n'y a pas d'« ordre du storyboard » séparé qui divergerait de l'ordre des plans. Les lettres de plan se mettent à jour en conséquence.
+## Réordonner les images
+
+En disposition Grid, fais glisser les plans pour les réordonner. Linear et le carrousel du téléphone ne prennent pas en charge le réordonnancement par glissement. Le réordonnancement s'applique aux plans sous-jacents : il n'existe pas d'« ordre du storyboard » séparé qui s'écarterait de l'ordre des plans. Les lettres des plans se mettent à jour en conséquence.
 
 ## Paramètres d'affichage (par storyboard)
 
-Colonnes de grille, espacement, format d'image (Flexible par défaut — les proportions natives de chaque cadre — ou un ratio fixe comme 16:9, 4:3 ou 2,35:1). Ajuste depuis la barre d'outils.
+Colonnes de la grille, espacement, format d'image (Flexible par défaut, c'est-à-dire les proportions d'origine de chaque image, ou un format fixe comme 16:9, 4:3 ou 2.35:1). Règle-les depuis la barre d'outils.
 
 ## Export
 
-`Cmd / Ctrl + P` exporte le storyboard en PDF, rendu localement.
+**Export** dans la barre ouvre **Export Storyboard** (exporter le storyboard), qui enregistre le storyboard en PDF créé sur ton appareil. `Cmd / Ctrl + P` l'ouvre aussi.
 
 ## Si ça ne marche pas
 
-*« J'ai réorganisé mon storyboard et maintenant les lettres de mes plans ont changé. »* Attendu. Réorganiser un storyboard réorganise les plans sous-jacents ; il n'y a pas d'ordre de storyboard séparé.
+*« J'ai réordonné mon storyboard et maintenant les lettres de mes plans ont changé. »* C'est normal. Réordonner un storyboard réordonne les plans sous-jacents. Il n'existe pas d'ordre du storyboard séparé.

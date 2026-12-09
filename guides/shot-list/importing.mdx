@@ -1,0 +1,152 @@
+---
+title: Importing a shot list
+lastUpdated: 2026-12-08
+description: "Bring a shot list from a spreadsheet into CineLog: Excel, CSV, TSV or JSON. Match your columns, check how scenes and shots were read, add to your list or replace it, and put a workbook's day sheets on their shooting days."
+---
+
+This guide assumes [The basics](/guides/introduction) and [Shot list essentials](/guides/shot-list/essentials).
+
+A lot of shot lists start life in a spreadsheet. The Shot List's import reads that file, shows you how it understood it, and lets you fix what it got wrong before anything is written. Nothing changes in your project until the last button. Cancel at any step and the project stays as it was.
+
+## Starting an import
+
+On desktop and tablet, click **Import** on the Linear Shot List's top bar, between Export and the buttons on the right. On a phone, it's the import icon in the app bar, right after Export. On an empty shot list, the sentence in the middle of the page has a link too: "Start by adding a new shot or **import a shot list**."
+
+Import isn't on a production day's bar. Imported shots go to the Linear list, and you choose whether they also go on a shooting day (see [Shooting days](#shooting-days) below).
+
+Only members who can edit the Shot List see Import. It has no keyboard shortcut out of the box. It's listed in **Keyboard Shortcuts** (`Cmd / Ctrl + K`) as **Import**, where you can run it or give it a key of your own; see [Changing keyboard shortcuts](/guides/keyboard-shortcuts).
+
+Your system's file picker opens first. Pick the file and the import dialog, **Import Shot List**, opens on its first step. On a phone the dialog is a tall sheet with the same steps.
+
+## Files it reads
+
+| File | How it's read |
+|---|---|
+| Excel workbook (`.xlsx`) | From Excel, or from any spreadsheet app's Excel export. A workbook with several sheets gets an extra first step, [Choose Sheets](#workbooks-with-several-sheets). |
+| CSV (`.csv`, `.txt`) | Comma, semicolon, tab or pipe between values. CineLog works out which one the file uses. |
+| TSV (`.tsv`) | Tab between values. |
+| JSON (`.json`) | A list of objects, one per shot, each with the same keys. Nested values are read too. |
+
+CineLog tells the kind of file from what's inside it, not from its name, so a workbook someone renamed to `.csv` still reads as a workbook.
+
+Some files are refused, each with a message that says what to do:
+
+- An old Excel file (`.xls`): save it as `.xlsx` or CSV, then import it.
+- A workbook saved with a password: save a copy without the password.
+- Anything else, like a `.numbers` file or a document: save it as `.xlsx` or CSV first.
+
+### Limits you might hit
+
+- **2,000 rows** in one import. For a workbook, that's every sheet you tick, added together.
+- **60 columns** and **20 sheets**.
+- **5 MB** for a CSV, TSV or JSON file. A workbook can be much larger, up to 200 MB, because pictures inside it are never read.
+- **2,000 characters** in one cell. A longer value is left out, and the Summary counts it.
+- **15 new columns** in one import (more on new columns below).
+
+### The header row
+
+CineLog looks for your header row among the first ten rows of the file: the row whose cells name columns, like "Scene", "Shot", "Description". Title rows above it, such as the project name or a date, are skipped. If the file has no header row at all, its columns come in as "Column 1", "Column 2" and so on, and the first step offers a switch, **First Row Is a Header**, in case CineLog guessed wrong.
+
+## Workbooks with several sheets
+
+Many shot lists keep one sheet per shooting day. When a workbook has more than one sheet with rows in it, the first step is **Choose Sheets**: one row per sheet, with a checkbox, the sheet's column names and how many rows it holds.
+
+CineLog ticks the sheets that read as shot lists. A props list or a cast list beside them stays unticked, and you can tick it by hand. A sheet that repeats the shots of an earlier sheet stays unticked too, and says so under its name, for example "Same shots as DAY 1". **Select All** and **Unselect All** sit above the list.
+
+Every sheet you tick is part of one import. You match the columns once for all of them, then check scenes and shots sheet by sheet: the step's name says which one, like "Scenes and Shots · Day 2 (2 of 4)". The whole import, every sheet, is undone together.
+
+## Step 1: Match Columns
+
+Each column of your file gets a row. On the left, under **In Your File**, its header and its first few values. On the right, under **In CineLog**, the column it goes to. CineLog picks a match for each one before you start, by the header's name or by the values themselves: a column of `CU`, `MS`, `WS` is matched to Shot Type whatever it's called.
+
+Open the picker on any row to change it. The choices come in three groups:
+
+- **Shot:** Scene and Shot (one cell like "12A"), Shot, Description, Notes, Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate, Aspect Ratio, Estimated Time, Sound, VFX, Status.
+- **Scene:** Scene (the number), Scene Heading (like "INT. KITCHEN - DAY"), Location, INT/EXT, Time of Day.
+- **Custom:** your project's custom columns.
+
+**Skip** at the top leaves a column out. Most CineLog columns take one column of your file; if you pick one that's already taken, it moves, and the picker says which column had it ("Used by Size"). Description, Notes and custom columns can take several of your columns at once. Their values are joined on separate lines, and in Notes each part keeps its header in front, like "Gear: Dolly".
+
+### Columns CineLog doesn't have
+
+A column of yours that matches nothing but holds values, like "Talent" or "Props", starts on **New column "Talent"**. The import then adds a text column with that name to your shot list, so nothing you wrote gets lost. If the name is already taken, the new column gets a number after it. Set the row to **Skip** if you'd rather leave the column out. One import can add up to 15 new columns.
+
+Under the list, a line counts what's matched, like "124 rows · 9 of 12 columns matched". **Next** stays off until at least one column is matched. **Choose Another File** starts over with a different file.
+
+### Add or replace
+
+If the project already has a shot list, a switch sits above the columns: **Add to Shot List** or **Replace Shot List**. Add is selected to begin with. What each one does is covered in [Adding or replacing](#adding-or-replacing) below.
+
+## Step 2: Scenes and Shots
+
+This step shows every row of your file as the import read it: a scene, a shot, or a row left out. Each row has a small menu with **Scene**, **Shot** and **Leave Out**, so you can change how any row is read. Changing one row updates the rows under it straight away.
+
+- **Scene rows** are the lines between shots that start a scene, like `SCENE 5`, `5. INT. KITCHEN - DAY`, or a heading on its own. A scene row shows its number in a field you can change, the heading the scene will get (like "INT. KITCHEN · Day"), and a tag: **New** for a scene the import creates, **Exists** for a scene your shot list already has (the shots join it), or **No Shots** when nothing is under it, so nothing is created.
+- **Shot rows** show the file's name for the shot, the start of its description, and the name it will have in CineLog in a field, like `12A`. A shot's letter is kept (`12C` stays `12C`), a number becomes the letter in that place (`3.2` becomes `3B`), and a shot with no usable name gets the next free letter. If the name is already taken, the next free letter is used and the row says so, for example "3A is taken." You can type any name yourself.
+- **Rows left out** carry their reason: Empty, Header again (a repeated header from a page break), Total, Day break (lines like `LUNCH` or `COMPANY MOVE`, or a schedule line with a time), or Note. A left-out row can be turned into a shot or a scene.
+
+Above the rows, a count like "118 shots · 12 scenes · 9 rows left out", and a filter: **All**, **Unsure**, **Renamed**, **Left Out**. When the import wasn't sure about some rows, the step opens on Unsure and tells you how many there are to look at.
+
+A few settings appear above the rows when your file needs them:
+
+- **Scene for Shots With No Scene:** where shots go when the file never says which scene they're in.
+- **New Scene When Location Changes:** for a file with a Location column but no scene numbers. On by default, it starts a new scene each time the location changes from one shot to the next, and a location the file comes back to goes back to its scene.
+- **Continue Scene Numbers Across Sheets:** for a workbook whose day sheets each start their scenes at 1. On, each sheet's scenes are numbered after the sheets before it. Off, the same number means the same scene.
+
+### Shooting days
+
+Every sheet's step has a **Shooting Day** menu. It starts on **No Day**, which puts the shots on the Linear list only. Pick a day ("Day 1", "Day 2" and so on) and that sheet's shots also go on that day of the schedule, in the sheet's row order, after anything the day already holds. A day that already has shots shows how many beside it. Picking a day the project doesn't have yet creates it.
+
+This is how a workbook with a sheet per shooting day lands on its days in one go: set each sheet's Shooting Day as you step through them. A plain CSV gets the same menu.
+
+Schedule lines in the sheet, like `CREW CALL` or `LUNCH`, stay left out. They don't become banners.
+
+## Step 3: Check Values
+
+This step appears only when some values couldn't be read, for example a shot type written as `HERO` or a movement written as `STATIC / WHIP PAN`. Each different value gets one row, grouped by column, with how many shots carry it.
+
+For each value, pick one of CineLog's options, a suggestion, **Skip** (the cell stays empty, and the shot is still imported), or **Add** to create it as a new option of that column, like **Add "Tracking-ish"**. **Skip All** and **Add All as New** answer every row at once. New options join the column's list as if you'd typed them into a cell.
+
+## Step 4: Summary
+
+The Summary says in plain lines what the import is about to do: how many shots into how many scenes, which sheets, which shooting days, new options and new columns, values left empty and rows left out. Under Replace, the first line says what goes.
+
+Click **Import** to write it. Under Replace the button reads **Replace and Import**, and CineLog asks once more, **Replace Shot List?**, before it starts. A progress bar runs while the import writes. When it's done, the dialog closes, a message says how many shots came in, like "Imported 124 shots.", and the list scrolls to the first one.
+
+## Adding or replacing
+
+- **Add to Shot List** keeps everything you have. New scenes are created. Shots for a scene you already have join it after its last shot, and that scene's heading isn't changed.
+- **Replace Shot List** empties the shot list first: every shot, scene and banner. The shots take with them their storyboard frames (the pictures stay in your media library), their AV Script rows, and their places on the shooting days. Call sheets stay but lose their schedule, and the Summary tells you how many. Your script, its breakdown, your columns and their options, and Cast & Crew are not touched.
+
+## Undo
+
+The whole import is one step on the Shot List's **Undo**, however many sheets it read, Replace included. Undo puts the old list back, with the shots it put on shooting days. See [Undo, Redo and Updates](/undo).
+
+A very large import, with more than 5,000 changes in it, can't be undone. In that case the Summary and the Replace question both end with "This cannot be undone."
+
+## On the free plan
+
+The free plan includes up to 50 shots and 25 scenes per project, and the import counts against both (see [What the free plan includes](/guides/free-plan)). When an import would pass a limit, the Summary says how many fit, for example "Your free plan includes up to 50 shots per project. The first 10 of 124 shots fit.", and offers **Import First 10** and **Upgrade**. Import First keeps the first shots in file order that fit both limits.
+
+## What isn't imported
+
+- A Day column. Put whole sheets on a day with [Shooting Day](#shooting-days) instead.
+- Cast & Crew and PreVis pictures. Add them on the shot list afterwards.
+- Your file's own shot names. Shots get CineLog names, as shown in Step 2.
+- Day breaks and schedule lines. They're left out, not turned into banners.
+
+## If this isn't working
+
+*"This file has no rows to import."* The file, or the sheet, is empty, or everything in it is blank. Check that you picked the right file.
+
+*"Old Excel files (.xls) cannot be read."* Open the file in your spreadsheet app and save it as `.xlsx` or CSV.
+
+*"This file has 2,431 rows."* One import takes up to 2,000 rows. Split the file, or untick some sheets and import them separately.
+
+*Next is greyed out on Match Columns.* No column is matched yet. Match at least one, usually Description or Scene and Shot.
+
+*Next is greyed out on Scenes and Shots.* A shot name needs fixing ("2 names need fixing."), or no row is a shot yet. Use the Renamed filter, then type a scene number and a letter, like `3B`.
+
+*Everything landed in scene 1.* Your file never says which scene a shot is in. Set **Scene for Shots With No Scene**, mark the scene rows as Scene, or, if the file has locations, turn on **New Scene When Location Changes**.
+
+*"The shot list changed while the import was open."* Someone changed the Shot List on another device while you were importing. Check the Summary again and import.

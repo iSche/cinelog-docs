@@ -1,40 +1,40 @@
 ---
 title: "Elenco y Equipo"
-lastUpdated: 2026-08-08
-description: "Gestiona tu equipo de producción cinematográfica con roles, departamentos, roles personalizados, números de elenco, enlaces a personajes, contactos del espacio de trabajo y control de acceso basado en roles. Se integra directamente con las órdenes de rodaje."
+lastUpdated: 2026-12-08
+description: "Gestiona tu equipo de producción con roles, departamentos, roles personalizados, números de elenco, enlaces a personajes, contactos del espacio de trabajo y acceso View y Edit por rol. Se integra directamente con las órdenes de rodaje."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-La funcionalidad de Elenco y Equipo de CineLog está diseñada para gestionar la colaboración del equipo de forma segura. Organiza tu plantilla con la jerarquía estándar de la industria, añade tus propios roles personalizados cuando la lista estándar se quede corta, numera tu elenco para las órdenes de rodaje y controla quién tiene acceso a los datos de tu proyecto.
+Elenco y Equipo es donde dotas de personal a una producción y decides quién puede abrirla. Organiza tu plantilla con la jerarquía estándar del sector, añade tus propios roles personalizados cuando la lista estándar se quede corta, numera tu elenco para las órdenes de rodaje y fija lo que cada rol puede ver y cambiar en tu proyecto.
 
-## Funcionalidades principales
+## Funciones principales
 
 <CardGrid>
-<Card title="Jerarquía estándar de la industria">
-  Organiza a todos los miembros en una estructura de 3 niveles (**Grupo → Departamento → Rol**) que refleja cómo se dota de personal a las producciones reales. Cuando la lista estándar no tiene el rol que necesitas, crea uno personalizado — queda disponible en todo tu espacio de trabajo.
+<Card title="Jerarquía estándar del sector">
+  Organiza a todos los miembros en una estructura de 3 niveles (**Grupo → Departamento → Rol**) que refleja cómo se dota de personal a las producciones reales, de Producer a Key Grip, Grip y Dolly Grip. Cuando la lista estándar no tiene el rol que necesitas, crea uno personalizado. Queda disponible en todo tu espacio de trabajo.
 </Card>
 
-<Card title="Planificación inteligente de roles">
-  Empieza a delegar **Puestos Vacantes** sin asignar durante la preproducción sin necesidad de saber exactamente a quién vas a contratar todavía. El [Desglose del Guion](/es/breakdown) puede crear automáticamente plazas de Talent numeradas para tus personajes.
+<Card title="Planificación de roles">
+  Añade roles como **Vacant Slots** (plazas vacantes) durante la preproducción, antes de saber a quién vas a contratar. El [Desglose del Guion](/es/breakdown) puede crear automáticamente plazas de Talent numeradas para tus personajes, y **Change Role** (cambiar rol) corrige más tarde el rol de una plaza sin perder lo que lleva asociado.
 </Card>
 
 <Card title="Números de elenco y personajes">
-  Cada plaza de Talent lleva un número de elenco y se puede enlazar con un personaje del desglose. Los números se imprimen en las órdenes de rodaje, y arrastrar filas de elenco renumera todo el elenco en orden.
+  Cada plaza de Talent lleva un número de elenco y se puede vincular con un personaje del desglose. Los números se imprimen en las órdenes de rodaje, y arrastrar filas de elenco renumera todo el elenco en orden.
 </Card>
 
-<Card title="Control de acceso basado en roles">
-  Comparte tu visión de forma segura. Controla a qué puede acceder cada rol en tu proyecto, asegurando que las personas adecuadas vean la información adecuada.
+<Card title="Acceso por rol">
+  Cada rol tiene una marca View y una marca Edit por herramienta, fijadas una vez por proyecto y compartidas por todos los que tienen ese rol. Una persona solo entra cuando le das acceso a la app y acepta la invitación.
 </Card>
 
-<Card title="Perspectivas duales">
-  Ordena rápidamente tu red mediante el tablero Kanban visual por departamento, o navega por tu lista unificada global de Contactos.
+<Card title="Dos vistas">
+  El tablero **Cast & Crew** muestra los departamentos y las plazas de este proyecto. **Contacts** (contactos) es la lista simple de todas las personas de la agenda de tu espacio de trabajo.
 </Card>
 </CardGrid>
 
 ## Uso detallado y flujos de trabajo
 
 <Aside type="tip">
-Gestionar un equipo en crecimiento es caótico. Al establecer una fuente única de verdad para Roles y Contactos, todas las demás funcionalidades de CineLog se automatizan.
+Configura tus roles y contactos una vez y el resto de CineLog los usa: las órdenes de rodaje, el elenco del plan de rodaje y los personajes del desglose se nutren de esta plantilla.
 </Aside>
 
 <Steps>
@@ -42,32 +42,43 @@ Gestionar un equipo en crecimiento es caótico. Al establecer una fuente única 
 
 <li>
 
-**Planificando tu equipo (Puestos Vacantes)**
+**Planificar tu equipo (Vacant Slots)**
 
-No necesitas un solo contacto en tu directorio para empezar a planificar al equipo. Añade roles estándar de la industria (p. ej. "Key Grip") para crear un **Puesto Vacante**. Una vez que contrates a alguien, simplemente asigna un contacto existente o recién invitado al puesto. El rol que asignaste queda entonces recordado en ese contacto para futuros proyectos.
+No necesitas ni un solo contacto en tu agenda para empezar a dotar de personal. Añade roles estándar del sector (p. ej., "Key Grip") para crear un **Vacant Slot**. Una vez que contratas a alguien, haz clic en la plaza y asigna un contacto existente o nuevo. El rol que asignaste queda entonces recordado en ese contacto para futuros proyectos.
 
-Si el rol que necesitas no está en la lista, escríbelo en el campo de búsqueda de roles y elige **Create "…" as a custom role**. Los roles personalizados pertenecen a tu espacio de trabajo, así que todos los proyectos que hay en él pueden usarlos, y se agrupan en su propio departamento **Custom** al final del tablero. Ver [Gestionar elenco y equipo](/es/guides/managing-cast-crew) para los detalles.
+Si el rol que necesitas no está en la lista, escríbelo en el campo de búsqueda de roles y elige **Create "Unit Medic" as a custom role** (con tu propio nombre entre las comillas). Los roles personalizados pertenecen a tu espacio de trabajo, así que todos sus proyectos pueden usarlos, y se reúnen en su propio departamento **Custom** al final del tablero. Consulta [Gestionar elenco y equipo](/es/guides/managing-cast-crew) para los detalles.
+
+Si añades un contacto con una dirección de correo que tu espacio de trabajo ya tiene, CineLog ofrece el contacto existente en lugar de crear un segundo.
+
+</li>
+<li>
+
+**Cambiar un rol**
+
+El rol de una plaza puede cambiar después de creada, esté vacante u ocupada. Usa **Change** (cambiar) en la fila Role del diálogo del rol, el icono de intercambio en una tarjeta vacante, o **Change Role** en el menú **⋯** de una tarjeta en un teléfono. La persona de la plaza, el número de elenco y el enlace al personaje se quedan. Una plaza de Talent solo se mueve entre roles de Talent.
 
 </li>
 <li>
 
 **Números de elenco y personajes**
 
-Las plazas de Talent llevan un **número de elenco** — el número que usan la orden de rodaje y el Day Out of Days. El [Desglose del Guion](/es/breakdown) crea automáticamente plazas numeradas para tus personajes, o fijas los números a mano en la sección Character de la plaza, que además enlaza la plaza con un personaje ("Jane Doe as MARIA"). Mantén pulsada una fila de elenco y arrástrala para reordenar — todo el elenco se renumera según el nuevo orden, primero Talent y luego Background.
+Las plazas de Talent llevan un **número de elenco**, el número que usan la orden de rodaje y el Day Out of Days, mostrado como una insignia en la tarjeta de la plaza. El [Desglose del Guion](/es/breakdown) crea automáticamente plazas numeradas para tus personajes, y **Link** (vincular), en la fila Character del diálogo del rol, conecta una plaza con un personaje, de modo que la tarjeta dice "MARIA — Principal" bajo el nombre del actor. Mantén pulsada una fila de elenco y arrástrala para reordenar: todo el elenco se renumera según el nuevo orden, primero Talent y luego Background.
 
 </li>
 <li>
 
-**Vistas duales de Contactos**
+**Dos vistas de los contactos**
 
-¿Trabajas en un teléfono o en un monitor grande? Elige tu vista. La **Vista de Elenco y Equipo** te ofrece un tablero estilo Kanban representando los puestos por departamento (p. ej., Cámara -> Grip -> Key Grip). La **Vista de Contactos** actúa como un directorio plano y simple de tus contactos, con alcance nativo en todo tu espacio de trabajo.
+La vista **Cast & Crew** muestra tus departamentos como columnas de plazas de rol, agrupadas como las agrupan las producciones (p. ej., Grip & Electric → Grip → Key Grip). **Display** (visualización) cambia su **Layout** (disposición) entre columnas en **Horizontal** y una tabla en **Vertical**. En un teléfono los departamentos bajan en una sola lista, y el menú **⋯** de cada tarjeta contiene **Change Role** y **Remove Role** (quitar rol). La vista **Contacts** es una lista plana de tus contactos de todo tu espacio de trabajo. En un ordenador o una tablet está bajo Cast & Crew en la barra lateral. En un teléfono, cambia con el selector **Cast & Crew** | **Contacts** del pie de la pantalla.
 
 </li>
 <li>
 
-**Acceso granular al proyecto e invitaciones**
+**Acceso al proyecto e invitaciones**
 
-Asignar un contacto a un rol del proyecto le envía automáticamente una invitación por correo, estableciendo su acceso como pendiente hasta que la acepte. Solo obtiene los permisos que le concede su rol, y CineLog resuelve inteligentemente las anulaciones individuales frente a los valores predeterminados departamentales, para que puedas ajustar con confianza el alcance de una persona. Usa el **Selector de Intención** para desactivar el acceso de los contactos que deban permanecer únicamente en las órdenes de rodaje.
+Asignar un contacto a un rol con **Send Invite** (enviar invitación) activado le envía una invitación por correo, y se une en cuanto la acepta. Haz clic en una tarjeta ocupada para abrir su diálogo del rol: **App Access** (acceso a la app) muestra en qué situación está la persona, con un interruptor para activar o desactivar su acceso, y la **cuadrícula de acceso** del rol, debajo, fija lo que todos los que tienen ese rol pueden ver y editar, herramienta por herramienta. Cualquiera cuyo rol tenga Edit en Cast & Crew puede cambiarla. El acceso al Pitch Deck se queda con el propietario del proyecto. Desactiva el acceso, o asigna con Send Invite desactivado, para los contactos que deben figurar solo en las órdenes de rodaje. Consulta [Roles y acceso](/es/guides/roles-and-access).
+
+Como propietario del espacio de trabajo, **Access** (acceso), en la barra superior, abre **Workspace Access** (acceso al espacio de trabajo): todas las personas con acceso a la app en tus proyectos, un interruptor por persona y proyecto, y cuántas de las licencias de tu plan ocupan. En el plan gratuito pueden tener acceso a la app dos personas además de ti. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
 
 </li>
 
@@ -77,11 +88,11 @@ Asignar un contacto a un rol del proyecto le envía automáticamente una invitac
 ## Ecosistema de datos integrado
 
 <Aside type="tip">
-Los Contactos que añades y los Roles que organizas actúan como el sistema nervioso central para programar tus días de producción.
+Los contactos que añades y los roles que organizas alimentan directamente la planificación y el desarrollo de tus días de producción.
 </Aside>
 
-<Aside type="tip" title="Beneficios del enrutamiento de datos">
--   **Automatización de Órdenes de Rodaje**: Las órdenes de rodaje se nutren de tu Elenco y Equipo y de las personas vinculadas a los planos programados de cada día, y arrastran a tu equipo recurrente de los días anteriores, así que no vuelves a teclear la misma plantilla cada día.
--   **Alcance unificado de cuenta**: Tu directorio de Contactos abarca todo el espacio de trabajo. Editar el correo o teléfono de un contacto se aplica globalmente en todos los proyectos donde lo hayas asignado, eliminando duplicaciones frustrantes.
--   **Selección por lotes**: Usa las acciones de selección para ejecutar ediciones masivas rápidas y simultáneas en toda tu plantilla en lugar de repetir cambios simples una y otra vez.
+<Aside type="tip" title="Ventajas del flujo de datos">
+-   **Automatización de las órdenes de rodaje**: Las órdenes de rodaje se nutren de tu Elenco y Equipo y de las personas asociadas a los planos programados de cada día, y arrastran a tu equipo habitual de los días anteriores, así que no vuelves a teclear la misma plantilla cada día.
+-   **Alcance unificado de la cuenta**: Tu agenda de contactos abarca todo el espacio de trabajo. Editar el correo o el teléfono de un contacto se aplica en todos los proyectos en los que lo has incluido, y cada dirección de correo pertenece a un solo contacto, así que la misma persona no se guarda dos veces.
+-   **Selección por lotes**: Selecciona varias plazas y usa **Unassign Selected** (desasignar la selección) o **Delete Selected** (eliminar lo seleccionado) para cambiar tu plantilla de una vez en lugar de repetir el mismo cambio una y otra vez.
 </Aside>

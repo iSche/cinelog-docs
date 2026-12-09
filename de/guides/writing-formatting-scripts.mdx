@@ -1,98 +1,130 @@
 ---
-title: Drehbücher schreiben & formatieren
-lastUpdated: 2026-08-08
-description: "Schreibe auf echten US-Letter-Seiten mit Live-Fountain-Formatierung: die Titelseite, wie die Return-Taste dich durch die Elemente führt, Seitenumbrüche mit (MORE) und (CONT'D), Zoom, Analytik und Export."
+title: Drehbücher schreiben und formatieren
+lastUpdated: 2026-12-08
+description: "Schreibe auf echten US-Letter-Seiten mit Live-Fountain-Formatierung: die Titelseite, wie dich die Return-Taste durch die Elemente führt, die Element-Tasten, Fett, Kursiv und Unterstrichen, Text finden, Rückgängig, Seitenumbrüche mit (MORE) und (CONT'D), Zoom, Statistik und Export."
 ---
 
-Dieser Guide setzt [Die Grundlagen](/de/guides/introduction) voraus. Der Import hat inzwischen einen eigenen Review-Screen und einen eigenen Guide bekommen: [Drehbücher importieren](/de/guides/importing-scripts). Sperren und Revisionen leben in [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
+Dieser Guide setzt [Die Grundlagen](/de/guides/introduction) voraus. Der Import hat einen eigenen Prüfbildschirm und einen eigenen Guide bekommen: [Drehbücher importieren](/de/guides/importing-scripts). Sperre und Revisionen stehen in [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
 
-Der Drehbuch-Editor schreibt auf echten Seiten. Was du siehst, ist ein Stapel US-Letter-Seitenkarten, 12 pt Courier, mit der Seitenzahl in der oberen rechten Ecke und Seitenumbrüchen genau dort, wo sie im Druck fallen werden. Die Seiten des Editors und die exportierte PDF kommen aus demselben Layout. Die Seite, die du ansiehst, ist die Seite.
+Der Drehbuch-Editor schreibt auf echten Seiten. Du siehst einen Stapel von Seitenkarten im US-Letter-Format, 12 pt Courier, mit der Seitenzahl oben rechts und Seitenumbrüchen genau dort, wo sie auch im Druck liegen. Die Seiten des Editors und das exportierte PDF kommen aus demselben Layout. Die Seite, die du ansiehst, ist die Seite.
 
-Einen Speichern-Button gibt es ebenfalls nicht. Jede Änderung wird innerhalb von etwa einer halben Sekunde auf deinem Gerät gespeichert und im Hintergrund in die Cloud synchronisiert.
+Einen Speichern-Button gibt es auch nicht. Jede Änderung wird innerhalb von etwa einer halben Sekunde auf deinem Gerät gespeichert und im Hintergrund mit der Cloud synchronisiert.
 
 ## Die Titelseite
 
-Jedes Drehbuch beginnt mit einer Titelseite, und du bearbeitest sie direkt an Ort und Stelle. Sie hat acht Felder: Title, Credit, Author, Source, Contact, Copyright, Draft date und Notes. Leere Felder zeigen einen grauen Platzhalter und drucken nichts.
+Jedes Drehbuch beginnt mit einer Titelseite, und du bearbeitest sie direkt an Ort und Stelle. Sie hat acht Felder: Title, Credit, Author, Source, Contact, Copyright, Draft date und Notes. Leere Felder zeigen einen grauen Platzhalter und werden nicht gedruckt.
 
-`Tab` springt zum nächsten Feld, dessen Wert vorausgewählt ist, sodass du direkt darüber tippen kannst. `Shift + Tab` geht zurück. `Tab` im letzten Feld setzt dich in den Drehbuchtext. Return innerhalb eines Feldes fügt eine Zeile in diesem Feld hinzu, und jedes Feld hat ein Zeilenbudget, damit die Titelseite immer genau eine Seite bleibt.
+`Tab` springt ins nächste Feld und wählt dessen Inhalt gleich aus, sodass du direkt darüberschreiben kannst. `Shift + Tab` geht zurück. `Tab` im letzten Feld bringt dich in den Drehbuchtext. Return innerhalb eines Feldes fügt eine Zeile in diesem Feld hinzu, und jedes Feld hat ein Zeilenkontingent, damit die Titelseite immer genau eine Seite bleibt.
 
-Ein neues Dokument kommt mit einem kleinen Start-Drehbuch und einer vorbelegten Titelseite an, mit deinem Namen bereits im Author-Feld. Tippe einfach darüber.
+Ein neues Dokument kommt mit einem kleinen Startdrehbuch und einer vorausgefüllten Titelseite, in der dein Name schon im Feld Author steht. Überschreibe davon, was du willst.
 
 ## Ein Drehbuch tippen
 
-CineLog nutzt im Hintergrund die **Fountain**-Konventionen, aber du musst Fountain nicht kennen, um zu schreiben. Tippe natürlich, und der Editor klassifiziert jede Zeile im Vorbeigehen.
+CineLog nutzt unter der Haube die **Fountain**-Konventionen, aber du musst Fountain nicht kennen, um zu schreiben. Tippe ganz normal, und der Editor ordnet jede Zeile beim Schreiben ein.
 
-Die Return-Taste übernimmt das meiste Wandern zwischen den Elementen:
+Die Return-Taste übernimmt den größten Teil des Wechsels zwischen den Elementen:
 
-- Nach einer Szenenüberschrift gibt Return dir Action.
-- Nach einem Figurennamen gibt Return dir Dialog.
-- Nach Dialog gibt Return dir **mehr Dialog**, sodass eine Rede Absatz für Absatz wächst. Um die Rede zu beenden, drücke auf der leeren Zeile noch einmal Return, und sie wird an Ort und Stelle zu Action. Der Weg aus einer Rede heraus ist also Return, Return.
-- Nach einem Übergang gibt Return dir eine Szenenüberschrift.
+- Nach einer Szenenüberschrift bringt dir Return Action.
+- Nach einem Figurennamen bringt dir Return Dialog.
+- Nach Dialog bringt dir Return **weiteren Dialog**, sodass eine Rede Absatz für Absatz wächst. Um die Rede zu beenden, drücke in der leeren Zeile noch einmal Return, und sie wird an Ort und Stelle zu Action. Der Weg aus einer Rede heraus ist also Return, Return.
+- Nach einem Übergang bringt dir Return eine Szenenüberschrift.
 - `Shift + Return` bricht eine Zeile innerhalb desselben Elements um.
 
 ### Fountain-Elemente
 
 Du kannst jedes Element auch mit den Syntaxzeichen von Fountain erzwingen:
 
-- **Szenenüberschriften**: Beginne eine Zeile mit `INT.` oder `EXT.`, oder erzwinge sie mit einem führenden Punkt (`.`).
-- **Action**: Standardtext ist Action. Erzwinge sie mit einem führenden Ausrufezeichen (`!`).
-- **Figuren**: Tippe den Namen in GROSSBUCHSTABEN, oder erzwinge ihn mit einem führenden At-Zeichen (`@`).
-- **Dialog**: Tippe ihn in die Zeile nach einem Figurennamen.
-- **Klammerzusätze**: Setze den Text in Klammern `(wie das)`.
-- **Übergänge**: Standardmäßige GROSSBUCHSTABEN-Endungen wie `CUT TO:`, oder erzwungen mit einem führenden `>`.
+- **Szenenüberschriften**: Beginne eine Zeile mit `INT.` oder `EXT.`, oder erzwinge eine mit einem vorangestellten Punkt (`.`).
+- **Action**: Normaler Text ist Action. Erzwinge sie mit einem vorangestellten Ausrufezeichen (`!`).
+- **Figuren**: Tippe den Namen in GROSSBUCHSTABEN, oder erzwinge ihn mit einem vorangestellten At-Zeichen (`@`).
+- **Dialog**: Tippe in der Zeile nach einem Figurennamen.
+- **Klammerzusätze**: Setze den Text in Klammern `(so wie hier)`.
+- **Übergänge**: übliche Endungen in GROSSBUCHSTABEN wie `CUT TO:`, oder erzwinge einen mit einem vorangestellten `>`.
 - **Zentrierter Text**: `> Diesen Text zentrieren <`.
 - **Hervorhebung**: `*kursiv*`, `**fett**`, `_unterstrichen_`.
 
-Im Editor noch nicht unterstützt: Doppel-Dialog (`^`), Boneyards (`/* */`), Sections (`#`) und Synopses (`=`) sowie Inline-Notizen (`[[ ]]`).
+Im Editor noch nicht unterstützt: Doppeldialog (`^`), Boneyards (`/* */`), Abschnitte (`#`) und Synopsen (`=`) sowie Inline-Notizen (`[[ ]]`). Bei einer Fountain-Datei, die du importierst, ist das anders: Dort wird eine Abschnittszeile, die eine Szenenüberschrift enthält, zu dieser Szenenüberschrift. Siehe [Drehbücher importieren](/de/guides/importing-scripts#was-eine-fountain-datei-mitbringt).
 
-### Manuelle Override-Hotkeys
+### Das Element selbst festlegen
 
-Wenn die Erkennung falsch rät, setze den Elementtyp selbst:
+Wenn die Erkennung danebenliegt, lege den Elementtyp selbst fest. Auf einem Computer oder Tablet steht links neben der Seite eine Spalte mit Buttons. Setze den Cursor in die Zeile und klicke auf **Scene Heading** (Szenenüberschrift), **Action**, **Character** (Figur), **Parenthetical** (Klammerzusatz), **Dialogue** (Dialog), **Transition** (Übergang), **Lyrics** (Songtext) oder **Centered** (Zentriert). In einem schmalen Fenster tragen die Buttons kürzere Namen.
 
-- `Cmd / Ctrl + 1`: Szenenüberschrift
-- `Cmd / Ctrl + 2`: Figur
-- `Cmd / Ctrl + 3`: Dialog
-- `Cmd / Ctrl + 4`: Action
-- `Cmd / Ctrl + 5`: Klammerzusatz
-- `Cmd / Ctrl + 6`: Übergang
-- `Cmd / Ctrl + 7`: Songtext
-- `Cmd / Ctrl + E`: Zentriert
+Jeder Button hat eine Taste, bei gehaltenem `Cmd / Ctrl`, nummeriert in der Reihenfolge, in der die Buttons in der Spalte stehen, und das ist die Reihenfolge, in der ein Drehbuch abläuft:
+
+- `Cmd / Ctrl + 1`: Scene Heading
+- `Cmd / Ctrl + 2`: Action
+- `Cmd / Ctrl + 3`: Character
+- `Cmd / Ctrl + 4`: Parenthetical
+- `Cmd / Ctrl + 5`: Dialogue
+- `Cmd / Ctrl + 6`: Transition
+- `Cmd / Ctrl + 7`: Lyrics
+- `Cmd / Ctrl + E`: Centered
+
+Halte die Maus über einen Button, und seine Taste erscheint daneben. Diese Tasten haben sich in 2.0.0 geändert. Wenn deine Hände die alten kennen (`2` Character, `3` Dialogue, `4` Action, `5` Parenthetical), kannst du sie in der Liste Keyboard Shortcuts zurückstellen: [Tastenkürzel ändern](/de/guides/keyboard-shortcuts#die-alten-drehbuch-tasten-zurückstellen) führt dich hindurch.
+
+`Cmd / Ctrl + Alt + T` (Color Theming) färbt jeden Elementtyp auf der Seite in einer eigenen Farbe, sodass ein falsches Element leicht auffällt. Drücke es noch einmal, um die Farben auszuschalten.
+
+## Fett, Kursiv und Unterstrichen
+
+Wähle ein paar Wörter aus und klicke in der Button-Spalte auf **Bold** (Fett), **Italic** (Kursiv) oder **Underline** (Unterstrichen), oder drücke `Cmd / Ctrl + B`, `Cmd / Ctrl + I` oder `Cmd / Ctrl + U`. Ohne Auswahl wird das Wort formatiert, in dem der Cursor steht. Drücke denselben Button oder dieselbe Taste noch einmal, um die Formatierung zu entfernen, für die ganze Auswahl oder nur für einen Teil davon.
+
+Die Formatierung wird als Fountain-Zeichen mit dem Drehbuch gespeichert. Sie bleibt also erhalten, wenn du die App schließt, erreicht deine Mitarbeitenden und erscheint im PDF- und im Fountain-Export. Figurennamen, die Titelseite und omittierte Szenen nehmen keine Formatierung an.
+
+## Text finden
+
+Drücke `Cmd / Ctrl + F`, und über der Seite öffnet sich eine Suchleiste. Tippe ein Wort oder eine Wortfolge, und die Leiste hebt jeden Treffer hervor und zählt sie, etwa "3 of 17". Drücke `Enter` oder `Cmd / Ctrl + G` für den nächsten Treffer und `Shift + Enter` oder `Cmd / Ctrl + Shift + G` für den vorherigen. `Esc` schließt die Leiste und setzt den Cursor dorthin zurück, wo er war.
+
+Die Suche ignoriert Groß- und Kleinschreibung, Akzente, Satzzeichen und die Fountain-Zeichen für Fett und Kursiv, du musst eine Zeile also nicht exakt tippen. Titelseite und omittierte Szenen überspringt sie. Mehr dazu steht auf der Seite [Drehbuch-Editor](/de/scripteditor#text-finden).
+
+## Rückgängig und Wiederholen
+
+**Undo** (Rückgängig) und **Redo** (Wiederholen) sind die ersten beiden Buttons am linken Ende der oberen Menüleiste, und `Cmd / Ctrl + Z` und `Cmd / Ctrl + Shift + Z` tun dasselbe. Halte die Taste gedrückt, und es geht Schritt für Schritt weiter. Eine Änderung aus dem Drehbuch-Editor lässt sich auch später noch über Updates zurücknehmen. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
 
 ## Wie Seiten umbrechen
 
-Eine Seite fasst 54 Zeilen – die branchenübliche Zeilenzahl. Wenn ein Absatz nicht passt, wird er am letzten Satz getrennt, der noch passt, und der Rest läuft auf der nächsten Seite weiter, statt dass der ganze Absatz auf die nächste Seite springt. Eine Rede, die über den Umbruch weitergeht, druckt unten **(MORE)** und wiederholt oben den Figurennamen mit **(CONT'D)**, und CineLog hält auf jeder Seite einer Trennung mindestens zwei Zeilen, sodass nie eine Zeile allein stehen bleibt.
+Eine Seite fasst 54 Zeilen, die branchenübliche Zahl. Wenn ein Absatz nicht mehr passt, wird er nach dem letzten Satz geteilt, der noch passt, und der Rest geht auf der nächsten Seite weiter, statt dass der ganze Absatz auf die nächste Seite springt. Eine Rede, die über den Umbruch weiterläuft, druckt unten **(MORE)** und wiederholt oben den Figurennamen mit **(CONT'D)**, und CineLog hält auf jeder Seite einer Teilung mindestens zwei Zeilen, sodass nie eine einzelne Zeile allein stehen bleibt.
 
-Der Editor, der Seitenzähler und die exportierte PDF laufen alle auf diesem einen Layout, sie können sich also nicht widersprechen.
+Der Editor, der Seitenzähler und das exportierte PDF laufen alle auf diesem einen Layout, sie können sich also nicht widersprechen.
 
 ## Zoom
 
-Die Zoom-Gruppe sitzt in der Mitte der oberen Menüleiste: Minus, der aktuelle Prozentwert, Plus. Der Zoom läuft von 50 % bis 200 % in 25-%-Schritten, und ein Klick auf den Prozentwert setzt ihn auf die Fensterbreite zurück. `Cmd / Ctrl + =` und `Cmd / Ctrl + -` stufen hinein und heraus, `Cmd / Ctrl + 0` passt an die Breite an, und `Cmd / Ctrl + Scrollen` oder eine Pinch-Geste tun dasselbe am Zeiger. Der Zoom skaliert die ganze Seite, sodass Zeilen immer an denselben Zeichen umbrechen, egal auf welcher Stufe, und die Seitenzahl bewegt sich nie, weil du gezoomt hast.
+Die Zoom-Gruppe sitzt in der Mitte der oberen Menüleiste: Minus, der aktuelle Prozentwert, Plus. Der Zoom reicht von 50 % bis 200 % in Schritten von 25 %, und ein Klick auf den Prozentwert setzt ihn auf die Fensterbreite zurück. `Cmd / Ctrl + =` und `Cmd / Ctrl + -` zoomen schrittweise hinein und heraus, `Cmd / Ctrl + 0` zeigt die Seite in 100 %, und `Cmd / Ctrl + Alt + 0` passt sie an die Breite an, wie der Klick auf den Prozentwert. `Cmd / Ctrl + Scrollen` oder eine Zwei-Finger-Geste zoomt ebenfalls. Der Zoom skaliert die ganze Seite, Zeilen brechen also auf jeder Stufe an denselben Zeichen um, und die Seitenzahl ändert sich nie, weil du gezoomt hast.
 
-## Analytik
+## Statistik
 
-Die Analytik-Seitenleiste führt während des Schreibens laufende Summen mit: die Seitenzahl in Drehbuch-Achteln (etwa 12 3/8), Szenen, Zeilen, Wörter und Zeichen. Wähle Text aus, und zwei weitere Zeilen erscheinen mit der Zeichenzahl der Auswahl und ihrer Größe in Seitenachteln. Das ist der schnellste Weg, die Frage "Wie lang ist diese Szene?" zu beantworten, denn Seitenachtel sind die Einheit, die der Drehplan spricht.
+Die Statistik-Seitenleiste führt beim Schreiben Live-Summen: die Seitenzahl in Drehbuch-Achteln (etwa 12 3/8), Szenen, Zeilen, Wörter und Zeichen. Wähle Text aus, und zwei weitere Zeilen erscheinen mit der Zeichenzahl der Auswahl und ihrem Umfang in Seitenachteln. Das ist der schnellste Weg zur Antwort auf "Wie lang ist diese Szene?", denn Seitenachtel sind die Einheit, in der der Drehplan rechnet.
 
-## Auf dem Smartphone schreiben
+## Schreiben auf dem Smartphone
 
-Der Editor auf dem Smartphone ist ein vollwertiger Editor, kein Viewer. Das Drehbuch fließt in angenehmer Lesegröße auf den Bildschirm um, statt eine Letter-Seite zu schrumpfen, und dünne Trennlinien mit der Beschriftung **PAGE 7** markieren genau, wo die gedruckten Seiten umbrechen. Die Seitenzahlen stimmen mit Desktop und PDF überein, denn sie kommen aus derselben Paginierung.
+Der Editor auf dem Smartphone ist ein vollwertiger Editor, kein Betrachter. Das Drehbuch fließt in angenehmer Lesegröße auf den Bildschirm, statt eine Letter-Seite zu verkleinern, und dünne Trenner mit der Beschriftung **PAGE 7** markieren genau, wo die gedruckten Seiten umbrechen. Die Seitenzahlen stimmen mit dem Desktop und dem PDF überein, weil sie aus derselben Paginierung kommen.
 
 ## Exportieren
 
-Klicke auf **Export**, den ersten Button in der oberen Menüleiste. Wähle ein Format:
+Klicke auf **Export** nahe dem linken Ende der oberen Menüleiste, nach Undo und Redo. Der Dialog **Export Script** (Drehbuch exportieren) öffnet sich. Wähle ein **Format**:
 
-- **PDF Document (.pdf)** — paginiert und branchenformatiert, mit Umbrüchen genau dort, wo der Editor umbricht.
-- **Fountain Script (.fountain)** — Plaintext-Markup für maximale Kompatibilität.
-- **FDX (.fdx)** — um das Drehbuch in andere Produktionssoftware zu übernehmen.
-- **Plain Text (.txt)** — eine einfache Lesekopie.
-- **JSON Data (.json)** — strukturierte Daten für Integrationen und eigenes Tooling.
-- **Scene Report (.csv)** — eine tabellarische Szenenliste für Spreadsheets.
+- **PDF Document (.pdf)**: paginiert und branchenüblich formatiert, mit Umbrüchen genau dort, wo der Editor umbricht.
+- **Fountain Script (.fountain)**: Klartext-Markup für größtmögliche Kompatibilität.
+- Das Format `.fdx`, um das Drehbuch in andere Drehbuch- und Produktionssoftware zu übernehmen.
+- **Plain Text (.txt)**: ein einfaches Leseexemplar.
+- **JSON Data (.json)**: strukturierte Daten für Integrationen und eigene Werkzeuge.
+- **Scene Report (.csv)**: eine tabellarische Szenenliste für Tabellenkalkulationen.
 
-Bei einem gesperrten Drehbuch mit offener Revisionsrunde bekommt die PDF zwei zusätzliche Optionen: **Revised pages only** exportiert die Titelseite plus die Seiten, die die aktuelle Runde berührt hat – genau das Set, das eine Produktion tatsächlich verteilt – und **Revision paper color** füllt jede überarbeitete Seite mit ihrer Revisionsfarbe. Lass die Farbe aus, wenn du auf echtem farbigem Papier druckst. Siehe [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
+Fett, Kursiv und Unterstrichen erscheinen im PDF und in der Fountain-Datei.
 
-## Falls das nicht funktioniert
+Ein PDF kann ein Wasserzeichen tragen. Schalte **Burn in a Recipient** (Empfänger einbrennen) ein, um einen Namen diagonal über die Mitte jeder Seite zu drucken, damit sich ein durchgesickertes Exemplar zurückverfolgen lässt. **Fill From Cast & Crew** wählt einen Namen aus den Personen des Projekts, oder du tippst ihn in **Watermark Text**. **Watermark Date** setzt das Exportdatum in eine zweite Zeile unter den Namen.
 
-*Return bringt mich nicht aus dem Dialog heraus.* Drücke es zweimal: einmal, um eine leere Fortsetzungszeile zu öffnen, und noch einmal, um diese Zeile in Action zu verwandeln.
+In einem gesperrten Drehbuch mit offener Revisionsrunde bekommt das PDF zwei weitere Optionen: **Revised Pages Only** (Nur geänderte Seiten) exportiert die Titelseite und die Seiten, die die aktuelle Runde berührt hat, also den Satz, den eine Produktion tatsächlich verteilt, und **Revision Paper Color** (Revisionspapierfarbe) füllt jede geänderte Seite mit ihrer Revisionsfarbe. Lass die Farbe aus, wenn du auf echtem farbigem Papier druckst. Siehe [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
 
-*Die Seitenzahl sieht anders aus als in meinem alten Entwurf.* CineLog paginiert mit 54 Zeilen pro Seite und echter Absatztrennung – auf der branchenüblichen Drehbuchseite. Schätzungen vor v1.5.0 nutzten eine grobere Berechnung.
+## Wenn das nicht funktioniert
 
-*Ich kann nicht in eine Szene tippen, die als OMITTED markiert ist.* Das ist eine omittierte Szene in einem gesperrten Drehbuch. Stelle sie erst wieder her. Siehe [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
+*Return bringt mich nicht aus dem Dialog heraus.* Drücke es zweimal: einmal, um eine leere Fortsetzungszeile zu öffnen, und noch einmal, um diese Zeile zu Action zu machen.
+
+*`Cmd / Ctrl + 2` macht Action, keine Figur.* Die Element-Tasten haben sich in 2.0.0 geändert und folgen jetzt der Reihenfolge der Seite. Du kannst die alten zurückstellen: siehe [Tastenkürzel ändern](/de/guides/keyboard-shortcuts#die-alten-drehbuch-tasten-zurückstellen).
+
+*`Cmd / Ctrl + I` importiert nicht mehr.* Das ist jetzt Italic. Import ist `Cmd / Ctrl + Shift + I` oder der Button **Import**.
+
+*Fett lässt sich nicht auf einen Figurennamen setzen.* Figurennamen nehmen weder Fett noch Kursiv noch Unterstrichen an. Formatiere stattdessen den Dialog oder die Action.
+
+*Die Seitenzahl sieht anders aus als bei meiner alten Fassung.* CineLog paginiert mit 54 Zeilen pro Seite, der branchenüblichen Zahl, und mit echter Absatzteilung. Schätzungen aus der Zeit vor v1.5.0 nutzten eine lockerere Berechnung.
+
+*Ich kann in eine Szene mit der Markierung OMITTED nicht tippen.* Das ist eine omittierte Szene in einem gesperrten Drehbuch. Stelle sie zuerst wieder her. Siehe [Sperre & Revisionen](/de/guides/script-lock-and-revisions).

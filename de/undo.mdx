@@ -1,0 +1,185 @@
+---
+title: Rückgängig, Wiederholen und Updates
+lastUpdated: 2026-12-08
+description: "Undo und Redo auf jeder Produktionsseite, was ein Schritt zurücknimmt, und die Seite Updates, auf der du eine einzelne ältere Änderung rückgängig machst, sie wiederherstellst oder eine gelöschte Datei zurückholst."
+---
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+CineLog führt zwei Arten von Verlauf. Jede Produktionsseite merkt sich die Änderungen, die du in dieser Sitzung auf ihr gemacht hast. Ein falsches Ziehen oder eine gelöschte Einstellung ist also nur einen Druck auf **Undo** (Rückgängig) entfernt. Dahinter listet die Seite **Updates** des Projekts die Änderungen, die alle im Team gemacht haben, und lässt dich eine einzelne davon zurücknehmen, egal wie alt sie ist.
+
+<CardGrid>
+<Card title="Undo auf jeder Seite">
+  Undo und Redo sind die ersten beiden Buttons auf der Leiste von Einstellungsliste, Storyboard, AV-Skript, Drehplan, Drehbuchauszug, Dispositionen, Cast & Crew und Drehbuch-Editor. `Cmd / Ctrl + Z` funktioniert auch.
+</Card>
+
+<Card title="Eine Aktion, ein Schritt">
+  Eine Einstellung zu verschieben nummeriert die Einstellungen um sie herum neu, und ein Einstellungslisten-Import kann Hunderte Zeilen hinzufügen. Beides kommt mit einem einzigen Undo zurück.
+</Card>
+
+<Card title="Revert aus Updates">
+  Wähle eine Änderung aus dem Verlauf des Projekts und nimm nur diese Änderung zurück. Was danach passiert ist, bleibt, wie es ist.
+</Card>
+
+<Card title="Gelöschte Dateien kommen zurück">
+  Eine aus einem Projekt gelöschte Datei lässt sich 30 Tage lang über Updates wiederherstellen.
+</Card>
+</CardGrid>
+
+## Undo und Redo
+
+### Wo sie zu finden sind
+
+Auf einem Computer oder Tablet sind **Undo** und **Redo** (Wiederholen) die beiden Pfeil-Buttons am linken Ende der Leiste der Seite, vor allem anderen darauf. Auf einem Smartphone sind sie die ersten beiden Symbole in der Button-Reihe oben am Bildschirm. Du findest sie auf diesen Seiten:
+
+- Einstellungsliste, in der linearen Ansicht und an den Drehtagen
+- Storyboard
+- AV-Skript
+- Drehplan
+- Drehbuchauszug
+- Dispositionen, in der Liste der Dispositionen und auf der Disposition jedes Tages
+- Cast & Crew
+- Drehbuch-Editor
+
+Ein Button ist ausgegraut, wenn es nichts rückgängig zu machen oder zu wiederholen gibt. Wenn deine Rolle dich eine Seite ansehen, aber nicht bearbeiten lässt, zeigt diese Seite gar kein Undo und Redo.
+
+Das Pitch Deck hat ein eigenes Undo, das [weiter unten](#pitch-deck) beschrieben ist.
+
+### Tasten
+
+`Cmd / Ctrl + Z` macht rückgängig und `Cmd / Ctrl + Shift + Z` wiederholt. Unter Windows und Android wiederholt auch `Ctrl + Y`. Halte die Taste gedrückt, um Schritt für Schritt weiterzugehen. Beide Tasten lassen sich in [Keyboard Shortcuts](/de/guides/keyboard-shortcuts) ändern.
+
+Fahre mit dem Zeiger über einen der Buttons, um seinen Namen und seine Taste zu sehen. Um zu sehen, welche Änderung Undo zurücknehmen würde, öffne Keyboard Shortcuts mit `Cmd / Ctrl + K`. Undo steht dort mit dem Schritt, den es zurücknehmen würde, zum Beispiel "Undo Move Shot 3B".
+
+Solange du in einem Textfeld tippst, gehört `Cmd / Ctrl + Z` dem Feld und macht dort dein Getipptes rückgängig. Sobald du das Feld verlässt, nimmt das Undo der Seite die ganze Bearbeitung zurück. Der Drehbuch-Editor ist die Ausnahme: Dort gehen die Tasten immer durch den eigenen Verlauf des Drehbuchs.
+
+### Was ein Schritt ist
+
+Ein Schritt ist eine Sache, die du getan hast, egal wie viele Zeilen sie geändert hat. Eine Einstellung in eine andere Szene zu ziehen nummeriert die Einstellungen um sie herum neu, und ein Undo setzt die Einstellung und jede Nummer zurück. Ein ganzer Einstellungslisten-Import ist ein Schritt, ebenso ein Durchlauf von **Populate Shot List** (Einstellungsliste befüllen).
+
+Das Tippen in einem Feld ist ein Schritt, von dem Moment, in dem du in das Feld klickst, bis du es verlässt, egal wie oft CineLog unterwegs gespeichert hat.
+
+Im Drehbuch-Editor ist das Tippen in einem Absatz ein Schritt, bis du zu einem anderen Absatz wechselst, eine andere Art von Bearbeitung machst oder zwei Sekunden lang nicht tippst. Jede andere Bearbeitung ist ein eigener Schritt: ein neuer Absatz, ein Einfügen, ein Ausschneiden, das Löschen von Absätzen, ein Wechsel des Elementtyps, fett, kursiv oder unterstrichen. Undo setzt die Einfügemarke dorthin zurück, wo sie vor dem Schritt war, und Redo dorthin, wo sie danach war.
+
+Schritte heißen so, wie die Seite die Dinge nennt, etwa "Move Shot 3B", "Delete 3 Shots" oder "Unschedule Scene 12". Du siehst diese Namen in Keyboard Shortcuts und in jeder Meldung zu dem Schritt.
+
+### Deine eigenen Änderungen, für diese Sitzung
+
+- Jede Seite führt ihren eigenen Verlauf. Undo im Drehplan nimmt die letzte Änderung zurück, die du im Drehplan gemacht hast, nie eine aus der Einstellungsliste. Die lineare Ansicht der Einstellungsliste und ihre Drehtage führen getrennte Verläufe, ebenso die Liste der Dispositionen und eine geöffnete Disposition.
+- Eine Seite merkt sich deine letzten 100 Schritte.
+- Undo nimmt nur Änderungen zurück, die du auf diesem Gerät gemacht hast. Die Änderungen anderer Mitwirkender stehen nie in deinem Verlauf, und dein Undo nimmt nie ihre Arbeit zurück.
+- Der Verlauf hält für diese Sitzung. Ein Wechsel in ein anderes Projekt, das Abmelden oder das Schließen der App leert ihn.
+- Undo und Redo funktionieren auch offline.
+
+### Wenn jemand es seitdem geändert hat
+
+Wenn jemand aus dem Team nach deinem Schritt etwas geändert hat, behält Undo diese Änderung und setzt den Rest zurück. Ein Schritt, der Zeilen verschiebt, neu nummeriert, hinzufügt oder löscht, ist die Ausnahme: Er kommt ganz zurück oder gar nicht.
+
+Die meisten Undos passieren sofort und sagen nichts, weil die Änderung auf dem Bildschirm die Antwort ist. Wenn ein Teil eines Schritts bleibt, sagt dir das eine Meldung, zum Beispiel "Undid Move Shot 3B, except 2 fields changed later". Wenn nichts davon zurückkommen kann, lautet die Meldung "Couldn't undo Move Shot 3B because it was changed again".
+
+Ein großer Schritt oder einer, bei dem seitdem etwas geändert wurde, fragt zuerst nach. Der Dialog ist nach dem Schritt benannt, etwa **Undo Move Shot 3B?**. Unter **Will Change** (Wird geändert) listet er, was Undo tun wird, und unter **Kept** (Bleibt) listet er, was bleibt, wie es jetzt ist. Wenn dein Schritt etwas angelegt hat, das andere seitdem bearbeitet haben, sagt das ein Hinweis **Edited Since** (Seitdem bearbeitet), weil das Rückgängigmachen es zusammen mit ihren Bearbeitungen entfernt. Drücke **Undo**, um fortzufahren, oder **Cancel** (Abbrechen), um alles zu lassen, wie es ist.
+
+### Was Undo nicht abdeckt
+
+Manche Änderungen lassen sich nicht rückgängig machen. Wenn du eine auf einer Seite mit Undo machst, wird zuerst der Verlauf dieser Seite geleert, damit Undo sie nie überspringt. Das sind:
+
+- Alles im Medien-Explorer und das Hochladen von Dateien oder Bildern.
+- Alles, was in den **Project Settings** geändert wird.
+- In Cast & Crew: Slots, Personen, Rollen, Zugriff und Einladungen. Die Reihenfolge des Casts, Cast-Nummern und Figurennamen lassen sich rückgängig machen.
+- Im Drehbuchauszug: das Taggen einer neuen Figur, weil das einen Cast-Slot anlegt, und das Zusammenführen oder Löschen einer Figur, die einen hat.
+- Das Versenden einer Disposition und Änderungen am Firmenprofil.
+- Das Senden eines AV-Skripts zur Kundenfreigabe und AV-Skript-Kommentare.
+- Im Drehbuch-Editor: **Lock Scene Numbers**, **Lock Pages**, **New Revision**, das Auslassen oder Wiederherstellen einer Szene und das Importieren eines Drehbuchs. Im Import-Review prüfst du einen Import, bevor er angewendet wird.
+
+Anzeigeeinstellungen wie das Zeitformat oder die Streifenfarben sind gar keine Schritte. Sie zu ändern lässt den Verlauf, wie er ist.
+
+## Die Seite Updates
+
+**Updates** ist der erste Eintrag in der Seitenleiste. Auf einem Smartphone liegt es im **More**-Sheet. Der Projektinhaber und alle, die dem Projekt beigetreten sind, können es öffnen.
+
+Es listet, was Personen im Projekt getan haben, das Neueste zuerst, unter Tagesüberschriften. Jede Zeile zeigt, wer es getan hat, was getan wurde und wann. Wenn eine Person dieselbe Art von Änderung mehrmals hintereinander macht, werden die Änderungen zu einer Zeile zusammengefasst, mit einem Zähler neben der Zeit, etwa x3. Die Chips **All Time** und **All Users** oben grenzen die Liste auf einen Datumsbereich oder auf eine Person ein.
+
+Updates braucht eine Verbindung. Offline sagt die Seite "Updates are available online only".
+
+Dein eigenes Undo und Redo erscheinen hier ebenfalls, als Zeilen, die mit "Reverted:" und "Restored:" beginnen.
+
+### Wer was sieht
+
+Jede Person sieht die Änderungen in den Teilen des Projekts, die ihre Rolle sie ansehen lässt. Wer nur Dispositionen ansehen kann, sieht Änderungen an Dispositionen und keine Drehbuchbearbeitungen. Darüber liegen ein paar Regeln:
+
+- Änderungen daran, worauf eine Rolle zugreifen kann, werden nur dem Inhaber und Personen mit **Full access** (Voller Zugriff) gezeigt.
+- Änderungen am Pitch Deck werden nur Personen gezeigt, deren Rolle das Pitch Deck umfasst.
+- Der Inhaber sieht alles.
+
+Rollen werden in Cast & Crew festgelegt. Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
+
+## Eine einzelne Änderung zurücknehmen
+
+Revert nimmt eine einzelne Änderung von einem beliebigen Punkt im Verlauf des Projekts zurück. Es reicht weiter als Undo: Die Änderung kann Tage alt sein, auf einem anderen Gerät gemacht worden sein oder, für den Inhaber, von jemand anderem stammen.
+
+1. Öffne **Updates** und suche die Änderung.
+2. Öffne den Button **More** am Ende ihrer Zeile und wähle **Revert** (Zurücknehmen).
+3. Der Dialog **Revert Change?** öffnet sich (auf einem Smartphone als Sheet von unten). Er zeigt die Änderung, dann:
+   - **Will Change**: was das Zurücknehmen tun wird, etwa "12 shots restored", "1 scene removed" oder "3 fields set back".
+   - **Kept**: alles, was bleibt, wie es jetzt ist, weil jemand es später geändert oder gelöscht hat, mit Angabe, wer es war und wann.
+   - **Edited Since**, wenn die Änderung etwas angelegt hat, das andere seitdem bearbeitet haben. Das Zurücknehmen entfernt es zusammen mit diesen Bearbeitungen.
+4. Drücke **Revert**.
+
+Revert nimmt diese eine Änderung zurück und sonst nichts. Ein Feld, das jemand danach geändert hat, behält seinen neueren Wert, und jede spätere Änderung bleibt, wo sie ist.
+
+Eine Meldung bestätigt das Ergebnis: "Change reverted", oder "Change reverted, except 2 fields changed later", wenn ein Teil behalten wurde. Die Liste lädt dann neu. Die Zeile, die du zurückgenommen hast, trägt darunter ein Tag **Reverted**, oder **Partly Reverted**, wenn ein Teil behalten wurde. Fahre mit dem Zeiger über das Tag, um zu sehen, wer sie zurückgenommen hat und wann. Das Zurücknehmen selbst ist eine neue Zeile oben in der Liste, die mit "Reverted:" beginnt.
+
+Wenn alles in einer Änderung später noch einmal geändert wurde, gibt es nichts mehr zurückzunehmen, und der Dialog sagt "Everything in this change was changed again later, so there is nothing to revert".
+
+### Restore
+
+Eine Zeile, die mit "Reverted:" beginnt, hat in ihrem Menü **Restore** (Wiederherstellen) statt Revert. Restore holt die Änderung zurück, über die gleiche Art von Dialog, mit dem Titel **Restore Change?**. Die neue Zeile beginnt mit "Restored:", und ihr Menü bietet wieder Revert.
+
+### Eine gelöschte Datei zurückholen
+
+Wenn eine Datei innerhalb eines Projekts mit **Delete file everywhere** (Datei überall löschen) gelöscht wird, erscheint das Löschen in Updates als Zeile **Deleted file**. 30 Tage lang kannst du in dieser Zeile **Revert** wählen, und die Datei kommt mit ihrer Miniatur und den Stellen im Projekt zurück, an denen sie verwendet wurde. Das Wiederherstellen funktioniert für eine Datei, die kein anderes Projekt verwendet hat. Eine Datei, die auf andere Weise gelöscht wurde, etwa aus der Workspace-Bibliothek oder während auch andere Projekte sie verwendet haben, lässt sich hier nicht wiederherstellen.
+
+- Wenn der Ordner der Datei inzwischen gelöscht wurde, kommt die Datei auf der obersten Ebene des Projekts zurück, und die Meldung sagt "File restored to the project's top level".
+- Wenn das Wiederherstellen den Workspace über seinen Speicher bringen würde, bleibt sie gelöscht, und der Dialog sagt "Not enough storage to restore this file".
+- Nach 30 Tagen sagt das Menü "Deleted more than 30 days ago".
+
+Eine wiederhergestellte Datei lässt sich nicht über Updates zurücknehmen. Um das rückgängig zu machen, lösche die Datei erneut.
+
+### Wer zurücknehmen kann
+
+Der Projektinhaber kann die Änderung von jedem zurücknehmen. Alle anderen können nur ihre eigenen zurücknehmen. Das Zurücknehmen braucht außerdem Bearbeitungszugriff auf das, was es ändern würde. Ohne ihn lautet die Meldung "You don't have permission to revert this change".
+
+### Wenn Revert ausgegraut ist
+
+Revert bleibt im Menü, auch wenn du es nicht nutzen kannst, und sagt, warum:
+
+| Das Menü sagt | Was es bedeutet |
+|---|---|
+| Pitch Deck changes are undone in the deck | Nutze das eigene Undo des Decks. Siehe [Pitch Deck](#pitch-deck). |
+| Made before reverting was available | Die Änderung ist älter als diese Funktion. |
+| Already reverted | Jemand hat sie schon zurückgenommen. Ihre "Reverted:"-Zeile kann sie wiederherstellen. |
+| This change includes areas you can't view | Ein Teil der Änderung liegt in einem Teil des Projekts, den deine Rolle nicht sehen kann. |
+| Nothing to revert | Die Änderung hat tatsächlich nichts geändert. |
+| Changed again later | Alles, was sie geändert hat, wurde seitdem noch einmal geändert. |
+| Deleted more than 30 days ago | Eine gelöschte Datei wird 30 Tage aufbewahrt. |
+| To undo a restored file, delete it again | Das Wiederherstellen einer Datei lässt sich selbst nicht zurücknehmen. |
+| This kind of change can't be reverted | Zum Beispiel Uploads, Drehbuch-Locks und Revisionen sowie Änderungen an Personen, Rollen und Zugriff. |
+| Only the project owner can revert other people's changes | Es ist nicht deine Änderung, und du bist nicht der Inhaber. |
+| Connect to the internet to revert | Das Zurücknehmen braucht eine Verbindung. |
+
+Wenn sich zwischen dem Öffnen des Dialogs und dem Drücken von Revert etwas ändert, siehst du eventuell "Nothing was reverted because it was changed again", oder "Couldn't revert this change", wenn jemand anderes sie zuerst zurückgenommen hat. Die Liste lädt neu, damit die Zeile den aktuellen Stand zeigt.
+
+## Pitch Deck
+
+Das [Pitch Deck](/de/pitchdeck) führt sein eigenes Undo und Redo im Deck. Sie sitzen an derselben Stelle, am linken Ende der Leiste des Decks, und nutzen dieselben Tasten, gehen aber durch den eigenen Verlauf des Decks. Deck-Änderungen erscheinen in Updates für Personen, die das Deck ansehen können, und ihr Revert ist ausgegraut mit "Pitch Deck changes are undone in the deck".
+
+## Wenn das nicht funktioniert
+
+*Undo ist ausgegraut, aber ich habe gerade etwas geändert.* Entweder war es eine Änderung, die Undo nicht abdeckt, was den Verlauf der Seite leert, oder du hast sie auf einer anderen Seite gemacht, die ihren eigenen Verlauf führt. Ein Projektwechsel, das Abmelden und ein Neustart der App leeren ihn ebenfalls. Für alles Ältere nutze Revert in Updates.
+
+*Auf der Seite gibt es keine Buttons Undo und Redo.* Deine Rolle lässt dich diese Seite ansehen, aber nicht bearbeiten.
+
+*Undo hat nur einen Teil meiner Änderung zurückgebracht.* Jemand hat diese Felder nach dir geändert, und Undo behält diese Arbeit. Die Meldung sagt, wie viele Felder geblieben sind.
+
+*Ich möchte die Änderung eines anderen Teammitglieds zurücknehmen.* Dein Undo deckt nur deine eigenen Änderungen ab. Der Projektinhaber kann über Updates die Änderung von jedem zurücknehmen.
+
+*Ich finde Updates auf meinem Smartphone nicht.* Es liegt im **More**-Sheet.

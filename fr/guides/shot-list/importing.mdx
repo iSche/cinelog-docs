@@ -1,0 +1,152 @@
+---
+title: Importer un découpage technique
+lastUpdated: 2026-12-08
+description: "Amène dans CineLog un découpage technique fait dans un tableur : Excel, CSV, TSV ou JSON. Associe tes colonnes, vérifie comment les scènes et les plans ont été lus, ajoute à ta liste ou remplace-la, et place les feuilles de jour d'un classeur sur leurs jours de tournage."
+---
+
+Ce guide suppose que tu as lu [Les bases](/fr/guides/introduction) et [Les essentiels du Découpage Technique](/fr/guides/shot-list/essentials).
+
+Beaucoup de découpages techniques naissent dans un tableur. L'import du Découpage Technique lit ce fichier, te montre comment il l'a compris et te laisse corriger ses erreurs avant que quoi que ce soit ne soit écrit. Rien ne change dans ton projet avant le dernier bouton. Annule à n'importe quelle étape et le projet reste tel qu'il était.
+
+## Lancer un import
+
+Sur ordinateur et tablette, clique sur **Import** (importer) dans la barre supérieure du Découpage Technique Linéaire, entre Export et les boutons de droite. Sur téléphone, c'est l'icône d'import dans la barre de l'application, juste après Export. Sur un découpage technique vide, la phrase au milieu de la page contient aussi un lien : "Start by adding a new shot or **import a shot list**."
+
+Import n'est pas dans la barre d'un jour de production. Les plans importés vont dans la liste Linéaire, et tu choisis s'ils vont aussi sur un jour de tournage (voir [Jours de tournage](#jours-de-tournage) plus bas).
+
+Seuls les membres qui peuvent modifier le Découpage Technique voient Import. Il n'a pas de raccourci clavier par défaut. Il figure dans **Keyboard Shortcuts** (raccourcis clavier, `Cmd / Ctrl + K`) sous le nom **Import**, où tu peux le lancer ou lui donner une touche de ton choix ; voir [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts).
+
+Le sélecteur de fichiers de ton système s'ouvre d'abord. Choisis le fichier et la boîte de dialogue d'import, **Import Shot List** (importer un découpage technique), s'ouvre sur sa première étape. Sur téléphone, la boîte de dialogue est un grand panneau avec les mêmes étapes.
+
+## Fichiers lus
+
+| Fichier | Comment il est lu |
+|---|---|
+| Classeur Excel (`.xlsx`) | Depuis Excel, ou depuis l'export Excel de n'importe quel tableur. Un classeur à plusieurs feuilles a une première étape en plus, [Choose Sheets](#classeurs-à-plusieurs-feuilles). |
+| CSV (`.csv`, `.txt`) | Virgule, point-virgule, tabulation ou barre verticale entre les valeurs. CineLog détermine lequel le fichier utilise. |
+| TSV (`.tsv`) | Tabulation entre les valeurs. |
+| JSON (`.json`) | Une liste d'objets, un par plan, chacun avec les mêmes clés. Les valeurs imbriquées sont lues aussi. |
+
+CineLog reconnaît le type de fichier à son contenu, pas à son nom, donc un classeur que quelqu'un a renommé en `.csv` est quand même lu comme un classeur.
+
+Certains fichiers sont refusés, chacun avec un message qui dit quoi faire :
+
+- Un ancien fichier Excel (`.xls`) : enregistre-le en `.xlsx` ou en CSV, puis importe-le.
+- Un classeur enregistré avec un mot de passe : enregistre une copie sans le mot de passe.
+- Tout le reste, comme un fichier `.numbers` ou un document : enregistre-le d'abord en `.xlsx` ou en CSV.
+
+### Limites que tu peux atteindre
+
+- **2 000 lignes** dans un import. Pour un classeur, c'est le total de toutes les feuilles que tu coches.
+- **60 colonnes** et **20 feuilles**.
+- **5 Mo** pour un fichier CSV, TSV ou JSON. Un classeur peut être bien plus gros, jusqu'à 200 Mo, parce que les images qu'il contient ne sont jamais lues.
+- **2 000 caractères** dans une cellule. Une valeur plus longue est laissée de côté, et le Summary la compte.
+- **15 nouvelles colonnes** dans un import (plus de détails sur les nouvelles colonnes plus bas).
+
+### La ligne d'en-tête
+
+CineLog cherche ta ligne d'en-tête parmi les dix premières lignes du fichier : la ligne dont les cellules nomment des colonnes, comme "Scene", "Shot", "Description". Les lignes de titre au-dessus, comme le nom du projet ou une date, sont ignorées. Si le fichier n'a aucune ligne d'en-tête, ses colonnes arrivent sous les noms "Column 1", "Column 2" et ainsi de suite, et la première étape propose un interrupteur, **First Row Is a Header** (la première ligne est un en-tête), au cas où CineLog se serait trompé.
+
+## Classeurs à plusieurs feuilles
+
+Beaucoup de découpages techniques ont une feuille par jour de tournage. Quand un classeur a plus d'une feuille contenant des lignes, la première étape est **Choose Sheets** (choisir les feuilles) : une ligne par feuille, avec une case à cocher, les noms de colonnes de la feuille et le nombre de lignes qu'elle contient.
+
+CineLog coche les feuilles qui se lisent comme des découpages techniques. Une liste d'accessoires ou une liste de comédiens à côté reste décochée, et tu peux la cocher à la main. Une feuille qui répète les plans d'une feuille précédente reste décochée aussi, et le dit sous son nom, par exemple "Same shots as DAY 1". **Select All** (tout sélectionner) et **Unselect All** (tout désélectionner) se trouvent au-dessus de la liste.
+
+Chaque feuille que tu coches fait partie d'un seul import. Tu associes les colonnes une fois pour toutes les feuilles, puis tu vérifies les scènes et les plans feuille par feuille : le nom de l'étape dit laquelle, comme "Scenes and Shots · Day 2 (2 of 4)". Tout l'import, toutes feuilles comprises, s'annule d'un seul coup.
+
+## Étape 1 : Match Columns
+
+Chaque colonne de ton fichier a une ligne. À gauche, sous **In Your File** (dans ton fichier), son en-tête et ses premières valeurs. À droite, sous **In CineLog** (dans CineLog), la colonne où elle va. CineLog choisit une correspondance pour chacune avant que tu commences, d'après le nom de l'en-tête ou d'après les valeurs elles-mêmes : une colonne de `CU`, `MS`, `WS` est associée à Shot Type quel que soit son nom.
+
+Ouvre le sélecteur sur n'importe quelle ligne pour la changer. Les choix sont répartis en trois groupes :
+
+- **Shot:** Scene and Shot (une seule cellule comme "12A"), Shot, Description, Notes, Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate, Aspect Ratio, Estimated Time, Sound, VFX, Status.
+- **Scene:** Scene (le numéro), Scene Heading (comme "INT. KITCHEN - DAY"), Location, INT/EXT, Time of Day.
+- **Custom:** les colonnes personnalisées de ton projet.
+
+**Skip** (ignorer), en haut, laisse une colonne de côté. La plupart des colonnes CineLog prennent une seule colonne de ton fichier ; si tu en choisis une déjà prise, elle se déplace, et le sélecteur dit quelle colonne l'avait ("Used by Size"). Description, Notes et les colonnes personnalisées peuvent prendre plusieurs de tes colonnes à la fois. Leurs valeurs sont réunies sur des lignes séparées, et dans Notes chaque partie garde son en-tête devant, comme "Gear: Dolly".
+
+### Colonnes que CineLog n'a pas
+
+Une colonne à toi qui ne correspond à rien mais contient des valeurs, comme "Talent" ou "Props", commence sur **New column "Talent"** (nouvelle colonne). L'import ajoute alors à ton découpage technique une colonne de texte portant ce nom, pour que rien de ce que tu as écrit ne se perde. Si le nom est déjà pris, la nouvelle colonne reçoit un numéro à la suite. Mets la ligne sur **Skip** si tu préfères laisser la colonne de côté. Un import peut ajouter jusqu'à 15 nouvelles colonnes.
+
+Sous la liste, une ligne compte ce qui est associé, comme "124 rows · 9 of 12 columns matched". **Next** (suivant) reste désactivé tant qu'aucune colonne n'est associée. **Choose Another File** (choisir un autre fichier) recommence avec un fichier différent.
+
+### Ajout ou remplacement
+
+Si le projet a déjà un découpage technique, un sélecteur se trouve au-dessus des colonnes : **Add to Shot List** (ajouter au découpage technique) ou **Replace Shot List** (remplacer le découpage technique). Add est sélectionné au départ. Ce que fait chacun est expliqué dans [Ajouter ou remplacer](#ajouter-ou-remplacer) plus bas.
+
+## Étape 2 : Scenes and Shots
+
+Cette étape montre chaque ligne de ton fichier telle que l'import l'a lue : une scène, un plan ou une ligne laissée de côté. Chaque ligne a un petit menu avec **Scene**, **Shot** et **Leave Out** (laisser de côté), pour que tu puisses changer la façon dont une ligne est lue. Changer une ligne met tout de suite à jour les lignes en dessous.
+
+- **Les lignes de scène** sont les lignes entre les plans qui ouvrent une scène, comme `SCENE 5`, `5. INT. KITCHEN - DAY`, ou un en-tête seul. Une ligne de scène montre son numéro dans un champ que tu peux changer, l'en-tête que la scène recevra (comme "INT. KITCHEN · Day") et une étiquette : **New** pour une scène que l'import crée, **Exists** pour une scène que ton découpage technique a déjà (les plans la rejoignent), ou **No Shots** quand il n'y a rien dessous, donc rien n'est créé.
+- **Les lignes de plan** montrent le nom que le fichier donne au plan, le début de sa description, et dans un champ le nom qu'il aura dans CineLog, comme `12A`. La lettre d'un plan est gardée (`12C` reste `12C`), un numéro devient la lettre à cette place (`3.2` devient `3B`), et un plan sans nom utilisable reçoit la prochaine lettre libre. Si le nom est déjà pris, la prochaine lettre libre est utilisée et la ligne le dit, par exemple "3A is taken." Tu peux taper n'importe quel nom toi-même.
+- **Les lignes laissées de côté** portent leur raison : Empty, Header again (un en-tête répété par un saut de page), Total, Day break (des lignes comme `LUNCH` ou `COMPANY MOVE`, ou une ligne de planning avec une heure), ou Note. Une ligne laissée de côté peut être transformée en plan ou en scène.
+
+Au-dessus des lignes, un décompte comme "118 shots · 12 scenes · 9 rows left out", et un filtre : **All**, **Unsure**, **Renamed**, **Left Out**. Quand l'import n'était pas sûr de certaines lignes, l'étape s'ouvre sur Unsure et te dit combien il y en a à regarder.
+
+Quelques réglages apparaissent au-dessus des lignes quand ton fichier en a besoin :
+
+- **Scene for Shots With No Scene:** (scène pour les plans sans scène) où vont les plans quand le fichier ne dit jamais dans quelle scène ils sont.
+- **New Scene When Location Changes:** (nouvelle scène quand le décor change) pour un fichier avec une colonne Location mais sans numéros de scène. Activé par défaut, il commence une nouvelle scène chaque fois que le décor change d'un plan au suivant, et un décor auquel le fichier revient retourne dans sa scène.
+- **Continue Scene Numbers Across Sheets:** (poursuivre la numérotation des scènes d'une feuille à l'autre) pour un classeur dont les feuilles de jour commencent chacune leurs scènes à 1. Activé, les scènes de chaque feuille sont numérotées à la suite des feuilles précédentes. Désactivé, le même numéro désigne la même scène.
+
+### Jours de tournage
+
+L'étape de chaque feuille a un menu **Shooting Day** (jour de tournage). Il commence sur **No Day** (aucun jour), qui met les plans dans la liste Linéaire seulement. Choisis un jour ("Day 1", "Day 2" et ainsi de suite) et les plans de cette feuille vont aussi sur ce jour du planning, dans l'ordre des lignes de la feuille, après ce que le jour contient déjà. Un jour qui a déjà des plans affiche leur nombre à côté. Choisir un jour que le projet n'a pas encore le crée.
+
+C'est ainsi qu'un classeur avec une feuille par jour de tournage arrive sur ses jours en une seule fois : règle le Shooting Day de chaque feuille en les parcourant. Un simple CSV a le même menu.
+
+Les lignes de planning de la feuille, comme `CREW CALL` ou `LUNCH`, restent de côté. Elles ne deviennent pas des bannières.
+
+## Étape 3 : Check Values
+
+Cette étape n'apparaît que quand certaines valeurs n'ont pas pu être lues, par exemple un type de plan écrit `HERO` ou un mouvement écrit `STATIC / WHIP PAN`. Chaque valeur différente a une ligne, groupée par colonne, avec le nombre de plans qui la portent.
+
+Pour chaque valeur, choisis l'une des options de CineLog, une suggestion, **Skip** (la cellule reste vide, et le plan est quand même importé), ou **Add** (ajouter) pour la créer comme nouvelle option de cette colonne, comme **Add "Tracking-ish"**. **Skip All** (tout ignorer) et **Add All as New** (tout ajouter comme nouveau) répondent à toutes les lignes d'un coup. Les nouvelles options rejoignent la liste de la colonne comme si tu les avais tapées dans une cellule.
+
+## Étape 4 : Summary
+
+Le Summary (récapitulatif) dit en lignes simples ce que l'import s'apprête à faire : combien de plans dans combien de scènes, quelles feuilles, quels jours de tournage, les nouvelles options et les nouvelles colonnes, les valeurs laissées vides et les lignes laissées de côté. Avec Replace, la première ligne dit ce qui part.
+
+Clique sur **Import** pour l'écrire. Avec Replace, le bouton indique **Replace and Import** (remplacer et importer), et CineLog demande une fois de plus, **Replace Shot List?**, avant de commencer. Une barre de progression avance pendant que l'import écrit. Quand c'est fini, la boîte de dialogue se ferme, un message dit combien de plans sont arrivés, comme "Imported 124 shots.", et la liste défile jusqu'au premier.
+
+## Ajouter ou remplacer
+
+- **Add to Shot List** garde tout ce que tu as. Les nouvelles scènes sont créées. Les plans d'une scène que tu as déjà la rejoignent après son dernier plan, et l'en-tête de cette scène n'est pas modifié.
+- **Replace Shot List** vide d'abord le découpage technique : chaque plan, chaque scène et chaque bannière. Les plans emportent avec eux leurs cases de storyboard (les images restent dans ta bibliothèque de médias), leurs lignes de Script AV et leurs places sur les jours de tournage. Les feuilles de service restent mais perdent leur planning, et le Summary te dit combien. Ton scénario, son dépouillement, tes colonnes et leurs options, ainsi que Casting et Équipe ne sont pas touchés.
+
+## Annuler
+
+Tout l'import est une seule étape pour le **Undo** (annuler) du Découpage Technique, quel que soit le nombre de feuilles lues, Replace compris. Undo remet l'ancienne liste, avec les plans qu'elle avait placés sur les jours de tournage. Voir [Annuler et Mises à jour](/fr/undo).
+
+Un très gros import, avec plus de 5 000 modifications, ne peut pas être annulé. Dans ce cas, le Summary et la question de Replace se terminent tous deux par "This cannot be undone."
+
+## Avec le forfait gratuit
+
+Le forfait gratuit comprend jusqu'à 50 plans et 25 scènes par projet, et l'import compte pour les deux (voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan)). Quand un import dépasserait une limite, le Summary dit combien tiennent, par exemple "Your free plan includes up to 50 shots per project. The first 10 of 124 shots fit.", et propose **Import First 10** (importer les 10 premiers) et **Upgrade** (passer à un forfait supérieur). Import First garde les premiers plans, dans l'ordre du fichier, qui tiennent dans les deux limites.
+
+## Ce qui n'est pas importé
+
+- Une colonne Day. Place plutôt des feuilles entières sur un jour avec [Shooting Day](#jours-de-tournage).
+- Casting et Équipe et les images PreVis. Ajoute-les ensuite dans le découpage technique.
+- Les noms de plan propres à ton fichier. Les plans reçoivent des noms CineLog, comme montré à l'étape 2.
+- Les fins de journée et les lignes de planning. Elles sont laissées de côté, pas transformées en bannières.
+
+## Si ça ne marche pas
+
+*"This file has no rows to import."* Le fichier, ou la feuille, est vide, ou tout ce qu'il contient est vide. Vérifie que tu as choisi le bon fichier.
+
+*"Old Excel files (.xls) cannot be read."* Ouvre le fichier dans ton tableur et enregistre-le en `.xlsx` ou en CSV.
+
+*"This file has 2,431 rows."* Un import prend jusqu'à 2 000 lignes. Divise le fichier, ou décoche certaines feuilles et importe-les séparément.
+
+*Next est grisé dans Match Columns.* Aucune colonne n'est encore associée. Associes-en au moins une, en général Description ou Scene and Shot.
+
+*Next est grisé dans Scenes and Shots.* Un nom de plan doit être corrigé ("2 names need fixing."), ou aucune ligne n'est encore un plan. Utilise le filtre Renamed, puis tape un numéro de scène et une lettre, comme `3B`.
+
+*Tout est arrivé dans la scène 1.* Ton fichier ne dit jamais dans quelle scène se trouve un plan. Règle **Scene for Shots With No Scene**, marque les lignes de scène comme Scene, ou, si le fichier a des décors, active **New Scene When Location Changes**.
+
+*"The shot list changed while the import was open."* Quelqu'un a modifié le Découpage Technique sur un autre appareil pendant ton import. Vérifie à nouveau le Summary et importe.

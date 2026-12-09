@@ -1,76 +1,135 @@
 ---
 title: Esplora Media
-lastUpdated: 2026-06-22
-description: "Carica, organizza e gestisci immagini di pre-visualizzazione e media di riferimento per le inquadrature della tua produzione."
+lastUpdated: 2026-12-08
+description: "La libreria media del tuo workspace: i file appartengono al workspace e ogni progetto usa ciò che gli serve. Cartelle, selezione, il visualizzatore, dove viene usato un file, eliminazione, ripristino e condivisione."
 ---
-import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 
-Gestire gigabyte di foto di location, video di riferimento e frame di storyboard è cruciale per la produzione cinematografica. Esplora Media di CineLog offre capacità complete di gestione dei file, supportato da un motore di upload intelligente progettato per farti continuare a lavorare senza problemi anche quando la tua connessione internet è scarsa.
+Esplora Media (nell'app, Media Explorer) contiene i file della tua produzione: foto di location, frame di riferimento, immagini PreVis e di storyboard, PDF, audio e video. I file appartengono al tuo workspace, non a un singolo progetto. Ogni progetto usa i file che gli servono, quindi una foto che hai caricato per un film può entrare nel successivo senza un secondo caricamento.
 
-## Capacità principali
+Aprilo dal menu **More** mentre un progetto è aperto. Su telefono è nello sheet **More**.
 
-<CardGrid>
-<Card title="Approccio a doppio schermo">
-  Accedi ai tuoi media attraverso l'esauriente Esplora Media Completo a livello di progetto, oppure attraverso la Schermata Media Semplificata contestuale per ogni feature.
-</Card>
+## Project e Workspace
 
-<Card title="Elaborazione locale istantanea">
-  Prima di inviare qualsiasi cosa al cloud, le immagini vengono trasformate in miniature bellissime localmente sul tuo dispositivo, garantendoti riferimento visivo immediato senza dover attendere il completamento del caricamento.
-</Card>
+Un interruttore **Project** / **Workspace** in cima al pannello delle cartelle sceglie ciò che vedi.
 
-<Card title="Upload resilienti in background">
-  I trasferimenti di file avvengono interamente in background. Se perdi la connessione a metà upload, il file viene rimesso in coda e un servizio in background lo ricarica per te — la prossima volta che ti riconnetti o riapri l'app.
-</Card>
+- **Project** mostra i file che il progetto aperto usa, nelle cartelle di quel progetto. Esplora Media si apre qui.
+- **Workspace** mostra l'intera libreria a cui hai accesso. La sua cartella **Projects** contiene una cartella per progetto, e accanto ci sono **Companies** e le cartelle che crei a questo livello. I file al livello principale della vista Workspace non sono ancora in nessun progetto.
 
-<Card title="Analytics di storage">
-  Calcolo in tempo reale dello spazio di archiviazione utilizzato per progetto con suddivisioni per feature e tipo di file.
-</Card>
-</CardGrid>
+Il proprietario del workspace vede l'intera libreria. Gli altri membri vedono i file dei loro progetti e tutto ciò che il proprietario ha condiviso con loro (vedi [Condivisione](#condivisione)).
 
-## Utilizzo dettagliato e flussi di lavoro
+Su un computer o un tablet le cartelle sono un pannello a sinistra. **Folders** (cartelle) sulla barra degli strumenti lo mostra o lo nasconde, e il percorso accanto apre qualsiasi cartella sopra quella in cui ti trovi. Su telefono, tocca il nome in cima allo schermo (al livello principale dice **All Files**) per aprire le cartelle come sheet, con lo stesso interruttore in cima.
 
-### Upload intelligenti dei file
+## Caricare
 
-Disponibilità immediata (pre-visualizzazione)
+**Upload** (carica) sulla barra degli strumenti apre un menu:
 
-Poiché CineLog privilegia il tuo dispositivo locale, l'app genera istantaneamente una miniatura locale ottimizzata in modo che tu possa continuare a ordinare, visualizzare e organizzare le tue inquadrature immediatamente. Non devi mai aspettare che un upload finisca per continuare a lavorare.
+- **Upload Files** sceglie dei file dal tuo dispositivo.
+- **Upload Folder** sceglie una cartella e carica ogni immagine, video, file audio e PDF al suo interno, sottocartelle comprese. Tutto il resto viene saltato. Non è offerto nel browser.
+- **Find on /refs** cerca nella libreria di fotogrammi di film [/refs](https://therefs.org) e aggiunge quelli che scegli. Vedi [Frame di Riferimento](/it/referenceframes).
 
-Sincronizzazione in background
+Su telefono, il pulsante di caricamento chiede **Files**, **Photo Library** (libreria foto) o **Find on /refs**. **Photo Library** importa le immagini alla dimensione con cui la fotocamera le ha create.
 
-L'app trasmette in modo sicuro il pesante file originale direttamente allo storage cloud in background.
+I nuovi file arrivano nella cartella che hai aperta. Se non puoi aggiungere file a quella cartella, Upload è in grigio e il suo tooltip dice perché.
 
-Recupero
+I caricamenti girano in background, quindi puoi continuare a lavorare mentre procedono. Un file il cui caricamento è stato interrotto da una connessione persa viene caricato di nuovo la prossima volta che sei online o apri l'app. Ogni file porta due piccoli segni nell'angolo: uno è luminoso quando il file è su questo dispositivo (**Available offline**), l'altro quando è archiviato nel cloud (**Synced to cloud**).
 
-Se perdi la connessione a metà upload, CineLog mette in coda il file. Un servizio specializzato in background recupera automaticamente i trasferimenti bloccati in modo silenzioso attraverso le sessioni.
+Il pulsante **Storage** (spazio di archiviazione) sulla barra degli strumenti mostra quanto contiene la cartella sullo schermo e, per il proprietario del workspace, quanto dello spazio di archiviazione del workspace è usato. Ogni file conta nello spazio di archiviazione del workspace, che è di 50 MB nel piano gratuito e di 3 GB, 20 GB o 60 GB nei piani Filmmaker, Production Company e Studio, e una volta pieno i nuovi caricamenti vengono rifiutati finché non liberi spazio o fai l'upgrade (vedi [Cosa include il piano gratuito](/it/guides/free-plan)).
 
-### Utilizzo delle interfacce
+## Cartelle
 
-#### Esplora Media Completo
+**New Folder** (nuova cartella) sulla barra degli strumenti crea una cartella dentro quella che hai aperta. Su telefono è il piccolo pulsante alla fine del titolo dello sheet delle cartelle.
 
-Accessibile dal menu "ALTRO" nella navigazione principale del progetto. È la tua interfaccia esauriente di gestione file a livello di progetto. Include filtri globali (per feature o stato), operazioni in blocco (eliminazione multi-select) e limiti complessivi di analytics di storage.
+Clicca con il tasto destro su una cartella, nel pannello o come riquadro nella griglia, per il suo menu: **New Folder**, **Rename** (rinomina), **Move To** (sposta in), **Share** (condividi, per il proprietario, sulle cartelle del workspace) e **Delete** (elimina). Su uno schermo touch, tieni premuta una cartella nel pannello. Su telefono, ogni riquadro di cartella ha un pulsante **Folder Actions**. `F2` rinomina la cartella selezionata, o quella in cui ti trovi.
 
-#### Schermata Media Semplificata per feature
+Le cartelle restano dal loro lato della libreria. Una cartella dentro la cartella di un progetto appartiene a quel progetto e resta al suo interno, una cartella al livello del workspace resta fuori dai progetti, e **Projects** e **Companies** restano dove sono.
 
-Accessibile direttamente dalle singole feature (es. cliccando il pulsante pre-visualizzazione su un'inquadratura). È una vista leggera e focalizzata, pre-filtrata su quel specifico elemento. Puoi caricare, riordinare o eliminare file specificamente associati a quell'elemento senza perdere il contesto.
+Eliminare una cartella non elimina i suoi file. Restano nella libreria e passano al livello principale del progetto della cartella, o del workspace. Le sue sottocartelle vengono eliminate con essa, e la conferma dice quante sono.
 
-## Stati visivi e consapevolezza offline
+### Spostare i file
 
-Ogni miniatura mostra sempre un badge di stato nell'angolo in basso a destra con due icone che indicano la disponibilità:
+Con un mouse o un trackpad, trascina un file su un riquadro di cartella o su una cartella nel pannello. Una selezione si sposta insieme quando trascini uno qualsiasi dei suoi file. Una cartella che non può accogliere ciò che stai trascinando non accetta il rilascio.
 
-#### Offline Pin
+Su uno schermo touch, seleziona i file e premi **Move to folder** sulla barra di selezione (**Move to Folder** su telefono). Si apre un elenco di cartelle. Quelle che non possono accogliere i file sono attenuate, con il motivo al passaggio del puntatore. Scegline una e premi **Move**. Le cartelle si spostano negli stessi modi.
 
-Sempre visibile nel badge in basso a destra. Appare luminoso quando il file è disponibile sul tuo dispositivo, attenuato quando non è archiviato localmente.
+Rilasciare un file sulla cartella di un altro progetto lo aggiunge a quel progetto e lo lascia dov'era: un file non viene mai spostato fuori da un progetto, solo aggiunto ad altri. Il proprietario del workspace può farlo per qualsiasi progetto. Gli altri membri possono farlo per il progetto che hanno aperto.
 
-#### Cloud Done
+## Selezionare
 
-Sempre visibile nel badge in basso a destra, accanto all'offline pin. Appare luminoso quando sincronizzato con il CDN cloud, attenuato quando non ancora caricato.
+Come si comporta una pressione dipende da ciò con cui premi, non dal dispositivo.
 
-## Consigli pro e specifiche di piattaforma
+**Con un mouse o un trackpad:**
 
-### Sopralluoghi offline
+- Un clic seleziona un file o una cartella. `Cmd / Ctrl` clic aggiunge un elemento o lo toglie. `Shift` clic seleziona tutto a partire dall'elemento che hai cliccato per ultimo.
+- Un doppio clic apre: un file nel visualizzatore, una cartella entrandoci.
+- Premere sullo spazio vuoto tra i riquadri e trascinare disegna un rettangolo. Tutto ciò che tocca viene selezionato. Tieni premuto `Shift` per aggiungere a ciò che è già selezionato, o `Cmd / Ctrl` per invertire ogni riquadro che tocca. Vicino al bordo superiore o inferiore la griglia scorre, e `Esc` durante il trascinamento rimette la selezione com'era.
+- Un clic sullo spazio vuoto cancella la selezione.
 
-Se scatti foto di sopralluogo senza connessione internet, puoi caricarle interamente all'interno di CineLog. L'app le memorizza localmente, le collega alle tue scene e accoderà automaticamente l'upload in background una volta che raggiungerai un'area con copertura cellulare.
+**Con un dito:**
 
-### Filtri multi-select
+- Un tocco apre. Una pressione prolungata inizia la selezione, e da lì in poi un tocco aggiunge o toglie.
+- **Select** (l'icona della casella di spunta) inizia la selezione senza nulla di scelto. È sempre sulla barra del telefono, e sulla barra degli strumenti del tablet mentre usi il touch. La barra del telefono dice allora **Select Items**.
+- Durante la selezione, trascina di lato sui riquadri per selezionarli in una passata: ogni riquadro dal primo a quello sotto il tuo dito viene selezionato. Parti da un riquadro selezionato e la passata toglie invece i riquadri. Trascina indietro per annullare parte di una passata. Un trascinamento verso l'alto o il basso fa ancora scorrere.
+- **Cancel**, **Unselect All** o **Clear Selection** la terminano.
 
-Quando gestisci grandi quantità di asset scartati in Esplora Media Completo, usa la capacità multi-select per eliminare in blocco i file inutilizzati in un solo passaggio, liberando la tua quota di storage.
+**Con la tastiera**, una volta che hai cliccato nella griglia: i tasti freccia selezionano il file o la cartella successivi, `Shift` con una freccia estende la selezione, `Cmd / Ctrl + A` seleziona tutto nella cartella, `Enter` o `Space` aprono, e `Esc` cancella. Questi tasti si possono cambiare: vedi [Modificare le scorciatoie da tastiera](/it/guides/keyboard-shortcuts).
+
+Con qualcosa di selezionato, la barra degli strumenti diventa la barra di selezione: **Delete Selected (N)**, **Remove from project (N)**, **Move to folder (N)**, **Share (1)** per un singolo file della libreria (il proprietario, nella vista Workspace), **Download Selected (N)**, **Select All** e **Unselect All**. Ognuno compare solo dove ti è permesso farlo. Il clic destro su un file apre le stesse azioni come menu: **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** e **Delete**.
+
+**Download** salva i file su un computer e apre il foglio di condivisione su telefono o tablet. Nel browser, scarica un file alla volta.
+
+## Il visualizzatore
+
+Aprire un file lo mostra a schermo intero, con il resto della cartella intorno. **Previous** e **Next** ai lati, o i tasti freccia, passano da uno all'altro. **Close**, `Esc` o un tocco fuori dall'immagine fanno uscire. Video, file audio e PDF mostrano l'icona del loro tipo e qui non vengono riprodotti.
+
+I pulsanti nell'angolo in alto a destra agiscono sul file sullo schermo: **Info**, **Share**, **Download**, **Move to Folder**, poi **Delete** un po' in disparte. Ognuno compare solo dove ti è permesso usarlo.
+
+**Info** elenca il nome del file, **Type**, **Size**, **Dimensions**, quando è stato **Uploaded**, **Uploaded By** e **Used In** (usato in): ogni progetto che usa il file e cosa al suo interno lo usa, come "Rooftop: 2 shots, 1 pitch deck". In una finestra larga è un pannello accanto all'immagine che resta aperto mentre passi da un file all'altro. Su telefono è uno sheet.
+
+## Dove viene usato un file
+
+Prima di fare pulizia, controlla cosa sta facendo un file.
+
+- Un file usato in due o più progetti porta un tag nell'angolo, come **Used in 3 projects**.
+- **Info** nel visualizzatore elenca ogni progetto e cosa usa lì il file.
+- **Display**, poi il filtro **Used In**, restringe la griglia: **This project only** (solo questo progetto), **Also elsewhere** (anche altrove) oppure **Unattached** (non collegati) per i file che non sono su nessuna inquadratura, slide o altro elemento in nessun progetto.
+
+**Display** contiene anche l'ordinamento (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), i filtri **Type** e **Status**, **Include Subfolders** (includi sottocartelle), l'**Aspect Ratio** dei riquadri e il **Date Format**. Su telefono, Display è un pulsante sulla barra.
+
+## Eliminare
+
+Seleziona i file e premi **Delete Selected (N)**, oppure premi `Delete`. Dentro un progetto, CineLog chiede cosa intendi:
+
+- **Remove from this project** (rimuovi da questo progetto) toglie i file da questo progetto. Restano nella libreria e ovunque altro siano usati.
+- **Delete file everywhere** (o **Delete files everywhere**, elimina ovunque) li elimina da ogni progetto, oggetto e slide in cui sono usati.
+
+Per il proprietario del workspace, e per chiunque abbia accesso in modifica alla libreria, la finestra elenca anche sotto **Used In** dove viene usato ogni file, così puoi vedere cosa porterebbe via un'eliminazione prima di premere. **Remove from project (N)** sulla barra di selezione apre la stessa finestra con Remove già scelto.
+
+Gli altri membri possono eliminare un file ovunque solo finché nessun altro progetto lo usa e non è archiviato in una cartella del workspace. Altrimenti la scelta è in grigio con il motivo, come "used in 1 other project", e la strada è **Remove from this project**. Nella vista Workspace fuori da ogni progetto, non c'è un progetto da cui rimuovere, quindi lì un'eliminazione è sempre un'eliminazione ovunque.
+
+### Recuperare un file
+
+Un file eliminato da dentro un progetto, e che solo quel progetto usava, può essere recuperato per 30 giorni. Apri la pagina **Updates** del progetto, trova l'eliminazione e annullala con Revert: il file torna nel progetto e sulle inquadrature su cui stava. Undo (`Cmd / Ctrl + Z`) non riporta indietro i file. Vedi [Annulla e Aggiornamenti](/it/undo).
+
+Un file che hai rimosso da un progetto è ancora nella libreria, quindi puoi aggiungerlo di nuovo da lì. Un file eliminato nella vista Workspace, o eliminato ovunque mentre lo usava anche un altro progetto, non si può recuperare.
+
+## Condivisione
+
+Il proprietario del workspace può condividere parti della libreria con persone che non la hanno attraverso i loro progetti.
+
+Nella vista **Workspace**, apri una cartella al livello del workspace (fuori da **Projects**) e premi **Share** sulla barra degli strumenti, oppure clicca con il tasto destro sulla cartella e scegli **Share**. Al livello più alto della vista Workspace, **Share** condivide l'intera libreria. Per condividere un solo file, selezionalo e premi **Share (1)**, oppure usa **Share** nel visualizzatore.
+
+Nel pannello, scegli **View** o **Edit**, scrivi un nome, un'email o un ruolo sotto **Add People or Roles** (aggiungi persone o ruoli) e scegli il risultato. **View** permette loro di vedere i file. **Edit** permette anche di modificarli ed eliminarli. Condividere con un ruolo raggiunge chiunque ricopra quel ruolo in uno qualsiasi dei progetti del workspace, per tutto il tempo in cui lo ricopre. Ogni persona o ruolo che hai aggiunto ha il proprio interruttore View / Edit e un pulsante **Remove Access** (rimuovi accesso), e ogni modifica si salva mentre la fai.
+
+Le cartelle dei progetti non si condividono da qui. Chi vede i file di un progetto è deciso dai ruoli di quel progetto: vedi [Ruoli e accesso](/it/guides/roles-and-access).
+
+## La stessa libreria nei selettori
+
+Non ti serve Esplora Media aperto per riutilizzare un file.
+
+- **Choose from Media Library** (scegli dalla libreria media) su uno slot PreVis vuoto apre la finestra PreVis dell'inquadratura sulla sua scheda **Library**. Mostra l'intera libreria, partendo dalla cartella del progetto. Scegli file da qualsiasi cartella e premi **Choose**: vanno sull'inquadratura, e un file da fuori del progetto viene aggiunto al progetto nello stesso momento.
+- Il selettore di file che si apre quando scegli un'immagine in un [pitch deck](/it/pitchdeck) ha lo stesso interruttore **Project** / **Workspace** sopra le sue cartelle. Scegli da una delle due viste e premi **Choose**. Un file che viene da altrove viene aggiunto al progetto mentre lo scegli.
+
+<Aside type="tip">
+Una procedura guidata su come riutilizzare un file, organizzare le cartelle, fare pulizia e condividere è in [La libreria media](/it/guides/media-library).
+</Aside>

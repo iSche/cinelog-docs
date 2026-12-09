@@ -1,0 +1,185 @@
+---
+title: Annuler et Mises à jour
+lastUpdated: 2026-12-08
+description: "Undo et Redo sur chaque page de production, ce qu'une étape annule, et la page Updates, où tu peux revenir sur une seule modification plus ancienne, la restaurer ou récupérer un fichier supprimé."
+---
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+CineLog garde deux sortes d'historique. Chaque page de production se souvient des changements que tu y as faits pendant cette session, donc un mauvais glissement ou un plan supprimé se rattrape d'un appui sur **Undo** (annuler). Derrière cela, la page **Updates** (mises à jour) du projet liste les changements faits par toute l'équipe, et te laisse revenir sur un seul d'entre eux, quelle que soit son ancienneté.
+
+<CardGrid>
+<Card title="Annuler sur chaque page">
+  Undo et Redo sont les deux premiers boutons de la barre du Découpage Technique, du Storyboard, du Script AV, du Plan de Travail, du Dépouillement, des Feuilles de Service, de Casting et Équipe et du Logiciel de Scénario. `Cmd / Ctrl + Z` fonctionne aussi.
+</Card>
+
+<Card title="Une action, une étape">
+  Déplacer un plan renumérote les plans autour de lui, et un import de découpage technique peut ajouter des centaines de lignes. L'un comme l'autre se rattrape avec un seul Undo.
+</Card>
+
+<Card title="Revenir en arrière depuis Updates">
+  Choisis un changement dans l'historique du projet et reviens sur ce changement seul. Ce qui s'est passé après reste tel quel.
+</Card>
+
+<Card title="Les fichiers supprimés reviennent">
+  Un fichier supprimé d'un projet peut être restauré depuis Updates pendant 30 jours.
+</Card>
+</CardGrid>
+
+## Undo et Redo
+
+### Où ils se trouvent
+
+Sur un ordinateur ou une tablette, **Undo** et **Redo** (rétablir) sont les deux boutons fléchés à l'extrémité gauche de la barre de la page, avant tout le reste. Sur un téléphone, ce sont les deux premières icônes de la rangée de boutons en haut de l'écran. Tu les trouveras sur ces pages :
+
+- Découpage Technique, en vue Linear et sur les jours de production
+- Storyboard
+- Script AV
+- Plan de Travail
+- Dépouillement
+- Feuilles de Service, sur la liste des feuilles de service et sur la feuille de chaque jour
+- Casting et Équipe
+- Logiciel de Scénario
+
+Un bouton est grisé quand il n'y a rien à annuler ou à rétablir. Si ton rôle te permet de voir une page mais pas de la modifier, cette page n'affiche ni Undo ni Redo.
+
+Le Pitch Deck a son propre Undo, décrit [plus bas](#pitch-deck).
+
+### Touches
+
+`Cmd / Ctrl + Z` annule et `Cmd / Ctrl + Shift + Z` rétablit. Sur Windows et Android, `Ctrl + Y` rétablit aussi. Maintiens la touche enfoncée pour continuer d'avancer étape par étape. Les deux touches peuvent être changées dans [Keyboard Shortcuts](/fr/guides/keyboard-shortcuts).
+
+Survole l'un ou l'autre bouton pour voir son nom et sa touche. Pour voir quel changement Undo annulerait, ouvre Keyboard Shortcuts avec `Cmd / Ctrl + K`. Undo y est listé avec l'étape qu'il annulerait, par exemple "Undo Move Shot 3B".
+
+Pendant que tu tapes dans un champ de texte, `Cmd / Ctrl + Z` appartient au champ et y annule ta saisie. Une fois que tu quittes le champ, l'Undo de la page annule toute la modification. Le Logiciel de Scénario est l'exception : là, les touches parcourent toujours l'historique propre au scénario.
+
+### Ce qu'est une étape
+
+Une étape est une chose que tu as faite, quel que soit le nombre de lignes qu'elle a changées. Faire glisser un plan dans une autre scène renumérote les plans autour de lui, et un seul Undo remet le plan et chaque numéro en place. Un import entier de découpage technique est une étape, tout comme une exécution de **Populate Shot List** (remplir le découpage technique).
+
+Taper dans un champ est une étape, du moment où tu cliques dans le champ jusqu'à ce que tu le quittes, quel que soit le nombre de fois où CineLog a enregistré en chemin.
+
+Dans le Logiciel de Scénario, taper dans un paragraphe est une étape jusqu'à ce que tu passes à un autre paragraphe, fasses un autre type de modification ou arrêtes de taper pendant deux secondes. Toute autre modification est une étape à part : un nouveau paragraphe, un collage, une coupe, la suppression de paragraphes, un changement de type d'élément, le gras, l'italique ou le souligné. Undo remet le curseur là où il était avant l'étape, et Redo le met là où il était après.
+
+Les étapes sont nommées comme la page nomme les choses, par exemple "Move Shot 3B", "Delete 3 Shots" ou "Unschedule Scene 12". Tu verras ces noms dans Keyboard Shortcuts et dans tout message à propos de l'étape.
+
+### Tes propres changements, pour cette session
+
+- Chaque page garde son propre historique. Undo sur le Plan de Travail annule le dernier changement que tu as fait sur le Plan de Travail, jamais un changement fait dans le Découpage Technique. La vue Linear du Découpage Technique et ses jours de production gardent des historiques séparés, tout comme la liste des feuilles de service et une feuille de service ouverte.
+- Une page se souvient de tes 100 dernières étapes.
+- Undo n'annule que les changements que tu as faits sur cet appareil. Les changements d'un collaborateur ne sont jamais dans ton historique, et ton Undo ne revient jamais sur son travail.
+- L'historique dure le temps de cette session. Passer à un autre projet, te déconnecter ou fermer l'application l'efface.
+- Undo et Redo fonctionnent aussi hors ligne.
+
+### Quand quelqu'un l'a modifié depuis
+
+Si un collaborateur a changé quelque chose après ton étape, Undo garde son changement et remet le reste. Une étape qui déplace, renumérote, ajoute ou supprime des lignes est l'exception : elle revient en entier ou pas du tout.
+
+La plupart des annulations se font tout de suite et ne disent rien, parce que le changement à l'écran est la réponse. Quand une partie d'une étape reste, un message te le dit, par exemple "Undid Move Shot 3B, except 2 fields changed later". Quand rien ne peut revenir, le message indique "Couldn't undo Move Shot 3B because it was changed again".
+
+Une grosse étape, ou une étape où quelque chose a été changé depuis, demande d'abord. La boîte de dialogue porte le nom de l'étape, par exemple **Undo Move Shot 3B?**. Sous **Will Change** (va changer), elle liste ce qu'Undo fera, et sous **Kept** (conservé), elle liste ce qui reste comme maintenant. Si ton étape a créé quelque chose que d'autres ont modifié depuis, une note **Edited Since** (modifié depuis) le dit, parce qu'annuler le retire avec leurs modifications. Appuie sur **Undo** pour continuer, ou sur **Cancel** pour tout laisser tel quel.
+
+### Ce qu'Undo ne couvre pas
+
+Certains changements ne peuvent pas être annulés. Quand tu en fais un sur une page qui a Undo, l'historique de cette page est d'abord effacé, donc Undo ne saute jamais par-dessus. Ce sont :
+
+- Tout ce qui se fait dans l'Explorateur de Médias, et le téléversement de fichiers ou d'images.
+- Tout ce qui est changé dans **Project Settings**.
+- Dans Casting et Équipe : les emplacements, les personnes, les rôles, les accès et les invitations. L'ordre du casting, les numéros de casting et les noms de personnages peuvent être annulés.
+- Dans le Dépouillement : étiqueter un nouveau personnage, parce que cela crée un emplacement de casting, et fusionner ou supprimer un personnage qui en a un.
+- Envoyer une feuille de service, et les changements du profil de la société.
+- Envoyer un Script AV en validation client, et les commentaires du Script AV.
+- Dans le Logiciel de Scénario : **Lock Scene Numbers**, **Lock Pages**, **New Revision**, omettre ou restaurer une scène, et importer un scénario. La vérification d'import est l'endroit où tu contrôles un import avant qu'il soit appliqué.
+
+Les paramètres d'affichage, comme le format de l'heure ou les couleurs des bandes, ne sont pas du tout des étapes. Les changer laisse l'historique tel quel.
+
+## La page Updates
+
+**Updates** est la première entrée de la barre latérale. Sur un téléphone, elle est dans le panneau **More**. Le propriétaire du projet et tous ceux qui ont rejoint le projet peuvent l'ouvrir.
+
+Elle liste ce que les gens ont fait dans le projet, le plus récent d'abord, sous des en-têtes de jour. Chaque ligne indique qui l'a fait, ce qu'il a fait et quand. Quand une personne fait le même type de changement plusieurs fois de suite, les changements se replient en une seule ligne avec un compteur à côté de l'heure, comme x3. Les pastilles **All Time** (toute la période) et **All Users** (tous les utilisateurs) en haut réduisent la liste à une plage de dates ou à une personne.
+
+Updates a besoin d'une connexion. Hors ligne, la page indique "Updates are available online only".
+
+Tes propres Undo et Redo apparaissent ici aussi, sous forme de lignes qui commencent par "Reverted:" et "Restored:".
+
+### Qui voit quoi
+
+Chaque personne voit les changements dans les parties du projet que son rôle lui permet de voir. Quelqu'un qui ne peut voir que les Feuilles de Service voit les changements des feuilles de service et pas les modifications du scénario. Quelques règles s'ajoutent à cela :
+
+- Les changements de ce à quoi un rôle a accès ne sont montrés qu'au propriétaire et aux personnes qui ont **Full access** (accès complet).
+- Les changements du Pitch Deck ne sont montrés qu'aux personnes dont le rôle inclut le Pitch Deck.
+- Le propriétaire voit tout.
+
+Les rôles se règlent dans Casting et Équipe. Voir [Rôles et accès](/fr/guides/roles-and-access).
+
+## Revenir sur une seule modification
+
+Revert revient sur un seul changement à n'importe quel point de l'historique du projet. Il va plus loin qu'Undo : le changement peut dater de plusieurs jours, avoir été fait sur un autre appareil ou, pour le propriétaire, par quelqu'un d'autre.
+
+1. Ouvre **Updates** et trouve le changement.
+2. Ouvre le bouton **More** au bout de sa ligne et choisis **Revert** (revenir en arrière).
+3. La boîte de dialogue **Revert Change?** s'ouvre (sur un téléphone, sous forme de panneau depuis le bas). Elle montre le changement, puis :
+   - **Will Change** : ce que le retour en arrière fera, comme "12 shots restored", "1 scene removed" ou "3 fields set back".
+   - **Kept** : tout ce qui restera comme maintenant parce que quelqu'un l'a changé ou supprimé plus tard, avec qui l'a fait et quand.
+   - **Edited Since**, quand le changement a créé quelque chose que d'autres ont modifié depuis. Revenir en arrière le retire avec ces modifications.
+4. Appuie sur **Revert**.
+
+Revert revient sur ce seul changement et sur rien d'autre. Un champ que quelqu'un a changé ensuite garde sa valeur plus récente, et chaque changement ultérieur reste où il est.
+
+Un message confirme le résultat : "Change reverted", ou "Change reverted, except 2 fields changed later" quand une partie a été conservée. La liste se recharge ensuite. La ligne sur laquelle tu es revenu porte une étiquette **Reverted** en dessous, ou **Partly Reverted** (en partie) si une partie a été conservée. Survole l'étiquette pour voir qui est revenu dessus et quand. Le retour en arrière lui-même est une nouvelle ligne en haut de la liste, qui commence par "Reverted:".
+
+Quand tout ce que contient un changement a été changé à nouveau plus tard, il ne reste rien à reprendre, et la boîte de dialogue indique "Everything in this change was changed again later, so there is nothing to revert".
+
+### Restaurer
+
+Une ligne qui commence par "Reverted:" a **Restore** (restaurer) dans son menu à la place de Revert. Restore fait revenir le changement, par le même type de boîte de dialogue, intitulée **Restore Change?**. La nouvelle ligne commence par "Restored:", et son menu propose à nouveau Revert.
+
+### Récupérer un fichier supprimé
+
+Quand un fichier est supprimé depuis l'intérieur d'un projet avec **Delete file everywhere** (supprimer le fichier partout), la suppression apparaît dans Updates sous forme de ligne **Deleted file**. Pendant 30 jours, tu peux choisir **Revert** sur cette ligne, et le fichier revient avec sa miniature et les endroits du projet où il était utilisé. La restauration fonctionne pour un fichier qu'aucun autre projet n'utilisait. Un fichier supprimé d'une autre façon, par exemple depuis la bibliothèque de l'espace de travail ou alors que d'autres projets l'utilisaient aussi, ne peut pas être restauré ici.
+
+- Si le dossier du fichier a été supprimé entre-temps, le fichier revient au niveau supérieur du projet, et le message indique "File restored to the project's top level".
+- Si le restaurer faisait dépasser le stockage de l'espace de travail, il reste supprimé, et la boîte de dialogue indique "Not enough storage to restore this file".
+- Après 30 jours, le menu indique "Deleted more than 30 days ago".
+
+On ne peut pas revenir sur la restauration d'un fichier depuis Updates. Pour l'annuler, supprime à nouveau le fichier.
+
+### Qui peut revenir en arrière
+
+Le propriétaire du projet peut revenir sur le changement de n'importe qui. Tous les autres ne peuvent revenir que sur les leurs. Revenir en arrière demande aussi l'accès en modification à ce que le retour changerait. Sans lui, le message indique "You don't have permission to revert this change".
+
+### Quand Revert est grisé
+
+Revert reste dans le menu même quand tu ne peux pas t'en servir, et dit pourquoi :
+
+| Le menu indique | Ce que cela veut dire |
+|---|---|
+| Pitch Deck changes are undone in the deck | Utilise l'Undo propre au deck. Voir [Pitch Deck](#pitch-deck). |
+| Made before reverting was available | Le changement est plus ancien que cette fonctionnalité. |
+| Already reverted | Quelqu'un est déjà revenu dessus. Sa ligne "Reverted:" peut le restaurer. |
+| This change includes areas you can't view | Une partie du changement se trouve dans une partie du projet que ton rôle ne peut pas voir. |
+| Nothing to revert | Le changement n'a en fait rien changé. |
+| Changed again later | Tout ce qu'il a changé a été changé à nouveau depuis. |
+| Deleted more than 30 days ago | Un fichier supprimé est gardé 30 jours. |
+| To undo a restored file, delete it again | On ne peut pas revenir sur la restauration d'un fichier. |
+| This kind of change can't be reverted | Par exemple les téléversements, les verrouillages et les révisions du scénario, et les changements de personnes, de rôles et d'accès. |
+| Only the project owner can revert other people's changes | Ce n'est pas ton changement, et tu n'es pas le propriétaire. |
+| Connect to the internet to revert | Revenir en arrière demande une connexion. |
+
+Si quelque chose change entre l'ouverture de la boîte de dialogue et l'appui sur Revert, tu peux voir "Nothing was reverted because it was changed again", ou "Couldn't revert this change" quand quelqu'un d'autre est revenu dessus avant toi. La liste se recharge pour que la ligne montre où en sont les choses.
+
+## Pitch Deck
+
+Le [Pitch Deck](/fr/pitchdeck) garde ses propres Undo et Redo à l'intérieur du deck. Ils se trouvent au même endroit, à l'extrémité gauche de la barre du deck, et utilisent les mêmes touches, mais ils parcourent l'historique propre au deck. Les changements d'un deck apparaissent dans Updates pour les personnes qui peuvent voir le deck, et leur Revert est grisé avec "Pitch Deck changes are undone in the deck".
+
+## Si ça ne marche pas
+
+*Undo est grisé, mais je viens de changer quelque chose.* Soit le changement en était un qu'Undo ne couvre pas, ce qui efface l'historique de la page, soit tu l'as fait sur une autre page, qui garde son propre historique. Changer de projet, te déconnecter et redémarrer l'application l'effacent aussi. Pour tout ce qui est plus ancien, utilise Revert dans Updates.
+
+*Il n'y a pas de boutons Undo et Redo sur la page.* Ton rôle te permet de voir cette page mais pas de la modifier.
+
+*Undo n'a ramené qu'une partie de mon changement.* Quelqu'un a changé ces champs après toi, et Undo garde son travail. Le message indique combien de champs sont restés.
+
+*Je veux revenir sur le changement d'un collaborateur.* Ton Undo ne couvre que tes propres changements. Le propriétaire du projet peut revenir sur le changement de n'importe qui depuis Updates.
+
+*Je ne trouve pas Updates sur mon téléphone.* Elle est dans le panneau **More**.

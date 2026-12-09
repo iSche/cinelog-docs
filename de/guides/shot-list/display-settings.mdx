@@ -1,57 +1,92 @@
 ---
-title: Anzeige-Einstellungen
-lastUpdated: 2026-08-08
-description: "Spalten-Sichtbarkeit und -Reihenfolge, benutzerdefinierte Spalten, Format der Einstellungs-Nummerierung, Breite der Drehbuch-Seitenleiste, Datumsformat, Zeilenhöhe – alles, was steuert, wie die Einstellungsliste auf dem Bildschirm aussieht."
+title: Anzeigeeinstellungen
+lastUpdated: 2026-12-08
+description: "Zeilengröße, Spaltenlayout, Sichtbarkeit und Reihenfolge der Spalten, benutzerdefinierte Spalten, Nummerierungsformat der Einstellungen, PreVis-Seitenverhältnis, Breite des Drehbuchbereichs, Datumsformat und Farben der Szenenzeilen: alles, was steuert, wie die Einstellungsliste auf dem Bildschirm aussieht."
 ---
 
-Die Anzeige-Einstellungen steuern, wie die Einstellungsliste aussieht – welche Spalten sichtbar sind, in welcher Reihenfolge, wie die Einstellungen nummeriert werden. Einstellungen sind projektbezogen und propagieren via CineSync, sodass auf dem Desktop vorgenommene Anpassungen innerhalb von Sekunden in der mobilen App erscheinen.
+Display Settings (die Anzeigeeinstellungen) steuern, wie die Einstellungsliste aussieht: welche Spalten sichtbar sind und in welcher Reihenfolge, wie groß die Zeilen sind, wie die Einstellungen nummeriert werden. Die Einstellungen werden mit dem Projekt gespeichert. Anpassungen auf dem Desktop erscheinen also innerhalb von Sekunden auf deinem Smartphone.
 
-`Shift + D` schaltet das Anzeige-Einstellungen-Overlay um.
+## Display Settings öffnen
 
-## Spalten-Sichtbarkeit
+Auf Desktop und Tablet klickst du auf **Display** am rechten Ende der Leiste der Einstellungsliste oder drückst `Shift + D`. Es öffnet sich ein Panel mit drei Gruppen nebeneinander: den allgemeinen Einstellungen, **PreVis Aspect Ratio** (PreVis-Seitenverhältnis) und **Column Visibility** (Spaltensichtbarkeit). Klicke daneben, drücke `Esc` oder drücke erneut `Shift + D`, um es zu schließen.
 
-Schalte jede Spalte im Anzeige-Einstellungen-Overlay ein oder aus. Für schnelle Änderungen ohne Öffnen der Anzeige-Einstellungen schalten die Zifferntasten `1` bis `9` die ersten neun Spalten nach den angehefteten Spalten Status, Einstellung und Tag direkt aus der Listenansicht um.
+Auf dem Smartphone tippst du auf das Symbol Display Settings (die Schieberegler) in der App-Leiste. Es öffnet sich ein Sheet **Display** mit den Einstellungen, die auf einem Smartphone sinnvoll sind. Siehe [Auf dem Smartphone](#auf-dem-smartphone) weiter unten.
+
+Display Settings sind für Personen da, die die Einstellungsliste bearbeiten dürfen. Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
+
+## Zeilengröße und Spaltenlayout
+
+- **Size** legt die Zeilenhöhe fest, von 30 bis 200 px.
+- **Columns Layout** wählt zwischen **Fit**, das die Spalten ins Fenster einpasst, und **Scroll**, das jede Spalte in ihrer Breite belässt und dich für weitere seitlich scrollen lässt. `Shift + L` wechselt zwischen beiden, ohne Display Settings zu öffnen.
+
+`Shift + M` schaltet die Zeilen zwischen kompakt und erweitert um. Dafür gibt es keinen Button im Panel.
+
+## Spaltensichtbarkeit
+
+**Column Visibility** hat einen Schalter für jede Spalte außer Status, Shot und Day, die immer bleiben. Die ersten neun Zeilen zeigen eine Zahl von 1 bis 9: Das ist der Platz der Spalte in der Liste Keyboard Shortcuts, als **Column 1** bis **Column 9**. Diese Befehle kommen ohne Taste, und du kannst jedem eine Taste geben, um seine Spalte direkt aus der Liste ein- oder auszublenden. Siehe [Tastenkürzel ändern](/de/guides/keyboard-shortcuts).
 
 ## Spalten umordnen
 
-Ordne Spalten um, indem du einen Spalten-Header in der Haupt-Einstellungsliste nach links oder rechts ziehst. Die drei angehefteten System-Spalten – Status, Einstellung und Tag – bleiben fest an den linken Positionen verankert und lassen sich nicht verschieben.
+Ordne Spalten um, indem du einen Spalten-Header in der Haupt-Einstellungsliste nach links oder rechts ziehst. Die drei Systemspalten, Status, Shot und Day, bleiben links und lassen sich nicht verschieben.
 
-Das Anzeige-Einstellungen-Overlay steuert die Spalten-Sichtbarkeit, die Zeilenhöhe, das Nummerierungsformat und benutzerdefinierte Spalten – nicht die Spalten-Reihenfolge.
+Das Panel Display Settings steuert Spaltensichtbarkeit, Zeilengröße, Nummerierungsformat und benutzerdefinierte Spalten, nicht die Spaltenreihenfolge.
 
 ## Benutzerdefinierte Spalten
 
-Füge eigene Spalten aus den Anzeige-Einstellungen hinzu, indem du jeder einen Namen gibst. Benutzerdefinierte Spalten enthalten freien Text. Einmal hinzugefügt, erscheint die Spalte automatisch in der Desktop-Liste und in der mobilen ausgeklappten Ansicht – kein plattform-spezifisches Setup. Benutzerdefinierte Spalten nehmen am PDF-Export teil.
+Tippe einen Namen in das Feld **Custom Column** unten in Column Visibility und klicke dann auf **Add Column** (`+`) oder drücke `Return`. Die neue Spalte ist eingeschaltet und wird hinter den anderen angefügt. Ein Name, der leer oder schon vergeben ist, zeigt einen Fehler unter dem Feld.
 
-## Format der Einstellungs-Nummerierung
+Benutzerdefinierte Spalten enthalten freien Text. Einmal hinzugefügt, erscheint die Spalte automatisch in der Desktop-Liste und in der ausgeklappten Einstellung auf dem Smartphone, ohne Einrichtung pro Gerät. Benutzerdefinierte Spalten sind im PDF-Export enthalten.
 
-Drei Formate werden unterstützt, im Overlay mit Live-Beispielen gezeigt:
+Um eine benutzerdefinierte Spalte zu löschen, drücke lang auf ihre Zeile in Column Visibility und bestätige **Delete Column?**.
 
-- **US** — `1A`, `1B`, `1C`. Szene + Buchstabe.
-- **EU** — `1.1`, `1.2`, `2.1`.
-- **UK** — `1`, `2`, `3`. Kontinuierlich durch das Projekt.
+## Nummerierungsformat der Einstellungen
 
-Es sind dieselben drei Formate, die auch die Anzeige-Einstellungen von AV-Skript und Storyboard unter denselben Namen anbieten. Das Format ist eine Anzeige-Einstellung – es ändert, wie die Nummern dargestellt werden, ohne die zugrunde liegenden Einstellungen zu verändern. Du kannst also frei zwischen den Formaten wechseln und jederzeit wieder zurückwechseln.
+Unter **Shot Numbers** gibt es drei Formate, jedes mit einem Beispiel:
 
-## Drehbuch-Seitenleiste, Auto-Scroll und Datumsangaben
+- **US**: `1A, 1B, 1C`. Szene + Buchstabe.
+- **EU**: `1.1, 1.2, 2.1`.
+- **UK**: `1, 2, 3`. Fortlaufend durch das Projekt.
 
-Drei weitere Zeilen leben im Overlay:
+Es sind dieselben drei Formate, die auch die Anzeigeeinstellungen von AV-Skript und Storyboard unter denselben Namen anbieten. Das Format ist eine Anzeigevorliebe: Es ändert, wie Nummern dargestellt werden, ohne die Einstellungen selbst zu verändern. Du kannst also frei zwischen den Formaten wechseln und jederzeit zurückwechseln.
 
-- **Script Width** — wie viel vom Fenster die Drehbuch-Seitenleiste einnimmt, wenn sie offen ist, von 30 % bis 50 %.
-- **Script Auto-scroll** — ob die Drehbuch-Seitenleiste mitläuft, während du dich durch die Liste bewegst.
-- **Date Format** — `M/D/Y`, `D/M/Y` oder `Y-M-D`. Dieses gilt app-weit: Dieselbe Einstellung erscheint in den Anzeige-Menüs überall in CineLog, und sie irgendwo zu ändern ändert sie überall – inklusive exportierter PDFs, die Datumsangaben drucken.
+## PreVis-Seitenverhältnis
 
-## Zeilenhöhe und Anzeigemodus
+**PreVis Aspect Ratio** legt die Bildform für die PreVis-Spalte fest: **Flexible** oder eines der festen Verhältnisse wie `16:9`. Storyboard und AV-Skript nutzen dieselbe Einstellung.
 
-`Shift + M` schaltet zwischen kompakter und erweiterter Zeilenhöhe um. Die Anzeige-Einstellungen haben eine feinere Steuerung, wenn du eine Zwischengröße willst.
+## Drehbuchbereich, Auto-Scroll und Datumsangaben
 
-## Sync über Geräte
+Drei weitere Zeilen stehen im Panel:
 
-Alle Anzeige-Einstellungen sind projektbezogen und propagieren via CineSync. Ein Producer, der Spalten am Desktop anpasst, sieht dasselbe Spalten-Set innerhalb von Sekunden auf seinem iPad.
+- **Script Width**: wie viel vom Fenster der Drehbuchbereich einnimmt, wenn er offen ist, von 30 % bis 50 %. Der Bereich öffnet sich mit **Script** in der Leiste der linearen Ansicht oder mit `Shift + S`.
+- **Script Auto-scroll**: ob der Drehbuchbereich mitläuft, während du dich durch die Liste bewegst.
+- **Date Format**: `M/D/Y`, `D/M/Y` oder `Y-M-D`. Diese Einstellung gilt app-weit: Sie erscheint in den Display-Menüs überall in CineLog, und eine Änderung an einer Stelle ändert sie überall, auch in exportierten PDFs, die Daten drucken.
 
-## Falls das nicht funktioniert
+## Zeilenfarben
 
-*"Wie ordne ich Spalten um?"* Ziehe einen Spalten-Header in der Hauptliste. Die angehefteten Spalten Status, Einstellung und Tag lassen sich nicht verschieben.
+**Scene Rows** unter **Row Colors** legt die Farbe fest, mit der die Einstellungsliste Szenen-Header färbt. Eine Szene, die aus der Liste eine eigene Farbe trägt, behält stattdessen diese.
 
-*"Ich habe das Format der Einstellungs-Nummerierung geändert und die Nummern sehen anders aus."* Das ist zu erwarten – es ist eine reine Anzeige-Einstellung. Wechsle zurück zum vorherigen Format, und die ursprüngliche Nummerierung erscheint wieder.
+### Farbstärken
 
-*"Meine benutzerdefinierte Spalte ist auf dem Desktop, aber nicht auf dem Smartphone."* Sie sollte automatisch erscheinen. Versuche, die mobile App zwangsweise zu beenden und neu zu öffnen. Wenn die Sync-Anzeige ausstehende Änderungen zeigt, ist die neue Spalte noch nicht propagiert.
+Jede Farbe im Farbwähler gibt es in drei Stärken, in einer Spalte gestapelt: oben eine kräftige, in der Mitte die Basis, darunter eine sanfte. Tippst du eine Spalte gerade nach unten durch, bekommst du dieselbe Farbe mit weniger Intensität. Eine Zeile, die laut sein soll, und eine Zeile, die leise sein soll, können so dieselbe Farbe haben statt zwei verschiedener.
+
+Es gibt zwölf Spalten, eine pro Farbton. Das neutrale Charcoal, das du im Drehplan siehst, wird hier nicht angeboten, weil es die Farbe für das Tagesende im Drehplan ist und keine Zeilenfarbe der Einstellungsliste.
+
+## Auf dem Smartphone
+
+Das Sheet **Display** auf dem Smartphone hat **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format**, **Row Colors** und **Column Visibility**. In der Zeile jeder benutzerdefinierten Spalte steht "Custom Column - Long press to delete", und ein langer Druck löscht sie, nachdem du bestätigt hast. Zeilengröße, Spaltenlayout und der Drehbuchbereich sind Einstellungen für Desktop und Tablet, und neue benutzerdefinierte Spalten fügst du im Panel auf Desktop oder Tablet hinzu.
+
+## Synchronisierung über Geräte
+
+Alle Display Settings werden mit dem Projekt gespeichert. Wer als Producer am Desktop Spalten anpasst, sieht denselben Spaltensatz innerhalb von Sekunden auf dem iPad.
+
+## Wenn das nicht funktioniert
+
+*"Wie ordne ich Spalten um?"* Ziehe einen Spalten-Header in der Hauptliste. Die Spalten Status, Shot und Day lassen sich nicht verschieben.
+
+*"Die Zifferntasten blenden keine Spalten mehr ein oder aus."* Die Zifferntasten wurden von den Spalten genommen. Gib **Column 1** bis **Column 9** in Keyboard Shortcuts eigene Tasten. Siehe [Tastenkürzel ändern](/de/guides/keyboard-shortcuts).
+
+*"Ich habe das Nummernformat der Einstellungen geändert, und die Nummern sehen anders aus."* Das ist erwartet: Es ist eine reine Anzeigeeinstellung. Wechsle zum vorherigen Format zurück, und die ursprüngliche Nummerierung erscheint wieder.
+
+*"Ich finde Display nicht."* Es wird nur Personen angezeigt, die die Einstellungsliste bearbeiten dürfen: Deine Rolle braucht **Edit** in der Zeile Shot List. Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
+
+*"Meine benutzerdefinierte Spalte ist auf dem Desktop, aber nicht auf meinem Smartphone."* Sie sollte automatisch erscheinen. Beende die App auf dem Smartphone vollständig und öffne sie wieder. Warst du offline, als du die Spalte hinzugefügt hast, erscheint sie, sobald der Desktop wieder online ist.

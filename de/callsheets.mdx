@@ -1,40 +1,46 @@
 ---
-title: Dispositionen (Dispo)
-lastUpdated: 2026-08-10
-description: "Erstelle und verwalte Dispositionen (Dispo) für Cast und Crew mit Terminierung, automatisch befülltem Talent und Ortsdetails."
+title: Dispositionen
+lastUpdated: 2026-12-08
+description: "Erstelle und verwalte Dispositionen für Cast und Crew mit Zeitplanung, automatisch befülltem Talent, Drehort-Details, E-Mail-Versand und Bestätigungen."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Verwandle CineLog von einem Einstellungsplanungs-Tool in ein komplettes Produktionsbüro. Es aggregiert automatisch Cast-, Crew-, Zeit- und Ortsdetails in branchenübliche Dispositionen (Dispo) als PDFs, die sofort versandfertig sind und dir Stunden an Abschreibarbeit ersparen.
+Dispositionen machen aus deinem Plan das Blatt, das die Crew jeden Tag bekommt. CineLog zieht Cast & Crew, den Zeitplan des Tages und die Drehort-Details in ein branchenübliches PDF, das fertig zum Versand ist. So muss niemand alles noch einmal abtippen.
+
+Die vollständige Schritt-für-Schritt-Erklärung steht in der [Anleitung zu Dispositionen](/de/guides/generating-call-sheets).
 
 ## Kernfunktionen
 
 <CardGrid>
-<Card title="Live-Planungs-Engine">
-  Generiert zeitgenaue Pläne automatisch basierend auf deinen geschätzten Szenenzeiten oder auf den Zeiten ihrer Einstellungen. Wenn du einen "Crew Call" eingibst, kaskadieren die Zeiten für deinen ganzen Tag und das System warnt dich intelligent vor Engpässen.
+<Card title="Live-Zeitplan">
+  Die Zeiten werden aus deinen geschätzten Szenenzeiten berechnet oder aus den Zeiten ihrer Einstellungen. Gib die allgemeine Call-Time ein, und die Startzeiten laufen den ganzen Tag hinunter, mit einer Warnung, wo sich Zeilen überschneiden oder eine Szene mehr Zeit braucht, als sie hat.
 </Card>
 
-<Card title="Globale mehrsprachige PDFs">
-  Pixel-perfekter Export von Tier-1-Branchen-Dispos mit automatischen Font-Fallbacks für **Arabisch, Chinesisch, Japanisch, Hebräisch, Hindi, Ukrainisch** und mehr.
+<Card title="PDFs in jeder Sprache">
+  Exportiere ein Standard-PDF der Disposition, mit Schrift-Fallbacks für **Arabisch, Chinesisch, Japanisch, Hebräisch, Hindi, Ukrainisch** und mehr. Lege die Seitenränder fest, bevor du exportierst.
 </Card>
 
-<Card title="Automatisierte Logistik">
-  Erfasse Drehorte mit Google Places Autocomplete und ergänze automatisch eine genaue Wettervorhersage für deinen Drehtag.
+<Card title="Drehorte und Wetter">
+  Wähle die Set-Adresse beim Tippen aus Vorschlägen, ergänze Parken und das nächste Krankenhaus, und die Vorhersage des Tages füllt sich von selbst aus. Blende den Block Nearest Hospital (nächstes Krankenhaus) in **Display** aus, wenn du ihn nicht brauchst. Er fehlt dann auf dem Blatt und im PDF.
 </Card>
 
-<Card title="One-Tap-Bestätigungen">
-  Schicke Dispositionen per E-Mail an dein ganzes Team mit eingebauter Anti-Threading-Technik. Die Crew bestätigt den Empfang mit einem einzigen Tipp und aktualisiert dein Live-Dashboard.
+<Card title="Senden und bestätigen">
+  Schicke die Disposition per E-Mail an die Personen darauf. Vor dem Senden zeigt der Dialog, wer eine E-Mail bekommen kann und wer noch keine Adresse hat. Jede Person bestätigt, indem sie ihren Link öffnet, und **Confirmations** (Bestätigungen) zeigt, wer das getan hat.
 </Card>
 
-<Card title="Mobile Workspace-Steuerung">
-  Tastatur-bewusste Overlays sorgen dafür, dass du schnelle Änderungen am Set vom Smartphone aus machen kannst, ohne den eigentlichen Dokumenttext zu verdecken.
+<Card title="Rückgängig und Wiederholen">
+  **Undo** und **Redo** sind die ersten Buttons in der Leiste der Disposition, für Änderungen an Zeiten, Personen, Drehorten, Bannern und am Zeitplan. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
+</Card>
+
+<Card title="Auf deinem Smartphone">
+  Die Aktionen des Tages sitzen in der oberen Leiste: Undo, Redo, Export und Display Settings, mit Send und Confirmations im Menü ⋯. Tippe doppelt auf einen Block, um ihn in einem Sheet zu bearbeiten, das mit **Cancel** (Abbrechen) und **Save** (Speichern) endet, und nutze den schwebenden Tag-Button, um zu einem anderen Tag zu springen.
 </Card>
 </CardGrid>
 
 ## Detaillierte Nutzung & Workflows
 
 <Aside type="tip">
-Dispositionen ziehen automatisch Daten aus deiner Einstellungsliste und Cast & Crew, sodass du weniger Zeit mit dem manuellen Konfigurieren des Dokuments verbringst und mehr Zeit dafür hast, deine Einstellungen vorzubereiten.
+Dispositionen ziehen Daten aus deiner Einstellungsliste und aus Cast & Crew. So verbringst du weniger Zeit mit dem Einrichten des Dokuments und mehr mit der Drehvorbereitung.
 </Aside>
 
 <Steps>
@@ -42,37 +48,39 @@ Dispositionen ziehen automatisch Daten aus deiner Einstellungsliste und Cast & C
 
 <li>
 
-**Tagesplan generieren**
+**Einen Tagesplan erzeugen**
 
-Statt jede einzelne Einstellungszeit manuell einzutippen, rechnet die Planungs-Engine von CineLog für dich. Trage einen Crew Call ein und die Engine kaskadiert diese Zeit sofort nach unten und plottet automatisch die exakten Startzeiten für alle folgenden Szenen und Pausen basierend auf ihren geschätzten Zeiten.
+Statt jede Startzeit von Hand zu tippen, lass CineLog rechnen. Lege die allgemeine Call-Time fest, und die Zeit läuft die Liste hinunter und gibt jeder Szene und jeder Pause ihre Startzeit aus den geschätzten Zeiten darüber. Jede Zeitauswahl folgt der 12-Stunden- oder 24-Stunden-Einstellung in **Display**.
 
 </li>
 <li>
 
-**Talent- & Crew-Zeiten verwalten**
+**Zeiten für Talent & Crew verwalten**
 
-Klicke in die Talent- oder Crew-Bereiche, um die Liste auf genau die Personen zu reduzieren, die an diesem Tag gebraucht werden. Setze individuelle Call-Zeiten, Hair & Make-up sowie Wardrobe-Zeiten pro Person und ordne sie per Drag-and-Drop nach erwarteter Ankunft an.
+Öffne die Bereiche Talent oder Crew, um die Liste genau auf die Personen zu kürzen, die an diesem Tag gebraucht werden. Lege für jede Person eine Call-Time, einen Status und Notizen fest und ziehe sie dann in die Reihenfolge ihrer erwarteten Ankunft.
 
 </li>
 <li>
 
 **PDF-Export und E-Mail-Versand**
 
-Sorge dafür, dass jeder weiß, was läuft. Klicke auf **Export**, um eine branchenübliche PDF mit deinem Firmenlogo zu erstellen, oder drücke **Send** (senden), um getrackte E-Mail-Sendungen direkt in die Tasche deines Teams zu schicken.
+Klicke auf **Export** für ein PDF mit dem Logo deiner Firma oder auf **Send**, um das Blatt per E-Mail zu schicken. Der Send-Dialog hakt alle an, die eine Call-Time und eine E-Mail haben, markiert alle ohne E-Mail und lässt dich vor **Send to N** eine Nachricht hinzufügen.
 
 </li>
 
 </ol>
 </Steps>
 
+Im kostenlosen Tarif kann ein Projekt dreimal Dispositionen senden und Dispositionen für bis zu fünf Tage haben. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
+
 ## Integriertes Daten-Ökosystem
 
 <Aside type="tip">
-Der Plan in der Disposition bleibt synchron mit deiner Drehtage-Ansicht. Eine Szene oder ein Banner umzuordnen oder eine Schätzung zu bearbeiten, ist in der Disposition _dieselbe Bearbeitung_ wie in der Drehtage-Ansicht – beide zeigen immer dieselben Szenen und Banner in derselben Reihenfolge.
+Der Zeitplan der Dispositionen bleibt mit deiner Produktionsansicht synchron. Eine Szene oder ein Banner auf der Disposition umzuordnen oder eine Schätzung zu bearbeiten ist _dieselbe Änderung_ wie in Production: Beide zeigen immer dieselben Szenen und Banner in derselben Reihenfolge.
 </Aside>
 
-<Aside type="tip" title="Vorteile der Daten-Routing">
--   **Cast & Crew-Flüsse**: Talent-Namen, Crew-Rollen und Kontaktdetails fließen strikt aus deinem zentralen Cast & Crew-Hub. Eine neue Dispo befüllt ihren Talent-Bereich aus dem Cast der an diesem Tag geplanten Szenen, in der Reihenfolge der Cast-Nummern – die Pipeline, die mit dem Taggen des Casts im [Drehbuchauszug](/de/breakdown) beginnt. Wiederkehrende Crew wird mit ihren Call-Zeiten vom Vortag übernommen.
--   **Garantien beim Fehler-Handling**: Jeder ungültige Planengpass zeigt deutliche gelbe/rote UI-Warnungen, die Timeline-Konflikte verhindern. Eine rote Schätzung zeigt, worauf sich die Einstellungen der Szene summieren, wenn das mehr Zeit ist, als der Plan bis zur nächsten festgepinnten Startzeit lässt.
--   **Bestätigungs-Portal**: Jeder, der eine Dispositions-E-Mail erhält, bekommt einen token-geschützten Link, der ein CineLog-gebrandetes Portal öffnet – das Öffnen quittiert den Empfang automatisch, kein Konto nötig, nichts anzutippen.
+<Aside type="tip" title="Woher die Daten kommen">
+-   **Cast und Crew**: Talent-Namen, Crew-Rollen und Kontaktdaten kommen aus Cast & Crew deines Projekts. Ein neues Blatt füllt seinen Talent-Bereich aus dem Cast der Szenen, die für diesen Tag geplant sind, in der Reihenfolge der Cast-Nummern. Das ist das hintere Ende der Pipeline, die mit dem Taggen des Casts im [Drehbuchauszug](/de/breakdown) beginnt. Wiederkehrende Crew wird mit ihren Call-Times vom Vortag übernommen.
+-   **Zeitplan-Warnungen**: Eine Startzeit, die sich mit der Zeile davor überschneidet, wird rot, und eine Schätzung mit der Länge null wird gelb. Eine rote Schätzung zeigt, worauf sich die Einstellungen der Szene summieren, wenn das mehr Zeit ist, als der Zeitplan vor der nächsten festgelegten Startzeit lässt.
+-   **Bestätigungen**: Wer eine Dispositions-E-Mail bekommt, erhält einen eigenen Bestätigungslink. Das Öffnen hält die Bestätigung fest, ohne Konto und ohne etwas antippen zu müssen.
 </Aside>

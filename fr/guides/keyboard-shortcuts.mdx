@@ -1,0 +1,149 @@
+---
+title: Modifier les raccourcis clavier
+lastUpdated: 2026-12-08
+description: "Ouvre la liste Keyboard Shortcuts, cherche dedans, lance une commande depuis elle, donne à n'importe quel raccourci la touche que tes mains connaissent déjà, et remets les touches par défaut. Tes touches sont enregistrées dans ton compte."
+---
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Chaque raccourci clavier de CineLog est une commande avec une touche, et tu peux changer la touche. Si tu viens d'un autre outil de scénario ou de production et que tes doigts cherchent ses touches, tu peux régler CineLog pour qu'il corresponde. Les touches que tu règles sont enregistrées dans ton compte, donc le prochain ordinateur sur lequel tu te connectes les a aussi.
+
+Le tableau complet des touches par défaut se trouve sur la page [Raccourcis clavier](/fr/keyboardshortcuts).
+
+## Ouvrir la liste
+
+Il y a deux entrées, et les deux montrent la même liste.
+
+- Appuie sur `Cmd / Ctrl + K` sur n'importe quelle page. Une boîte de dialogue appelée **Keyboard Shortcuts** (raccourcis clavier) s'ouvre par-dessus la page. Appuie à nouveau sur `Cmd / Ctrl + K`, sur `Esc` ou sur **Close** (fermer) pour la quitter.
+- Ouvre le menu **More** (l'engrenage en bas de la barre latérale) et choisis **Keyboard Shortcuts**. Cela ouvre la liste comme une page à part.
+
+La boîte de dialogue a un interrupteur en haut. **This Page** (cette page) montre les raccourcis de la page sur laquelle tu l'as ouverte, puis ceux de General qui fonctionnent partout. **All Shortcuts** (tous les raccourcis) montre chaque raccourci, regroupé par page. La page Keyboard Shortcuts les montre toujours tous.
+
+Chaque ligne contient le nom du raccourci, une ligne sur ce qu'il fait, et ses touches à l'extrémité droite. Un raccourci sans touche affiche **None** (aucune). Sur un Mac, les touches sont écrites avec les symboles du Mac : ⌘ pour Cmd, ⇧ pour Shift, ⌥ pour Option et ⌃ pour Control.
+
+## Trouver un raccourci
+
+Le champ de recherche a le clavier dès que la boîte de dialogue s'ouvre, donc commence simplement à taper. La recherche correspond aux mots du nom d'un raccourci, de sa description et de sa page, donc "column" trouve les commandes de colonnes du découpage technique et "scene" trouve Scene Heading.
+
+Tu peux aussi chercher par touches, pour savoir ce que fait une touche. Tape les touches en mots ou en symboles, comme `cmd shift p`, `ctrl+alt` ou `⇧⌘G`. Sur Windows et Linux, `cmd` est lu comme `Ctrl`.
+
+## Lancer une commande depuis la liste
+
+La boîte de dialogue sert aussi de menu de commandes, ce qui aide quand tu ne te souviens pas d'une touche.
+
+<Steps>
+
+1. Appuie sur `Cmd / Ctrl + K` et tape une partie du nom de la commande.
+
+2. Va sur la ligne avec `↑` et `↓`, ou clique dessus.
+
+3. Appuie sur `Enter`, ou double-clique sur la ligne. La boîte de dialogue se ferme et la commande s'exécute sur ta page.
+
+</Steps>
+
+Une ligne qui ne peut pas s'exécuter sur la page où tu es en ce moment est atténuée, et `Enter` n'y fait rien. Tu peux quand même changer sa touche. Rien ne s'exécute depuis la page Keyboard Shortcuts du menu More, parce qu'il n'y a pas de page en dessous.
+
+## Changer une touche
+
+<Steps>
+
+1. Ouvre la liste et trouve le raccourci.
+
+2. Survole sa ligne, ou sélectionne-la avec les touches fléchées. Un petit bouton crayon, **Change Shortcut** (changer le raccourci), apparaît à côté de ses touches. Clique dessus.
+
+3. La ligne attend maintenant une touche. Appuie sur la nouvelle touche avec ses modificateurs, par exemple `Cmd / Ctrl + Alt + N`.
+
+4. Si rien d'autre sur cette page n'utilise la touche, elle est enregistrée tout de suite et la ligne l'affiche.
+
+</Steps>
+
+La nouvelle touche remplace toutes les touches du raccourci. Redo, par exemple, a deux touches sur Windows. Après un changement, il n'a plus que celle sur laquelle tu as appuyé.
+
+Pour renoncer pendant que la ligne attend, appuie sur `Esc` ou clique n'importe où en dehors de la ligne. Appuyer sur une touche que le raccourci a déjà ne change rien.
+
+### Les touches que la liste refuse
+
+Certaines touches casseraient la saisie ou les déplacements, donc la ligne les refuse et dit pourquoi sous la ligne. Appuie sur une autre combinaison.
+
+- Un modificateur seul, comme `Shift` ou `Cmd`.
+- Une lettre, un chiffre ou une touche de ponctuation seuls, parce qu'ils écrivent.
+- Les flèches, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Home`, `End`, `Page Up` et `Page Down` sans `Cmd / Ctrl` ni `Alt` (ou `Control` sur un Mac).
+- Pour un raccourci qui fonctionne aussi pendant que tu tapes, comme ceux du scénario : `Shift` avec une lettre ou un chiffre, puisque cela écrit une majuscule ou un symbole. Sur un Mac, `Option` avec une lettre est refusé pour ceux-là aussi, parce que cela écrit un caractère.
+
+Les touches de fonction, `F1` à `F12`, conviennent avec ou sans modificateur.
+
+### Quand un autre raccourci a déjà la touche
+
+Si la touche sur laquelle tu appuies appartient à un autre raccourci de la même page, ou à un raccourci de General, la ligne te prévient et le nomme, par exemple "⌘B is already used by Bold (Script)." sur un Mac ou "Ctrl+B is already used by Bold (Script)." sur Windows.
+
+- **Replace** (remplacer) prend la touche à l'autre raccourci et la donne à celui-ci. L'autre raccourci garde les autres touches qu'il a. Si c'était sa seule touche, il n'en a plus, donc tu voudras peut-être lui en donner une nouvelle ensuite.
+- **Cancel** (annuler) garde tout comme c'était, et la ligne attend une autre touche.
+
+Certains raccourcis ne peuvent pas être changés, et une touche qu'ils tiennent ne peut pas être prise. L'avertissement le dit alors et ne propose que **Cancel**.
+
+Les raccourcis de deux pages différentes ne se gênent jamais. C'est pourquoi `Cmd / Ctrl + N` peut être New Shot sur le Découpage Technique et New Row sur le Script AV en même temps.
+
+### Les touches qu'un navigateur garde
+
+Dans le navigateur sur app.cinelog.com, quelques touches n'atteignent jamais la page parce que le navigateur les utilise pour ses propres fenêtres et onglets : `Cmd / Ctrl + N`, `T`, `W`, `Shift + N` et `Shift + T`, et `Cmd + Q` sur un Mac. Si tu enregistres l'une d'elles dans le navigateur, la ligne indique "Browsers keep this one. It works in the desktop app." **Save** (enregistrer) garde la touche quand même, pour quand tu travailles dans l'application en dehors du navigateur, et **Cancel** te laisse en choisir une autre.
+
+## Remettre les anciennes touches du scénario
+
+Avant la 2.0.0, les touches d'élément étaient `1` Scene Heading, `2` Character, `3` Dialogue, `4` Action et `5` Parenthetical, avec `Cmd / Ctrl` maintenu. Maintenant elles suivent l'ordre de la page : `1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue. Pour retrouver les anciennes, ouvre la liste depuis le Logiciel de Scénario et change quatre lignes sous **Script**, dans cet ordre :
+
+<Steps>
+
+1. **Character** : appuie sur `Cmd / Ctrl + 2`, puis **Replace**. Action perd la touche.
+
+2. **Dialogue** : appuie sur `Cmd / Ctrl + 3`. Elle est libre maintenant.
+
+3. **Action** : appuie sur `Cmd / Ctrl + 4`, puis **Replace**. Parenthetical perd la touche.
+
+4. **Parenthetical** : appuie sur `Cmd / Ctrl + 5`. Elle est libre maintenant.
+
+</Steps>
+
+Les boutons d'élément à côté de la page gardent leur ordre, mais chacun affiche la touche que tu lui as donnée.
+
+## Remettre les touches par défaut
+
+- **Un seul raccourci.** Une ligne dont les touches diffèrent de celles par défaut affiche un deuxième bouton à côté du crayon quand tu la survoles, **Reset to Default** (rétablir la valeur par défaut). Clique dessus et le raccourci retrouve ses touches par défaut.
+- **Tout.** **Reset All to Defaults** (tout rétablir par défaut) se trouve à côté de **Close** en bas de la boîte de dialogue, et à la fin de la page Keyboard Shortcuts. Il demande d'abord ("Reset All Shortcuts?") et dit combien de raccourcis vont changer. Clique sur **Reset All** pour confirmer. Le bouton est grisé tant que chaque touche est déjà celle par défaut.
+
+<Aside type="tip">
+Si une touche fait quelque chose que tu n'attendais pas, cherche la touche elle-même dans la liste. La ligne qui la tient te dit ce qu'elle fait, et Reset to Default est juste là si tu l'as changée par accident.
+</Aside>
+
+## Tes touches sur tes autres ordinateurs
+
+Un changement fonctionne dès que tu le fais. CineLog l'enregistre sur l'appareil que tu utilises et l'envoie à ton compte. Tes autres ordinateurs et tablettes récupèrent les touches du compte la prochaine fois que tu t'y connectes ou que tu y ouvres l'application.
+
+Si tu changes une touche pendant que tu es hors ligne, elle est gardée sur l'appareil et envoyée la prochaine fois que tu te connectes. Reset All atteint aussi tes autres appareils.
+
+Un seul jeu de touches sert toutes les plateformes. Un raccourci que tu déplaces sur `Cmd + Shift + D` sur un Mac est `Ctrl + Shift + D` sur Windows.
+
+## Voir la touche d'un bouton
+
+Tu n'as pas besoin de la liste pour apprendre une touche. Pose la souris sur un bouton qui a un raccourci, comme **Import** dans le Logiciel de Scénario ou **Add row** dans le Script AV, et un petit badge avec sa touche sort du bouton. La même chose se produit quand tu vas sur le bouton avec `Tab`. Les lignes de menu affichent leur touche à l'extrémité droite. Les deux montrent toujours tes touches actuelles, donc un changement apparaît tout de suite.
+
+Les badges n'apparaissent pas sur les écrans tactiles, et un bouton désactivé n'en affiche pas.
+
+## Ce qui ne peut pas être changé
+
+- Dans le Pitch Deck, Bold, Italic et Underline dans une zone de texte, et les touches du mode présentation, sont listés pour que tu les connaisses, mais ils n'ont pas de bouton Change Shortcut.
+- Les touches qui appartiennent à une seule commande ne sont pas des raccourcis et ne sont pas dans la liste : `Shift + Return` pour un saut de ligne dans le scénario, `Tab` entre les champs de la page de titre, les flèches et `Enter` dans la barre de recherche, et les touches de chiffres dans l'éditeur d'étiquettes du dépouillement. La page [Raccourcis clavier](/fr/keyboardshortcuts#touches-qui-ne-sont-pas-dans-la-liste) les liste.
+
+## Sur une tablette ou un téléphone
+
+Sur un iPad ou une tablette Android avec un clavier matériel, tout ce qui est sur cette page fonctionne de la même façon. Un iPad utilise `Cmd`.
+
+Sur un téléphone avec un clavier matériel, les raccourcis fonctionnent et `Cmd / Ctrl + K` ouvre la liste, mais là la liste sert seulement à lire et à lancer des commandes : elle n'a ni Change Shortcut, ni Reset to Default, ni Reset All to Defaults. Il en va de même dans toute fenêtre aussi étroite qu'un téléphone. Change tes touches sur un ordinateur ou une tablette, et le téléphone les récupère depuis ton compte.
+
+## Si ça ne marche pas
+
+*Un raccourci ne fait rien.* Vérifie que tu es sur la bonne page : les raccourcis d'une page ne fonctionnent que là, et le Dépouillement est une page à part. Ouvre ensuite la liste avec `Cmd / Ctrl + K` et regarde la ligne. Si elle est atténuée, la commande n'a rien sur quoi agir ici en ce moment, par exemple Delete Selected sans rien de sélectionné.
+
+*`Cmd / Ctrl + N` ouvre une nouvelle fenêtre du navigateur.* Le navigateur garde cette touche. Donne à New Shot, New Row ou New Banner une autre touche dans la liste, ou utilise le bouton.
+
+*J'ai changé une touche sur mon portable mais mon ordinateur de bureau a toujours l'ancienne.* L'ordinateur de bureau récupère tes touches la prochaine fois que tu y ouvres l'application ou que tu t'y connectes.
+
+*Il n'y a pas de crayon sur une ligne.* Soit tu es sur un téléphone, où la liste sert à lire, soit cette touche ne peut pas être changée.

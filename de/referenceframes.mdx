@@ -1,0 +1,78 @@
+---
+title: Referenzbilder (/refs)
+lastUpdated: 2026-12-08
+description: "Durchsuche die Filmbild-Bibliothek /refs direkt in CineLog, filtere nach Einstellungsgröße, Licht, Farbe und mehr und füge die gewählten Frames einem PreVis-Slot, einer Pitch-Deck-Folie oder deiner Medienbibliothek hinzu."
+---
+import { Aside } from '@astrojs/starlight/components';
+
+[/refs](https://therefs.org) ist eine Bibliothek mit Filmbildern, gebaut zum Finden visueller Referenzen, und ein Partner von CineLog. Ihre Suche ist in CineLog eingebaut: Wo du ein Bild für eine Einstellung, ein Deck oder deine Bibliothek auswählst, öffnet **Find on /refs** (Auf /refs finden) die /refs-Bibliothek, und die Frames, die du wählst, landen in deiner [Medienbibliothek](/de/mediaexplorer) wie jede Datei, die du hochgeladen hast. Wenn du ein Filmbild für einen PreVis-Slot, eine Einstellung oder eine Folie in deinem Deck brauchst, findest du es, ohne die App zu verlassen.
+
+Die Suche braucht eine Internetverbindung.
+
+## Wo es zu finden ist
+
+**Find on /refs** steht an diesen Stellen neben dem Upload:
+
+- **Ein leerer PreVis-Slot** in der Einstellungsliste, im Storyboard oder im AV-Skript. Ein Tippen auf den Slot fragt, woher das Bild kommt: **Choose from Media Library** (Aus der Medienbibliothek wählen), **Upload from Computer** (es nennt das Gerät, auf dem du bist) oder **Find on /refs**.
+- **Der PreVis-Dialog einer Einstellung**, geöffnet mit **Manage PreVis Files** in der Einstellungsliste oder **Manage PreVis** im Storyboard: der Button **Find on /refs** neben dem Upload-Button ganz oben.
+- **Der Medien-Explorer**: die letzte Zeile des Menüs **Upload** in der Werkzeugleiste. Auf einem Smartphone die Liste des Upload-Buttons.
+- **Ein Pitch Deck**: **Insert** (Einfügen), dann **Image**, und die Bildauswahl, die sich öffnet, wenn du ein Bild ersetzt.
+- **Die Dateiauswahl**, die sich aus einem Bildfeld in Project Info öffnet: der Button **Find on /refs** neben dem Upload-Button ganz oben. In einem Pitch Deck lässt die Dateiauswahl ihn weg, weil die eigene Bildauswahl des Decks ihn schon anbietet.
+
+Es wird nicht angeboten, wo ein Filmbild nicht hingehört: bei Logos auf Dispositionen, Profilbildern, Bildern in einer Dispositions-Nachricht und Bildern in einer Deck-Vorlage.
+
+Du siehst es, wenn deine Rolle im Projekt /refs umfasst und du an dieser Stelle Dateien hinzufügen darfst. Der Projektinhaber hat /refs immer. Für alle anderen ist es eine eigene Zeile im Zugriff einer Rolle, und **Full access** (Voller Zugriff) schließt es nicht ein: Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
+
+## Suchen
+
+/refs öffnet sich mit einem Suchfeld und **Filters** daneben. Tippe ein, was du suchst: eine Einstellung, eine Stimmung, einen Filmtitel oder den Namen einer Person. In einem bezahlten Tarif folgen die Ergebnisse deinem Tippen. `Enter` sucht sofort. Beim Scrollen laden weitere Frames.
+
+**Filters** öffnet das Filter-Panel unter der Suche. Jeder Filter bietet seine Werte als Chips an. Klicke einen Chip einmal an, um ihn einzuschließen, noch einmal, um ihn auszuschließen, wo der Filter das erlaubt, und ein drittes Mal, um ihn zu entfernen. Die aktiven Filter reihen sich neben der Suche als Chips auf, die du einzeln entfernen kannst, mit **Clear All** dahinter. **Clear Filters** oben im Panel tut dasselbe. Auf einem Smartphone öffnet **Filters** dieselbe Auswahl als Sheet.
+
+Das Panel bietet, in dieser Reihenfolge:
+
+- **Kind** (Art): Feature film, Short film, Series, Commercial oder Music video.
+- **Year** (Jahr): ein Bereich von Jahren.
+- **Picture size** (Bildgröße): **Below HD**, **HD and up** oder **4K**, immer nur eines. Wähle **HD and up** oder **4K**, wenn das Filmbild bildschirmfüllend auf einer Folie bestehen muss.
+- **Shot type** (Einstellungsgröße), **Light quality** (Lichtqualität), **Interior or exterior** (Innen oder außen), **Time of day** (Tageszeit), **People** (Personen), **Color tone** (Farbton), **Color hue** (Farbe) und **Genre**. Die Genre-Liste folgt der gewählten Art unter Kind: Film- und Seriengenres, Musikvideo-Genres oder Branchen bei Werbespots.
+- Dann **Location type** (Art des Motivs), **Light type** (Lichtart), **Contrast** (Kontrast), **Light direction** (Lichtrichtung), **Camera angle** (Kamerawinkel), **Composition** (Bildkomposition), **Lens** (Objektiv), **Optical format** (Optisches Format), **Aspect ratio** (Seitenverhältnis), **Animation** und **Tags**.
+
+Auf einem Computer oder Tablet öffnet der Link **therefs.org** in der Ecke die /refs-Website in deinem Browser. Tippe auf einem Smartphone auf den Namen **/refs** oben im Sheet.
+
+## Genauer hinsehen
+
+Klicke auf einen Frame, um ihn größer zu öffnen, mit seinem Titel und den Angaben, die /refs dazu hat: dem Jahr, der Art des Titels, der Regie, der Kamera, der Bildgröße und den Details des Frames. **More from This Title** grenzt die Suche auf Frames aus demselben Film ein.
+
+Unter dem Frame zeigt **Similar Frames** (Ähnliche Frames) Filmbilder, die ihm ähneln. Öffne eines davon auf dieselbe Weise. **Back to Grid** führt zurück zu deinen Ergebnissen. Wenn /refs keine ähnlichen Frames hat, erscheint der Abschnitt nicht.
+
+## Frames hinzufügen
+
+Jeder Frame hat ein rundes Häkchen in seiner oberen rechten Ecke. Klicke darauf, um den Frame auszuwählen, im Raster oder in der größeren Ansicht. Die Leiste unten zählt, was du ausgewählt hast, und bietet **Select All** (Alle auswählen), **Unselect All** (Auswahl aufheben) und **Add 3** (die Zahl folgt deiner Auswahl). Du kannst bis zu 20 Frames auf einmal hinzufügen. Wo nur ein Bild passt, etwa beim Ersetzen eines Bildes, wählst du einen Frame, und der Button lautet **Add**.
+
+Wenn du zum ersten Mal hinzufügst, zeigt CineLog den /refs-Hinweis **Before your first download**. Er erinnert dich daran, dass die Frames weiter ihren Rechteinhabern gehören und dass ein Download dir keine Lizenz dafür gibt, und er verlinkt auf die /refs-Bedingungen. Hake das Kästchen an und drücke **Download**, um fortzufahren. **Not now** fügt nichts hinzu. Der Hinweis kommt einmal. **Disclaimer**, in der Leiste unten, zeigt denselben Text jederzeit.
+
+Während Frames hinzugefügt werden, zeigt die Leiste, wie weit es ist ("Adding 3 of 7"). Wenn sich 30 Sekunden lang nichts bewegt, erscheint **Stop**. Bereits hinzugefügte Frames bleiben. Ein Frame, den /refs nicht herausgeben kann, wird übersprungen und am Ende genannt, und seine größere Ansicht sagt "This frame can't be added yet."
+
+## Wo die Frames landen
+
+- **Aus dem Medien-Explorer**: in dem Ordner, den du geöffnet hast.
+- **Aus der Dateiauswahl**: in dem Ordner, der in der Dateiauswahl geöffnet ist. Die Frames werden zu deiner Auswahl, und die Dateiauswahl schließt sich.
+- **Aus einem leeren PreVis-Slot**: auf der obersten Ebene der Projektdateien und als PreVis der Einstellung gesetzt.
+- **Aus dem PreVis-Dialog**: an der Einstellung. Aus dem Tab **Library** landen sie außerdem in dem dort geöffneten Ordner, und der Dialog wechselt zum Tab mit den eigenen Bildern der Einstellung.
+- **Aus einem Pitch Deck**: auf der obersten Ebene der Projektdateien und auf der Folie platziert.
+
+Von da an ist ein Frame eine gewöhnliche Datei in deiner Bibliothek. Du kannst ihn verschieben, in einem anderen Projekt verwenden, teilen oder löschen wie alles, was du hochgeladen hast, und er zählt zum Speicher deines Workspace. Die Seite **Updates** des Projekts vermerkt die aus /refs hinzugefügten Frames.
+
+## Tarife
+
+Jeder bezahlte Tarif enthält unbegrenzte /refs-Suche.
+
+Im kostenlosen Tarif bekommt dein Konto einmalig 20 kostenlose Suchen. Eine Zeile unter der Suche zählt, was übrig ist ("14 free searches left"). Mit kostenlosen Suchen sucht Tippen allein nicht: Drücke `Enter` oder den Pfeil am Ende des Feldes. Jede neue Suche verbraucht eine: neue Wörter, ein geänderter Filter oder **More from This Title**. Weitere Frames derselben Suche zu laden, einen Frame zu öffnen, seine **Similar Frames** und das Hinzufügen von Frames verbrauchen keine.
+
+Wenn die 20 verbraucht sind, zeigt /refs "Thousands of titles, millions of frames" mit einem Upgrade-Hinweis anstelle der Suche. Wenn du einen Tarif für den Workspace kaufen kannst, öffnet **Upgrade** die Seite Subscription. Alle anderen werden gebeten, den Workspace-Inhaber upgraden zu lassen. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
+
+<Aside>
+Frames aus /refs sind Referenzen, um den Look deiner eigenen Einstellungen zu planen und ihn deinem Team zu zeigen. Behandle sie so, wie der /refs-Hinweis es beschreibt: Sie gehören ihren Rechteinhabern und sind für Referenz, Recherche, Studium und Bildung da.
+</Aside>
+
+Mehr über die Partnerschaft: [CineLog x /refs](https://cinelog.com/de/articles/cinelog-x-refs/).

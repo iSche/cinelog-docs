@@ -1,25 +1,37 @@
 ---
 title: Editor de Roteiro
-lastUpdated: 2026-08-08
-description: "Edição profissional de roteiros em páginas US Letter reais, com formatação Fountain em tempo real, importações revisadas, bloqueio de roteiro e revisões coloridas, marcação da análise técnica, analytics ao vivo e integração com a decupagem."
+lastUpdated: 2026-12-08
+description: "Edição de roteiros em páginas US Letter reais, com formatação Fountain ao vivo, negrito, itálico e sublinhado que saem na exportação, busca no roteiro, Undo e Redo, importações revisadas, bloqueio de roteiro e revisões coloridas, marcação da análise técnica, estatísticas ao vivo e preenchimento da decupagem."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-O Editor de Roteiro do CineLog é um sistema profissional de edição de roteiros, construído para os fluxos de trabalho modernos da produção cinematográfica. Você escreve em páginas US Letter reais, que quebram exatamente onde o roteiro impresso quebra, importa por uma revisão alteração por alteração, bloqueia números de cena e acompanha rodadas de revisão coloridas, marca a [análise técnica](/pt/breakdown) diretamente na página e popula a decupagem a partir do roteiro.
+O Editor de Roteiro do CineLog é onde o roteiro é escrito, e todo o resto do projeto lê a partir dele. Você escreve em páginas US Letter reais, que quebram exatamente onde o roteiro impresso quebra, importa por uma revisão alteração por alteração, bloqueia números de cena e acompanha rodadas de revisão coloridas, marca a [análise técnica](/pt/breakdown) diretamente na página e preenche a decupagem a partir do roteiro.
 
 ## Recursos principais
 
 <CardGrid>
-<Card title="Salvamento contínuo e persistente">
-  Diga adeus ao botão "Salvar". O Editor de Roteiro salva silenciosamente cada alteração no seu dispositivo local em cerca de meio segundo, e depois sincroniza com a nuvem em segundo plano — garantindo que você nunca perca uma palavra de inspiração.
+<Card title="Salvamento contínuo">
+  Não existe botão Salvar. O Editor de Roteiro salva cada alteração no seu dispositivo em cerca de meio segundo e depois a sincroniza com a nuvem em segundo plano.
 </Card>
 
 <Card title="Formatação Fountain em tempo real">
-  Formatação ao vivo conforme você digita. Classificação automática de elementos para cabeçalhos de cena, nomes de personagens, diálogos e ação, com atalhos de substituição manual para controle preciso.
+  As linhas se formatam enquanto você digita. Cabeçalhos de cena, nomes de personagens, diálogos e ação são reconhecidos automaticamente, e uma tecla ou um botão ao lado da página define o elemento quando o palpite está errado.
 </Card>
 
 <Card title="Layout paginado real">
   O editor renderiza páginas US Letter reais, de 54 linhas cada, com parágrafos que se dividem na emenda sob **(MORE)** e **(CONT'D)**. As páginas na tela, o contador de páginas e o PDF exportado são as mesmas páginas. Veja [Escrita e formatação](/pt/guides/writing-formatting-scripts).
+</Card>
+
+<Card title="Negrito, itálico, sublinhado">
+  A formatação que você aplica com os botões ou com `Cmd / Ctrl + B`, `I` e `U` é salva com o roteiro e sai nas exportações em PDF e Fountain. Pressione a mesma tecla de novo para removê-la.
+</Card>
+
+<Card title="Busca no roteiro">
+  `Cmd / Ctrl + F` abre uma barra de busca sobre a página. Digite uma palavra e percorra cada ocorrência. Funciona do mesmo jeito na [Análise Técnica](/pt/breakdown).
+</Card>
+
+<Card title="Undo e Redo">
+  **Undo** (desfazer) e **Redo** (refazer) são os dois primeiros botões da barra de menu superior, e `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fazem o mesmo. Veja [Desfazer e Atualizações](/pt/undo).
 </Card>
 
 <Card title="Importação revisada">
@@ -31,95 +43,103 @@ O Editor de Roteiro do CineLog é um sistema profissional de edição de roteiro
 </Card>
 
 <Card title="Análise Técnica do Roteiro">
-  Marque elenco, objetos de cena, figurino e mais nove categorias diretamente na página do roteiro. O elenco flui para Elenco e Equipe e para as Ordens do Dia. Veja [Análise Técnica do Roteiro](/pt/breakdown).
+  Marque elenco, objetos de cena, figurino e mais nove categorias diretamente na página do roteiro. O elenco flui para Elenco e Equipe e para as ordens do dia. Veja [Análise Técnica do Roteiro](/pt/breakdown).
 </Card>
 
-<Card title="Analytics ao vivo">
-  Uma barra lateral de estatísticas acompanha a contagem de páginas em oitavos de página, além de cenas, linhas, palavras e caracteres — e o tamanho do que você tiver selecionado.
+<Card title="Estatísticas ao vivo">
+  Uma barra lateral de estatísticas acompanha a contagem de páginas em oitavos de página, além de cenas, linhas, palavras e caracteres, e o tamanho do que você tiver selecionado.
 </Card>
 
 <Card title="Integração com a decupagem">
-  **Popule a decupagem diretamente do conteúdo do roteiro** com estimativa inteligente de cobertura, descrições contextuais e posicionamento inteligente de planos próximo ao material de origem.
+  **Populate Shot List** (preencher a decupagem) monta cenas e planos a partir do roteiro, com uma densidade de planos que você escolhe e descrições tiradas das linhas do roteiro.
 </Card>
 
 </CardGrid>
 
-## Experiência profissional de edição
-
-<Aside type="tip">
-O Editor de Roteiro oferece um ambiente profissional de edição de roteiros, com formatação padrão da indústria e recursos poderosos de automação que otimizam seu fluxo de escrita.
-</Aside>
+## Escrever no editor
 
 <Steps>
 <ol>
 
 <li>
 
-**Detecção inteligente de elementos**
+**Detecção automática de elementos**
 
-Classificação automática de cabeçalhos de cena (INT./EXT.), nomes de personagens, diálogos, ação e transições, com estilização visual em tempo real. Digite naturalmente e veja seu roteiro se formatar profissionalmente.
+Cabeçalhos de cena (INT./EXT.), nomes de personagens, diálogos, ação e transições são reconhecidos enquanto você digita e estilizados na hora. Digite como faria no papel e a página se formata sozinha.
 
 </li>
 <li>
 
-**Controles manuais de substituição**
+**Definir o elemento você mesmo**
 
-Controle preciso com atalhos: **Cmd+1** para Cabeçalho de Cena, **Cmd+2** para Personagem, **Cmd+3** para Diálogo, **Cmd+4** para Ação, **Cmd+5** para Parêntese, **Cmd+6** para Transição, **Cmd+7** para Letra de Música, **Cmd+E** para elemento de texto centralizado.
+No computador ou no tablet, uma coluna de botões fica à esquerda da página: **Scene Heading** (cabeçalho de cena), **Action** (ação), **Character** (personagem), **Parenthetical** (rubrica), **Dialogue** (diálogo), **Transition** (transição) e **Lyrics** (letra de música), depois **Bold** (negrito), **Italic** (itálico), **Underline** (sublinhado) e **Centered** (centralizado). Clique em um botão de elemento para definir a linha em que o cursor está, ou em um botão de formato para formatar as palavras selecionadas. Cada elemento tem uma tecla, na mesma ordem da coluna: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics e `Cmd / Ctrl + E` Centered. Passe o mouse sobre um botão para ver a tecla dele.
+
+Essas teclas mudaram na 2.0.0 para seguir a ordem em que um roteiro corre. Se você prefere as antigas, pode trazê-las de volta: veja [Alterar atalhos de teclado](/pt/guides/keyboard-shortcuts#definir-de-volta-as-teclas-antigas-do-roteiro).
 
 </li>
 <li>
 
 **Suporte a Fountain**
 
-Suporte central ao Fountain, com elementos de sintaxe forçada (@Personagem, !Ação, .Cena) e formatação de texto (\*itálico\*, \*\*negrito\*\*, \_sublinhado\_). Seções (#), sinopses (=), notas inline ([[ ]]), quebras de página (===) e diálogo duplo lado a lado não são suportados.
+Suporte central ao Fountain, com elementos de sintaxe forçada (@Personagem, !Ação, .Cena) e formatação de texto (\*itálico\*, \*\*negrito\*\*, \_sublinhado\_). Negrito, itálico e sublinhado são guardados como essas marcas do Fountain, e é por isso que sobrevivem ao salvamento e à exportação. Sinopses (=), notas inline ([[ ]]), quebras de página (===) e diálogo duplo lado a lado não são suportados no editor. Seções (#) também não, mas uma importação Fountain transforma uma seção que contém um cabeçalho de cena nesse cabeçalho de cena, e qualquer outra seção em uma linha de ação.
 
 </li>
 <li>
 
 **Tipografia da indústria**
 
-Posicionamento com precisão de caractere usando fonte Courier Prime 12 pontos, margens corretas e indentação específica por elemento, seguindo os padrões profissionais de roteiro.
+Posicionamento com precisão de caractere em Courier Prime 12 pontos, margens corretas e indentação específica por elemento, seguindo os padrões de roteiro.
 
 </li>
 
 </ol>
 </Steps>
 
-## Importação e analytics
+## Buscar texto
 
-### Importação multi-formato de roteiros
+Pressione `Cmd / Ctrl + F` e uma barra de busca abre sobre a página, com o teclado já no campo dela. Se você tinha algumas palavras selecionadas em uma linha, a barra começa com elas.
 
-Precisa trazer o que escreveu de outro app? Clique no botão **Import** na barra superior do Editor de Roteiro. O arquivo é analisado e comparado com seu roteiro atual, e uma tela de revisão mostra cada alteração lado a lado antes de qualquer coisa ser aplicada — você aceita ou rejeita alteração por alteração. Em um roteiro bloqueado, as alterações que tocam material já emitido aguardam sua decisão explícita. O passo a passo completo está em [Importar roteiros](/pt/guides/importing-scripts).
+Enquanto você digita, cada ocorrência é destacada e a barra as conta, como "3 of 17", ou diz "No results" (nenhum resultado). Percorra as ocorrências com os botões **Next** (próxima) e **Previous** (anterior) da barra, com `Enter` e `Shift + Enter`, com as setas, ou com `Cmd / Ctrl + G` e `Cmd / Ctrl + Shift + G` de qualquer ponto da página. A busca começa de onde o cursor estava e dá a volta no fim. `Esc` ou **Close** (fechar) fecha a barra e devolve você para onde estava.
+
+A busca é tolerante com as coisas pequenas: ela ignora maiúsculas e minúsculas, acentos, pontuação, espaços a mais, aspas curvas e as marcas de negrito e itálico do Fountain, então "dont" encontra "DON'T". Ela não adivinha erros de digitação, uma ocorrência nunca passa de uma linha para a seguinte, e ela pula a página de título e as cenas omitidas. Ela só lê o roteiro, então funciona em um roteiro bloqueado e para membros da equipe que só podem visualizá-lo.
+
+Não há barra de busca no celular.
+
+## Importação e estatísticas
+
+### Importação de roteiros em vários formatos
+
+Precisa trazer o que escreveu em outro app? Clique no botão **Import** (importar) na barra de menu superior do Editor de Roteiro, ou pressione `Cmd / Ctrl + Shift + I`, mesmo enquanto digita. O arquivo é analisado e comparado com o seu roteiro atual, e uma tela de revisão mostra cada alteração lado a lado antes de qualquer coisa ser aplicada. Você aceita ou rejeita alteração por alteração. Em um roteiro bloqueado, as alterações que tocam material já emitido aguardam a sua decisão explícita. O passo a passo completo está em [Importar roteiros](/pt/guides/importing-scripts).
 
 <CardGrid>
 <Card title="FDX (.fdx)">
-  Parsing XML profissional com preservação completa de metadados, formatação de personagens e propriedades de cena.
+  Leitura do XML que mantém a página de título, a formatação de personagens e as propriedades de cena.
 </Card>
 
 <Card title="Fountain (.fountain)">
-  Suporte nativo ao formato, com elementos forçados, parsing da página de título e remoção de comentários boneyard.
+  Elementos forçados, páginas de título e remoção de comentários boneyard. Linhas de seção que contêm um cabeçalho de cena viram cabeçalhos de cena, e as páginas de título são lidas em inglês, italiano, espanhol, francês, alemão e português.
 </Card>
 
 <Card title="Roteiros em PDF">
-  Extração de texto de roteiros em PDF, com uma etapa de configuração de como o texto é trazido para dentro.
+  Extração de texto de roteiros em PDF, com uma etapa de configuração de como o texto é trazido.
 </Card>
 
-<Card title="Texto Simples (.txt)">
-  Detecção heurística inteligente usando padrões de cena, reconhecimento de personagens e pistas contextuais.
+<Card title="Texto simples (.txt)">
+  Detecção por padrões de cena, nomes de personagens e pistas de contexto.
 </Card>
 
 <Card title="Rich Text (.rtf)">
-  Parsing de RTF com extração de estilo e conversão limpa para formatação de roteiro.
+  Leitura de RTF com extração de estilo e conversão limpa do texto para a formatação de roteiro.
 </Card>
 </CardGrid>
 
-### Analytics de roteiro em tempo real
+### Estatísticas do roteiro em tempo real
 
-Uma barra lateral de estatísticas no editor desktop atualiza ao vivo enquanto você escreve. Ela mostra cinco métricas: Páginas, Cenas, Linhas, Palavras e Caracteres.
+Uma barra lateral de estatísticas no editor desktop se atualiza ao vivo enquanto você escreve. Ela mostra cinco métricas: Pages (páginas), Scenes (cenas), Lines (linhas), Words (palavras) e Characters (caracteres).
 
 <CardGrid>
 <Card title="Contagem de páginas em oitavos">
-  A contagem de páginas é lida em oitavos de página, como 12 3/8 — a unidade em que o cronograma fala. Ela vem da mesma paginação que o editor renderiza e que o PDF imprime, então é a contagem real, não uma estimativa.
+  A contagem de páginas é lida em oitavos de página, como 12 3/8, a unidade em que os cronogramas falam. Ela vem da mesma paginação que o editor renderiza e que o PDF imprime, então é a contagem real, não uma estimativa.
 </Card>
 
 <Card title="Cenas e linhas">
@@ -127,58 +147,48 @@ Uma barra lateral de estatísticas no editor desktop atualiza ao vivo enquanto v
 </Card>
 
 <Card title="Palavras e caracteres">
-  Totais ao vivo de contagem de palavras e de caracteres enquanto você digita.
+  Totais ao vivo de palavras e de caracteres enquanto você digita.
 </Card>
 
 <Card title="Estatísticas da seleção">
-  Selecione qualquer trecho do roteiro e a barra lateral acrescenta a contagem de caracteres da seleção e seu tamanho em oitavos de página — a resposta rápida para "que tamanho tem esta cena".
+  Selecione qualquer trecho do roteiro e a barra lateral acrescenta a contagem de caracteres da seleção e o tamanho dela em oitavos de página, a resposta rápida para "que tamanho tem esta cena".
 </Card>
 </CardGrid>
 
 ## Integração com a decupagem
 
-<Aside type="tip">
-Conecte roteiro e produção com a população inteligente da decupagem, que analisa o conteúdo do seu roteiro e cria cobertura abrangente automaticamente.
-</Aside>
+**Populate Shot List** lê o roteiro e monta a decupagem a partir dele. Fica na barra de menu superior da página da [Análise Técnica](/pt/breakdown), e no celular é um ícone na barra do app da Análise Técnica. No Editor de Roteiro, pressione `Cmd / Ctrl + Shift + P`.
 
 <Steps>
 <ol>
 
 <li>
 
-**Análise de conteúdo**
+**Escolha o que criar**
 
-O sistema analisa o conteúdo do seu roteiro para entender cenas, interações entre personagens, sequências de ação e momentos de diálogo.
-
-</li>
-<li>
-
-**Estimativa inteligente de planos**
-
-Cria planos de cobertura baseados no tipo de conteúdo — cobertura de ação para sequências, cobertura de diálogo para conversas e planos de reação para momentos de personagem.
+**Scenes + Shots** (cenas + planos) cria as cenas e os planos estimados de cada uma. **Scenes Only** (apenas cenas) cria as cenas com um plano vazio em cada.
 
 </li>
 <li>
 
-**Posicionamento inteligente**
+**Escolha uma Shot Density**
 
-Os planos são posicionados próximos ao seu conteúdo de origem, com descrições que incluem o texto real do roteiro, ajudando diretores a entender POR QUE cada plano é necessário.
+**Light** (leve), **Standard** (padrão) ou **Detailed** (detalhada) define quantos planos cada cena recebe.
 
 </li>
 <li>
 
-**População flexível**
+**Mesclar ou substituir**
 
-Escolha entre os modos Substituir ou Mesclar para integrar com decupagens existentes, preservando suas customizações manuais.
+Quando a decupagem já tem planos, **Merge With Existing** (mesclar com a existente) acrescenta a ela, e **Replace Existing** (substituir a existente) exclui a lista atual primeiro. O diálogo diz quantas cenas e planos cada escolha acrescentaria ou removeria antes de você decidir.
 
 </li>
 
 </ol>
 </Steps>
 
-<Aside type="tip" title="Benefícios da população">
--   **Descrições contextuais**: as descrições dos planos incluem o conteúdo real do roteiro em vez de texto genérico.
--   **Cobertura por tipo de elemento**: diferentes tipos de planos baseados em se o conteúdo é ação, diálogo ou reação.
--   **Posicionamento inteligente**: planos de cobertura ficam próximos ao conteúdo de origem, em vez de despejados no fim da cena.
--   **Direção acionável**: ajuda diretores a entender o propósito de cada plano com contexto de conteúdo.
+Cada plano recebe o próprio elenco e uma descrição tirada da linha do roteiro de onde ele vem. O passo a passo completo está em [Preenchimento automático](/pt/guides/shot-list/populate).
+
+<Aside type="note">
+No plano gratuito, um projeto comporta até 25 cenas e 50 planos, e o Populate para de acrescentar cenas quando a próxima não caberia. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
 </Aside>

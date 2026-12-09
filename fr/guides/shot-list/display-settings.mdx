@@ -1,57 +1,92 @@
 ---
 title: Paramètres d'affichage
-lastUpdated: 2026-08-08
-description: "Visibilité et ordre des colonnes, colonnes personnalisées, format de numérotation des plans, largeur de la barre latérale du scénario, format de date, hauteur de ligne — tout ce qui contrôle l'apparence du découpage technique à l'écran."
+lastUpdated: 2026-12-08
+description: "Taille des lignes, disposition des colonnes, visibilité et ordre des colonnes, colonnes personnalisées, format de numérotation des plans, format d'image PreVis, largeur du volet du scénario, format de date et couleurs des lignes de scène : tout ce qui contrôle l'aspect du découpage technique à l'écran."
 ---
 
-Les paramètres d'affichage contrôlent l'apparence du découpage technique — quelles colonnes sont visibles, dans quel ordre, comment les plans sont numérotés. Les paramètres sont au niveau du projet et se propagent via CineSync, donc les ajustements faits sur le bureau apparaissent sur l'application mobile en quelques secondes.
+Les Paramètres d'affichage contrôlent l'aspect du découpage technique : quelles colonnes sont visibles et dans quel ordre, quelle taille ont les lignes, comment les plans sont numérotés. Les réglages sont enregistrés avec le projet, donc les ajustements faits sur l'ordinateur apparaissent sur ton téléphone en quelques secondes.
 
-`Shift + D` bascule la superposition Paramètres d'affichage.
+## Ouvrir les Paramètres d'affichage
+
+Sur ordinateur et tablette, clique sur **Display** (affichage) à l'extrémité droite de la barre du découpage technique, ou appuie sur `Shift + D`. Un panneau s'ouvre avec trois groupes côte à côte : les réglages généraux, **PreVis Aspect Ratio** (format d'image des PreVis) et **Column Visibility** (visibilité des colonnes). Clique en dehors, appuie sur `Esc` ou appuie à nouveau sur `Shift + D` pour le fermer.
+
+Sur téléphone, touche l'icône Display Settings (les curseurs) dans la barre de l'application. Un panneau **Display** s'ouvre avec les réglages qui ont du sens sur un téléphone ; voir [Sur le téléphone](#sur-le-téléphone) plus bas.
+
+Les Paramètres d'affichage sont là pour les personnes qui peuvent modifier le découpage technique. Voir [Rôles et accès](/fr/guides/roles-and-access).
+
+## Taille des lignes et disposition des colonnes
+
+- **Size** (taille) règle la hauteur des lignes, de 30 à 200 px.
+- **Columns Layout** (disposition des colonnes) choisit entre **Fit**, qui ajuste les colonnes à la fenêtre, et **Scroll**, qui garde chaque colonne à sa largeur et te laisse faire défiler sur le côté pour en voir plus. `Shift + L` bascule entre les deux sans ouvrir les Paramètres d'affichage.
+
+`Shift + M` fait passer les lignes de compactes à étendues. Il n'a pas de bouton dans le panneau.
 
 ## Visibilité des colonnes
 
-Active ou désactive n'importe quelle colonne depuis la superposition Paramètres d'affichage. Pour des changements rapides sans ouvrir Paramètres d'affichage, les touches numériques `1` à `9` basculent les neuf premières colonnes après les colonnes épinglées Status, Shot et Day (statut, plan, jour), directement depuis la vue liste.
+**Column Visibility** a un interrupteur pour chaque colonne sauf Status, Shot et Day, qui restent toujours. Les neuf premières lignes affichent un numéro de 1 à 9 : c'est la place de la colonne dans la liste Keyboard Shortcuts (raccourcis clavier), de **Column 1** à **Column 9**. Ces commandes sont livrées sans touche, et tu peux donner à chacune une touche pour afficher ou masquer sa colonne directement depuis la liste. Voir [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts).
 
 ## Réorganiser les colonnes
 
-Réorganise les colonnes en faisant glisser un en-tête de colonne vers la gauche ou la droite sur le découpage technique principal. Les trois colonnes système épinglées — Status, Shot et Day — restent verrouillées aux positions les plus à gauche et ne peuvent pas être déplacées.
+Réorganise les colonnes en faisant glisser un en-tête de colonne vers la gauche ou la droite dans le découpage technique principal. Les trois colonnes système, Status, Shot et Day, restent à gauche et ne peuvent pas être déplacées.
 
-La superposition Paramètres d'affichage contrôle la visibilité des colonnes, la hauteur de ligne, le format de numérotation et les colonnes personnalisées, pas leur ordre.
+Le panneau des Paramètres d'affichage contrôle la visibilité des colonnes, la taille des lignes, le format de numérotation et les colonnes personnalisées, pas l'ordre des colonnes.
 
 ## Colonnes personnalisées
 
-Ajoute tes propres colonnes depuis Paramètres d'affichage en donnant un nom à chacune. Les colonnes personnalisées contiennent du texte libre. Une fois ajoutée, la colonne apparaît dans la liste de bureau et dans la vue étendue mobile automatiquement — pas de configuration par plateforme. Les colonnes personnalisées participent à l'export PDF.
+Tape un nom dans le champ **Custom Column** (colonne personnalisée) en bas de Column Visibility, puis clique sur **Add Column** (`+`) ou appuie sur `Return`. La nouvelle colonne est activée et ajoutée après les autres. Un nom vide ou déjà utilisé affiche une erreur sous le champ.
+
+Les colonnes personnalisées contiennent du texte libre. Une fois ajoutée, la colonne apparaît automatiquement dans la liste sur ordinateur et dans le plan déplié du téléphone, sans réglage par appareil. Les colonnes personnalisées sont incluses dans l'export PDF.
+
+Pour supprimer une colonne personnalisée, fais un appui long sur sa ligne dans Column Visibility et confirme **Delete Column?**.
 
 ## Format de numérotation des plans
 
-Trois formats sont pris en charge, présentés dans la superposition avec des exemples en direct :
+Trois formats sont proposés sous **Shot Numbers** (numéros de plan), chacun affiché avec un exemple :
 
-- **US** — `1A`, `1B`, `1C`. Scène + lettre.
-- **EU** — `1.1`, `1.2`, `2.1`.
-- **UK** — `1`, `2`, `3`. Continu à travers le projet.
+- **US** : `1A, 1B, 1C`. Scène + lettre.
+- **EU** : `1.1, 1.2, 2.1`.
+- **UK** : `1, 2, 3`. Continu sur tout le projet.
 
-Ce sont les trois mêmes formats que proposent les paramètres d'affichage du Script AV et des Storyboards, sous les mêmes noms. Le format est une préférence d'affichage — il change la façon dont les numéros sont présentés sans modifier les plans sous-jacents, donc tu peux passer librement d'un format à l'autre et revenir en arrière à tout moment.
+Ce sont les trois mêmes formats que proposent les paramètres d'affichage du Script AV et du Storyboard, sous les mêmes noms. Le format est une préférence d'affichage : il change la façon dont les numéros sont montrés sans modifier les plans eux-mêmes, donc tu peux passer librement d'un format à l'autre et revenir en arrière à tout moment.
 
-## Barre latérale du scénario, défilement automatique et dates
+## Format d'image PreVis
 
-Trois autres lignes vivent dans la superposition :
+**PreVis Aspect Ratio** règle la forme du cadre pour la colonne PreVis : **Flexible**, ou l'un des formats fixes comme `16:9`. Le Storyboard et le Script AV utilisent le même réglage.
 
-- **Script Width** (largeur du scénario) — quelle part de la fenêtre la barre latérale du scénario occupe quand elle est ouverte, de 30 % à 50 %.
-- **Script Auto-scroll** (défilement automatique du scénario) — si la barre latérale du scénario suit ta progression dans la liste.
-- **Date Format** (format de date) — `M/D/Y`, `D/M/Y` ou `Y-M-D`. Celui-ci s'applique à toute l'application : le même réglage apparaît dans les menus Display à travers CineLog, et le modifier n'importe où le modifie partout, y compris dans les PDF exportés qui impriment des dates.
+## Volet du scénario, défilement automatique et dates
 
-## Hauteur de ligne et mode d'affichage
+Trois autres lignes se trouvent dans le panneau :
 
-`Shift + M` bascule entre les hauteurs de ligne compactes et étendues. Paramètres d'affichage a un réglage plus fin si tu veux une taille intermédiaire.
+- **Script Width** (largeur du scénario) : la part de la fenêtre que prend le volet du scénario quand il est ouvert, de 30 % à 50 %. Le volet s'ouvre avec **Script** dans la barre de la vue Linéaire ou `Shift + S`.
+- **Script Auto-scroll** (défilement automatique du scénario) : si le volet du scénario suit ou non quand tu te déplaces dans la liste.
+- **Date Format** (format de date) : `M/D/Y`, `D/M/Y` ou `Y-M-D`. Celui-ci vaut pour toute l'application : le même réglage apparaît dans les menus Display partout dans CineLog, et le changer à un endroit le change partout, y compris dans les PDF exportés qui impriment des dates.
+
+## Couleurs des lignes
+
+**Scene Rows** (lignes de scène), sous **Row Colors** (couleurs des lignes), règle la couleur avec laquelle le découpage technique peint les en-têtes de scène, et une scène qui porte sa propre couleur depuis la liste garde celle-là.
+
+### Intensités de couleur
+
+Chaque couleur du sélecteur existe en trois intensités, empilées en colonne : une vive en haut, la base au milieu, une douce en dessous. En descendant tout droit dans une colonne, tu obtiens la même couleur avec moins d'intensité, donc une ligne que tu veux faire crier et une ligne que tu veux faire chuchoter peuvent avoir la même couleur plutôt que deux couleurs différentes.
+
+Il y a douze colonnes, une par teinte. Le neutre Charcoal que tu vois dans le Plan de Travail n'est pas proposé ici, parce que c'est la couleur des fins de journée du Plan de Travail et non une couleur de ligne du découpage technique.
+
+## Sur le téléphone
+
+Le panneau **Display** du téléphone contient **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format**, **Row Colors** et **Column Visibility**. La ligne de chaque colonne personnalisée indique "Custom Column - Long press to delete", et un appui long la supprime après ta confirmation. La taille des lignes, la disposition des colonnes et le volet du scénario sont des réglages d'ordinateur et de tablette, et les nouvelles colonnes personnalisées s'ajoutent depuis le panneau de l'ordinateur ou de la tablette.
 
 ## Synchronisation entre appareils
 
-Tous les Paramètres d'affichage sont au niveau du projet et se propagent via CineSync. Un producteur ajustant les colonnes sur son bureau verra le même ensemble de colonnes sur son iPad en quelques secondes.
+Tous les Paramètres d'affichage sont enregistrés avec le projet. Un producteur qui ajuste les colonnes sur son ordinateur voit le même jeu de colonnes sur son iPad en quelques secondes.
 
 ## Si ça ne marche pas
 
-*« Comment réorganiser les colonnes ? »* Fais glisser un en-tête de colonne sur la liste principale. Les colonnes épinglées Status, Shot et Day ne peuvent pas être déplacées.
+*« Comment réorganiser les colonnes ? »* Fais glisser un en-tête de colonne dans la liste principale. Les colonnes Status, Shot et Day ne peuvent pas être déplacées.
 
-*« J'ai changé le format des numéros de plan et les numéros ont l'air différents. »* C'est normal — c'est un réglage purement d'affichage. Reviens au format précédent et la numérotation d'origine réapparaît.
+*« Les touches numériques n'affichent et ne masquent plus les colonnes. »* Les touches de chiffres ont été retirées des colonnes. Donne tes propres touches à **Column 1** jusqu'à **Column 9** dans Keyboard Shortcuts ; voir [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts).
 
-*« Ma colonne personnalisée est sur bureau mais pas sur mobile. »* Elle devrait apparaître automatiquement. Essaie de forcer la fermeture et rouvrir l'application mobile. Si l'indicateur de synchronisation montre des changements en attente, la nouvelle colonne ne s'est pas encore propagée.
+*« J'ai changé le format de numéro de plan et les numéros ont l'air différents. »* C'est normal : c'est un réglage d'affichage uniquement. Reviens au format précédent et la numérotation d'origine réapparaît.
+
+*« Je ne trouve pas Display. »* Il ne s'affiche que pour les personnes qui peuvent modifier le découpage technique : ton rôle a besoin de **Edit** sur la ligne Shot List. Voir [Rôles et accès](/fr/guides/roles-and-access).
+
+*« Ma colonne personnalisée est sur l'ordinateur mais pas sur mon téléphone. »* Elle devrait apparaître automatiquement. Essaie de forcer la fermeture de l'application sur le téléphone et de la rouvrir ; si tu étais hors ligne quand tu as ajouté la colonne, elle apparaît dès que l'ordinateur est de nouveau en ligne.

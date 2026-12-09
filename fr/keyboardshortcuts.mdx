@@ -1,61 +1,233 @@
 ---
 title: Raccourcis clavier
-lastUpdated: 2026-09-04
-description: "Tous les raccourcis clavier de CineLog, regroupés par contexte. La boîte de dialogue intégrée (Cmd / Ctrl + K) est une référence distincte, maintenue à la main, qui peut être en retard."
+lastUpdated: 2026-12-08
+description: "Tous les raccourcis clavier par défaut de CineLog, regroupés par page comme les regroupe la liste Keyboard Shortcuts de l'application. Chaque touche peut être changée, et tes touches sont enregistrées dans ton compte."
 ---
+import { Aside } from '@astrojs/starlight/components';
 
-Les utilisateurs Mac voient `Cmd` ; les utilisateurs Windows substituent `Ctrl`. La boîte de dialogue intégrée ouverte avec `Cmd / Ctrl + K` est une référence similaire, maintenue séparément à la main, donc elle peut être en retard par rapport à cette page.
+Cette page liste les touches avec lesquelles CineLog est livré. Tu peux presque toutes les changer, et les touches que tu règles sont enregistrées dans ton compte, donc elles te suivent sur tes autres ordinateurs. La façon d'en changer une est expliquée dans [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts).
 
-Le téléphone n'expose pas de référence de raccourcis — il n'y a pas de boîte de dialogue intégrée pour téléphone, puisque l'usage téléphone n'implique généralement pas de raccourcis clavier. Les utilisateurs de tablette avec un clavier matériel peuvent utiliser tous les raccourcis listés ici.
+## Ouvrir la liste dans l'application
 
-## Global
+L'application a la même liste intégrée, et elle montre toujours les touches que tu as maintenant, y compris celles que tu as changées.
 
-- `[` — basculer la barre latérale gauche (étendue ↔ réduite)
-- `Cmd / Ctrl + K` — ouvrir la boîte de dialogue des raccourcis clavier
-- `Cmd / Ctrl + Shift + M` — basculer le thème (clair / sombre)
+- Ouvre le menu **More** (l'engrenage en bas de la barre latérale) et choisis **Keyboard Shortcuts** (raccourcis clavier). Cela ouvre une page avec tous les raccourcis, regroupés par page.
+- Ou appuie sur `Cmd / Ctrl + K` sur n'importe quelle page, même pendant que tu tapes. Une boîte de dialogue s'ouvre avec d'abord les raccourcis de la page sur laquelle tu es. Appuie à nouveau sur `Cmd / Ctrl + K` ou sur `Esc` pour la fermer.
 
-## Découpage Technique (Linéaire et Production)
+## Comment lire les touches
 
-- `Cmd / Ctrl + N` — ajouter un plan (ou une bannière en vue Production)
-- `Shift + D` — basculer les [Paramètres d'affichage](/fr/guides/shot-list/display-settings)
-- `Shift + L` — basculer la disposition des colonnes (ajustée ↔ défilante)
-- `Shift + M` — basculer entre hauteur de ligne compacte ↔ étendue
-- `Shift + S` — basculer le panneau latéral du scénario. Vue Linéaire uniquement, il ne fait rien en Production
-- `1` à `9` — basculer la visibilité des neuf premières colonnes après les colonnes épinglées Statut / Plan / Jour
-- `Esc` — effacer la sélection actuelle
-- `Delete` / `Backspace` — suppression groupée des éléments sélectionnés
+`Cmd / Ctrl` veut dire `Cmd` sur un Mac et un iPad, et `Ctrl` sur Windows, Linux et Android. Dans le navigateur sur app.cinelog.com, cela suit ton ordinateur, donc un navigateur sur Mac utilise `Cmd`. `Alt` est la touche Option sur un Mac.
 
-## Logiciel de Scénario
+Les raccourcis d'une page ne fonctionnent que sur cette page, et ceux de General fonctionnent partout. Breakdown compte comme une page à part, donc les touches du Script Editor n'y fonctionnent pas. Un raccourci a besoin de ses touches exactes : `Cmd / Ctrl + Shift + 1` ne règle pas un Scene Heading.
 
-- `Cmd / Ctrl + 1` à `7` — définir le type du paragraphe actuel (1 en-tête de scène, 2 personnage, 3 dialogue, 4 action, 5 parenthèse, 6 transition, 7 paroles)
-- `Cmd / Ctrl + B` / `I` / `U` — gras / italique / souligné
-- `Cmd / Ctrl + E` — définir le paragraphe actuel sur le type d'élément texte centré (pas une bascule d'alignement générale)
-- `Cmd / Ctrl + I` — avec le curseur sur du texte, bascule l'italique. Sinon, lance un import de scénario (le sélecteur de fichiers et la [vérification d'import](/fr/guides/importing-scripts)) — comme le bouton **Import**, dont l'intitulé porte le raccourci
-- `Shift + Return` — saut de ligne à l'intérieur de l'élément actuel
-- `Shift + P` — Remplir depuis le scénario (s'exécute ici dans le Logiciel de Scénario ; inerte sur le découpage technique)
+« Aucune touche » veut dire que le raccourci est livré sans touche. Il est quand même dans la liste, et tu peux lui en donner une.
 
-### Zoom
+## General
 
-- `Cmd / Ctrl + =` / `Cmd / Ctrl + -` — zoom avant / arrière (paliers de 25 %, 50–200 %)
-- `Cmd / Ctrl + 0` — réinitialiser le zoom pour ajuster à la largeur
-- `Cmd / Ctrl + molette` — zoomer au niveau du pointeur (le pincement fonctionne aussi)
+| Raccourci | Touche par défaut |
+|---|---|
+| Keyboard Shortcuts (raccourcis clavier) | `Cmd / Ctrl + K` |
+| Toggle Sidebar (afficher ou réduire la barre latérale) | `Cmd / Ctrl + \` |
+| Toggle Light / Dark (thème clair / sombre) | Aucune touche |
+| Clear Selection (effacer la sélection) | `Esc` |
+| Delete Selected (supprimer la sélection) | `Delete` ou `Backspace` |
+| Export (exporter) | `Cmd / Ctrl + P` |
+| Undo (annuler) | `Cmd / Ctrl + Z` |
+| Redo (rétablir) | `Cmd / Ctrl + Shift + Z`, et aussi `Ctrl + Y` sur Windows, Linux et Android |
 
-### Page de titre
+**Export** enregistre la page en PDF sur le Shot List, le Production Shot List et le Storyboard. Sur l'AV Script, il ouvre la boîte de dialogue de partage sur son côté Export. **Undo** et **Redo** agissent sur la page sur laquelle tu es, comme les deux boutons à l'extrémité gauche de sa barre. Voir [Annuler et Mises à jour](/fr/undo). **Delete Selected** demande avant de supprimer.
 
-- `Tab` / `Shift + Tab` — champ suivant / précédent de la page de titre, avec la valeur présélectionnée ; `Tab` sur le dernier champ entre dans le corps du scénario
+## Projects
 
-## Éditeur d'étiquettes de dépouillement
+| Raccourci | Touche par défaut |
+|---|---|
+| New Project (nouveau projet) | `Cmd / Ctrl + N` |
 
-- `1` à `9` — choisir l'une des neuf premières catégories (tant qu'aucun champ n'a le focus)
-- `Tab` — sauter au champ Élément avec le texte sélectionné
-- `Enter` — enregistrer l'étiquette
-- `Esc` — fermer sans enregistrer
+## Pitch Deck
 
-## Exports
+| Raccourci | Touche par défaut |
+|---|---|
+| Duplicate (dupliquer) | `Cmd / Ctrl + D` |
+| Copy (copier) | `Cmd / Ctrl + C` |
+| Cut (couper) | `Cmd / Ctrl + X` |
+| Paste (coller) | `Cmd / Ctrl + V` |
+| Select All (tout sélectionner) | `Cmd / Ctrl + A` |
+| Bring Forward (avancer) | `Cmd / Ctrl + ]` |
+| Send Backward (reculer) | `Cmd / Ctrl + [` |
+| To Front (premier plan) | `Cmd / Ctrl + Shift + ]` |
+| To Back (arrière-plan) | `Cmd / Ctrl + Shift + [` |
+| Lock (verrouiller) | `Cmd / Ctrl + L` |
+| Unlock (déverrouiller) | `Cmd / Ctrl + Alt + L` |
+| Copy Style (copier le style) | `Cmd / Ctrl + Alt + C` |
+| Paste Style (coller le style) | `Cmd / Ctrl + Alt + V` |
+| Flip Horizontal (retourner horizontalement) | Aucune touche |
+| Flip Vertical (retourner verticalement) | Aucune touche |
+| Nudge Left, Right, Up, Down (décaler à gauche, à droite, en haut, en bas) | Les touches fléchées |
+| Nudge Left, Right, Up, Down by 10 (décaler de 10) | `Shift` + les touches fléchées |
+| Next Element (élément suivant) | `Tab` |
+| Previous Element (élément précédent) | `Shift + Tab` |
+| Edit Element (modifier l'élément) | `Enter` (`Return` sur un Mac) |
+| New Slide (nouvelle diapositive) | `Cmd / Ctrl + N` |
+| Previous Slide (diapositive précédente) | `Page Up` |
+| Next Slide (diapositive suivante) | `Page Down` |
+| Zoom In (zoom avant) | `Cmd / Ctrl + =` ou `Cmd / Ctrl + Shift + =` |
+| Zoom Out (zoom arrière) | `Cmd / Ctrl + -` |
+| Actual Size (taille réelle) | `Cmd / Ctrl + 0` |
+| Zoom to Fit (ajuster à la fenêtre) | `Cmd / Ctrl + Alt + 0` |
+| Zoom to Selection (zoomer sur la sélection) | `Cmd / Ctrl + Shift + 0` |
+| Format Panel (panneau Format) | `Cmd / Ctrl + Alt + I` |
+| Present (présenter) | `Cmd / Ctrl + Alt + P` |
+| Present from the First Slide (présenter depuis la première diapositive) | `Cmd / Ctrl + Alt + Shift + P` |
+| Link (lien) | `Cmd / Ctrl + K` pendant que tu tapes dans une zone de texte |
 
-- `Cmd / Ctrl + P` — exporter la vue actuelle en PDF sur le découpage technique et le storyboard ; sur le Script AV, il ouvre la boîte de dialogue de partage en mode export. Non lié sur les feuilles de service — utilise plutôt le bouton Exporter dans la barre de menu supérieure de la feuille de service.
+Duplicate, Select All et Delete Selected agissent sur les diapositives au lieu des éléments tant que la liste des diapositives a le clavier. Dans une zone de texte, `Cmd / Ctrl + K` est Link, pas la liste des raccourcis.
 
-## Notes
+Ces touches du Pitch Deck sont dans la liste mais ne peuvent pas être changées :
 
-- `Cmd / Ctrl + N` est sensible au contexte : un plan en vue Linéaire, une bannière en Production. `Shift + S` ne fonctionne qu'en Linéaire. La liste ci-dessus note les deux.
-- La boîte de dialogue intégrée (`Cmd / Ctrl + K`) affiche la plupart de ces raccourcis, mais pas tous — elle n'a pas de section Script AV, et sa liste est maintenue à la main, donc elle peut être en retard par rapport à cette page.
+| Raccourci | Touche |
+|---|---|
+| Bold, Italic, Underline (gras, italique, souligné) dans une zone de texte | `Cmd / Ctrl + B`, `Cmd / Ctrl + I`, `Cmd / Ctrl + U` |
+| Presenting: Next Slide (en présentation : diapositive suivante) | `→`, `↓`, `Space`, `Enter` ou `Page Down` |
+| Presenting: Previous Slide (diapositive précédente) | `←`, `↑`, `Backspace` (`Delete` sur un Mac) ou `Page Up` |
+| Presenting: First Slide (première diapositive) | `Home` |
+| Presenting: Last Slide (dernière diapositive) | `End` |
+| Stop Presenting (arrêter la présentation) | `Esc` |
+| Presenting: Black Screen (écran noir) | `B` |
+| Presenting: White Screen (écran blanc) | `W` |
+| Presenting: Keys (touches) | `/` ou `?` |
+
+Plus d'informations sur les decks dans [Pitch Deck](/fr/pitchdeck).
+
+## Script
+
+Ces raccourcis fonctionnent sur la page Script Editor, et tous fonctionnent pendant que tu tapes dans le scénario.
+
+| Raccourci | Touche par défaut |
+|---|---|
+| Import Script (importer un scénario) | `Cmd / Ctrl + Shift + I` |
+| Populate Shot List (remplir le découpage technique) | `Cmd / Ctrl + Shift + P` |
+| Scene Heading (en-tête de scène) | `Cmd / Ctrl + 1` |
+| Action | `Cmd / Ctrl + 2` |
+| Character (personnage) | `Cmd / Ctrl + 3` |
+| Parenthetical (parenthèse) | `Cmd / Ctrl + 4` |
+| Dialogue | `Cmd / Ctrl + 5` |
+| Transition | `Cmd / Ctrl + 6` |
+| Lyrics (paroles) | `Cmd / Ctrl + 7` |
+| Centered (centré) | `Cmd / Ctrl + E` |
+| Bold (gras) | `Cmd / Ctrl + B` |
+| Italic (italique) | `Cmd / Ctrl + I` |
+| Underline (souligné) | `Cmd / Ctrl + U` |
+| Color Theming (couleurs des éléments) | `Cmd / Ctrl + Alt + T` |
+| Zoom In | `Cmd / Ctrl + =` ou `Cmd / Ctrl + Shift + =` |
+| Zoom Out | `Cmd / Ctrl + -` |
+| Actual Size | `Cmd / Ctrl + 0` |
+| Fit Width (ajuster à la largeur) | `Cmd / Ctrl + Alt + 0` |
+| Find (rechercher) | `Cmd / Ctrl + F` |
+| Find Next (occurrence suivante) | `Cmd / Ctrl + G` |
+| Find Previous (occurrence précédente) | `Cmd / Ctrl + Shift + G` |
+
+<Aside type="note" title="Les touches d'élément ont changé dans la 2.0.0">
+Les touches d'élément suivent maintenant l'ordre dans lequel un scénario se déroule : `1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, avec `Cmd / Ctrl` maintenu. Les boutons d'élément à côté de la page sont dans le même ordre. Si tes mains connaissent les anciennes touches, tu peux les remettre dans la liste. Voir [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts).
+</Aside>
+
+**Color Theming** affiche ou masque les couleurs des éléments sur la page. **Actual Size** affiche la page à 100 %, et **Fit Width** l'ajuste à la fenêtre, comme un clic sur le pourcentage de zoom dans la barre. Sur un téléphone, le scénario n'a ni zoom ni barre de recherche, donc ces touches n'y font rien.
+
+## Breakdown
+
+| Raccourci | Touche par défaut |
+|---|---|
+| Find | `Cmd / Ctrl + F` |
+| Find Next | `Cmd / Ctrl + G` |
+| Find Previous | `Cmd / Ctrl + Shift + G` |
+
+## AV Script
+
+| Raccourci | Touche par défaut |
+|---|---|
+| New Row (nouvelle ligne) | `Cmd / Ctrl + N` |
+
+## Shot List
+
+| Raccourci | Touche par défaut |
+|---|---|
+| New Shot (nouveau plan) | `Cmd / Ctrl + N` |
+| Script Panel (panneau du scénario) | `Shift + S` |
+| Import (importer) | Aucune touche |
+| Display Settings (paramètres d'affichage) | `Shift + D` |
+| Columns Layout (disposition des colonnes) | `Shift + L` |
+| Display Mode (mode d'affichage) | `Shift + M` |
+| Column 1 to Column 9 (colonne 1 à colonne 9) | Aucune touche |
+
+**Columns Layout** alterne entre faire défiler les colonnes et les ajuster à la largeur, et **Display Mode** entre lignes compactes et étendues. **Column 1** à **Column 9** affichent ou masquent les colonnes de la liste dans l'ordre. C'étaient avant les touches de chiffres seules. Maintenant elles n'ont pas de touche tant que tu ne leur en donnes pas une.
+
+## Production Shot List
+
+| Raccourci | Touche par défaut |
+|---|---|
+| New Banner (nouvelle bannière) | `Cmd / Ctrl + N` |
+| Display Settings | `Shift + D` |
+| Columns Layout | `Shift + L` |
+| Display Mode | `Shift + M` |
+| Column 1 to Column 9 | Aucune touche |
+
+## Storyboard
+
+| Raccourci | Touche par défaut |
+|---|---|
+| New Shot | `Cmd / Ctrl + N` |
+| Display Settings | `Shift + D` |
+
+## Cast & Crew
+
+| Raccourci | Touche par défaut |
+|---|---|
+| Display Settings | `Shift + D` |
+
+## Media
+
+Ces raccourcis fonctionnent dans le Media Explorer. Tous sauf Rename Folder ont besoin que la grille ait le clavier : clique dans la grille pour lui donner le clavier.
+
+| Raccourci | Touche par défaut |
+|---|---|
+| Rename Folder (renommer le dossier) | `F2` |
+| Select Left, Right, Up, Down (sélectionner à gauche, à droite, en haut, en bas) | Les touches fléchées |
+| Extend Selection Left, Right, Up, Down (étendre la sélection) | `Shift` + les touches fléchées |
+| Select All | `Cmd / Ctrl + A` |
+| Open (ouvrir) | `Enter` (`Return` sur un Mac) ou `Space` |
+
+## Touches qui ne sont pas dans la liste
+
+Quelques touches appartiennent à une seule commande. Ce ne sont pas des raccourcis, donc elles ne sont pas dans la liste et ne peuvent pas être changées.
+
+**Dans le scénario**
+
+- `Shift + Return` : un saut de ligne à l'intérieur du même élément.
+- `Tab` et `Shift + Tab` sur la page de titre : le champ suivant et le champ précédent, avec son texte sélectionné. `Tab` sur le dernier champ entre dans le scénario.
+- `Cmd / Ctrl` + molette, ou un pincement : zoomer la page.
+
+**Dans la barre de recherche** (Script Editor et Breakdown)
+
+- `↓` ou `Enter` : l'occurrence suivante.
+- `↑` ou `Shift + Enter` : l'occurrence précédente.
+- `Esc` : fermer la barre et revenir là où tu étais dans le scénario.
+
+**Dans l'éditeur d'étiquettes du dépouillement**
+
+- `1` à `9` : choisir l'une des neuf premières catégories, tant qu'aucun champ n'a le clavier.
+- `Tab` : aller au champ Element avec son texte sélectionné.
+- `Enter` : étiqueter.
+- `Esc` : fermer sans étiqueter.
+
+**Dans une zone de commentaire du Pitch Deck**
+
+- `Cmd / Ctrl + Enter` : envoyer le commentaire. `Enter` seul commence une nouvelle ligne.
+
+## Dans le navigateur
+
+Un navigateur garde quelques touches pour lui et ne les transmet jamais à la page : nouvelle fenêtre, nouvel onglet, fermer l'onglet et rouvrir l'onglet (`Cmd / Ctrl + N`, `T`, `W`, `Shift + N` et `Shift + T`), et sur un Mac aussi `Cmd + Q`. Dans le navigateur, les touches de New Shot, New Banner, New Row, New Project et New Slide ouvrent à la place une fenêtre du navigateur. Elles fonctionnent dans les applications de bureau et mobiles. Si tu travailles dans le navigateur, donne à ces raccourcis une autre touche dans la liste, ou utilise les boutons. Plus d'informations dans [CineLog dans le navigateur](/fr/guides/cinelog-in-the-browser).
+
+## Sur un téléphone ou une tablette
+
+Avec un clavier matériel, un iPad ou une tablette Android utilise tous les raccourcis de cette page. Un iPad utilise `Cmd`.
+
+Sur un téléphone avec un clavier matériel, les touches de page fonctionnent, et `Cmd / Ctrl + K` ouvre la liste, mais sur un téléphone la liste sert seulement à lire et à lancer des commandes : les touches se changent sur un ordinateur ou une tablette. Le panneau More du téléphone n'a pas de ligne Keyboard Shortcuts.

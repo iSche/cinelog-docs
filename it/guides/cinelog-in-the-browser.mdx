@@ -1,42 +1,55 @@
 ---
 title: CineLog nel browser
-lastUpdated: 2026-08-08
-description: "Usa CineLog su app.cinelog.com — stesso account, stessi progetti, stessa sincronizzazione. Cosa significa la regola di una sola scheda, cosa dicono gli avvisi sull'archiviazione e come funzionano gli abbonamenti fuori dagli app store."
+lastUpdated: 2026-12-08
+description: "Usa CineLog su app.cinelog.com: stesso account, stessi progetti, stessa sincronizzazione. Cosa significa la regola della scheda unica, cosa dicono gli avvisi sull'archiviazione, cosa cambia in un browser e come funzionano gli abbonamenti fuori dagli app store."
 ---
 
-Questa guida assume [Le basi](/it/guides/introduction).
+Questa guida presuppone [Le basi](/it/guides/introduction).
 
-CineLog gira nel browser su [app.cinelog.com](https://app.cinelog.com). È la stessa app che installi su desktop e mobile, con lo stesso accesso, gli stessi progetti e la stessa sincronizzazione. Le modifiche che fai in un browser arrivano sugli altri tuoi dispositivi come le modifiche fatte da qualsiasi altra parte. Funziona anche offline: il browser tiene una copia locale dei tuoi progetti, esattamente come fanno le app native.
+CineLog funziona nel browser su [app.cinelog.com](https://app.cinelog.com). È la stessa app che installi su macOS, Windows, iOS e Android, con l'accesso dallo stesso account, gli stessi progetti e la stessa sincronizzazione. Ci sono tutti gli strumenti, compreso il [Pitch Deck](/it/pitchdeck). Le modifiche che fai in un browser arrivano sugli altri tuoi dispositivi come le modifiche fatte da qualsiasi altra parte. Funziona anche offline: il browser tiene una copia dei tuoi progetti, come fanno le app installate.
 
-Usalo su una macchina su cui non puoi installare nulla, come una workstation a noleggio o l'ufficio di un cliente. Vale la pena conoscere qualche realtà del browser.
+Usalo su una macchina su cui non puoi installare nulla, come una workstation a noleggio o l'ufficio di un cliente. Ci sono alcune particolarità dei browser che conviene conoscere.
 
 ## Una sola scheda alla volta
 
-CineLog gira in una sola scheda. Aprine una seconda e mostrerà invece una schermata semplice: "CineLog is already open in another tab." Entrambe le schede condividerebbero lo stesso database offline, quindi tenerne due aperte permetterebbe loro di sovrascriversi le modifiche a vicenda.
+CineLog funziona in una sola scheda. Aprine una seconda e mostra invece una schermata semplice: "CineLog is already open in another tab" (CineLog è già aperto in un'altra scheda). Solo una scheda alla volta può sincronizzare. Entrambe le schede condividerebbero la stessa copia offline dei tuoi progetti, quindi usarne due permetterebbe a ciascuna di sovrascrivere le modifiche dell'altra.
 
-Il pulsante **Use CineLog here** passa la sessione alla nuova scheda, e l'altra scheda si fa da parte da sola. Se l'altra scheda è a metà di un lavoro, può rifiutare per il momento, e la schermata ti dice perché: sta ancora caricando un file, sta ancora salvando una modifica, oppure sta trattenendo modifiche che non riuscirebbe a preservare attraverso un ricaricamento. Dalle un attimo e riprova.
+Il pulsante **Use CineLog Here** (usa CineLog qui) sposta CineLog nella nuova scheda, e l'altra scheda si fa da parte da sola. Se l'altra scheda è nel mezzo di un'operazione, per il momento può rifiutare, e la schermata ti dice perché: sta ancora caricando un file, sta ancora salvando una modifica, oppure ha modifiche che non sopravvivrebbero a un ricaricamento. La scheda che ha tenuto CineLog mostra un avviso che lo dice, e puoi chiuderlo. Aspetta un momento e riprova.
 
-## Chiudere la scheda mentre salva
+## Chiudere la scheda durante il salvataggio
 
-Se chiudi o ricarichi la scheda mentre delle modifiche si stanno ancora sincronizzando o un file si sta caricando, il browser ti chiede se vuoi davvero uscire. Prendi sul serio quel messaggio per i caricamenti: sul web i byte di un upload vivono nella scheda, quindi un ricaricamento a metà upload non può essere ripreso. Le modifiche costano meno, perché tutto ciò che è già sincronizzato è al sicuro sul server.
+Se chiudi o ricarichi la scheda mentre le modifiche si stanno ancora sincronizzando o un file è in caricamento, il browser chiede se vuoi davvero uscire. Prendi sul serio quella domanda per i caricamenti: in un browser, un file in caricamento vive nella scheda, quindi un ricaricamento a metà non si può riprendere. Per le modifiche il rischio è minore, perché tutto ciò che è già sincronizzato è al sicuro sul server.
 
 ## Avvisi sull'archiviazione
 
-Alcune situazioni del browser non permettono di archiviare i dati in modo affidabile, e CineLog te lo dice invece di fingere. Esistono due banner:
+In alcune situazioni il browser non può salvare i dati in modo affidabile, e CineLog te lo dice invece di fare finta di niente. Esistono due banner:
 
-- Uno rosso: "Changes in this browser will be lost when you close the tab." Il browser ha rifiutato del tutto l'archiviazione locale, il che di solito significa una finestra privata o in incognito. Tutto vive solo nella scheda, quindi tienila aperta finché la sincronizzazione non è finita.
-- Uno ambra: "Storage in this browser is unreliable." CineLog può salvare i dati, ma il browser potrebbe cancellarli in qualsiasi momento. Il lavoro sincronizzato è al sicuro sul server, le modifiche in attesa di sincronizzazione no.
+- Uno rosso: "Changes in this browser are lost when you close the tab: keep it open until syncing finishes, and use Chrome, Edge or Firefox outside a private window for offline work." Il browser ha rifiutato di salvare qualsiasi cosa, e di solito significa una finestra privata o in incognito. Tutto vive soltanto nella scheda.
+- Uno ambra: "Storage in this browser is unreliable: edits waiting to sync can be lost, so use Chrome, Edge or Firefox outside a private window for offline work." CineLog può salvare i dati, ma il browser potrebbe cancellarli, e una seconda scheda potrebbe danneggiarli. Il lavoro sincronizzato è al sicuro sul server. Le modifiche in attesa di sincronizzazione no.
 
-Se ne vedi uno dei due, il rimedio è lo stesso: usa Chrome, Edge o Firefox fuori da una finestra privata. In un browser in salute non c'è alcun banner.
+Nessuno dei due banner si può chiudere, perché la condizione dura quanto la scheda. In un browser senza problemi non c'è alcun banner.
+
+Safari fuori da una finestra privata non mostra alcun banner. Lì CineLog salva ogni modifica nell'archiviazione del browser mentre la fai, quindi le modifiche in attesa di sincronizzazione sopravvivono alla chiusura della scheda.
+
+## Cosa cambia in un browser
+
+- **Scorciatoie da tastiera.** Il browser tiene per sé alcuni tasti: nuova finestra, nuova scheda, chiudi scheda, riapri scheda e, su Mac, esci. Puoi comunque assegnarne uno a un comando di CineLog. Il registratore dei tasti avvisa "Browsers keep this one. It works in the desktop app." (i browser lo tengono per sé, funziona nell'app desktop). Le altre scorciatoie con `Cmd / Ctrl` che una pagina non usa si fermano a CineLog, quindi non fanno più partire l'azione propria del browser, come la sua finestra di stampa. Vedi [Modificare le scorciatoie da tastiera](/it/guides/keyboard-shortcuts).
+- **Esplora Media.** I download vanno un file alla volta, dal visualizzatore o dal menu di un file. Un download che dura più di un momento mostra una finestra di avanzamento **Downloading** che puoi annullare. **Upload Folder** (carica cartella) non è disponibile nel browser. Carica invece i file.
+- **Video nel Pitch Deck.** Un video su una slide viene riprodotto sulla slide in Chrome, Edge e Safari. Firefox apre invece il video in una nuova scheda.
+- **Nuove versioni.** Quando esce una versione più recente di CineLog, una striscia in alto ne riporta il nome e dice "Reload to update." con un pulsante **Reload** (ricarica). Se le modifiche si stanno ancora sincronizzando o un file è in caricamento, il browser chiede prima di ricaricare, come fa quando chiudi la scheda.
 
 ## Abbonamenti nel browser
 
-L'app nel browser non vende abbonamenti. La pagina dell'abbonamento mostra "Plans are managed on cinelog.com" con un pulsante **See plans** che ti porta su [cinelog.com/pricing](https://cinelog.com/pricing/). Il tuo workspace passa al nuovo piano non appena l'acquisto è completato. Un abbonamento comprato sul web si gestisce anche sul web, tramite **Manage on Web** nella stessa pagina. Lo stesso vale per le app Windows e Linux, che non hanno nemmeno loro un app store.
+L'app nel browser non vende abbonamenti. La pagina dell'abbonamento mostra "Plans are managed on cinelog.com" (i piani si gestiscono su cinelog.com) con un pulsante **See plans** che ti porta a [cinelog.com/pricing](https://cinelog.com/it/pricing/). Il tuo workspace passa al nuovo piano appena l'acquisto è completato. Un abbonamento acquistato sul web si gestisce anche sul web, tramite **Manage on Web** nella stessa pagina. Lo stesso vale per l'app Windows, che a sua volta non ha un app store.
 
 ## Se non funziona
 
-*Entrambe le schede dicono che l'altra è aperta.* Una delle due è a metà di un salvataggio. Aspetta qualche secondo e premi di nuovo **Use CineLog here** nella scheda che vuoi usare.
+*Entrambe le schede dicono che l'altra è aperta.* Una delle due sta salvando. Aspetta qualche secondo e premi di nuovo **Use CineLog Here** nella scheda che vuoi.
 
-*Ho lavorato offline in una finestra privata e le mie modifiche sono sparite.* È esattamente ciò di cui avverte il banner rosso: una finestra privata non conserva nulla dopo la chiusura della scheda. Le modifiche che avevano raggiunto il server prima della chiusura sono al sicuro.
+*Ho lavorato offline in una finestra privata e le mie modifiche sono sparite.* È ciò di cui avvisa il banner rosso: una finestra privata non conserva nulla dopo la chiusura della scheda. Le modifiche arrivate al server prima che la chiudessi sono al sicuro.
 
-*Quali browser sono sicuri da usare?* Chrome, Edge e Firefox, fuori da una finestra privata. È la combinazione che CineLog stesso consiglia nei suoi avvisi sull'archiviazione. Altri browser possono funzionare bene, ma quei tre sono quelli con un'archiviazione offline affidabile.
+*Quali browser sono sicuri da usare?* Chrome, Edge e Firefox, fuori da una finestra privata, sono quelli che CineLog nomina nei suoi avvisi sull'archiviazione. Anche Safari fuori da una finestra privata conserva la tua copia offline. Altri browser possono funzionare bene. Se uno mostra il banner ambra, non farci affidamento per il lavoro offline.
+
+*Una scorciatoia funziona nell'app desktop ma non nel browser.* Il browser tiene per sé quel tasto. Assegna al comando un tasto diverso in Keyboard Shortcuts.
+
+*Un video di una slide si è aperto in una nuova scheda.* È Firefox. Presenta da Chrome, Edge o Safari per riprodurlo sulla slide.

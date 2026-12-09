@@ -1,76 +1,135 @@
 ---
 title: Medien-Explorer
-lastUpdated: 2026-06-22
-description: "Lade Previsualisierungs-Bilder und Referenzmaterial für deine Produktions-Shots hoch, organisiere und verwalte sie."
+lastUpdated: 2026-12-08
+description: "Die Medienbibliothek deines Workspace: Dateien gehören dem Workspace, und jedes Projekt nutzt, was es braucht. Ordner, Auswählen, der Viewer, wo eine Datei verwendet wird, Löschen, Wiederherstellen und Teilen."
 ---
-import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 
-Der Umgang mit Gigabytes an Location-Fotos, Referenzvideos und Storyboard-Frames ist entscheidend für die Filmproduktion. Der CineLog Medien-Explorer bietet umfassende Dateiverwaltungs-Funktionen, angetrieben durch eine intelligente Upload-Engine, die dafür sorgt, dass du auch bei schlechter Internetverbindung reibungslos weiterarbeiten kannst.
+Der Medien-Explorer enthält die Dateien deiner Produktion: Motivfotos, Referenzbilder, PreVis- und Storyboard-Bilder, PDFs, Audio und Video. Die Dateien gehören deinem Workspace, nicht einem einzelnen Projekt. Jedes Projekt nutzt die Dateien, die es braucht. Ein Foto, das du für einen Film hochgeladen hast, kann also ohne zweiten Upload in den nächsten.
 
-## Kern-Fähigkeiten
+Öffne ihn über das **More**-Menü, während ein Projekt geöffnet ist. Auf einem Smartphone liegt er im **More**-Sheet.
 
-<CardGrid>
-<Card title="Dual-Screen-Ansatz">
-  Greife auf deine Medien entweder über den umfassenden, projektweiten Vollständigen Medien-Explorer oder die kontextuelle, vereinfachte Feature-Medien-Ansicht zu.
-</Card>
+## Project und Workspace
 
-<Card title="Sofortige lokale Verarbeitung">
-  Bevor irgendetwas in die Cloud geschickt wird, werden Bilder lokal auf deinem Gerät hübsch als Thumbnails erstellt, sodass du sofortige visuelle Referenz hast, ohne auf den Upload zu warten.
-</Card>
+Ein Schalter **Project** / **Workspace** oben im Ordner-Panel bestimmt, was du siehst.
 
-<Card title="Robuste Hintergrund-Uploads">
-  Dateitransfers passieren vollständig im Hintergrund. Wenn dein WLAN mitten im Upload abreißt, wird die Datei erneut in die Warteschlange gestellt, und ein Hintergrunddienst lädt sie für dich wieder hoch – sobald du dich wieder verbindest oder die App neu öffnest.
-</Card>
+- **Project** zeigt die Dateien, die das geöffnete Projekt nutzt, in den Ordnern dieses Projekts. Der Explorer öffnet sich hier.
+- **Workspace** zeigt die ganze Bibliothek, auf die du Zugriff hast. Ihr Ordner **Projects** enthält einen Ordner pro Projekt, und **Companies** und die Ordner, die du auf dieser Ebene anlegst, liegen daneben. Dateien auf der obersten Ebene der Workspace-Ansicht sind noch in keinem Projekt.
 
-<Card title="Speicheranalytik">
-  Echtzeit-Berechnung des belegten Speicherplatzes pro Projekt mit Aufschlüsselung nach Funktion und Dateityp.
-</Card>
-</CardGrid>
+Der Workspace-Inhaber sieht die ganze Bibliothek. Andere Mitglieder sehen die Dateien ihrer Projekte und alles, was der Inhaber mit ihnen geteilt hat (siehe [Teilen](#teilen)).
 
-## Detaillierte Nutzung & Workflows
+Auf einem Computer oder Tablet sind die Ordner ein Panel links. **Folders** (Ordner) in der Werkzeugleiste blendet es ein oder aus, und der Pfad daneben öffnet jeden Ordner oberhalb des Ordners, in dem du bist. Tippe auf einem Smartphone auf den Namen oben am Bildschirm (auf der obersten Ebene lautet er **All Files**), um die Ordner als Sheet zu öffnen, mit demselben Schalter ganz oben.
 
-### Intelligente Datei-Uploads
+## Hochladen
 
-Sofortige Verfügbarkeit (Previs)
+**Upload** in der Werkzeugleiste öffnet ein Menü:
 
-Weil CineLog dein lokales Gerät bevorzugt, generiert die App sofort ein optimiertes lokales Thumbnail, damit du deine Einstellungen sofort weiter sortieren, ansehen und organisieren kannst. Du musst nie auf den Abschluss eines Uploads warten, um weiterzuarbeiten.
+- **Upload Files** (Dateien hochladen) wählt Dateien von deinem Gerät.
+- **Upload Folder** (Ordner hochladen) wählt einen Ordner und lädt jedes Bild, jedes Video, jede Audiodatei und jedes PDF darin hoch, Unterordner eingeschlossen. Alles andere wird übersprungen. Im Browser wird es nicht angeboten.
+- **Find on /refs** durchsucht die Filmbild-Bibliothek [/refs](https://therefs.org) und fügt die Frames hinzu, die du auswählst. Siehe [Referenzbilder](/de/referenceframes).
 
-Hintergrund-Sync
+Auf einem Smartphone fragt der Upload-Button nach **Files**, **Photo Library** oder **Find on /refs**. **Photo Library** (Fotomediathek) holt Bilder in der Größe herein, in der die Kamera sie aufgenommen hat.
 
-Die App streamt die schwere Originaldatei sicher und direkt im Hintergrund in den Cloud-Speicher.
+Neue Dateien landen in dem Ordner, den du geöffnet hast. Wenn du diesem Ordner keine Dateien hinzufügen darfst, ist Upload ausgegraut, und sein Tooltip sagt, warum.
 
-Wiederherstellung
+Uploads laufen im Hintergrund. Du kannst also weiterarbeiten, während sie laufen. Eine Datei, deren Upload durch eine verlorene Verbindung abgebrochen wurde, wird erneut hochgeladen, wenn du das nächste Mal online bist oder die App öffnest. Jede Datei trägt zwei kleine Markierungen in ihrer Ecke: Die eine ist hell, wenn die Datei auf diesem Gerät liegt (**Available offline**), die andere, wenn sie in der Cloud gespeichert ist (**Synced to cloud**).
 
-Wenn du mitten im Upload die Verbindung verlierst, stellt CineLog die Datei in eine Warteschlange. Ein spezialisierter Hintergrunddienst stellt blockierte Transfers automatisch und unbemerkt über Sessions hinweg wieder her.
+Der Button **Storage** (Speicher) in der Werkzeugleiste zeigt, wie viel der Ordner auf dem Bildschirm enthält, und für den Workspace-Inhaber, wie viel vom Speicher des Workspace belegt ist. Jede Datei zählt zum Speicher des Workspace, der im kostenlosen Tarif 50 MB und in den Tarifen Filmmaker, Production Company und Studio 3 GB, 20 GB oder 60 GB beträgt, und sobald er voll ist, werden neue Uploads abgelehnt, bis du Platz schaffst oder upgradest (siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan)).
 
-### Die Oberflächen bedienen
+## Ordner
 
-#### Vollständiger Medien-Explorer
+**New Folder** (Neuer Ordner) in der Werkzeugleiste legt einen Ordner in dem an, den du geöffnet hast. Auf einem Smartphone ist es der kleine Button am Ende des Titels des Ordner-Sheets.
 
-Aufgerufen über das "MEHR"-Menü in der Haupt-Projektnavigation. Das ist deine umfassende, projektweite Dateiverwaltungs-Oberfläche. Sie enthält globale Filter (nach Funktion oder Status), Massenoperationen (Multi-Select-Löschen) und übergeordnete Speicheranalytik-Limits.
+Klicke mit der rechten Maustaste auf einen Ordner, im Panel oder als Kachel im Raster, für sein Menü: **New Folder**, **Rename** (Umbenennen), **Move To** (Verschieben nach), **Share** (Teilen. Der Inhaber, bei Workspace-Ordnern) und **Delete** (Löschen). Drücke auf einem Touchscreen lange auf einen Ordner im Panel. Auf einem Smartphone hat jede Ordnerkachel einen Button **Folder Actions**. `F2` benennt den ausgewählten Ordner um, oder den, in dem du bist.
 
-#### Vereinfachte Feature-Medien-Ansicht
+Ordner bleiben auf ihrer Seite der Bibliothek. Ein Ordner im Ordner eines Projekts gehört zu diesem Projekt und bleibt darin, ein Ordner auf Workspace-Ebene bleibt außerhalb der Projekte, und **Projects** und **Companies** bleiben, wo sie sind.
 
-Aufgerufen direkt aus einzelnen Funktionen (z.B. Klick auf den Previs-Button einer Einstellung). Das ist eine leichte, fokussierte Ansicht, die auf dieses spezifische Element vorgefiltert ist. Du kannst Dateien, die mit diesem Element verknüpft sind, hochladen, umordnen oder löschen, ohne den Kontext zu verlieren.
+Das Löschen eines Ordners löscht seine Dateien nicht. Sie bleiben in der Bibliothek und wandern auf die oberste Ebene des Projekts des Ordners oder des Workspace. Seine Unterordner werden mit ihm gelöscht, und die Bestätigung sagt, wie viele.
 
-## Visuelle Statusanzeigen & Offline-Bewusstsein
+### Dateien verschieben
 
-Jedes Medien-Thumbnail zeigt immer ein Status-Badge unten rechts mit zwei Symbolen, die die Verfügbarkeit anzeigen:
+Ziehe mit einer Maus oder einem Trackpad eine Datei auf eine Ordnerkachel oder auf einen Ordner im Panel. Eine Auswahl bewegt sich gemeinsam, wenn du eine beliebige Datei darin ziehst. Ein Ordner, der nicht aufnehmen kann, was du ziehst, nimmt das Ablegen nicht an.
 
-#### Offline-Pin
+Wähle auf einem Touchscreen die Dateien aus und drücke **Move to folder** in der Auswahlleiste (**Move to Folder** auf einem Smartphone). Eine Liste von Ordnern öffnet sich. Die, die die Dateien nicht aufnehmen können, sind abgedunkelt, mit dem Grund beim Darüberfahren. Wähle einen und drücke **Move**. Ordner verschiebst du auf dieselben Arten.
 
-Immer im Badge unten rechts sichtbar. Erscheint hell, wenn die Datei auf deinem Gerät verfügbar ist, gedimmt, wenn sie nicht lokal gespeichert ist.
+Eine Datei auf dem Ordner eines anderen Projekts abzulegen fügt sie diesem Projekt hinzu und lässt sie, wo sie war: Eine Datei wird nie aus einem Projekt herausbewegt, nur weiteren hinzugefügt. Der Workspace-Inhaber kann das für jedes Projekt tun. Andere Mitglieder können es für das Projekt tun, das sie geöffnet haben.
 
-#### Cloud Done
+## Auswählen
 
-Immer im Badge unten rechts neben dem Offline-Pin sichtbar. Erscheint hell, wenn die Datei mit dem Cloud-CDN synchronisiert ist, gedimmt, wenn noch nicht hochgeladen.
+Wie sich ein Drücken verhält, hängt davon ab, womit du drückst, nicht vom Gerät.
 
-## Profi-Tipps & Plattform-Spezifika
+**Mit einer Maus oder einem Trackpad:**
 
-### Offline-Location-Scouting
+- Ein Klick wählt eine Datei oder einen Ordner aus. Ein Klick mit `Cmd / Ctrl` fügt ein Element hinzu oder nimmt es heraus. Ein Klick mit `Shift` wählt alles ab dem Element aus, das du zuletzt angeklickt hast.
+- Ein Doppelklick öffnet: eine Datei im Viewer, einen Ordner, indem du hineingehst.
+- Drücken auf den leeren Raum zwischen den Kacheln und Ziehen zeichnet einen Rahmen. Alles, was er berührt, wird ausgewählt. Halte `Shift`, um zu dem hinzuzufügen, was schon ausgewählt ist, oder `Cmd / Ctrl`, um jede berührte Kachel umzuschalten. Nahe dem oberen oder unteren Rand scrollt das Raster, und `Esc` während des Ziehens stellt die Auswahl wieder her, wie sie war.
+- Ein Klick auf den leeren Raum hebt die Auswahl auf.
 
-Wenn du Location-Scouting-Fotos ohne Internetverbindung machst, kannst du sie komplett innerhalb von CineLog hochladen. Die App speichert sie lokal, verknüpft sie mit deinen Szenen und stellt den Hintergrund-Upload automatisch in die Warteschlange, sobald du einen Bereich mit Empfang erreichst.
+**Mit einem Finger:**
 
-### Multi-Select-Filtern
+- Ein Tippen öffnet. Ein langes Drücken beginnt das Auswählen, und von da an fügt ein Tippen hinzu oder nimmt heraus.
+- **Select** (das Kästchen-Symbol) beginnt das Auswählen, ohne dass etwas ausgewählt ist. Es ist immer auf der Leiste eines Smartphones und in der Werkzeugleiste eines Tablets, solange du Touch nutzt. Auf der Leiste des Smartphones steht dann **Select Items**.
+- Ziehe beim Auswählen seitlich über Kacheln, um zu streichen: Jede Kachel von der ersten bis zu der unter deinem Finger wird ausgewählt. Beginne auf einer ausgewählten Kachel, und das Streichen nimmt Kacheln stattdessen heraus. Ziehe zurück, um einen Teil des Streichens rückgängig zu machen. Ein Ziehen nach oben oder unten scrollt weiterhin.
+- **Cancel**, **Unselect All** oder **Clear Selection** beendet es.
 
-Wenn du große Mengen abgelehnter Assets im Vollständigen Medien-Explorer verwaltest, nutze die Multi-Select-Funktion, um ungenutzte Dateien in einem Rutsch zu löschen und deinen Speicherplatz freizugeben.
+**Mit der Tastatur**, sobald du in das Raster geklickt hast: Die Pfeiltasten wählen die nächste Datei oder den nächsten Ordner aus, `Shift` mit einem Pfeil erweitert die Auswahl, `Cmd / Ctrl + A` wählt alles im Ordner aus, `Enter` oder `Space` öffnet, und `Esc` hebt die Auswahl auf. Diese Tasten lassen sich ändern: Siehe [Tastenkürzel ändern](/de/guides/keyboard-shortcuts).
+
+Ist etwas ausgewählt, wird die Werkzeugleiste zur Auswahlleiste: **Delete Selected (N)**, **Remove from project (N)**, **Move to folder (N)**, **Share (1)** für eine Bibliotheksdatei (der Inhaber, in der Workspace-Ansicht), **Download Selected (N)**, **Select All** und **Unselect All**. Jedes erscheint nur dort, wo du es tun darfst. Ein Rechtsklick auf eine Datei öffnet dieselben Aktionen als Menü: **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** und **Delete**.
+
+**Download** speichert die Dateien auf einem Computer und öffnet auf einem Smartphone oder Tablet das Teilen-Menü. Lade im Browser eine Datei nach der anderen herunter.
+
+## Der Viewer
+
+Das Öffnen einer Datei zeigt sie bildschirmfüllend, mit dem Rest des Ordners um sie herum. **Previous** und **Next** an den Seiten oder die Pfeiltasten gehen durch die Dateien. **Close**, `Esc` oder ein Tippen außerhalb des Bildes verlässt den Viewer. Videos, Audiodateien und PDFs zeigen das Symbol ihres Typs und werden hier nicht abgespielt.
+
+Die Buttons in der oberen rechten Ecke wirken auf die Datei auf dem Bildschirm: **Info**, **Share**, **Download**, **Move to Folder**, dann etwas abgesetzt **Delete**. Jeder erscheint nur dort, wo du ihn nutzen darfst.
+
+**Info** listet den Namen der Datei, **Type**, **Size**, **Dimensions**, wann sie hochgeladen wurde (**Uploaded**), **Uploaded By** und **Used In**: jedes Projekt, das die Datei verwendet, und was darin sie verwendet, etwa "Rooftop: 2 shots, 1 pitch deck". In einem breiten Fenster ist es ein Panel neben dem Bild, das offen bleibt, während du weitergehst. Auf einem Smartphone ist es ein Sheet.
+
+## Wo eine Datei verwendet wird
+
+Prüfe vor dem Aufräumen, was eine Datei tut.
+
+- Eine Datei, die in zwei oder mehr Projekten verwendet wird, trägt ein Tag an ihrer Ecke, etwa **Used in 3 projects**.
+- **Info** im Viewer listet jedes Projekt und was die Datei dort verwendet.
+- **Display** (Anzeige), dann der Filter **Used In**, grenzt das Raster ein: **This project only**, **Also elsewhere** oder **Unattached** für Dateien, die an keiner Einstellung, Folie oder einem anderen Element in irgendeinem Projekt hängen.
+
+**Display** enthält außerdem die Sortierung (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), die Filter **Type** und **Status**, **Include Subfolders**, die **Aspect Ratio** der Kacheln und das **Date Format**. Auf einem Smartphone ist Display ein Button auf der Leiste.
+
+## Löschen
+
+Wähle die Dateien aus und drücke **Delete Selected (N)**, oder drücke `Delete`. Innerhalb eines Projekts fragt CineLog, was du meinst:
+
+- **Remove from this project** (Aus diesem Projekt entfernen) nimmt die Dateien aus diesem Projekt heraus. Sie bleiben in der Bibliothek und überall sonst, wo sie verwendet werden.
+- **Delete file everywhere** (oder **Delete files everywhere**, überall löschen) löscht sie aus jedem Projekt, Objekt und jeder Folie, in denen sie verwendet werden.
+
+Für den Workspace-Inhaber und für alle mit Bearbeitungszugriff auf die Bibliothek listet der Dialog unter **Used In** außerdem, wo jede Datei verwendet wird. So siehst du, was ein Löschen wegnehmen würde, bevor du es drückst. **Remove from project (N)** in der Auswahlleiste öffnet denselben Dialog mit bereits gewähltem Remove.
+
+Andere Mitglieder können eine Datei nur dann überall löschen, wenn kein anderes Projekt sie verwendet und sie nicht in einem Workspace-Ordner abgelegt ist. Sonst ist die Möglichkeit ausgegraut, mit dem Grund, etwa "used in 1 other project", und **Remove from this project** ist der Weg. In der Workspace-Ansicht außerhalb jedes Projekts gibt es kein Projekt, aus dem entfernt werden könnte. Ein Löschen dort ist also immer ein Löschen überall.
+
+### Eine Datei zurückholen
+
+Eine Datei, die innerhalb eines Projekts gelöscht wurde und die nur dieses Projekt verwendet hat, lässt sich 30 Tage lang zurückholen. Öffne die Seite **Updates** des Projekts, suche das Löschen und nimm es zurück: Die Datei kehrt in das Projekt und zu den Einstellungen zurück, an denen sie hing. Undo (`Cmd / Ctrl + Z`) holt keine Dateien zurück. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
+
+Eine Datei, die du aus einem Projekt entfernt hast, ist weiter in der Bibliothek. Du kannst sie also von dort wieder hinzufügen. Eine Datei, die in der Workspace-Ansicht gelöscht wurde oder überall gelöscht wurde, während auch ein anderes Projekt sie verwendet hat, lässt sich nicht zurückholen.
+
+## Teilen
+
+Der Workspace-Inhaber kann Teile der Bibliothek mit Personen teilen, die sie nicht über ihre Projekte haben.
+
+Öffne in der Ansicht **Workspace** einen Ordner auf Workspace-Ebene (außerhalb von **Projects**) und drücke **Share** in der Werkzeugleiste, oder klicke den Ordner mit der rechten Maustaste an und wähle **Share**. Ganz oben in der Workspace-Ansicht teilt **Share** die ganze Bibliothek. Um eine einzelne Datei zu teilen, wähle sie aus und drücke **Share (1)**, oder nutze **Share** im Viewer.
+
+Wähle im Panel **View** (Ansehen) oder **Edit** (Bearbeiten), tippe unter **Add People or Roles** einen Namen, eine E-Mail oder eine Rolle ein und wähle das Ergebnis. Mit **View** können sie die Dateien sehen. Mit **Edit** können sie sie auch ändern und löschen. Das Teilen mit einer Rolle erreicht alle, die diese Rolle in irgendeinem Projekt des Workspace haben, solange sie sie haben. Jede Person oder Rolle, die du hinzugefügt hast, hat ihren eigenen Schalter View / Edit und einen Button **Remove Access** (Zugriff entfernen), und jede Änderung wird gespeichert, sobald du sie machst.
+
+Projektordner werden nicht von hier aus geteilt. Wer die Dateien eines Projekts sieht, legen die Rollen dieses Projekts fest: Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
+
+## Dieselbe Bibliothek in den Auswahldialogen
+
+Du brauchst den Medien-Explorer nicht geöffnet zu haben, um eine Datei wiederzuverwenden.
+
+- **Choose from Media Library** an einem leeren PreVis-Slot öffnet den PreVis-Dialog der Einstellung auf seinem Tab **Library**. Er zeigt die ganze Bibliothek, beginnend beim Ordner des Projekts. Wähle Dateien aus einem beliebigen Ordner und drücke **Choose**: Sie kommen an die Einstellung, und eine Datei von außerhalb des Projekts wird dem Projekt gleichzeitig hinzugefügt.
+- Die Dateiauswahl, die sich öffnet, wenn du in einem [Pitch Deck](/de/pitchdeck) ein Bild wählst, hat denselben Schalter **Project** / **Workspace** über ihren Ordnern. Wähle aus einer der beiden Ansichten und drücke **Choose**. Eine Datei von anderswo wird dem Projekt hinzugefügt, sobald du sie wählst.
+
+<Aside type="tip">
+Eine Schritt-für-Schritt-Anleitung zum Wiederverwenden einer Datei, zum Ordnen von Ordnern, zum Aufräumen und zum Teilen findest du in [Die Mediathek](/de/guides/media-library).
+</Aside>

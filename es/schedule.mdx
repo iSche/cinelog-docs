@@ -1,6 +1,6 @@
 ---
 title: Plan de Rodaje
-lastUpdated: 2026-08-08
+lastUpdated: 2026-12-08
 description: "Monta el plan de rodaje como un tablero de tiras de escena: arrastra escenas entre días, divide escenas en partes, gestiona elenco y localizaciones por escena y exporta el plan en PDF."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -21,30 +21,40 @@ El Plan de Rodaje muestra todo tu rodaje como un tablero de tiras de escena, una
 </Card>
 
 <Card title="Elenco y localizaciones en la tira">
-  Toca la celda de elenco de una tira para activar o desactivar quién está en la escena. Toca la celda de localización para nombrar el set, con dirección, aparcamiento y hospital más cercano, que se arrastran a la orden de rodaje.
+  Toca la celda de elenco de una tira para activar o desactivar quién está en la escena. Toca la celda de localización para nombrar el set, con dirección, aparcamiento y hospital más cercano, que pasan a la orden de rodaje.
 </Card>
 
 <Card title="Tiras con los colores del tablero">
-  Las tiras toman automáticamente los colores clásicos del tablero a partir de INT/EXT y Día/Noche, así que un vistazo te dice qué tipo de jornada has montado.
+  Las tiras toman automáticamente los colores clásicos del tablero a partir de INT/EXT y Día/Noche, así que un vistazo te dice qué tipo de jornada has montado. Si tu producción usa otro juego de colores, el menú Display te deja elegir el color de cada una de esas categorías, y **Reset to default colors** (restablecer los colores por defecto) repone los siete de una vez.
 </Card>
 </CardGrid>
 
 ## El tablero
 
-**Schedule** está en la barra lateral izquierda entre Story Board y Órdenes de Rodaje. En teléfono está en el panel **More**.
+**Schedule** está en la barra lateral entre Storyboard y Call Sheets. En el teléfono está en el panel **More** (más).
 
-El tablero es una sola lista continua. Arriba del todo está **Unscheduled**, que contiene todas las escenas que aún no están en un día. Debajo vienen los días de rodaje, cada uno abierto por una fila de cabecera que muestra el número de día, su recuento de escenas, el total estimado y la fecha de rodaje de la orden de rodaje de ese día.
+El tablero es una sola lista continua. Arriba del todo está **Unscheduled** (sin programar), que contiene todas las escenas que aún no están en un día. Debajo vienen los días de rodaje, cada uno abierto por una fila de cabecera que muestra el número de día, su recuento de escenas, el total estimado y la fecha de rodaje de la orden de rodaje de ese día.
 
-Si el tablero está vacío, empieza por la Lista de Planos: asignar planos a un día de producción es lo que crea las filas del plan. **Add Day** en la barra de herramientas abre el siguiente día vacío para que tengas dónde arrastrar, y un día pendiente y vacío se puede descartar con su ✕ o pulsando `Esc`.
+Si el tablero está vacío, dice "No days scheduled yet. Assign shots to a production day in the Shot List to build the schedule." (todavía no hay días programados, asigna planos a un día de producción en la Lista de Planos para montar el plan). Empieza por ahí: asignar planos a un día de producción es lo que crea las filas del plan. **Add Day** (añadir día) en la barra de herramientas abre el siguiente día vacío para que tengas adónde arrastrar, y un día pendiente y vacío se puede descartar con su ✕ o pulsando `Esc`.
+
+## La barra de herramientas
+
+En escritorio, la barra de encima del tablero empieza con **Undo** (deshacer) y **Redo** (rehacer), y sigue con **Script** (guion) y **Export** (exportar). **Add Banner** (añadir banner), **Add Day** y **Display** (visualización) están en el extremo derecho.
+
+En el teléfono, la barra superior tiene **Undo**, **Redo** y **Export**, luego un botón + que abre **Add** con **Add Day** y **Add Banner**, y luego **Display Settings**. Mientras hay un día nuevo abierto y todavía vacío, Add Day aparece atenuado con "A new day is already open" (ya hay un día nuevo abierto). El panel Script no está en el teléfono.
+
+Undo y Redo recorren tus cambios en el tablero paso a paso: mover tiras dentro de un día, entre días, o hacia y desde Unscheduled, añadir un banner, y cambiar el elenco, la localización, INT/EXT, el momento del día, la hora de inicio o la estimación de una tira. Los colores de las tiras no forman parte de ello. Consulta [Deshacer y Actualizaciones](/es/undo).
+
+El Plan de Rodaje tiene su propio permiso de edición en un rol del proyecto. Sin él puedes abrir el tablero, leerlo y exportarlo, pero no puedes arrastrar tiras, añadir días o banners, editar las celdas de una tira ni cambiar los colores de las tiras, y Undo y Redo no se muestran. Los formatos de hora y de fecha de Display son para todos. Consulta [Roles y acceso](/es/guides/roles-and-access).
 
 ## Mover escenas
 
 Mantén pulsada una tira y arrastra. Donde la sueltes es lo que significa:
 
 - Dentro de un día, has reordenado el día.
-- Más allá de una cabecera de día, la escena se mueve a ese día y aterriza donde la soltaste.
-- Hasta Unscheduled, la escena sale del calendario. No se borra nada. La escena, sus planos y todos sus datos se quedan, así que no hay confirmación que aceptar. Arrástrala de vuelta a un día para deshacerlo.
-- Una escena en Unscheduled también se puede tocar sin más: un panel lista los días existentes más uno nuevo, y eliges a dónde va.
+- Más allá de una cabecera de día, la escena se mueve a ese día y cae donde la soltaste.
+- Hasta Unscheduled, la escena sale del calendario. No se borra nada. La escena, sus planos y todos sus datos se quedan, así que no hay confirmación que aceptar. Para devolverla, arrástrala a un día, o pulsa **[Undo](/es/undo)** (`Cmd / Ctrl + Z`) para que vuelva a donde estaba.
+- Una escena en Unscheduled también se puede tocar sin más: un panel **Schedule on Day** (programar en un día) lista los días existentes más uno nuevo (como **New Day 4**), y eliges adónde va.
 
 Un día que se queda sin tiras desaparece, y los días posteriores cierran el hueco.
 
@@ -54,28 +64,36 @@ A veces media escena se rueda el martes y la otra mitad el jueves. Cuando una es
 
 ## Elenco y localización en una tira
 
-Tocar la celda de **elenco** de una tira abre un panel con un interruptor por cada miembro del elenco numerado. Cada cambio se guarda al momento. Este panel es además el único sitio donde sacar a alguien de una escena, y la orden de rodaje lo respeta: la sección Talent de la orden de rodaje de un día se construye exactamente con estos datos, en orden de número de elenco. Los números de elenco vienen de [Elenco y Equipo](/es/castandcrew), normalmente sembrados por el [Desglose del Guion](/es/breakdown).
+Tocar la celda de **elenco** de una tira abre un panel con un interruptor por cada miembro del elenco numerado. Cada cambio se guarda al momento. Este panel es además el único sitio donde sacar a alguien de una escena, y la orden de rodaje lo respeta: la sección Talent de la orden de rodaje de un día se construye exactamente con estos datos, en orden de número de elenco. Los números de elenco vienen de [Elenco y Equipo](/es/castandcrew), normalmente creados por el [Desglose del Guion](/es/breakdown).
 
-Tocar la celda de **localización** abre el panel de localización: nombre del set, dirección con autocompletado, nota, aparcamiento y hospital más cercano. Debajo de los campos, **Use an existing location** lista los sets que ya has nombrado, así que diez escenas en la misma casa comparten una única entrada, y una corrección en su dirección llega a las diez. Los mismos campos alimentan el bloque de Localizaciones de la orden de rodaje.
+Tocar la celda de **localización** abre el panel de localización: nombre del set, dirección con autocompletado, nota, aparcamiento y hospital más cercano. Debajo de los campos, **Use an existing location** (usar una localización existente) lista los sets que ya has nombrado, así que diez escenas en la misma casa comparten una única entrada, y una corrección en su dirección llega a las diez. Los mismos campos alimentan el bloque Locations de la orden de rodaje.
 
-Tocar **START** o **EST** edita la hora de inicio o la duración estimada de una escena, los mismos valores que imprime el horario de la orden de rodaje. Normalmente los tiempos caen en cascada desde la hora de convocatoria del día, así que ambos muestran **Auto** hasta que fijas uno, y un valor fijado tiene un botón **Reset to auto**. Una estimación en **Auto** es de una hora, o la suma de los planos de la escena de ese día en cuanto llevan tiempos en la columna **Estimated Time** de la Lista de Planos, que viene desactivada y se activa desde **Display**. Cuando una hora de inicio fijada debajo de la escena deja menos espacio del que necesitan sus planos, la estimación se pone en rojo y muestra lo que suman los planos; las exportaciones imprimen la duración que cabe. Una hora de inicio que fijas y que cae antes de que termine la tira de encima también se pone en rojo, igual que en la orden de rodaje. El editor de la estimación muestra cuánto suman los planos.
+Tocar **START** o **EST** edita la hora de inicio o la duración estimada de una escena, los mismos valores que imprime el horario de la orden de rodaje. Normalmente las horas caen en cascada desde la hora de convocatoria del día, así que ambos muestran **Auto** hasta que fijas uno, y un valor fijado tiene un enlace **Reset to Auto** (volver a Auto). Una estimación en **Auto** es de una hora, o la suma de los planos de la escena de ese día en cuanto llevan tiempos en la columna **Estimated Time** (tiempo estimado) de la Lista de Planos, que viene desactivada y se activa desde **Display**. Cuando una hora de inicio fijada debajo de la escena deja menos margen del que necesitan sus planos, la estimación se pone en rojo y muestra lo que suman los planos. Las exportaciones imprimen la duración que cabe. Una hora de inicio que fijas y que cae antes de que termine la fila de encima también se pone en rojo, igual que en la orden de rodaje. El editor de la estimación muestra lo que suman los planos.
+
+En el teléfono, cada editor de tira se abre como un panel que lleva el nombre de la escena y del campo, como **Scene 3 · Estimate**. Los paneles de hora de inicio, estimación y localización terminan en **Cancel** (cancelar) y **Save** (guardar), y nada cambia hasta que tocas **Save**. El panel de elenco guarda cada interruptor en cuanto lo cambias.
 
 ## Banners
 
 **Add Banner** coloca un evento de horario en un día, como la comida, un traslado de compañía o un cambio de equipo. Los banners son los mismos banners que ya conoces de la vista Producción y de la orden de rodaje, y tocar uno abre el mismo editor. Los banners viven en días de rodaje, así que no se pueden arrastrar a Unscheduled.
 
+En el teléfono, **Add Banner** pregunta primero qué día. Tocar un banner abre un panel con su tipo, título y color que termina en **Cancel** y **Save**, con **Delete Banner** (eliminar banner) junto a su título. Su hora de inicio se abre en un panel propio, que lleva el nombre del banner, como **Lunch · Start Time**.
+
 ## Exportar
 
-**Export** en la barra de herramientas produce un PDF del tablero: un bloque de título con la marca de tu empresa y luego las tiras de cada día con elenco, páginas, inicio y estimación, exactamente como las muestra el tablero. El diálogo ofrece márgenes de página y un rango de días. Las escenas de Unscheduled se quedan fuera del PDF, porque el tiempo sin planificar no es un dato del plan.
+**Export** en la barra de herramientas genera un PDF del tablero: un bloque de título con la marca de tu empresa y luego las tiras de cada día con elenco, páginas, inicio y estimación, exactamente como las muestra el tablero. El diálogo ofrece márgenes de página y un rango de días. Las escenas de Unscheduled se quedan fuera del PDF, porque el tiempo sin programar no es un dato del plan.
 
 ## Visualización
 
-El menú **Display** lleva el formato de hora (12 h / 24 h) y el formato de fecha, compartidos con el resto de la app. El botón **Script** abre el panel lateral del guion junto al tablero, el mismo panel que tiene la Lista de Planos.
+El menú **Display** lleva el formato de hora (12h / 24h) y el formato de fecha, compartidos con el resto de la app. El botón **Script** abre el panel lateral del guion junto al tablero, el mismo panel que tiene la Lista de Planos.
+
+Si tu rol puede editar el Plan de Rodaje, Display también contiene **Strip Colors** (colores de las tiras), donde eliges el color de cada categoría de INT/EXT y Día/Noche, y **Reset to default colors** los repone. En el teléfono, los mismos ajustes están en **Display Settings**, en la barra superior.
 
 ## Si esto no funciona
 
-*No hay Schedule en mi navegación.* La funcionalidad todavía no está activada para tu versión, o tu rol en el proyecto no incluye acceso a la Lista de Planos, del que depende la visibilidad del Plan de Rodaje.
+*No hay Schedule en mi navegación.* La función todavía no está activada para tu versión, o tu rol en el proyecto no incluye ni el Plan de Rodaje ni la Lista de Planos. Donde está desactivada, al abrir el Plan de Rodaje se lee "The Schedule isn't available yet. Meanwhile, plan production days in the Shot List." (el Plan de Rodaje todavía no está disponible, mientras tanto planifica los días de producción en la Lista de Planos).
+
+*Veo el tablero pero no puedo arrastrar nada.* Tu rol puede ver el Plan de Rodaje pero no editarlo. Pídele al propietario del proyecto el permiso de edición del Plan de Rodaje.
 
 *Una escena no se divide en el tablero.* Es a propósito. Las tiras son escenas enteras o partes, así que la división se hace en la Lista de Planos del día arrastrando un plano fuera del bloque de escena. El tablero lo recoge de inmediato.
 
-*La celda de elenco muestra un + pero ninguna persona.* Todavía no existe elenco numerado en el proyecto. Añade números de elenco en Elenco y Equipo, o lanza la pasada de elenco del Desglose del Guion para crear plazas de Talent numeradas.
+*La celda de elenco muestra un + pero ninguna persona.* Todavía no existe elenco numerado en el proyecto. Añade números de elenco en Elenco y Equipo, o lanza la pasada de elenco del Desglose para crear plazas de Talent numeradas.

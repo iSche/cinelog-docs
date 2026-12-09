@@ -1,0 +1,97 @@
+---
+title: Remplissage automatique
+lastUpdated: 2026-12-08
+description: "Construis une première passe du découpage technique à partir de ton scénario : les scènes depuis les en-têtes, et pour chaque scène un plan maître, les plans que le scénario demande, la couverture des personnages qui parlent et des gros plans là où quelqu'un regarde. Choisis la quantité avec Shot Density, puis fusionne ou remplace."
+---
+
+Ce guide suppose que tu as lu [Les bases](/fr/guides/introduction) et [Les essentiels du Découpage Technique](/fr/guides/shot-list/essentials).
+
+Populate Shot List (remplir le découpage technique) lit ton scénario et écrit pour toi une première passe du découpage technique. Chaque en-tête de scène devient une scène, et chaque scène reçoit un ensemble de plans avec un type de plan, une description tirée du scénario et les comédiens qui y figurent. C'est un point de départ. Tu déplaceras, couperas et ajouteras des plans ensuite, comme avec n'importe quel premier jet.
+
+## Où le trouver
+
+Populate Shot List se trouve sur la page Dépouillement, parce qu'il lit le même scénario que le Dépouillement.
+
+- **Ordinateur et tablette :** dans le Logiciel de Scénario, clique sur **Breakdown** (dépouillement) dans la barre supérieure. Dans la barre du Dépouillement, clique sur **Populate Shot List**, à côté d'Export.
+- **Téléphone :** ouvre le Dépouillement depuis le panneau **More** (plus), ou depuis l'icône Breakdown dans la barre de l'application du Logiciel de Scénario. **Populate Shot List** est une icône dans la barre de l'application du Dépouillement.
+
+La première fois que tu ouvres le Dépouillement, CineLog demande de verrouiller tes numéros de scène. Le verrouillage empêche le numéro d'une scène de bouger quand des scènes sont ajoutées ou coupées, et c'est ce qui permet au découpage technique, au Dépouillement et aux feuilles de service de s'accorder sur « la scène 12 ». La page [Dépouillement du Scénario](/fr/breakdown) et [Verrouillage et révisions](/fr/guides/script-lock-and-revisions) l'expliquent.
+
+Il y a aussi un raccourci clavier. Dans le Logiciel de Scénario, `Cmd / Ctrl + Shift + P` ouvre la même boîte de dialogue, même pendant que tu tapes. Il ne fait rien tant que le scénario n'a pas au moins un en-tête de scène.
+
+Seuls les membres qui peuvent modifier le Découpage Technique voient le bouton ou peuvent utiliser la touche.
+
+## La boîte de dialogue
+
+La boîte de dialogue lit d'abord le scénario et compte au fur et à mesure ("Found: 12 scenes • 64 estimated shots"). Puis elle dit ce qu'elle a trouvé, comme "Based on the script analysis we found 12 scenes and 64 shots.", et demande trois choses.
+
+**Create** (créer) est ce qu'il faut construire :
+
+- **Scenes + Shots** crée les scènes et les plans de chacune.
+- **Scenes Only** (scènes uniquement) crée les scènes avec un plan vide chacune, pour quand tu préfères prévoir chaque plan toi-même.
+
+**Shot Density** (densité de plans) apparaît avec Scenes + Shots et règle le nombre de plans que reçoit chaque scène :
+
+- **Light** écrit environ six plans pour dix que Standard écrirait : le plan maître, la couverture des personnages principaux qui parlent et les temps forts d'action les plus marqués.
+- **Standard** est sélectionné au départ. Il vise le nombre de plans que les vrais découpages techniques ont en général pour une scène de ce genre.
+- **Detailed** écrit environ seize plans pour dix que Standard écrirait, et ajoute des valeurs plus serrées des plans déjà choisis (voir plus bas).
+
+Les décomptes de la boîte de dialogue suivent la densité quand tu changes, donc tu peux comparer avant de valider.
+
+**Shot List** est ce qui arrive aux plans que tu as déjà :
+
+- Sur un découpage technique vide, il n'y a rien à choisir. Une ligne dit ce que Populate va ajouter, comme "The shot list is empty. Populate adds 12 scenes and 64 shots."
+- Sinon tu choisis **Merge With Existing** (fusionner avec l'existant) ou **Replace Existing** (remplacer l'existant). Chacun dit ce qu'il va faire, avec des chiffres : "Add 3 scenes and 18 shots to the current shot list", ou "Delete 9 scenes and 41 shots, then add 12 scenes and 64 shots".
+
+Clique sur **Populate** pour construire. Quand Replace supprimerait quelque chose, le bouton le dit à la place : **Replace Shot List** (remplacer le découpage technique). Une barre de progression montre les scènes et les plans à mesure qu'ils sont créés, et quand c'est fini CineLog ouvre le Découpage Technique Linéaire.
+
+## Fusionner ou remplacer
+
+**Merge With Existing** n'ajoute que les scènes du scénario que ton découpage technique n'a pas encore, associées par numéro de scène. Les scènes que tu as déjà gardent leurs plans. Si l'une d'elles a encore un décor vide, ou un moment de la journée ou un INT/EXT par défaut, l'en-tête du scénario le complète ; tout ce que tu as réglé toi-même reste. Quand toutes les scènes du scénario sont déjà dans ta liste, Merge est grisé : "Nothing to merge, the shot list already has 12 scenes".
+
+**Replace Existing** supprime toutes les scènes et tous les plans du découpage technique, y compris ceux que tu as ajoutés à la main, et reconstruit la liste à partir du scénario. Si ton découpage technique a des scènes que le scénario n'a pas, un avertissement les nomme avant que tu commences, par exemple "Scene 14 is in the shot list but not in the script. Replace deletes it and its shots."
+
+## Ce qu'il construit pour chaque scène
+
+**La scène.** Son numéro vient du scénario. Son décor, INT ou EXT, et son moment de la journée viennent de l'en-tête. DAWN et DUSK deviennent Sunrise et Sunset, CONTINUOUS et LATER reprennent le moment de la scène précédente, et un en-tête sans moment est Day.
+
+**Les plans.** Chaque scène a un nombre de plans à remplir, d'autant plus grand que davantage de personnages parlent et qu'il y a plus d'action. Populate le remplit dans cet ordre de priorité, et s'arrête quand la scène est pleine ou que le scénario ne lui donne plus rien à tourner :
+
+1. Un **Wide Shot** (plan large) décrit comme "Master".
+2. **Les plans que le scénario demande.** Une ligne d'action comme `CLOSE ON the letter` ou `INSERT - THE PHONE`, ou une ligne de plan, devient un plan à la valeur qu'elle nomme, décrit par cette ligne.
+3. **La couverture de chaque personnage qui parle plus d'une fois,** en commençant par celui qui a le plus de répliques : un **Medium Close-Up** (plan rapproché) décrit comme "ANNA coverage".
+4. **Un plan à deux** quand exactement deux personnages parlent dans la scène : un **Medium Shot** (plan moyen) décrit comme "ANNA and LEO".
+5. **Les temps forts d'action,** les meilleurs d'abord. Là où le scénario dit que quelqu'un regarde quelque chose, un **Close-Up** (gros plan) ; puis les entrées et les sorties en **Medium Shots**. Chacun est décrit par sa phrase du scénario.
+6. Les personnages qui ne parlent qu'une fois.
+
+Detailed ajoute, avant de prendre d'autres temps forts d'action : un **Close-Up** plus serré pour un personnage qui a beaucoup de répliques, un **Point of View** (point de vue) après le Close-Up de chaque regard, et un deuxième plan dans un long paragraphe d'action.
+
+Les plans terminés sont mis dans l'ordre du scénario. Les didascalies et les notes d'auteur ne donnent jamais de plan.
+
+**Les comédiens.** Quand les personnages de la scène sont liés à Casting et Équipe par le Dépouillement, chaque plan reçoit ses propres comédiens. Un plan de couverture ou un plan à deux porte les personnages qui y figurent, un autre plan porte les personnages que sa ligne nomme, et le plan maître, comme tout plan qui ne nomme personne, porte tous les comédiens de la scène. La colonne Cast & Crew est masquée par défaut ; active-la dans les [Paramètres d'affichage](/fr/guides/shot-list/display-settings) pour la voir.
+
+## Scènes à numéro avec lettre
+
+Dans un scénario aux numéros de scène verrouillés, une scène ajoutée plus tard reçoit un numéro avec lettre comme 12A. Le découpage technique numérote les scènes uniquement avec des nombres entiers, donc Populate saute ces scènes et le dit avant que tu commences : "Scene 12A has a letter number and will not be added." Quand c'est fini, un message les nomme à nouveau. Ajoute leurs plans à la main avec **New Shot** (nouveau plan).
+
+## Annuler
+
+Un remplissage est une seule étape dans l'historique d'annulation de la page d'où tu l'as lancé : le Dépouillement, ou le Logiciel de Scénario si tu as utilisé la touche. Undo à cet endroit annule tout le remplissage, et te demande d'abord de confirmer parce que c'est une grosse modification. Voir [Annuler et Mises à jour](/fr/undo).
+
+## Avec le forfait gratuit
+
+Le forfait gratuit comprend jusqu'à 25 scènes et 50 plans par projet (voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan)). La boîte de dialogue le dit dans une note, et les chiffres de **Merge With Existing** et **Replace Existing** montrent déjà ce que Populate ajoutera dans cette limite, pas ce que le scénario contient. Populate prend les scènes du scénario dans l'ordre et s'arrête avant la première qui ne tient pas, donc ta liste ne saute jamais de scène. Quand il ne reste plus de place du tout, Merge indique "Nothing can be added within your plan's limit".
+
+## Si ça ne marche pas
+
+*« Je ne trouve pas Populate Shot List. »* Il est sur la page Dépouillement, pas dans la barre du Logiciel de Scénario. Il manque aussi si ton rôle ne peut pas modifier le Découpage Technique.
+
+*« Le raccourci ne fait rien. »* `Cmd / Ctrl + Shift + P` fonctionne uniquement dans le Logiciel de Scénario, et seulement une fois que le scénario a un en-tête de scène.
+
+*« Populate m'a donné un fouillis de scènes. »* Les scènes viennent de tes en-têtes de scène. Nettoie-les dans le Logiciel de Scénario (`INT. KITCHEN - DAY`) et relance Populate avec Replace.
+
+*« Merge est grisé. »* Soit toutes les scènes du scénario sont déjà dans ton découpage technique, soit la limite du forfait gratuit ne laisse pas de place.
+
+*« Mes plans n'ont pas de comédiens. »* Les comédiens viennent des personnages du Dépouillement qui sont liés à Casting et Équipe. Vérifie les comédiens de la scène dans le Dépouillement, puis relance Populate. Et assure-toi que la colonne Cast & Crew est visible.
+
+*« Undo dans le Découpage Technique n'annule pas le remplissage. »* Il est dans l'historique d'annulation de la page d'où tu l'as lancé. Retourne au Dépouillement, ou au Logiciel de Scénario si tu as utilisé la touche, et fais Undo là.

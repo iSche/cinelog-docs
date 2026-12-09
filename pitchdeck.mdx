@@ -1,0 +1,205 @@
+---
+title: Pitch Deck
+lastUpdated: 2026-12-08
+description: "Build pitch decks inside a project from its script facts, storyboard frames, AV Script shots and schedule, then present them full screen, export a PDF, or share a link that opens in any browser."
+---
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+
+The Pitch Deck is where you build the slides you show people about your film. It sits inside the project, next to the script it's about, so your logline, your characters, your storyboard frames, your AV Script shots and your shooting schedule can go onto a slide without being typed again. When the deck is ready you can present it full screen, export it as a PDF, or send a link that opens in any browser.
+
+<CardGrid>
+<Card title="Several decks per project">
+  An investor deck and a crew deck, a long cut and a short one. Each deck has its own slides, its own link and its own comments.
+</Card>
+
+<Card title="Your project, on a slide">
+  Insert storyboard frames, AV Script rows, the shooting schedule and the facts from Project Settings straight from the project.
+</Card>
+
+<Card title="A real slide editor">
+  Text, images, shapes, tables, gradients and video links, with cropping, picture adjustments, opacity, shadows, snapping and saved colours.
+</Card>
+
+<Card title="Present, export, share">
+  Full-screen Present, a PDF with working links, and a browser link with optional comments and an access code.
+</Card>
+</CardGrid>
+
+For step-by-step walk-throughs, see [Building a pitch deck](/guides/pitch-deck/building-a-deck) and [Presenting and sharing a deck](/guides/pitch-deck/presenting-and-sharing).
+
+## Where it is
+
+- **Desktop and tablet:** **Pitch Deck** in the left sidebar, just above **Script Editor**. While it's open, the project's decks are listed under it by name (by number when the sidebar is collapsed). Click one to open it. Right-click a deck there (long-press on touch) for **Rename** and **Delete Deck**.
+- **Phone:** tap **More** in the bottom bar, then **Pitch Deck**. Inside a deck, the deck's name sits at the top of the screen. Tap it to open **Decks**, where you switch between decks, start a **New Deck**, or **Rename** and **Delete Deck** the open one.
+
+You only see Pitch Deck when your role has access to it. See [Who can use it](#who-can-use-it).
+
+## The decks page
+
+Opening Pitch Deck shows the project's decks as cards, oldest first. Each card shows the deck's name and how many slides it has. Click a card to open the deck.
+
+**New Deck** at the right end of the top bar (the **+** at the top of the screen on a phone) starts another deck. A new deck is called "Untitled Deck" until you rename it. Besides the sidebar and the phone's Decks sheet, you can rename the open deck from inside the editor: **Display**, then **Rename** on the **Deck** row.
+
+To act on several decks at once, long-press a card or Cmd / Ctrl-click it. A selection bar replaces the top bar, with **Delete Selected** and, while exactly one deck is selected, **Rename**. Deleting a deck asks first. Its shared link stops working and its comments are deleted, while the images it used stay in the media library. A deleted deck can't be brought back.
+
+A project with no deck yet shows one sentence: "No decks yet. Start by building a new deck from this project's script, storyboard and schedule." Click **new deck** in it to begin.
+
+## Starting points
+
+Every new deck starts in the **New Pitch Deck** dialog:
+
+- **Slide Ratio**, at the top, is 16:9 to start. Pick any of fourteen ratios from 9:16 to 2.76:1, or **Custom** for anything from 1:4 to 4:1. The template cards redraw in the ratio you pick.
+- **CineLog Templates** are ready-made decks. Narrow them with **All**, **Film**, **Commercial** or **Music Video**. **Blank Canvas** (one empty slide) is always in the list. A template's cover takes your project's name. When a CineLog template comes with pictures, they're copied into the project's media library as the deck is created.
+- **Workspace Templates** are decks your workspace saved as templates. You save one from a finished deck with **Export**, then **Save Template**. **Export Template** writes the same thing as a file you can pass on, and **Import Template**, beside Slide Ratio in this dialog, brings such a file in. A saved or exported template keeps the layout, text and styles but no pictures: image frames arrive empty, ready to fill. Saving, exporting and importing workspace templates needs a paid plan; the CineLog templates and Blank Canvas are free for everyone.
+
+Select a card and press **Create**, or double-click the card.
+
+## The editor
+
+On desktop and tablet the bar across the top has, from the left: **Undo**, **Redo**, **Slides**, **Export**, **Share** and **Present**; the zoom in the middle; then **Insert**, **Comments**, **Format** and **Display** on the right. Buttons that show only an icon show their name when you hover them.
+
+- **Slides** opens the slide list on the left. While it's closed, a small pager at the bottom of the slide shows "3 / 12" with arrows (`Page Up` and `Page Down` do the same). In the list, press and hold a slide, then drag it to move it. Right-click a slide for **New Slide**, **Duplicate**, **Hide Slide** and **Delete**. Cmd / Ctrl-click and Shift-click select several slides, and the menu then acts on all of them. **+** at the end of the list adds a slide, and so does `Cmd / Ctrl + N`.
+- **Insert** starts with **New Slide**, then lists everything you can put on a slide (below). Right-click an empty part of the slide and choose **Insert** to place something exactly where you clicked.
+- **Format** is the panel where you style what's selected. It opens on its own when you select something and closes when you clear the selection. Pictures are the exception: a click selects a picture without opening the panel, so press **Format** (or `Cmd + Option + I`, `Ctrl + Alt + I` on Windows) when you want it.
+- **Slide Settings**, the round button just above the slide's top right corner, opens the slide's own settings: its background colour, a background image (**Fill** or **Fit**), and the **Hide Slide** switch.
+- **Display** holds the deck's name with **Rename**, the **Slide Ratio**, and **Format Sidebar**: **Open on Selection** (the default) or **Always Open**, which keeps the Format panel beside the slide all the time. On a touch screen it also holds **Move Elements on Touch** (see [Phone and tablet](#phone-and-tablet)).
+- **Zoom** in the middle has a slider and presets from **Zoom to Fit** to 200%. `Cmd / Ctrl + =` and `Cmd / Ctrl + -` zoom in and out, `Cmd / Ctrl + 0` is 100%, and `Cmd / Ctrl + Option / Alt + 0` fits the slide.
+
+## What you can put on a slide
+
+Everything below comes from **Insert**.
+
+### Text
+
+**Text** drops a box in the middle of the slide, ready for typing. Double-click a box (or select it and press `Enter`) to type in it again; `Esc` finishes. The **Text** section of Format has **Font**, **Size**, **Style** (bold, italic, underline and colour), **Link**, **Case** (UPPERCASE and lowercase), **Text Align** (including justify, and top, middle or bottom), **List** (bullets, numbers and checklists), **Spacing** and **Letters**.
+
+Select some words inside an open box and the colour, size and style apply to those words alone, so a name at 64 and its description at 20 can share one box. Links go on words too: select them and press **Link**, or `Cmd / Ctrl + K` while typing. Typing `- ` at the start of a line starts a bullet list, and `1. ` a numbered one.
+
+### Image
+
+**Image** offers **Choose from Media Library**, **Upload from Computer** (Phone, Tablet or Device, depending on where you are) and **Find on /refs**, which searches the [/refs](https://therefs.org) film-frame library and saves what you pick to your media library ([Reference frames](/referenceframes)). Pick several pictures at once and CineLog asks whether to put them **On This Slide** or on **New Slides**, with how many **Per Slide**.
+
+The **Image** section of Format has **Replace**, **Crop** (or double-click the picture), **Fill** and **Fit**, **Flip Horizontal** and **Flip Vertical**, and **Link**, which makes the whole picture a link. **Adjustments**, folded under the picture's settings, has Temperature, Tint, Brightness, Contrast, Highlights, Shadows, Blacks, Invert, Vibrance, Saturation, Sharpness, Clarity and Vignette, with **Reset All**.
+
+You can also paste a picture onto the slide with `Cmd / Ctrl + V`, or drag picture files onto it. A few limits apply. Dropping files onto a slide works in the browser at app.cinelog.com only. Pasting a picture doesn't work on iPhone and iPad. Only PNG, JPEG, GIF, WebP and HEIC pictures go onto a slide. A pasted or dropped picture is uploaded to the project's media library like any other.
+
+### Video Link
+
+**Video Link** asks for a **YouTube or Vimeo Link** and puts the video on the slide as its poster with a play button. Pasting a YouTube or Vimeo link onto the slide opens the same dialog. Only those two sites work, and a start time in the link isn't kept.
+
+Where a video plays depends on where you are:
+
+- **In the editor**, a click only selects the video. Double-click it, or press **Play** in the **Video** section of Format, to play it. It plays inside its box in the browser at app.cinelog.com and on iPhone, iPad and Android. On Mac and Windows it opens in your web browser instead. It also opens in your browser when the video is rotated or small on screen, and in Firefox. **Open** in the Video section always opens it outside CineLog, in your browser or the video site's app.
+- **In Present**, a click on the video plays it the same way.
+- **On a shared link**, a click on the poster plays it right in the page.
+- **In the PDF**, the poster and its play button are a link to the video.
+
+The poster is saved to the project's media library when you insert the video. If you can't add files to the project's media, or you're offline, the video lands as a dark box with its title, and **Get Poster** fetches the poster later.
+
+### Gradient
+
+**Gradient** adds a box that fades one colour into another, or into nothing. Drag the round handles at its two ends to set where the fade starts and stops, and click a handle to change its colour. The **Gradient** section of Format sets the **Kind** (**Linear** or **Radial**) and the **Start** and **End** colours. Laid over a photo, a gradient fading to nothing makes room for a title.
+
+### Shape
+
+**Shape** has **Rectangle**, **Square**, **Ellipse**, **Circle**, **Line** and **Arrow**. Shapes take a **Fill**, an **Outline** with its width and **Style** (solid, dashed or dotted on rectangles and lines), and **Corners** on rectangles. Hold Shift while dragging a corner to make a square or a circle.
+
+### Table
+
+**Table** adds four rows by three columns with a header row. Double-click a cell to type, and `Tab` moves to the next cell (in the last cell it adds a row). While a cell is open, bars run along the table's top and left side: click a bar to select a column or row, drag it to move it, and use the **+** at the end to add one. Right-click a cell for **Insert Row Above**, **Delete Row**, **Insert Column Left** and the rest. Format has four tabs for a table: **Table**, **Cell**, **Text** and **Arrange**, so cells can have their own fill, borders, text style and alignment.
+
+### Opacity and Shadow on everything
+
+Every element has an **Opacity** slider and a **Shadow**: **None**, **Drop Shadow** or **Outer Glow**, each with its own Blur, Opacity and Color (and Offset and Angle for a drop shadow).
+
+## From This Project and Project Info
+
+The bottom of the Insert list brings the project's own material in:
+
+- **From This Project**, then **AV Script**: tick the shots you want (a scene's box ticks the whole scene), choose how many rows go **Per Slide** (1, 2, 3 or 6), and press **Insert**. Each row shows the shot's frame with its timing, VO and description, and the **Shot** section of Format switches other fields on, such as Dialogue, SFX, MX and GFX.
+- **From This Project**, then **Storyboard**: the same picker, with 4, 6 or 9 frames per slide. Each frame shows the shot's first PreVis image with its description, shot type and movement.
+- **From This Project**, then **Shooting Schedule**: tick the shoot days and the **Columns** (Day, Date, Location, Scenes, Pages, Cast). The days come in as a table on new slides, continued over as many as it needs, and **Summary Line** puts the number of shoot days, the first day and the wrap above it. Pages can only be shown once the script has passed Scene Lock.
+- **Project Info** lists the facts written in [Project Settings](#project-info-comes-from-project-settings): Title, Written By, Draft, Draft Date, Pages, Logline, Synopsis, Genre, Format, Comparable Titles, Director, Producer, Company, Contact Details, Estimated Budget, each character under **Characters**, and your own custom fields. Pick one and it lands as a text box (an image field lands as a picture). Items with nothing in them are greyed out.
+
+AV Script and Storyboard inserts build new slides after the slide you're on and say how many they added. One Undo takes them all away again.
+
+What these inserts put on the slide is a copy. Editing a shot, a schedule day or a project fact afterwards doesn't change slides you've already made, so you can rewrite a frame's description on the slide without touching the shot list. To pick up later changes, insert again.
+
+### Project Info comes from Project Settings
+
+The facts behind Project Info live in the **Advanced** section of **Project Settings**. On desktop and tablet, open the project switcher at the top of the sidebar and press **Settings** beside the current project. On a phone, tap **More**, then **Project Settings**. The section is folded until you press **Advanced**. Its groups are **Script**, **Story**, **Team**, **Budget**, **Characters** and **Custom Fields**. Title and Written By follow the script's title page until you type something of your own. Characters are the cast you've tagged in the [Breakdown](/breakdown), each with a short description. **Add Field** creates your own fields (Short Text, Long Text or Image) for things like a financing ask or a poster.
+
+## Arranging
+
+- **Snapping.** A moved or resized element snaps to the slide's edges and centre, to other elements, and to equal gaps between elements, with guides showing what it snapped to. While you resize, small labels show the size and the gap to the next element. Hold Cmd / Ctrl to place things freely.
+- **Align and distribute.** The **Arrange** section of Format has the stacking buttons (forward, backward, to front, to back), Lock, Duplicate and Delete, then **Align** (left, centre, right, top, middle, bottom) and **Distribute** (horizontally or vertically). One element aligns to the slide; several align to each other. Distribute needs three or more. The same commands are on the right-click menu.
+- **Lock.** A locked element can't be moved or resized by accident, which suits a background picture. Lock from Arrange or the right-click menu, or with `Cmd / Ctrl + L`; unlock with `Cmd / Ctrl + Option / Alt + L`. Click a locked element to select it.
+- **Rotate.** Drag the round handle below a selection. It sticks at 0°, 90°, 180° and 270°, and Shift turns in 15° steps. The **Position** section has an exact Rotation field. Lines and arrows turn by dragging their ends.
+- **Copy Style and Paste Style.** Right-click an element for **Copy Style**, then right-click others for **Paste Style** (`Cmd + Option + C` and `Cmd + Option + V`, `Ctrl + Alt + C` and `Ctrl + Alt + V` on Windows). It carries the look (font, size, colours, fills, outlines, picture adjustments, opacity and shadow) and never the content, size or position.
+- **Resizing several at once** scales everything in the selection together, text sizes included.
+- **Slide ratio.** **Display**, then **Slide Ratio**, changes the shape of every slide in the deck. Everything on the slides is scaled to fit, and one Undo puts it all back.
+
+## Colour
+
+Every colour field opens the same colour popup:
+
+- **Colors** is a fixed palette, and **In This Deck** lists the colours already used on the deck's slides.
+- **Saved** holds the deck's own saved colours. Press **+** (Save Color) to keep the colour you're on, up to 24. Everyone who edits the deck sees the same saved colours. Right-click a saved colour (long-press on touch) to **Remove** it.
+- The picker square, the hue strip, **Hex** and **Opacity** set any colour, and **None** clears it.
+- The eyedropper button in the Hex field (Pick Color from Slide) picks a colour off the slide itself. The popup closes while you pick, a magnifier follows the pointer and shows the colour under it, and a click takes that colour and opens the popup again with it. `Esc`, or a click outside the slide, cancels. On a phone the slide fills the screen for picking, with **Cancel** at the top.
+
+## Fonts
+
+Eight families are built in: Inter, Courier Prime, IBM Plex Sans Condensed, Montserrat, Raleway, Playfair Display, Lora and EB Garamond. Type in the **Font** menu's search to find close to two thousand more from Google Fonts. The first time anyone picks one, CineLog downloads it, so the pick needs a connection. After that the font works for your teammates, in the PDF and on the shared link. Typing the name of a common system font (Arial or Georgia, for example) suggests a free family drawn to the same measurements.
+
+Many fonts have no bold or no italic. In those, the bold or italic button is greyed out and says so, rather than faking the style. A few font kinds don't come out fully in a PDF: colour fonts lose their colours, and scripts such as Arabic, Hebrew, the Indic scripts and Thai aren't shaped correctly. The PDF export dialog names any of the deck's fonts this affects before you export.
+
+## Present, PDF, sharing and comments
+
+- **Present** plays the deck full screen, starting from the slide you're on. Option-click it (Alt-click on Windows) to start from the first slide.
+- **Export**, then **PDF**, makes one PDF page per slide. You choose the picture quality and which slides go in, and links on words, linked pictures and videos keep working in the PDF.
+- **Share** (the share icon on the bar) opens **Share Deck**, where you create a link that opens the deck in any browser, with no account needed. You decide whether people with the link can comment and whether they need a code, and you can revoke the link at any time.
+- **Comments** opens the deck's comments. Your team and, if you allow it, people with the link can comment on slides.
+
+All of this is covered step by step in [Presenting and sharing a deck](/guides/pitch-deck/presenting-and-sharing).
+
+## Hide Slide
+
+A slide you hide stays in the deck and in the editor, but it's left out of the shared link, skipped by Present, and left out of the PDF unless you ask for it. Hide a slide with the **Hide Slide** switch in Slide Settings, or right-click it in the slide list. A hidden slide keeps its number in the slide list, its thumbnail is dimmed with a crossed-out eye, and a small eye marker sits beside the Slide Settings button while it's on screen. **Show Slide**, in the same places, brings it back. See [Hide Slide](/guides/pitch-deck/presenting-and-sharing#hiding-a-slide) in the guide.
+
+## Undo
+
+**Undo** and **Redo** are the first two buttons on the bar, with `Cmd / Ctrl + Z` and `Cmd / Ctrl + Shift + Z`. Each deck has its own history of up to 200 steps. Undoing something you did on another slide shows you that slide first, and your Undo never takes back a teammate's change. While you're typing in a text box or a table cell, `Cmd / Ctrl + Z` undoes the typing.
+
+Deck changes show up in Updates like any other change, but they aren't reverted from there: Pitch Deck changes are undone in the deck. Deleting a deck, deleting a comment and revoking a link can't be undone. More about Undo across the app: [Undo, Redo and Updates](/undo).
+
+## Phone and tablet
+
+On a **phone** the deck has a bar at the top with the deck's name, Undo and Redo, **+** for Insert, and **⋯** (More) for Export, Share, Present, Comments, Slide Background, Slide Ratio and the zoom. Slides sit in a strip of thumbnails along the bottom; long-press it, or use its grid button, to open **All Slides**, where you reorder slides and use each slide's **⋯** for **Duplicate**, **Hide Slide** and **Delete**. Select an element and a bar takes the strip's place with **Style** (the formatting, as a sheet), **Duplicate**, **Delete** and **More**. Long-press the slide for the Insert list and the element menu. Tables on a phone add **Previous Cell** and **Next Cell** to the bar, since there's no Tab key. The editor stays upright on a phone; Present can turn sideways.
+
+On a **tablet** the editor looks as it does on a computer. **Display** has **Move Elements on Touch** with two choices: **Select, Then Drag** (the default: tap to select, then drag to move) or **Long-Press, Then Drag**. Touch has no Shift key, so use the **1:1** button in Position for a square or circle.
+
+## Who can use it
+
+Pitch Deck access is given separately from the other tools. The project owner always has it, and only the project owner can give it to a role, as View or Edit. A role with full access to the project doesn't get the Pitch Deck unless the owner ticks it. See [Roles and access](/guides/roles-and-access).
+
+- **View** opens every deck of the project, presents it, reads and writes comments, and shows Project Settings' Advanced facts read-only.
+- **Edit** adds everything else: creating, editing, renaming and deleting decks, hiding slides, exporting the PDF, sharing the link, saving templates, and editing the Advanced facts.
+
+## Free plan
+
+On the free plan each project can have 1 pitch deck; see [What the free plan includes](/guides/free-plan).
+
+## If this isn't working
+
+*"Pitch Deck isn't in my sidebar."* Your role doesn't have Pitch Deck access. Ask the project owner; full access to the project doesn't include it.
+
+*"I changed a shot, but the storyboard slide still shows the old version."* Expected. Inserted shots, frames and facts are copies. Insert them again to pick up the change.
+
+*"My video opens in the browser instead of playing on the slide."* That's how it works on Mac and Windows, in Firefox, and for a rotated or small video. It plays inside the slide in the browser at app.cinelog.com (other than Firefox) and on iPhone, iPad and Android.
+
+*"The Bold button is greyed out."* The font has no bold. Pick another font, or one of the built-in families.
+
+<Aside type="note">
+The Pitch Deck works on Mac, Windows, iPhone, iPad, Android and in the browser at app.cinelog.com.
+</Aside>

@@ -1,72 +1,82 @@
 ---
 title: Storyboards
-lastUpdated: 2026-07-11
-description: "Visuelle Planungswerkzeuge, mit denen du Szenen entwerfen und deine kreative Vision visualisieren kannst."
+lastUpdated: 2026-12-08
+description: "Visuelle Planungswerkzeuge, mit denen du Szenen ausarbeitest und deine kreative Vision sichtbar machst."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Die Storyboard-Funktion von CineLog ist eine visuelle Erweiterung deiner linearen Einstellungsliste. Sie bietet einen dedizierten Arbeitsbereich zum Planen, Sequenzieren und Reviewen der visuellen Komposition deiner Produktion über intuitive Layouts. Storyboards sind kein separater Datensatz – sie sind eine visuelle Darstellung derselben Einstellungs-Daten. Jedes Panel im Storyboard ist 1:1 mit einer Einstellung in deiner linearen Einstellungsliste verknüpft.
+Die Storyboard-Funktion von CineLog ist eine visuelle Erweiterung deiner linearen Einstellungsliste. Sie bietet einen eigenen Bereich, um die Bildgestaltung deiner Produktion in übersichtlichen Layouts zu planen, zu ordnen und durchzusehen. Storyboards sind kein eigener Datensatz, sondern eine bildorientierte Darstellung genau derselben Einstellungsdaten. Jedes Panel im Storyboard gehört 1:1 zu einer Einstellung in deiner linearen Einstellungsliste.
 
-## Kern-Fähigkeiten
+## Kernfunktionen
 
 <CardGrid>
-<Card title="Mehrere Perspektiv-Layouts">
-  Betrachte dein Storyboard horizontal (lineare Ansicht), nach Szene gruppiert (Szenen-/Rasteransicht) oder im Vollbild auf Mobilgeräten.
+<Card title="Mehrere Layouts">
+  Sieh dein Storyboard horizontal (Linear View), nach Szene gruppiert (Scene/Grid View) oder im Vollbild auf Mobilgeräten.
 </Card>
 
-<Card title="Medienreiche Panels">
-  Unterstützung für mehrere Bild-Uploads pro Einstellungs-Panel. Das erste Bild dient als Titelbild, die Alternativen sind einen Wischer entfernt.
+<Card title="Panels mit mehreren Bildern">
+  Mehrere Bilder pro Einstellungs-Panel, hochgeladen, aus deiner Medienbibliothek gewählt oder auf /refs gefunden. Das erste Bild dient als Titelbild, und die Alternativen sind einen Wisch entfernt.
 </Card>
 
-<Card title="Drag-and-Drop-Sequenzierung">
-  Ordne Einstellungen visuell um. Änderungen werden sofort zurück in deine Einstellungsliste synchronisiert.
+<Card title="Reihenfolge per Drag-and-Drop">
+  Ordne Einstellungen visuell um. Änderungen werden sofort in deine Einstellungsliste zurücksynchronisiert.
 </Card>
 
-<Card title="Anpassbare Präsentation">
-  Über die Anzeige-Einstellungen kannst du tiefgreifend anpassen, wie Panels gerendert werden. Im Rasteransicht-Modus lässt sich die Spaltenanzahl explizit einstellen (1 bis 10). Im linearen Modus definierst du die exakte Panel-Breite. Du kannst außerdem den Abstand zwischen Panels global anpassen.
+<Card title="Anpassbare Darstellung">
+  Über die Display Settings passt du genau an, wie Panels dargestellt werden. Im Grid-Modus stellst du die Spaltenzahl ein (1 bis 10). Im Linear-Modus legst du die exakte Panel-Breite fest. Den Abstand zwischen den Panels kannst du ebenfalls global anpassen.
 </Card>
 </CardGrid>
 
-## Detaillierte Nutzung & Workflows
+## Nutzung & Workflows im Detail
 
-### Inhalte hochladen & verwalten
+### Bilder hinzufügen & verwalten
 
-Antippen zum Hochladen
+Ein Bild hinzufügen
 
-Tippe auf den Bildbereich eines Panels, um Medien hochzuladen. Der Bild-Picker deines Geräts öffnet sich – die Fotogalerie auf dem Smartphone, der Datei-Browser auf dem Desktop – und die Bilder werden direkt auf diese Einstellung hochgeladen.
+Tippe auf den Bildbereich eines leeren Panels. CineLog fragt, woher das Bild kommt, in einem kleinen Menü an der Stelle, an der du geklickt hast (auf dem Smartphone ein Sheet):
 
-Durch Sequenzen scrubben
+- **Choose from Media Library** (Aus der Medienbibliothek wählen) öffnet den PreVis-Dialog der Einstellung auf dem Tab **Library**, mit deiner ganzen Workspace-Bibliothek. Wähle Bilder aus beliebigen Projekten oder Ordnern und drücke **Choose**.
+- **Upload from Computer** (Vom Computer hochladen) öffnet die Dateiauswahl deines Geräts (dort steht Phone, Tablet oder Device, passend zu deinem Gerät). Die Bilder werden zu dieser Einstellung hochgeladen und erscheinen im [Medien-Explorer](/de/mediaexplorer) des Projekts.
+- **Find on /refs** (Auf /refs finden) durchsucht die Bibliothek von Filmbildern auf [/refs](https://therefs.org), und die Frames, die du hinzufügst, werden zu den Bildern der Einstellung. Siehe [Referenzbilder](/de/referenceframes).
 
-Wenn du mehrere Bilder zu einem einzigen Panel hochlädst, tippe nahe den Rändern des Panels, um durch die Sequenz zu blättern, oder tippe in die Mitte, um die erweiterte Ansicht zu öffnen.
+Ein Bild ist eine Datei in deiner Bibliothek, dasselbe Bild kann also auf mehreren Einstellungen und in anderen Projekten liegen, ohne zweiten Upload.
+
+Die Bilder eines Panels verwalten
+
+Bei einem Panel, das schon Bilder hat, tippst du auf die Mitte des Bildes, um die erweiterte Ansicht zu öffnen, und drückst **Manage PreVis** (PreVis verwalten). Auf dem Smartphone tippst du doppelt auf das Bild. Der PreVis-Dialog zeigt die eigenen Bilder der Einstellung auf einem Tab und die **Library** auf dem anderen, mit dem Upload-Button und **Find on /refs** oben. Halte ein Bild gedrückt, um es in eine neue Reihenfolge zu ziehen. **Unassign Selected (N)** (Zuweisung der Auswahl aufheben) nimmt Bilder von der Einstellung und lässt sie in der Bibliothek.
+
+Durch Sequenzen blättern
+
+Wenn du mehrere Bilder zu einem einzelnen Panel hochlädst, tippe nahe an den Rändern des Panels, um durch die Sequenz zu blättern, oder tippe auf die Mitte, um die erweiterte Ansicht zu öffnen.
 
 Titelbild
 
-Das erste Bild in der Reihenfolge eines Panels ist das Titelbild, das in der Rasteransicht angezeigt und in PDF-Exporte aufgenommen wird. Ordne die Bilder eines Panels um, um festzulegen, welches das Titelbild ist.
+Das erste Bild in der Reihenfolge eines Panels ist das Titelbild, das in der Grid-Ansicht gezeigt und in PDF-Exporte aufgenommen wird. Ordne die Bilder eines Panels im PreVis-Dialog um, um zu ändern, welches das Titelbild ist.
 
-### Mit den Ansichten arbeiten
+### Mit Ansichten arbeiten
 
-#### Lineare Ansicht (Desktop/Tablet)
+#### Linear View (Desktop/Tablet)
 
-Eine horizontale Zeitleiste. Du kannst den Zoom anpassen, um ~2 große Panels oder ~4 kleinere Panels auf dem Bildschirm zu sehen. Linear dient dem Reviewen der Sequenz – das Umordnen per Drag erfolgt in der Rasteransicht, nicht hier.
+Eine horizontale Zeitleiste. Du kannst den Zoom so einstellen, dass etwa 2 große oder etwa 4 kleinere Panels auf dem Bildschirm zu sehen sind. Linear ist zum Durchsehen der Abfolge da. Das Umordnen per Ziehen geschieht in der Grid-Ansicht, nicht hier.
 
-#### Szenen-/Rasteransicht
+#### Scene / Grid View
 
-Öffnet ein vertikales Raster (bis zu 10 Spalten) der Einstellungen deines ganzen Projekts, nach Szene gruppiert mit Markern zwischen den Szenen. Das bietet einen exzellenten Überblick über deine Coverage, und hier findet das Umordnen statt – lange auf eine Karte drücken und ziehen, sie in den Bereich einer anderen Szene ablegen, um sie dorthin zu verschieben. Das Umordnen wendet sich auf die zugrundeliegenden Einstellungen an, sodass die Einstellungs-Buchstaben sich entsprechend aktualisieren.
+Öffnet ein vertikales Raster (bis zu 10 Spalten) mit den Einstellungen deines ganzen Projekts, nach Szene gruppiert, mit Markierungen zwischen den Szenen. Das gibt einen sehr guten Überblick über deine Auflösung, und hier wird auch umgeordnet: Drücke lange auf eine Karte und ziehe sie, und lass sie im Abschnitt einer anderen Szene fallen, um sie dorthin zu verschieben. Das Umordnen gilt für die zugrunde liegenden Einstellungen, die Einstellungsbuchstaben passen sich also an.
 
-## Profi-Tipps & Plattform-Spezifika
+## Profi-Tipps & Plattform-Besonderheiten
 
 ### Lineares Karussell auf dem Smartphone
 
-Auf dem Smartphone verwandelt sich die lineare Ansicht in ein vollseitiges, wischbares Karussell. Direkt auf dem **Bildbereich** zu wischen, wechselt durch mehrere Bilder, die zu dieser spezifischen Einstellung hochgeladen wurden. Im **Metadatenbereich** unten zu wischen, navigiert komplett zur nächsten oder vorherigen Einstellung.
+Auf Smartphones wird die lineare Ansicht zu einem seitenfüllenden, wischbaren Karussell. Ein Wisch direkt auf dem **Bildbereich** blättert durch mehrere Bilder, die zu dieser Einstellung hochgeladen wurden. Ein Wisch auf dem **Metadatenbereich** unten wechselt zur nächsten oder vorherigen Einstellung.
 
 ### Doppeltippen zum Bearbeiten (Mobil)
 
-Auf Smartphones benötigen alle tippbaren Felder ein **Doppeltippen** zum Bearbeiten, um versehentliche Änderungen beim Wischen zu vermeiden. Tablets und Desktops verlassen sich auf einen einzelnen Tipp.
+Auf Smartphones brauchen alle antippbaren Felder ein **Doppeltippen** zum Bearbeiten, damit beim Wischen keine versehentlichen Änderungen passieren. Tablets und Desktops arbeiten mit einfachem Tippen.
 
-### Previsualisierungs-Seitenverhältnisse
+### PreVis-Seitenverhältnisse
 
-Storyboard-Ansichten rendern deine Bilder automatisch in ihrem tatsächlichen, vom Nutzer gewählten Seitenverhältnis, einschließlich hoher vertikaler Formate wie 9:16 (TikTok/Reels-Format), ohne zu beschneiden.
+Storyboard-Ansichten zeigen deine Bilder automatisch in ihrem tatsächlichen, von dir gewählten Seitenverhältnis, auch hohe vertikale Formate wie 9:16, ohne Beschnitt.
 
 ### Professioneller PDF-Export
 
-Erstelle saubere, produktionsfertige PDF-Bögen direkt aus deinen Storyboard-Ansichten. Drücke `Cmd+P`, um einen PDF-Export zu konfigurieren – mit Reglern für Seitenverhältnis, Bildanpassung, Spalten pro Seite, Seitengröße, Szenenbereich und Abstand. Jedes Panel rendert sein Bild zusammen mit den Metadaten der Einstellung.
+Erzeuge saubere, produktionsfertige PDF-Bögen direkt aus deinen Storyboard-Ansichten. **Export** in der Leiste oder `Cmd / Ctrl + P` öffnet **Export Storyboard**, mit Einstellungen für Seitenverhältnis, Bildanpassung, Spalten pro Seite, Seitenausrichtung, Szenenbereich und Abstände. Jedes Panel zeigt sein Bild zusammen mit den Metadaten der Einstellung.

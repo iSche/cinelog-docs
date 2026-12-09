@@ -1,37 +1,41 @@
 ---
 title: AV Script
-lastUpdated: 2026-07-11
-description: "Write two-column Audio/Visual commercial scripts, time them to the second, and run client review rounds — all in sync with your Shot List."
+lastUpdated: 2026-12-08
+description: "Write two-column Audio/Visual commercial scripts, time them to the second, and run client review rounds, all in step with your Shot List."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-The CineLog AV Script is the classic two-column commercial and advertising script: Audio on the left, Visual on the right, one row per beat. Add rows directly in the script, or plan shots in your Linear Shot List — the two stay in sync in both directions, so the script always matches your shot planning. Each project has exactly one AV Script, and the whole tool is built around the client-review loop: write, time, send, collect per-row approvals, and iterate until final sign-off.
+The CineLog AV Script is the classic two-column commercial and advertising script: Audio on the left, Visual on the right, one row per beat. Add rows directly in the script, or plan shots in your Linear Shot List. The two stay in step in both directions, so the script always matches your shot planning. Each project has exactly one AV Script, and the whole tool is built around the client-review loop: write, time, send, collect per-row approvals, and iterate until final sign-off.
 
-## Core Capabilities
+## What it does
 
 <CardGrid>
 <Card title="Two-Column Script Rows">
-  The Audio column carries **VO**, **SFX**, **MX**, and **DIALOGUE** tags, each with its own rich text (bold, italic, and clickable links). The Visual column pairs the shot description — shared with the Shot List — with GFX overlays (**Lower Third**, **Super**, **Full Screen**, **Bug**, **End Card**) and a PreVis image.
+  The Audio column carries **VO**, **SFX**, **MX**, and **DIALOGUE** entries, each with its own rich text (bold, italic, and clickable links). The Visual column pairs the shot description, shared with the Shot List, with GFX overlays (**Lower Third**, **Super**, **Full Screen**, **Bug**, **End Card**) and a PreVis image.
 </Card>
 
 <Card title="Time-Aware Writing">
-  Every row carries an MM:SS duration, and the header shows the live running total against your target. Pick a preset spot length (:15, :30, :45, :60, :90) or set a custom target — the total turns red the moment you run over.
+  Every row carries a minutes-and-seconds duration, and the bar shows the running total against your target. Pick a preset spot length (15s, 30s, 45s, 60s, 90s) or set a **Custom** target. The total turns red the moment you run over.
 </Card>
 
 <Card title="Client Review Links">
-  Send the script to a client as a review link on share.cinelog.com. Choose **View only** or **Comment & Approve** access, optionally protect the link with an access code, and the reviewer opens it in any browser — no CineLog account needed.
+  Send the script to a client as a review link. Choose **View Only** or **Comment & Approve** access, optionally turn on **Require Access Code**, and the reviewer opens it in any browser without a CineLog account.
 </Card>
 
 <Card title="Row Status Workflow">
-  Each row moves through **Draft**, **Review**, **Approved**, and **Rewrite**. Clients decide row by row — approve, request a rewrite, or leave a comment — and can approve the entire document in one action when everything looks right.
+  Each row moves through DRAFT, REVIEW, APPROVED, and REWRITE. Clients decide row by row (approve, request a rewrite, or leave a comment) and can approve the entire document in one action when everything looks right.
 </Card>
 
-<Card title="Professional PDF Export">
-  Hit `Cmd / Ctrl + P` to open the PDF export: an A4 two-column layout with row numbers and timings, rich Audio and Visual text with clickable links, and PreVis images. Internal statuses and comments stay out of the export, so the pages are always client-ready.
+<Card title="PDF Export">
+  Press **Share**, or `Cmd / Ctrl + P`, and the dialog opens on **Export**. **Export PDF** saves an A4 portrait, two-column PDF with row numbers and timings, rich Audio and Visual text with clickable links, and PreVis images. Row statuses and comments stay out of the export, so the pages are client-ready.
+</Card>
+
+<Card title="Undo and Redo">
+  **Undo** and **Redo** are the first two icons at the left end of the bar, and `Cmd / Ctrl + Z` and `Cmd / Ctrl + Shift + Z` do the same. See [Undo, Redo and Updates](/undo).
 </Card>
 </CardGrid>
 
-## Detailed Usage & Workflows
+## Working through a script
 
 <Steps>
 <ol>
@@ -40,60 +44,62 @@ The CineLog AV Script is the classic two-column commercial and advertising scrip
 
 **Draft your rows**
 
-Click **Add row** to create a beat, or open a project that already has a Linear Shot List — every shot appears as a row automatically. Enable the audio tags each beat needs, write the copy, describe the visual, and layer on GFX.
+Click **Add row** on the bar, or press `Cmd / Ctrl + N`. On an empty script the first row appears at once, in scene 1. After that, the **Add New Shot** dialog asks which scene the row goes in, so a row can go anywhere, not only at the end. A project that already has a Linear Shot List shows every shot as a row automatically. Turn on the audio entries each beat needs, write the copy, describe the visual, and layer on GFX.
 
 </li>
 <li>
 
 **Set durations and a target**
 
-Give each row an MM:SS duration and pick a target length from the header badge. The running total updates as you write, so you know immediately when a :30 spot is drifting toward :34.
+Give each row a duration and pick a target length from the time readout in the middle of the bar. The running total updates as you write, so you know immediately when a 30-second spot is drifting toward 34.
 
 </li>
 <li>
 
 **Send for review**
 
-Open **Share**, create a review link with **Comment & Approve** access, and hit **Send for review**. This starts a review round: every row resets to Review, and the client receives the link — with the access code in the same email, if you enabled one.
+Press **Share** and switch to **Share Link**. Pick **Comment & Approve** under **Link Access**, press **Create Link**, type the client's address in **Recipient Email**, and press **Send for Review**. This starts a review round: every row resets to REVIEW, and the client receives the link, with the access code in the same email if you turned one on.
 
 </li>
 <li>
 
 **The client reviews row by row**
 
-On the review site, the client approves each row, requests a rewrite, or leaves comments — and any new comment automatically flags the row for Rewrite. When every row is addressed, they hit **Send responses** and your team gets a summary email.
+On the review site, the client approves each row, requests a rewrite, or leaves comments. Any new comment flags the row for REWRITE on its own. When they're done, they press **Send responses** and your team gets a summary email.
 
 </li>
 <li>
 
 **Address feedback and send a new round**
 
-Rewrite the flagged rows in the app and hit **Send for review** again. Each round gives the client a clean slate — they see only the current round's comments — while your team keeps the full comment history across every round in-app.
+Rewrite the flagged rows in the app and press **Send for Review** again. Each round gives the client a clean slate, showing only the current round's comments, while your team keeps the full comment history across every round in the app.
 
 </li>
 <li>
 
 **Final whole-document approval**
 
-When the client hits **Approve entire document**, every row is approved at once and the review link locks read-only. That's the sign-off — the review link stays read-only for the client until you start another round.
+When the client presses **Approve entire document**, every row is approved at once and the review link turns read-only for the client until you start another round. If every row is approved but the client hasn't approved the document as a whole, the bar shows **Sign-Off Pending**.
 
 </li>
 
 </ol>
 </Steps>
 
-## Integrated Data Ecosystem
+On the free plan, each project can send its AV Script for review 3 times; see [the free plan](/guides/free-plan).
 
-The AV Script and the Linear Shot List stay in sync in both directions. Add a row in the AV Script and a shot appears in the Shot List; add a shot in the Linear [Shot List](/shotlist) and a row appears in the AV Script. Reordering, descriptions, and PreVis images flow both ways instantly — the same PreVis images also power your [Storyboards](/storyboards).
+## The Shot List connection
+
+The AV Script and the Linear Shot List stay in step in both directions. Add a row in the AV Script and a shot appears in the Shot List; add a shot in the Linear [Shot List](/shotlist) and a row appears in the AV Script. Order, descriptions, and PreVis images are shared, and the same PreVis images also show in your [Storyboards](/storyboards).
 
 <Aside type="tip">
-Deleting an AV Script row deletes the shot from the Shot List too — the confirmation dialog reminds you before you commit.
+Deleting an AV Script row deletes the shot from the Shot List too. The confirmation says so before anything is removed.
 </Aside>
 
-<Aside type="tip" title="Offline-Ready Writing">
-Writing, timing, and commenting all work fully offline and sync when you reconnect. Only the sharing actions — creating the link, sending a round — need a connection, and the review website itself is online-only for your client.
+<Aside type="tip" title="Working offline">
+Writing, timing, and commenting all work offline and sync when you reconnect. Only the sharing actions (creating the link, sending a round) need a connection, and the review site itself is online-only for your client.
 </Aside>
 
-Display Settings cover Show PreVis, the PreVis aspect ratio, and the shot numbering format — the aspect ratio and numbering format are shared with the Shot List, so the script always matches the rest of your project.
+**Display** on the bar covers **Shot Numbers**, **Show PreVis**, and **Date Format**, plus **PreVis Aspect Ratio** while PreVis is shown. The shot numbering and the aspect ratio are shared with the Shot List, so the script always matches the rest of your project.
 
 Ready to write? Start with [AV Script essentials](/guides/av-script/essentials), then learn the full review loop in [Client review](/guides/av-script/client-review).

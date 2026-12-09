@@ -1,0 +1,78 @@
+---
+title: Fotogramas de Referencia (/refs)
+lastUpdated: 2026-12-08
+description: "Busca en la biblioteca de fotogramas de películas /refs dentro de CineLog, filtra por tipo de plano, luz, color y más, y añade los fotogramas que elijas a un hueco de PreVis, a una diapositiva de un pitch deck o a tu biblioteca de medios."
+---
+import { Aside } from '@astrojs/starlight/components';
+
+[/refs](https://therefs.org) es una biblioteca de fotogramas de películas hecha para encontrar referencias visuales, y un socio de CineLog. Su búsqueda está integrada en CineLog: donde eliges una imagen para un plano, un deck o tu biblioteca, **Find on /refs** (buscar en /refs) abre la biblioteca /refs, y los fotogramas que eliges llegan a tu [biblioteca de medios](/es/mediaexplorer) como cualquier archivo que hayas subido. Cuando necesitas un fotograma para un hueco de PreVis, un plano o una diapositiva de tu deck, puedes encontrarlo sin salir de la app.
+
+Buscar necesita conexión a internet.
+
+## Dónde encontrarlo
+
+**Find on /refs** está junto a la subida en estos sitios:
+
+- **Un hueco de PreVis vacío** en la Lista de Planos, el Storyboard o el Guion AV. Al tocar el hueco se pregunta de dónde viene la imagen: **Choose from Media Library** (elegir de la biblioteca de medios), **Upload from Computer** (subir desde el ordenador, con el nombre del dispositivo en el que estás) o **Find on /refs**.
+- **El diálogo de PreVis de un plano**, que se abre con **Manage PreVis Files** en la Lista de Planos o con **Manage PreVis** en el Storyboard: el botón **Find on /refs** junto al botón de subida, arriba.
+- **El Explorador de Medios**: la última fila del menú **Upload** (subir) de la barra de herramientas. En un teléfono, la lista del botón de subida.
+- **Un pitch deck**: **Insert** (insertar), después **Image** (imagen), y el selector de imágenes que se abre cuando reemplazas una imagen.
+- **El selector de archivos** que se abre desde un campo de imagen en Project Info: el botón **Find on /refs** junto al botón de subida, arriba. En un pitch deck el selector lo omite, porque el selector de imágenes propio del deck ya lo ofrece.
+
+No se ofrece donde un fotograma de película no tiene sentido: los logotipos de las órdenes de rodaje, las fotos de perfil, las imágenes de un mensaje de orden de rodaje y las imágenes de una plantilla de deck.
+
+Lo ves cuando tu rol en el proyecto incluye /refs y tienes permiso para añadir archivos en ese sitio. El propietario del proyecto siempre tiene /refs. Para todos los demás es una fila propia en el acceso de un rol, y **Full access** (acceso completo) no lo incluye: consulta [Roles y acceso](/es/guides/roles-and-access).
+
+## Buscar
+
+/refs se abre con un campo de búsqueda y **Filters** (filtros) al lado. Escribe lo que buscas: un plano, un ambiente, el título de una película o el nombre de una persona. En un plan de pago los resultados siguen lo que escribes. `Enter` busca al instante. Se cargan más fotogramas a medida que te desplazas.
+
+**Filters** abre el panel de filtros bajo la búsqueda. Cada filtro ofrece sus valores como chips. Haz clic en un chip una vez para incluirlo, otra vez para excluirlo donde el filtro lo permite, y una tercera vez para quitarlo. Los filtros activos se alinean junto a la búsqueda como chips que puedes quitar uno a uno, con **Clear All** (borrar todo) después de ellos. **Clear Filters** (borrar filtros), en la parte superior del panel, hace lo mismo. En un teléfono, **Filters** abre las mismas opciones como un panel inferior.
+
+El panel ofrece, en este orden:
+
+- **Kind** (tipo): Feature film, Short film, Series, Commercial o Music video.
+- **Year** (año): un intervalo de años.
+- **Picture size** (tamaño de imagen): **Below HD**, **HD and up** o **4K**, de uno en uno. Elige **HD and up** o **4K** cuando el fotograma tenga que aguantar a pantalla completa en una diapositiva.
+- **Shot type** (tipo de plano), **Light quality** (calidad de la luz), **Interior or exterior**, **Time of day** (momento del día), **People** (personas), **Color tone** (tono de color), **Color hue** (matiz) y **Genre** (género). La lista de Genre sigue al Kind que elegiste: géneros de cine y series, géneros de videoclip, o sectores para comerciales.
+- Después **Location type** (tipo de localización), **Light type** (tipo de luz), **Contrast**, **Light direction** (dirección de la luz), **Camera angle** (ángulo de cámara), **Composition**, **Lens** (lente), **Optical format** (formato óptico), **Aspect ratio** (relación de aspecto), **Animation** y **Tags** (etiquetas).
+
+En un ordenador o una tablet, el enlace **therefs.org** de la esquina abre el sitio de /refs en tu navegador. En un teléfono, toca el nombre **/refs** en la parte superior del panel.
+
+## Mirar más de cerca
+
+Haz clic en un fotograma para abrirlo más grande, con su título y los datos que /refs tiene de él: el año, el tipo de título, el director, el director de fotografía, el tamaño de imagen y los detalles del fotograma. **More from This Title** (más de este título) limita la búsqueda a fotogramas de la misma película.
+
+Bajo el fotograma, **Similar Frames** (fotogramas similares) muestra fotogramas que se le parecen. Abre uno de ellos de la misma manera. **Back to Grid** (volver a la cuadrícula) regresa a tus resultados. Cuando /refs no tiene fotogramas similares, la sección no se muestra.
+
+## Añadir fotogramas
+
+Cada fotograma tiene una marca de verificación redonda en su esquina superior derecha. Haz clic en ella para elegir el fotograma, en la cuadrícula o en la vista ampliada. La barra de abajo cuenta lo que has elegido y ofrece **Select All** (seleccionar todo), **Unselect All** (deseleccionar todo) y **Add 3** (añadir 3, el número sigue a tu elección). Puedes añadir hasta 20 fotogramas cada vez. Donde solo cabe una imagen, como al reemplazar una imagen, eliges un fotograma y el botón dice **Add**.
+
+La primera vez que añades, CineLog muestra el aviso de /refs, **Before your first download** (antes de tu primera descarga). Te recuerda que los fotogramas siguen perteneciendo a los titulares de sus derechos y que una descarga no te da ninguna licencia sobre ellos, y enlaza a las condiciones de /refs. Marca la casilla y pulsa **Download** (descargar) para seguir. **Not now** (ahora no) no añade nada. El aviso aparece una sola vez. **Disclaimer** (aviso legal), en la barra de abajo, muestra el mismo texto en cualquier momento.
+
+Mientras se añaden los fotogramas, la barra muestra por dónde va ("Adding 3 of 7"). Si nada se mueve durante 30 segundos, aparece **Stop** (detener). Los fotogramas ya añadidos se quedan. Un fotograma que /refs no puede entregar se salta y se nombra al final, y su vista ampliada dice "This frame can't be added yet."
+
+## Dónde llegan los fotogramas
+
+- **Desde el Explorador de Medios**: a la carpeta que tienes abierta.
+- **Desde el selector de archivos**: a la carpeta abierta en el selector. Los fotogramas pasan a ser tu elección, y el selector se cierra.
+- **Desde un hueco de PreVis vacío**: al nivel superior de los archivos del proyecto, y quedan como PreVis del plano.
+- **Desde el diálogo de PreVis**: al plano. Desde la pestaña **Library** (biblioteca) también llegan a la carpeta abierta ahí, y el diálogo pasa a la pestaña con las imágenes propias del plano.
+- **Desde un pitch deck**: al nivel superior de los archivos del proyecto, y quedan colocados en la diapositiva.
+
+A partir de ahí un fotograma es un archivo normal de tu biblioteca. Puedes moverlo, usarlo en otro proyecto, compartirlo o eliminarlo como cualquier cosa que hayas subido, y cuenta para el almacenamiento de tu espacio de trabajo. La página **Updates** (actualizaciones) del proyecto anota los fotogramas añadidos desde /refs.
+
+## Planes
+
+Todos los planes de pago incluyen búsquedas ilimitadas en /refs.
+
+En el plan gratuito, tu cuenta recibe 20 búsquedas gratis, una sola vez. Una línea bajo la búsqueda cuenta las que quedan ("14 free searches left"). Con las búsquedas gratis, escribir por sí solo no busca: pulsa `Enter` o la flecha del final del campo. Cada búsqueda nueva gasta una: palabras nuevas, un filtro cambiado, o **More from This Title**. Cargar más fotogramas de la misma búsqueda, abrir un fotograma, sus **Similar Frames** y añadir fotogramas no gastan ninguna.
+
+Cuando se han usado las 20, /refs muestra "Thousands of titles, millions of frames" con un mensaje para mejorar el plan en lugar de la búsqueda. Si puedes comprar un plan para el espacio de trabajo, **Upgrade** (mejorar el plan) abre la página Subscription. A todos los demás se les pide que el propietario del espacio de trabajo mejore el plan. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
+
+<Aside>
+Los fotogramas de /refs son referencias, para planificar el aspecto de tus propios planos y enseñárselo a tu equipo. Trátalos como describe el aviso de /refs: pertenecen a los titulares de sus derechos y están ahí para referencia, investigación, estudio y educación.
+</Aside>
+
+Lee más sobre la colaboración: [CineLog x /refs](https://cinelog.com/es/articles/cinelog-x-refs/).

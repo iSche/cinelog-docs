@@ -1,99 +1,105 @@
 ---
 title: AV-Skript
-lastUpdated: 2026-07-11
-description: "Schreibe zweispaltige Audio/Visual-Werbeskripte, time sie sekundengenau und führe Kundenfreigabe-Runden durch – alles synchron mit deiner Einstellungsliste."
+lastUpdated: 2026-12-08
+description: "Schreibe zweispaltige Audio/Visual-Werbeskripte, time sie sekundengenau und führe Kundenfreigabe-Runden durch, alles im Gleichschritt mit deiner Einstellungsliste."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Das CineLog AV-Skript ist das klassische zweispaltige Skript für Werbung und Commercials: Audio links, Visual rechts, eine Zeile pro Beat. Füge Zeilen direkt im Skript hinzu oder plane Einstellungen in deiner linearen Einstellungsliste – die beiden bleiben in beide Richtungen synchron, das Skript passt also immer zu deiner Einstellungs-Planung. Jedes Projekt hat genau ein AV-Skript, und das ganze Tool ist um den Kundenfreigabe-Loop herum gebaut: schreiben, timen, senden, Freigaben pro Zeile einsammeln und iterieren bis zum finalen Sign-off.
+Das AV-Skript von CineLog ist das klassische zweispaltige Skript für Werbung und Commercials: Audio links, Visual rechts, eine Zeile pro Beat. Füge Zeilen direkt im Skript hinzu oder plane Einstellungen in deiner linearen Einstellungsliste. Die beiden bleiben in beide Richtungen im Gleichschritt, das Skript passt also immer zu deiner Einstellungsplanung. Jedes Projekt hat genau ein AV-Skript, und das ganze Werkzeug ist um die Schleife der Kundenfreigabe herum gebaut: schreiben, timen, senden, Freigaben pro Zeile einsammeln und wiederholen bis zur endgültigen Abnahme.
 
-## Kernfunktionen
+## Was es kann
 
 <CardGrid>
 <Card title="Zweispaltige Skript-Zeilen">
-  Die Audio-Spalte trägt **VO**-, **SFX**-, **MX**- und **DIALOGUE**-Tags, jeder mit eigenem Rich Text (fett, kursiv und klickbare Links). Die Visual-Spalte kombiniert die Einstellungs-Beschreibung – geteilt mit der Einstellungsliste – mit GFX-Overlays (**Lower Third**, **Super**, **Full Screen**, **Bug**, **End Card**) und einem PreVis-Bild.
+  Die Audio-Spalte trägt Einträge für **VO**, **SFX**, **MX** und **DIALOGUE**, jeder mit eigenem Rich Text (fett, kursiv und klickbare Links). Die Visual-Spalte verbindet die Einstellungsbeschreibung, die sie mit der Einstellungsliste teilt, mit GFX-Overlays (**Lower Third**, **Super**, **Full Screen**, **Bug**, **End Card**) und einem PreVis-Bild.
 </Card>
 
-<Card title="Zeitbewusstes Schreiben">
-  Jede Zeile trägt eine MM:SS-Dauer, und der Header zeigt die laufende Gesamtdauer gegen dein Ziel. Wähle eine voreingestellte Spotlänge (:15, :30, :45, :60, :90) oder setze ein eigenes Ziel – die Gesamtdauer wird rot, sobald du drüber bist.
+<Card title="Schreiben mit Blick auf die Zeit">
+  Jede Zeile trägt eine Dauer in Minuten und Sekunden, und die Leiste zeigt die laufende Gesamtdauer gegenüber deinem Ziel. Wähle eine voreingestellte Spotlänge (15s, 30s, 45s, 60s, 90s) oder setze ein Ziel mit **Custom** (eigene Länge). Die Gesamtdauer wird rot, sobald du darüber liegst.
 </Card>
 
 <Card title="Review-Links für Kunden">
-  Schicke das Skript als Review-Link auf share.cinelog.com an einen Kunden. Wähle **View only**- oder **Comment & Approve**-Zugriff, schütze den Link optional mit einem Zugangscode, und der Reviewer öffnet ihn in jedem Browser – kein CineLog-Konto nötig.
+  Schicke das Skript als Review-Link an einen Kunden. Wähle den Zugriff **View Only** (Nur ansehen) oder **Comment & Approve** (Kommentieren & freigeben), schalte auf Wunsch **Require Access Code** (Zugangscode verlangen) ein, und der Kunde öffnet den Link in jedem Browser, ohne CineLog-Konto.
 </Card>
 
 <Card title="Status-Workflow pro Zeile">
-  Jede Zeile durchläuft **Draft**, **Review**, **Approved** und **Rewrite**. Kunden entscheiden Zeile für Zeile – freigeben, einen Rewrite anfordern oder einen Kommentar hinterlassen – und können das gesamte Dokument mit einer Aktion freigeben, wenn alles passt.
+  Jede Zeile durchläuft DRAFT, REVIEW, APPROVED und REWRITE. Kunden entscheiden Zeile für Zeile (freigeben, eine Überarbeitung anfordern oder einen Kommentar hinterlassen) und können das ganze Dokument in einer Aktion freigeben, wenn alles passt.
 </Card>
 
-<Card title="Professioneller PDF-Export">
-  Drücke `Cmd / Ctrl + P`, um den PDF-Export zu öffnen: ein zweispaltiges A4-Layout mit Zeilennummern und Timings, Rich Text in Audio und Visual mit klickbaren Links und PreVis-Bildern. Interne Status und Kommentare bleiben aus dem Export draußen – die Seiten sind also immer kundenfertig.
+<Card title="PDF-Export">
+  Drücke **Share** oder `Cmd / Ctrl + P`, und der Dialog öffnet sich auf **Export**. **Export PDF** speichert ein zweispaltiges PDF im A4-Hochformat mit Zeilennummern und Timings, Rich Text in Audio und Visual mit klickbaren Links und PreVis-Bildern. Zeilenstatus und Kommentare bleiben aus dem Export heraus, die Seiten sind also kundenfertig.
+</Card>
+
+<Card title="Rückgängig und Wiederholen">
+  **Undo** (Rückgängig) und **Redo** (Wiederholen) sind die ersten beiden Symbole am linken Ende der Leiste, und `Cmd / Ctrl + Z` und `Cmd / Ctrl + Shift + Z` tun dasselbe. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
 </Card>
 </CardGrid>
 
-## Detaillierte Nutzung & Workflows
+## Ein Skript durcharbeiten
 
 <Steps>
 <ol>
 
 <li>
 
-**Zeilen entwerfen**
+**Entwirf deine Zeilen**
 
-Klicke auf **Add row**, um einen Beat zu erstellen, oder öffne ein Projekt, das bereits eine lineare Einstellungsliste hat – jede Einstellung erscheint automatisch als Zeile. Aktiviere die Audio-Tags, die jeder Beat braucht, schreib den Text, beschreibe das Visual und lege GFX darüber.
-
-</li>
-<li>
-
-**Dauern und Ziel setzen**
-
-Gib jeder Zeile eine MM:SS-Dauer und wähle eine Ziellänge über das Badge im Header. Die laufende Gesamtdauer aktualisiert sich beim Schreiben, sodass du sofort weißt, wenn ein :30-Spot Richtung :34 driftet.
+Klicke in der Leiste auf **Add row** (Zeile hinzufügen) oder drücke `Cmd / Ctrl + N`. In einem leeren Skript erscheint die erste Zeile sofort, in Szene 1. Danach fragt der Dialog **Add New Shot** (Neue Einstellung hinzufügen), in welche Szene die Zeile gehört, eine Zeile kann also überall hin, nicht nur ans Ende. Ein Projekt, das schon eine lineare Einstellungsliste hat, zeigt automatisch jede Einstellung als Zeile. Schalte die Audio-Einträge ein, die jeder Beat braucht, schreibe den Text, beschreibe das Bild und lege GFX darüber.
 
 </li>
 <li>
 
-**Zum Review senden**
+**Setze Dauern und ein Ziel**
 
-Öffne **Share**, erstelle einen Review-Link mit **Comment & Approve**-Zugriff und drücke **Send for review**. Das startet eine Review-Runde: Jede Zeile wird auf Review zurückgesetzt, und der Kunde erhält den Link – mit dem Zugangscode in derselben E-Mail, falls du einen aktiviert hast.
-
-</li>
-<li>
-
-**Der Kunde reviewt Zeile für Zeile**
-
-Auf der Review-Website gibt der Kunde jede Zeile frei, fordert einen Rewrite an oder hinterlässt Kommentare – und jeder neue Kommentar markiert die Zeile automatisch für Rewrite. Wenn jede Zeile bearbeitet ist, drückt er **Send responses** und dein Team bekommt eine Zusammenfassungs-E-Mail.
+Gib jeder Zeile eine Dauer und wähle über die Zeitanzeige in der Mitte der Leiste eine Ziellänge. Die laufende Gesamtdauer aktualisiert sich beim Schreiben, du weißt also sofort, wenn ein 30-Sekunden-Spot auf 34 zudriftet.
 
 </li>
 <li>
 
-**Feedback einarbeiten und neue Runde senden**
+**Zur Freigabe senden**
 
-Überarbeite die markierten Zeilen in der App und drücke erneut **Send for review**. Jede Runde gibt dem Kunden einen sauberen Stand – er sieht nur die Kommentare der aktuellen Runde – während dein Team die komplette Kommentar-Historie über alle Runden in der App behält.
+Drücke **Share** und wechsle zu **Share Link**. Wähle unter **Link Access** (Link-Zugriff) **Comment & Approve**, drücke **Create Link** (Link erstellen), tippe die Adresse des Kunden in **Recipient Email** (E-Mail des Empfängers) und drücke **Send for Review** (Zur Freigabe senden). Das startet eine Review-Runde: Jede Zeile wird auf REVIEW zurückgesetzt, und der Kunde bekommt den Link, mit dem Zugangscode in derselben E-Mail, wenn du einen eingeschaltet hast.
 
 </li>
 <li>
 
-**Finale Freigabe des gesamten Dokuments**
+**Der Kunde prüft Zeile für Zeile**
 
-Wenn der Kunde **Approve entire document** drückt, wird jede Zeile auf einmal freigegeben und der Review-Link wird schreibgeschützt. Das ist der Sign-off – der Review-Link bleibt für den Kunden schreibgeschützt, bis du eine neue Runde startest.
+Auf der Review-Seite gibt der Kunde jede Zeile frei, fordert eine Überarbeitung an oder hinterlässt Kommentare. Jeder neue Kommentar setzt die Zeile von selbst auf REWRITE. Wenn er fertig ist, drückt er **Send responses** (Antworten senden), und dein Team bekommt eine Zusammenfassung per E-Mail.
+
+</li>
+<li>
+
+**Feedback einarbeiten und eine neue Runde senden**
+
+Überarbeite die markierten Zeilen in der App und drücke wieder **Send for Review**. Jede Runde gibt dem Kunden eine saubere Ausgangslage, die nur die Kommentare der aktuellen Runde zeigt, während dein Team in der App den vollständigen Kommentarverlauf über alle Runden behält.
+
+</li>
+<li>
+
+**Endgültige Freigabe des ganzen Dokuments**
+
+Wenn der Kunde **Approve entire document** (Ganzes Dokument freigeben) drückt, wird jede Zeile auf einmal freigegeben, und der Review-Link wird für den Kunden schreibgeschützt, bis du eine weitere Runde startest. Wenn jede Zeile freigegeben ist, der Kunde das Dokument als Ganzes aber nicht freigegeben hat, zeigt die Leiste **Sign-Off Pending** (Abnahme ausstehend).
 
 </li>
 
 </ol>
 </Steps>
 
-## Integriertes Daten-Ökosystem
+Im kostenlosen Tarif kann jedes Projekt sein AV-Skript 3-mal zur Freigabe senden. Siehe [den kostenlosen Tarif](/de/guides/free-plan).
 
-Das AV-Skript und die lineare Einstellungsliste bleiben in beide Richtungen synchron. Füge eine Zeile im AV-Skript hinzu und eine Einstellung erscheint in der Einstellungsliste; füge eine Einstellung in der linearen [Einstellungsliste](/de/shotlist) hinzu und eine Zeile erscheint im AV-Skript. Umordnen, Beschreibungen und PreVis-Bilder fließen augenblicklich in beide Richtungen – dieselben PreVis-Bilder speisen auch deine [Storyboards](/de/storyboards).
+## Die Verbindung zur Einstellungsliste
+
+Das AV-Skript und die lineare Einstellungsliste bleiben in beide Richtungen im Gleichschritt. Füge im AV-Skript eine Zeile hinzu, und in der Einstellungsliste erscheint eine Einstellung. Füge in der linearen [Einstellungsliste](/de/shotlist) eine Einstellung hinzu, und im AV-Skript erscheint eine Zeile. Reihenfolge, Beschreibungen und PreVis-Bilder sind gemeinsam, und dieselben PreVis-Bilder erscheinen auch in deinen [Storyboards](/de/storyboards).
 
 <Aside type="tip">
-Das Löschen einer AV-Skript-Zeile löscht die Einstellung auch aus der Einstellungsliste – der Bestätigungsdialog erinnert dich daran, bevor du dich festlegst.
+Wenn du eine Zeile im AV-Skript löschst, wird auch die Einstellung aus der Einstellungsliste gelöscht. Die Bestätigung sagt das, bevor irgendetwas entfernt wird.
 </Aside>
 
-<Aside type="tip" title="Offline-fähiges Schreiben">
-Schreiben, Timing und Kommentieren funktionieren komplett offline und syncen, sobald du wieder verbunden bist. Nur die Sharing-Aktionen – den Link erstellen, eine Runde senden – brauchen eine Verbindung, und die Review-Website selbst ist für deinen Kunden nur online verfügbar.
+<Aside type="tip" title="Offline arbeiten">
+Schreiben, Timen und Kommentieren funktionieren offline und synchronisieren sich, sobald du wieder verbunden bist. Nur die Aktionen zum Teilen (den Link erstellen, eine Runde senden) brauchen eine Verbindung, und die Review-Seite selbst funktioniert für deinen Kunden nur online.
 </Aside>
 
-Die Anzeige-Einstellungen umfassen Show PreVis, das PreVis-Seitenverhältnis und das Format der Einstellungs-Nummerierung – das Seitenverhältnis und das Nummerierungsformat werden mit der Einstellungsliste geteilt, das Skript passt also immer zum Rest deines Projekts.
+**Display** in der Leiste umfasst **Shot Numbers** (Einstellungsnummern), **Show PreVis** (PreVis anzeigen) und **Date Format** (Datumsformat), dazu **PreVis Aspect Ratio** (PreVis-Seitenverhältnis), solange PreVis angezeigt wird. Die Einstellungsnummerierung und das Seitenverhältnis sind mit der Einstellungsliste gemeinsam, das Skript passt also immer zum Rest deines Projekts.
 
-Bereit zu schreiben? Starte mit den [AV-Skript-Grundlagen](/de/guides/av-script/essentials) und lerne dann den kompletten Review-Loop in [Kundenfreigabe](/de/guides/av-script/client-review).
+Bereit zum Schreiben? Beginne mit den [AV-Skript-Grundlagen](/de/guides/av-script/essentials) und lerne dann die ganze Review-Schleife in [Kundenfreigabe](/de/guides/av-script/client-review).

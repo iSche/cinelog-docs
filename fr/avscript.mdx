@@ -1,37 +1,41 @@
 ---
 title: Script AV
-lastUpdated: 2026-07-11
-description: "Écris des scripts publicitaires Audio/Visuel à deux colonnes, chronomètre-les à la seconde près et mène des tours de validation client — le tout synchronisé avec ton Découpage Technique."
+lastUpdated: 2026-12-08
+description: "Écris des scripts publicitaires Audio/Visuel à deux colonnes, chronomètre-les à la seconde près et mène des tours de validation client, le tout en phase avec ton Découpage Technique."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Le Script AV de CineLog est le script classique de la publicité et de la communication à deux colonnes : l'Audio à gauche, le Visuel à droite, une ligne par beat. Ajoute des lignes directement dans le script, ou planifie tes plans dans le découpage technique linéaire — les deux restent synchronisés dans les deux sens, donc le script correspond toujours à ta planification des plans. Chaque projet a exactement un Script AV, et tout l'outil est construit autour de la boucle de validation client : écrire, chronométrer, envoyer, recueillir les approbations ligne par ligne et itérer jusqu'à la validation finale.
+Le Script AV de CineLog est le script classique à deux colonnes de la publicité : l'Audio à gauche, le Visuel à droite, une ligne par temps fort. Ajoute des lignes directement dans le script, ou planifie des plans dans ton découpage technique linéaire. Les deux restent en phase dans les deux sens, donc le script correspond toujours à ta planification des plans. Chaque projet a exactement un Script AV, et tout l'outil est construit autour de la boucle de validation client : écrire, chronométrer, envoyer, recueillir les approbations ligne par ligne, et recommencer jusqu'à la validation finale.
 
-## Fonctionnalités principales
+## Ce qu'il fait
 
 <CardGrid>
 <Card title="Lignes de script à deux colonnes">
-  La colonne Audio porte les tags **VO**, **SFX**, **MX** et **DIALOGUE** (voix off, effets sonores, musique et dialogue), chacun avec son propre texte enrichi (gras, italique et liens cliquables). La colonne Visuel associe la description du plan — partagée avec le Découpage Technique — aux habillages GFX (**Lower Third**, **Super**, **Full Screen**, **Bug**, **End Card**) et à une image PreVis.
+  La colonne Audio porte des entrées **VO**, **SFX**, **MX** et **DIALOGUE**, chacune avec son propre texte enrichi (gras, italique et liens cliquables). La colonne Visual associe la description du plan, partagée avec le Découpage Technique, à des habillages GFX (**Lower Third**, **Super**, **Full Screen**, **Bug**, **End Card**) et à une image PreVis.
 </Card>
 
 <Card title="Écriture chronométrée">
-  Chaque ligne porte une durée MM:SS, et l'en-tête affiche le total cumulé en direct face à ta cible. Choisis une durée de spot prédéfinie (:15, :30, :45, :60, :90) ou définis une cible personnalisée — le total passe au rouge dès que tu dépasses.
+  Chaque ligne porte une durée en minutes et secondes, et la barre affiche le total cumulé face à ta cible. Choisis une durée de spot prédéfinie (15s, 30s, 45s, 60s, 90s) ou fixe une cible **Custom** (personnalisée). Le total passe au rouge dès que tu dépasses.
 </Card>
 
 <Card title="Liens de validation client">
-  Envoie le script à un client sous forme de lien de validation sur share.cinelog.com. Choisis un accès **View only** (lecture seule) ou **Comment & Approve** (commenter et approuver), protège le lien par un code d'accès si tu le souhaites, et le relecteur l'ouvre dans n'importe quel navigateur — aucun compte CineLog requis.
+  Envoie le script à un client sous forme de lien de validation. Choisis l'accès **View Only** (lecture seule) ou **Comment & Approve** (commenter et approuver), active si tu veux **Require Access Code** (exiger un code d'accès), et la personne l'ouvre dans n'importe quel navigateur sans compte CineLog.
 </Card>
 
-<Card title="Flux de statuts par ligne">
-  Chaque ligne passe par **Draft**, **Review**, **Approved** et **Rewrite**. Le client décide ligne par ligne — approuver, demander une réécriture ou laisser un commentaire — et peut approuver le document entier en une seule action quand tout lui convient.
+<Card title="Statuts de ligne">
+  Chaque ligne passe par DRAFT, REVIEW, APPROVED et REWRITE. Le client décide ligne par ligne (approuver, demander une réécriture ou laisser un commentaire) et peut approuver le document entier en une seule action quand tout lui convient.
 </Card>
 
-<Card title="Export PDF professionnel">
-  Appuie sur `Cmd / Ctrl + P` pour ouvrir l'export PDF : une mise en page A4 à deux colonnes avec numéros de ligne et durées, le texte enrichi Audio et Visuel avec liens cliquables, et les images PreVis. Les statuts internes et les commentaires restent hors de l'export, donc les pages sont toujours prêtes à être montrées au client.
+<Card title="Export PDF">
+  Appuie sur **Share** (partager), ou sur `Cmd / Ctrl + P`, et la boîte de dialogue s'ouvre sur **Export**. **Export PDF** enregistre un PDF A4 portrait à deux colonnes avec les numéros de ligne et les durées, le texte enrichi Audio et Visual avec des liens cliquables, et les images PreVis. Les statuts de ligne et les commentaires restent hors de l'export, donc les pages sont prêtes pour le client.
+</Card>
+
+<Card title="Undo et Redo">
+  **Undo** (annuler) et **Redo** (rétablir) sont les deux premières icônes à l'extrémité gauche de la barre, et `Cmd / Ctrl + Z` et `Cmd / Ctrl + Shift + Z` font la même chose. Voir [Annuler et Mises à jour](/fr/undo).
 </Card>
 </CardGrid>
 
-## Utilisation détaillée et flux de travail
+## Travailler un script de bout en bout
 
 <Steps>
 <ol>
@@ -40,60 +44,62 @@ Le Script AV de CineLog est le script classique de la publicité et de la commun
 
 **Rédige tes lignes**
 
-Clique sur **Add row** pour créer un beat, ou ouvre un projet qui a déjà un découpage technique linéaire — chaque plan apparaît automatiquement comme une ligne. Active les tags audio dont chaque beat a besoin, écris le texte, décris le visuel et ajoute les GFX.
+Clique sur **Add row** (ajouter une ligne) dans la barre, ou appuie sur `Cmd / Ctrl + N`. Sur un script vide, la première ligne apparaît tout de suite, dans la scène 1. Ensuite, la boîte de dialogue **Add New Shot** (ajouter un nouveau plan) demande dans quelle scène va la ligne, donc une ligne peut aller n'importe où, pas seulement à la fin. Un projet qui a déjà un découpage technique linéaire affiche automatiquement chaque plan comme une ligne. Active les entrées audio dont chaque temps fort a besoin, écris le texte, décris le visuel et ajoute les GFX par-dessus.
 
 </li>
 <li>
 
-**Règle les durées et une cible**
+**Fixe les durées et une cible**
 
-Donne à chaque ligne une durée MM:SS et choisis une durée cible depuis le badge de l'en-tête. Le total cumulé se met à jour pendant que tu écris, donc tu sais immédiatement quand un spot de :30 dérive vers :34.
+Donne une durée à chaque ligne et choisis une durée cible depuis l'affichage du temps au milieu de la barre. Le total cumulé se met à jour pendant que tu écris, donc tu sais tout de suite quand un spot de 30 secondes dérive vers 34.
 
 </li>
 <li>
 
 **Envoie en validation**
 
-Ouvre **Share**, crée un lien de validation avec l'accès **Comment & Approve**, puis appuie sur **Send for review**. Cela lance un tour de validation : chaque ligne repasse en Review, et le client reçoit le lien — avec le code d'accès dans le même e-mail, si tu en as activé un.
+Appuie sur **Share** et passe sur **Share Link** (lien de partage). Choisis **Comment & Approve** sous **Link Access** (accès du lien), appuie sur **Create Link** (créer le lien), tape l'adresse du client dans **Recipient Email** (e-mail du destinataire), et appuie sur **Send for Review** (envoyer en validation). Cela lance un tour de validation : chaque ligne revient à REVIEW, et le client reçoit le lien, avec le code d'accès dans le même e-mail si tu en as activé un.
 
 </li>
 <li>
 
 **Le client valide ligne par ligne**
 
-Sur le site de validation, le client approuve chaque ligne, demande une réécriture ou laisse des commentaires — et tout nouveau commentaire marque automatiquement la ligne en Rewrite. Une fois chaque ligne traitée, il appuie sur **Send responses** et ton équipe reçoit un e-mail récapitulatif.
+Sur le site de validation, le client approuve chaque ligne, demande une réécriture ou laisse des commentaires. Tout nouveau commentaire fait passer la ligne à REWRITE de lui-même. Quand il a fini, il appuie sur **Send responses** (envoyer les réponses) et ton équipe reçoit un e-mail de synthèse.
 
 </li>
 <li>
 
 **Traite les retours et envoie un nouveau tour**
 
-Réécris les lignes marquées dans l'application et appuie de nouveau sur **Send for review**. Chaque tour repart d'une page blanche pour le client — il ne voit que les commentaires du tour en cours — tandis que ton équipe conserve dans l'application l'historique complet des commentaires de tous les tours.
+Réécris les lignes signalées dans l'application et appuie de nouveau sur **Send for Review**. Chaque tour donne au client une page propre, avec seulement les commentaires du tour en cours, tandis que ton équipe garde dans l'application l'historique complet des commentaires de tous les tours.
 
 </li>
 <li>
 
 **Approbation finale du document entier**
 
-Quand le client appuie sur **Approve entire document**, toutes les lignes sont approuvées d'un coup et le lien de validation passe en lecture seule. C'est la validation finale — le lien reste en lecture seule pour le client jusqu'à ce que tu lances un nouveau tour.
+Quand le client appuie sur **Approve entire document** (approuver le document entier), chaque ligne est approuvée d'un coup et le lien de validation passe en lecture seule pour le client jusqu'à ce que tu lances un autre tour. Si chaque ligne est approuvée mais que le client n'a pas approuvé le document dans son ensemble, la barre affiche **Sign-Off Pending** (validation finale en attente).
 
 </li>
 
 </ol>
 </Steps>
 
-## Écosystème de données intégré
+Avec le forfait gratuit, chaque projet peut envoyer son Script AV en validation 3 fois. Voir [le forfait gratuit](/fr/guides/free-plan).
 
-Le Script AV et le découpage technique linéaire restent synchronisés dans les deux sens. Ajoute une ligne dans le Script AV et un plan apparaît dans le Découpage Technique ; ajoute un plan dans le [Découpage Technique](/fr/shotlist) linéaire et une ligne apparaît dans le Script AV. La réorganisation, les descriptions et les images PreVis circulent instantanément dans les deux sens — les mêmes images PreVis alimentent aussi tes [Storyboards](/fr/storyboards).
+## Le lien avec le Découpage Technique
+
+Le Script AV et le découpage technique linéaire restent en phase dans les deux sens. Ajoute une ligne dans le Script AV et un plan apparaît dans le Découpage Technique. Ajoute un plan dans le [Découpage Technique](/fr/shotlist) linéaire et une ligne apparaît dans le Script AV. L'ordre, les descriptions et les images PreVis sont partagés, et les mêmes images PreVis apparaissent aussi dans tes [Storyboards](/fr/storyboards).
 
 <Aside type="tip">
-Supprimer une ligne du Script AV supprime aussi le plan du Découpage Technique — la boîte de dialogue de confirmation te le rappelle avant que tu valides.
+Supprimer une ligne du Script AV supprime aussi le plan du Découpage Technique. La confirmation le dit avant que quoi que ce soit ne soit retiré.
 </Aside>
 
-<Aside type="tip" title="Écriture prête pour le hors ligne">
-L'écriture, le chronométrage et les commentaires fonctionnent entièrement hors ligne et se synchronisent à la reconnexion. Seules les actions de partage — créer le lien, envoyer un tour — nécessitent une connexion, et le site de validation lui-même n'est accessible qu'en ligne pour ton client.
+<Aside type="tip" title="Travailler hors ligne">
+L'écriture, le chronométrage et les commentaires fonctionnent tous hors ligne et se synchronisent quand tu te reconnectes. Seules les actions de partage (créer le lien, envoyer un tour) ont besoin d'une connexion, et le site de validation lui-même n'est accessible qu'en ligne pour ton client.
 </Aside>
 
-Les Paramètres d'affichage couvrent Show PreVis, le ratio d'aspect PreVis et le format de numérotation des plans — le ratio d'aspect et le format de numérotation sont partagés avec le Découpage Technique, donc le script correspond toujours au reste de ton projet.
+**Display** (affichage) dans la barre couvre **Shot Numbers** (numéros de plan), **Show PreVis** (afficher les PreVis) et **Date Format** (format de date), plus **PreVis Aspect Ratio** (format d'image des PreVis) tant que les PreVis sont affichées. La numérotation des plans et le format d'image sont partagés avec le Découpage Technique, donc le script correspond toujours au reste de ton projet.
 
 Prêt à écrire ? Commence par [Les essentiels du Script AV](/fr/guides/av-script/essentials), puis apprends la boucle de validation complète dans [Validation client](/fr/guides/av-script/client-review).

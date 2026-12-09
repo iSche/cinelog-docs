@@ -1,57 +1,92 @@
 ---
-title: Ajustes de Visualización
-lastUpdated: 2026-08-08
-description: "Visibilidad y orden de columnas, columnas personalizadas, formato de numeración de planos, ancho de la barra lateral del guion, formato de fecha, altura de fila: todo lo que controla cómo se ve la lista de planos en pantalla."
+title: Ajustes de visualización
+lastUpdated: 2026-12-08
+description: "Tamaño de fila, disposición de columnas, visibilidad y orden de las columnas, columnas personalizadas, formato de numeración de planos, relación de aspecto de PreVis, ancho del panel del guion, formato de fecha y colores de las filas de escena: todo lo que controla cómo se ve la lista de planos en pantalla."
 ---
 
-Los Ajustes de Visualización controlan cómo se ve la lista de planos: qué columnas son visibles, en qué orden, cómo se numeran los planos. Los ajustes son a nivel de proyecto y se propagan vía CineSync, así que los ajustes hechos en el escritorio aparecen en la app móvil en cuestión de segundos.
+Display Settings (ajustes de visualización) controla cómo se ve la lista de planos: qué columnas se ven y en qué orden, qué tamaño tienen las filas, cómo se numeran los planos. Los ajustes se guardan con el proyecto, así que lo que cambias en el escritorio aparece en tu teléfono en segundos.
 
-`Shift + D` alterna la superposición de Ajustes de Visualización.
+## Abrir Display Settings
+
+En escritorio y tablet, haz clic en **Display** en el extremo derecho de la barra de la lista de planos, o pulsa `Shift + D`. Se abre un panel con tres grupos uno al lado del otro: los ajustes generales, **PreVis Aspect Ratio** (relación de aspecto de PreVis) y **Column Visibility** (visibilidad de columnas). Haz clic fuera, pulsa `Esc` o pulsa `Shift + D` otra vez para cerrarlo.
+
+En el teléfono, toca el icono de Display Settings (los deslizadores) en la barra de la app. Se abre un panel **Display** con los ajustes que tienen sentido en un teléfono. Consulta [En el teléfono](#en-el-teléfono) más abajo.
+
+Display Settings está disponible para quienes pueden editar la lista de planos. Consulta [Roles y acceso](/es/guides/roles-and-access).
+
+## Tamaño de fila y disposición de columnas
+
+- **Size** (tamaño) fija la altura de la fila, de 30 a 200 px.
+- **Columns Layout** (disposición de columnas) elige entre **Fit**, que ajusta las columnas a la ventana, y **Scroll**, que mantiene cada columna con su ancho y te deja desplazarte en horizontal para ver más. `Shift + L` cambia entre las dos sin abrir Display Settings.
+
+`Shift + M` cambia las filas entre compactas y expandidas. No tiene botón en el panel.
 
 ## Visibilidad de columnas
 
-Activa o desactiva cualquier columna desde la superposición de Ajustes de Visualización. Para cambios rápidos sin abrir Ajustes de Visualización, las teclas numéricas `1` a `9` alternan las primeras nueve columnas después de las columnas fijas Estado, Plano y Día, directamente desde la vista de lista.
+**Column Visibility** tiene un interruptor para cada columna salvo Status, Shot y Day, que se quedan siempre. Las nueve primeras filas muestran un número del 1 al 9: es el lugar de la columna en la lista de Keyboard Shortcuts (atajos de teclado), como **Column 1** a **Column 9**. Esos comandos vienen sin tecla, y puedes darle a cada uno una tecla para mostrar u ocultar su columna directamente desde la lista. Consulta [Cambiar los atajos de teclado](/es/guides/keyboard-shortcuts).
 
 ## Reordenar columnas
 
-Reordena las columnas arrastrando el encabezado de una columna en la lista principal de planos hacia la izquierda o la derecha. Las tres columnas fijas del sistema — Estado, Plano y Día — permanecen bloqueadas en las posiciones más a la izquierda y no se pueden mover.
+Reordena las columnas arrastrando un encabezado de columna de la lista de planos principal hacia la izquierda o la derecha. Las tres columnas del sistema, Status, Shot y Day, se quedan a la izquierda y no se pueden mover.
 
-La superposición de Ajustes de Visualización controla la visibilidad de columnas, la altura de fila, el formato de numeración y las columnas personalizadas, no el orden de las columnas.
+El panel de Display Settings controla la visibilidad de las columnas, el tamaño de fila, el formato de numeración y las columnas personalizadas, no el orden de las columnas.
 
 ## Columnas personalizadas
 
-Añade tus propias columnas desde Ajustes de Visualización dando un nombre a cada una. Las columnas personalizadas contienen texto libre. Una vez añadida, la columna aparece en la lista de escritorio y en la vista expandida móvil automáticamente — sin configuración por plataforma. Las columnas personalizadas participan en la exportación a PDF.
+Escribe un nombre en el campo **Custom Column** (columna personalizada) al pie de Column Visibility y haz clic en **Add Column** (`+`) o pulsa `Return`. La columna nueva queda activada y se añade después de las demás. Un nombre vacío o ya usado muestra un error debajo del campo.
+
+Las columnas personalizadas contienen texto libre. Una vez añadida, la columna aparece automáticamente en la lista de escritorio y en el plano desplegado del teléfono, sin configurar nada en cada dispositivo. Las columnas personalizadas se incluyen en la exportación a PDF.
+
+Para eliminar una columna personalizada, mantén pulsada su fila en Column Visibility y confirma **Delete Column?** (¿eliminar columna?).
 
 ## Formato de numeración de planos
 
-Tres formatos son soportados, mostrados en la superposición con muestras en vivo:
+Hay tres formatos en **Shot Numbers** (números de plano), cada uno con una muestra:
 
-- **US** — `1A`, `1B`, `1C`. Escena + letra.
-- **EU** — `1.1`, `1.2`, `2.1`.
-- **UK** — `1`, `2`, `3`. Continuo a través del proyecto.
+- **US**: `1A, 1B, 1C`. Escena + letra.
+- **EU**: `1.1, 1.2, 2.1`.
+- **UK**: `1, 2, 3`. Continua a lo largo del proyecto.
 
-Son los mismos tres formatos que ofrecen los ajustes de visualización del Guion AV y del Storyboard, con los mismos nombres. El formato es una preferencia de visualización: cambia cómo se muestran los números sin alterar los planos subyacentes, así que puedes cambiar entre formatos libremente y volver atrás en cualquier momento.
+Son los mismos tres formatos que ofrecen los ajustes de visualización del Guion AV y del Storyboard, con los mismos nombres. El formato es una preferencia de visualización: cambia cómo se muestran los números sin alterar los planos en sí, así que puedes cambiar de formato con libertad y volver atrás en cualquier momento.
 
-## Barra lateral del guion, auto-scroll y fechas
+## Relación de aspecto de PreVis
 
-En la superposición viven tres filas más:
+**PreVis Aspect Ratio** fija la forma del encuadre de la columna PreVis: **Flexible**, o una de las relaciones fijas, como `16:9`. El Storyboard y el Guion AV usan el mismo ajuste.
 
-- **Script Width** — cuánto ocupa de la ventana la barra lateral del guion cuando está abierta, del 30 % al 50 %.
-- **Script Auto-scroll** — si la barra lateral del guion te sigue mientras te mueves por la lista.
-- **Date Format** — `M/D/Y`, `D/M/Y` o `Y-M-D`. Este es de toda la app: el mismo ajuste aparece en los menús Display de todo CineLog, y cambiarlo en cualquier sitio lo cambia en todas partes, incluidos los PDF exportados que imprimen fechas.
+## Panel del guion, desplazamiento automático y fechas
 
-## Altura de fila y modo de visualización
+Hay tres filas más en el panel:
 
-`Shift + M` alterna entre alturas de fila compacta y expandida. Los Ajustes de Visualización tienen un control más fino si quieres un tamaño intermedio.
+- **Script Width** (ancho del guion): qué parte de la ventana ocupa el panel del guion cuando está abierto, del 30% al 50%. El panel se abre con **Script** en la barra de la vista Lineal o con `Shift + S`.
+- **Script Auto-scroll**: si el panel del guion te sigue mientras te mueves por la lista.
+- **Date Format** (formato de fecha): `M/D/Y`, `D/M/Y` o `Y-M-D`. Este vale para toda la app: el mismo ajuste aparece en los menús Display de todo CineLog, y cambiarlo en un sitio lo cambia en todos, incluidos los PDF exportados que imprimen fechas.
+
+## Colores de fila
+
+**Scene Rows** (filas de escena), dentro de **Row Colors** (colores de fila), fija el color con el que la lista de planos pinta los encabezados de escena. Una escena que tiene su propio color asignado desde la lista conserva ese.
+
+### Intensidades de color
+
+Cada color del selector viene en tres intensidades, apiladas en una columna: una viva arriba, la base en el medio y una suave debajo. Bajar tocando por una columna te da el mismo color con menos intensidad, de modo que una fila que quieres que grite y otra que quieres que susurre pueden ser del mismo color en lugar de dos distintos.
+
+Hay doce columnas, una por tono. El neutro Charcoal que ves en el Plan de Rodaje no se ofrece aquí, porque es el color de los cortes de día del Plan de Rodaje y no un color de fila de la lista de planos.
+
+## En el teléfono
+
+El panel **Display** del teléfono tiene **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format**, **Row Colors** y **Column Visibility**. La fila de cada columna personalizada dice "Custom Column - Long press to delete" (columna personalizada, mantén pulsado para eliminar), y una pulsación larga la elimina después de que confirmes. El tamaño de fila, la disposición de columnas y el panel del guion son ajustes de escritorio y tablet, y las columnas personalizadas nuevas se añaden desde el panel de escritorio o tablet.
 
 ## Sincronización entre dispositivos
 
-Todos los Ajustes de Visualización son a nivel de proyecto y se propagan vía CineSync. Un productor ajustando columnas en su escritorio verá el mismo conjunto de columnas en su iPad en cuestión de segundos.
+Todos los ajustes de Display Settings se guardan con el proyecto. Un productor que ajusta las columnas en su escritorio verá el mismo conjunto de columnas en su iPad en segundos.
 
 ## Si esto no funciona
 
-*"¿Cómo reordeno las columnas?"* Arrastra el encabezado de una columna en la lista principal. Las columnas fijas Estado, Plano y Día no se pueden mover.
+*"¿Cómo reordeno las columnas?"* Arrastra un encabezado de columna en la lista principal. Las columnas Status, Shot y Day no se pueden mover.
 
-*"Cambié el formato de numeración de planos y los números se ven diferentes."* Es lo esperado: es un ajuste solo de visualización. Vuelve al formato anterior y reaparecerá la numeración original.
+*"Las teclas numéricas ya no muestran ni ocultan columnas."* Las teclas de dígitos se quitaron de las columnas. Dales a **Column 1** a **Column 9** teclas propias en Keyboard Shortcuts. Consulta [Cambiar los atajos de teclado](/es/guides/keyboard-shortcuts).
 
-*"Mi columna personalizada está en escritorio pero no en móvil."* Debería aparecer automáticamente. Intenta forzar el cierre y reabrir la app móvil. Si el indicador de sincronización muestra cambios pendientes, la nueva columna aún no se ha propagado.
+*"Cambié el formato de los números de plano y los números se ven distintos."* Es lo esperado: es un ajuste solo de visualización. Vuelve al formato anterior y la numeración original reaparece.
+
+*"No encuentro Display."* Solo se muestra a quienes pueden editar la lista de planos: tu rol necesita **Edit** en la fila Shot List. Consulta [Roles y acceso](/es/guides/roles-and-access).
+
+*"Mi columna personalizada está en el escritorio pero no en mi teléfono."* Debería aparecer automáticamente. Prueba a forzar el cierre de la app en el teléfono y a abrirla de nuevo. Si estabas sin conexión cuando añadiste la columna, aparece en cuanto el escritorio vuelve a tener conexión.

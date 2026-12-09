@@ -1,96 +1,135 @@
 ---
 title: Media Explorer
-lastUpdated: 2026-09-04
-description: "Upload, organize, and manage previs images and reference media for your production shots."
+lastUpdated: 2026-12-08
+description: "Your workspace's media library: files belong to the workspace and each project uses what it needs. Folders, selecting, the viewer, where a file is used, deleting, restoring and sharing."
 ---
-import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 
-Handling gigabytes of location photos, reference videos, and storyboard frames is crucial for film production. The CineLog Media Explorer provides comprehensive file management capabilities, powered by an intelligent upload engine designed to keep you working smoothly even when your internet connection is poor.
+The Media Explorer holds your production's files: location photos, reference frames, PreVis and storyboard pictures, PDFs, audio and video. The files belong to your workspace, not to one project. Each project uses the files it needs, so a photo you uploaded for one film can go into the next one without a second upload.
 
-## Core Capabilities
+Open it from the **More** menu while a project is open. On a phone it's in the **More** sheet.
 
-<CardGrid>
-<Card title="Dual-Screen Approach">
-  Access your media either through the comprehensive project-wide Full Media Explorer or the contextual Simplified Feature Media Screen.
-</Card>
+## Project and Workspace
 
-<Card title="Instant Local Processing">
-  Before sending anything to the cloud, images are beautifully thumbnailed locally on your device, ensuring you have immediate visual reference without waiting for uploads to complete.
-</Card>
+A **Project** / **Workspace** switch at the top of the folder panel chooses what you see.
 
-<Card title="Resilient Background Uploads">
-  File transfers happen entirely in the background. If you lose your connection mid-upload, the file is re-queued and a background service re-uploads it for you — the next time you reconnect or reopen the app.
-</Card>
+- **Project** shows the files the open project uses, in that project's folders. The explorer opens here.
+- **Workspace** shows the whole library you have access to. Its **Projects** folder holds one folder per project, and **Companies** and the folders you make at this level sit beside it. Files at the top level of the Workspace view are in no project yet.
 
-<Card title="Storage Analytics">
-  Real-time calculation of used storage space per project with breakdowns by feature and file type.
-</Card>
-</CardGrid>
+The workspace owner sees the whole library. Other members see the files of their projects and whatever the owner has shared with them (see [Sharing](#sharing)).
 
-## Detailed Usage & Workflows
+On a computer or a tablet the folders are a panel on the left. **Folders** on the toolbar shows or hides it, and the path next to it opens any folder above the one you're in. On a phone, tap the name at the top of the screen (it reads **All Files** at the top level) to open the folders as a sheet, with the same switch at its top.
 
-### Intelligent File Uploads
+## Uploading
 
-Instant Availability (Previs)
+**Upload** on the toolbar opens a menu:
 
-Because CineLog favors your local device, the app instantly generates an optimized local thumbnail so you can continue sorting, viewing, and organizing your Shots immediately. You never have to wait for an upload to finish to keep working.
+- **Upload Files** picks files from your device.
+- **Upload Folder** picks a folder and uploads every image, video, audio file and PDF in it, subfolders included. Anything else is skipped. It isn't offered in the browser.
+- **Find on /refs** searches the [/refs](https://therefs.org) library of film frames and adds the ones you pick. See [Reference frames](/referenceframes).
 
-Background Sync
+On a phone, the upload button asks for **Files**, **Photo Library** or **Find on /refs**. **Photo Library** brings pictures in at the size the camera made them.
 
-The app securely streams the heavy original file directly to cloud storage in the background.
+New files land in the folder you have open. If you can't add files to that folder, Upload is greyed out and its tooltip says why.
 
-Recovery
+Uploads run in the background, so you can keep working while they go. A file whose upload was cut off by a lost connection goes up again the next time you're online or open the app. Each file carries two small marks in its corner: one is bright when the file is on this device (**Available offline**), the other when it's stored in the cloud (**Synced to cloud**).
 
-If you lose connection mid-upload, CineLog queues the file. A specialized background service automatically recovers stalled transfers silently across sessions.
+The **Storage** button on the toolbar shows how much the folder on screen holds, and for the workspace owner how much of the workspace's storage is used. Every file counts toward the workspace's storage, which is 50 MB on the free plan and 3 GB, 20 GB or 60 GB on the Filmmaker, Production Company and Studio plans, and once it's full new uploads are refused until you free space or upgrade (see [What the free plan includes](/guides/free-plan)).
 
-### Operating the Interfaces
+## Folders
 
-#### Full Media Explorer
+**New Folder** on the toolbar makes a folder inside the one you have open. On a phone it's the small button at the end of the folders sheet's title.
 
-Reached from the **More** menu in the project navigation. This is the project-wide view: everything you've uploaded, filterable by feature or by status, with the storage totals for the project.
+Right-click a folder, in the panel or as a tile in the grid, for its menu: **New Folder**, **Rename**, **Move To**, **Share** (the owner, on workspace folders) and **Delete**. On a touch screen, long-press a folder in the panel; on a phone, each folder tile has a **Folder Actions** button. `F2` renames the selected folder, or the one you're in.
 
-Tap a file and it opens full screen, where you can pan and zoom it and arrow between the rest. Selecting is something you ask for rather than something a tap does by accident: hold a card on touch, or `Cmd`-click it on a Mac and `Ctrl`-click on Windows. Once one card is selected the list is in selection mode and a plain tap adds and removes cards, the same as every other list in CineLog. With a selection made, `Delete` or `Backspace` removes the lot.
+Folders keep to their side of the library. A folder inside a project's folder belongs to that project and stays inside it, a folder at the workspace level stays outside the projects, and **Projects** and **Companies** stay where they are.
 
-On desktop there's an **Upload Folder** button beside Upload Files. Point it at a folder and it walks the whole thing, subfolders included, and takes the media it recognises. Anything that isn't an image, a video, an audio file or a PDF is skipped, so a folder with a stray spreadsheet in it still uploads cleanly.
+Deleting a folder doesn't delete its files. They stay in the library and move to the top level of the folder's project, or of the workspace. Its subfolders are deleted with it, and the confirmation says how many.
 
-On a phone the upload button asks first: **Files** reaches your file system, **Photo Library** reaches the camera roll and brings those pictures in at their original size rather than resizing them down.
+### Moving files
 
-#### Simplified Feature Media Screen
+With a mouse or a trackpad, drag a file onto a folder tile or onto a folder in the panel. A selection moves together when you drag any file in it. A folder that can't take what you're dragging doesn't accept the drop.
 
-Opened straight from a feature, like the previs button on a shot. It's a light view scoped to that one item, and it splits into two tabs.
+On a touch screen, select the files and press **Move to folder** on the selection bar (**Move to Folder** on a phone). A list of folders opens; the ones that can't take the files are dimmed, with the reason on hover. Pick one and press **Move**. Folders move the same ways.
 
-**Assigned** shows the files already on this item, in the order you put them, and you can drag to reorder them there. **Library** shows the rest of the project's media so you can attach something you've already uploaded.
+Dropping a file on another project's folder adds it to that project and leaves it where it was: a file is never moved out of a project, only added to more of them. The workspace owner can do this for any project. Other members can do it for the project they have open.
 
-Attaching from the Library doesn't move the file or copy it. The same image can sit on shot 3 and shot 7 at once, and a card that's in use more than once says so on its corner, so you can tell a shared reference from a one-off before you delete anything.
+## Selecting
 
-Upload works from either tab, and the button says which one you're in: from Library it uploads to the project pool, from Assigned it uploads and attaches in one go.
+How a press behaves depends on what you press with, not on the device.
 
-#### Choosing where a previs comes from
+**With a mouse or a trackpad:**
 
-When you add a previs to a shot, CineLog asks where the image should come from before it opens any picker, because the two answers lead to completely different places.
+- A click selects one file or folder. `Cmd / Ctrl` click adds an item or takes it out. `Shift` click selects everything from the item you last clicked.
+- A double click opens: a file in the viewer, a folder by going into it.
+- Pressing on the empty space between the tiles and dragging draws a box. Everything it touches is selected. Hold `Shift` to add to what's already selected, or `Cmd / Ctrl` to flip each tile it touches. Near the top or bottom edge the grid scrolls, and `Esc` during the drag puts the selection back as it was.
+- A click on the empty space clears the selection.
 
-**Upload from Phone** (it reads Tablet or Computer to match what you're on) opens your device's picker for a new file. **Choose from Media Library** opens the project's library instead, so you can attach an image that's already in the project rather than uploading a second copy of it.
+**With a finger:**
 
-The chooser shows up on every platform. Only its dress changes: a sheet from the bottom on a phone, a dialog on a tablet, a small card under the button on desktop.
+- A tap opens. A long press starts selecting, and from then on a tap adds or takes out.
+- **Select** (the check-box icon) starts selecting with nothing picked. It's always on a phone's bar, and on a tablet's toolbar while you're using touch. The phone's bar then reads **Select Items**.
+- While selecting, drag sideways across tiles to sweep: every tile from the first to the one under your finger is selected. Start on a selected tile and the sweep takes tiles out instead. Drag back to undo part of a sweep. A drag up or down still scrolls.
+- **Cancel**, **Unselect All** or **Clear Selection** ends it.
 
-## Visual States & Offline Awareness
+**With the keyboard**, once you've clicked in the grid: the arrow keys select the next file or folder, `Shift` with an arrow grows the selection, `Cmd / Ctrl + A` selects everything in the folder, `Enter` or `Space` opens, and `Esc` clears. These keys can be changed: see [Changing keyboard shortcuts](/guides/keyboard-shortcuts).
 
-Each media thumbnail always shows a status badge in the bottom-right corner with two icons that indicate availability:
+With something selected, the toolbar becomes the selection bar: **Delete Selected (N)**, **Remove from project (N)**, **Move to folder (N)**, **Share (1)** for one library file (the owner, in the Workspace view), **Download Selected (N)**, **Select All** and **Unselect All**. Each shows only where you're allowed to do it. Right-clicking a file opens the same actions as a menu: **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** and **Delete**.
 
-#### Offline Pin
+**Download** saves the files on a computer and opens the share sheet on a phone or a tablet. In the browser, download one file at a time.
 
-Always visible in the bottom-right badge. Appears bright when the file is available on your device, dimmed when it is not stored locally.
+## The viewer
 
-#### Cloud Done
+Opening a file shows it full screen, with the rest of the folder around it. **Previous** and **Next** at the sides, or the arrow keys, step through. **Close**, `Esc` or a tap outside the picture leaves. Videos, audio files and PDFs show their type's icon and don't play here.
 
-Always visible in the bottom-right badge, next to the offline pin. Appears bright when synced to the cloud CDN, dimmed when not yet uploaded.
+The buttons in the top-right corner act on the file on screen: **Info**, **Share**, **Download**, **Move to Folder**, then **Delete** set a little apart. Each shows only where you're allowed to use it.
 
-## Pro-Tips & Platform Specifics
+**Info** lists the file's name, **Type**, **Size**, **Dimensions**, when it was **Uploaded**, **Uploaded By**, and **Used In**: every project that uses the file and what in it uses the file, such as "Rooftop: 2 shots, 1 pitch deck". On a wide window it's a panel beside the picture that stays open as you step through. On a phone it's a sheet.
 
-### Offline Scouting
+## Where a file is used
 
-If you take location scouting photos without an internet connection, you can upload them entirely within CineLog. The app stores them locally, links them to your scenes, and will automatically queue the background upload once you reach an area with cell service.
+Before you clean up, check what a file is doing.
 
-### Multi-Select Filtering
+- A file used in two or more projects carries a tag on its corner, such as **Used in 3 projects**.
+- **Info** in the viewer lists each project and what uses the file there.
+- **Display**, then the **Used In** filter, narrows the grid: **This project only**, **Also elsewhere**, or **Unattached** for files that aren't on any shot, slide or other item in any project.
 
-When managing large numbers of rejected assets in the Full Media Explorer, use the multi-select capability to batch delete unused files in one sweep to free up your storage quota.
+**Display** also holds the sort (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), the **Type** and **Status** filters, **Include Subfolders**, the **Aspect Ratio** of the tiles and the **Date Format**. On a phone, Display is a button on the bar.
+
+## Deleting
+
+Select the files and press **Delete Selected (N)**, or press `Delete`. Inside a project, CineLog asks which you mean:
+
+- **Remove from this project** takes the files out of this project. They stay in the library and wherever else they're used.
+- **Delete file everywhere** (or **Delete files everywhere**) deletes them from every project, object and slide they're used in.
+
+For the workspace owner, and for anyone with edit access to the library, the dialog also lists under **Used In** where each file is used, so you can see what a delete would take away before you press it. **Remove from project (N)** on the selection bar opens the same dialog with Remove already chosen.
+
+Other members can delete a file everywhere only while no other project uses it and it isn't filed in a workspace folder. Otherwise the choice is greyed out with the reason, such as "used in 1 other project", and **Remove from this project** is the way. In the Workspace view outside every project, there's no project to remove from, so a delete there is always a delete everywhere.
+
+### Bringing a file back
+
+A file deleted from inside a project that only that project used can be brought back for 30 days. Open the project's **Updates** page, find the delete, and revert it: the file returns to the project and to the shots it was on. Undo (`Cmd / Ctrl + Z`) doesn't bring files back. See [Undo, Redo and Updates](/undo).
+
+A file you removed from a project is still in the library, so you can add it again from there. A file deleted in the Workspace view, or deleted everywhere while another project also used it, can't be brought back.
+
+## Sharing
+
+The workspace owner can share parts of the library with people who don't have it through their projects.
+
+In the **Workspace** view, open a folder at the workspace level (outside **Projects**) and press **Share** on the toolbar, or right-click the folder and choose **Share**. At the very top of the Workspace view, **Share** shares the whole library. To share one file, select it and press **Share (1)**, or use **Share** in the viewer.
+
+In the panel, choose **View** or **Edit**, type a name, an email or a role under **Add People or Roles**, and pick the result. **View** lets them see the files; **Edit** lets them change and delete them too. Sharing with a role reaches everyone who holds that role in any of the workspace's projects, for as long as they hold it. Each person or role you've added has its own View / Edit switch and a **Remove Access** button, and every change saves as you make it.
+
+Project folders aren't shared from here. Who sees a project's files is set by that project's roles: see [Roles and access](/guides/roles-and-access).
+
+## The same library in the pickers
+
+You don't need the Media Explorer open to reuse a file.
+
+- **Choose from Media Library** on an empty PreVis slot opens the shot's PreVis dialog on its **Library** tab. It shows the whole library, starting at the project's folder. Pick files from any folder and press **Choose**: they go on the shot, and a file from outside the project is added to the project at the same time.
+- The file picker that opens when you choose an image in a [pitch deck](/pitchdeck) has the same **Project** / **Workspace** switch above its folders. Pick from either view and press **Choose**; a file from elsewhere is added to the project as you choose it.
+
+<Aside type="tip">
+A walk-through of reusing a file, organising folders, cleaning up and sharing is in [The workspace media library](/guides/media-library).
+</Aside>

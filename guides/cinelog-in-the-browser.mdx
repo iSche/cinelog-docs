@@ -1,42 +1,55 @@
 ---
 title: CineLog in the browser
-lastUpdated: 2026-08-08
-description: "Run CineLog at app.cinelog.com — same account, same projects, same sync. What the one-tab rule means, what the storage warnings say, and how subscriptions work outside the app stores."
+lastUpdated: 2026-12-08
+description: "Run CineLog at app.cinelog.com: same account, same projects, same sync. What the one-tab rule means, what the storage warnings say, what's different in a browser, and how subscriptions work outside the app stores."
 ---
 
 This guide assumes [The basics](/guides/introduction).
 
-CineLog runs in the browser at [app.cinelog.com](https://app.cinelog.com). It's the same app you install on desktop and mobile, signed in with the same account, showing the same projects, syncing through the same engine. Edits you make in a browser land on your other devices like edits from anywhere else. Offline works too: the browser keeps a local copy of your projects, exactly like the native apps do.
+CineLog runs in the browser at [app.cinelog.com](https://app.cinelog.com). It's the same app you install on macOS, Windows, iOS and Android, signed in with the same account, showing the same projects, syncing the same way. Every tool is there, including the [Pitch Deck](/pitchdeck). Edits you make in a browser land on your other devices like edits from anywhere else. Offline works too: the browser keeps a copy of your projects, like the installed apps do.
 
 Use it on a machine you can't install on, like a rental workstation or a client's office. A few browser realities are worth knowing.
 
 ## One tab at a time
 
-CineLog runs in a single tab. Open a second one and it shows a plain screen instead: "CineLog is already open in another tab." Both tabs would share the same offline database, so running two would let them overwrite each other's changes.
+CineLog runs in a single tab. Open a second one and it shows a plain screen instead: "CineLog is already open in another tab". Only one tab can sync at a time. Both tabs would share the same offline copy of your projects, so running two would let them overwrite each other's changes.
 
-The **Use CineLog here** button hands the session to the new tab, and the other tab steps aside on its own. If the other tab is mid-work, it can decline for the moment, and the screen tells you why: it's still uploading a file, still saving a change, or holding edits it can't preserve through a reload. Give it a moment and try again.
+The **Use CineLog Here** button moves CineLog to the new tab, and the other tab steps aside on its own. If the other tab is mid-work, it can decline for the moment, and the screen tells you why: it's still uploading a file, still saving a change, or holding changes that wouldn't survive a reload. The tab that kept CineLog shows a notice saying so, which you can dismiss. Give it a moment and try again.
 
 ## Closing the tab while saving
 
-If you close or reload the tab while changes are still syncing or a file is uploading, the browser asks whether you really want to leave. Take that prompt seriously for uploads: on the web, an upload's bytes live in the tab, so a reload mid-upload can't be resumed. Edits are cheaper, because anything already synced is safe on the server.
+If you close or reload the tab while changes are still syncing or a file is uploading, the browser asks whether you really want to leave. Take that prompt seriously for uploads: in a browser, a file being uploaded lives in the tab, so a reload mid-upload can't be resumed. Edits are cheaper, because anything already synced is safe on the server.
 
 ## Storage warnings
 
 Some browser situations can't store data reliably, and CineLog tells you rather than pretending. Two banners exist:
 
-- A red one: "Changes in this browser will be lost when you close the tab." The browser refused local storage entirely, which usually means a private or incognito window. Everything lives in the tab only, so keep it open until syncing finishes.
-- An amber one: "Storage in this browser is unreliable." CineLog can save data, but the browser may clear it at any time. Synced work is safe on the server, edits waiting to sync are not.
+- A red one: "Changes in this browser are lost when you close the tab: keep it open until syncing finishes, and use Chrome, Edge or Firefox outside a private window for offline work." The browser refused to store anything, which usually means a private or incognito window. Everything lives in the tab only.
+- An amber one: "Storage in this browser is unreliable: edits waiting to sync can be lost, so use Chrome, Edge or Firefox outside a private window for offline work." CineLog can save data, but the browser may clear it, and a second tab could damage it. Synced work is safe on the server; edits waiting to sync are not.
 
-If you see either, the fix is the same: use Chrome, Edge, or Firefox outside a private window. In a healthy browser there's no banner at all.
+Neither banner can be dismissed, because the condition lasts as long as the tab does. In a healthy browser there's no banner at all.
+
+Safari outside a private window shows no banner. There, CineLog saves each change to the browser's storage as you make it, so edits waiting to sync survive closing the tab.
+
+## What's different in a browser
+
+- **Keyboard shortcuts.** The browser keeps a few keys for itself: new window, new tab, close tab, reopen tab, and on a Mac, quit. You can still give one of them to a CineLog command; the key recorder notes "Browsers keep this one. It works in the desktop app." Other `Cmd / Ctrl` shortcuts that a page doesn't use stop at CineLog, so they no longer set off the browser's own action, like its print dialog. See [Changing keyboard shortcuts](/guides/keyboard-shortcuts).
+- **Media Explorer.** Downloads go one file at a time, from the viewer or a file's menu. A download that takes more than a moment shows a **Downloading** progress dialog you can cancel. **Upload Folder** isn't offered in the browser; upload files instead.
+- **Pitch Deck video.** A video on a slide plays on the slide in Chrome, Edge and Safari. Firefox opens the video in a new tab instead.
+- **New versions.** When a newer version of CineLog is out, a strip at the top names it and says "Reload to update." with a **Reload** button. If changes are still syncing or a file is uploading, the browser asks before it reloads, as it does when you close the tab.
 
 ## Subscriptions in the browser
 
-The browser app doesn't sell subscriptions. The subscription page shows "Plans are managed on cinelog.com" with a **See plans** button that takes you to [cinelog.com/pricing](https://cinelog.com/pricing/). Your workspace switches to the new plan as soon as the purchase completes. A subscription bought on the web is also managed on the web, through **Manage on Web** on the same page. The same applies to the Windows and Linux apps, which have no app store either.
+The browser app doesn't sell subscriptions. The subscription page shows "Plans are managed on cinelog.com" with a **See plans** button that takes you to [cinelog.com/pricing](https://cinelog.com/pricing/). Your workspace switches to the new plan as soon as the purchase completes. A subscription bought on the web is also managed on the web, through **Manage on Web** on the same page. The same applies to the Windows app, which has no app store either.
 
 ## If this isn't working
 
-*Both tabs claim the other is open.* One of them is mid-save. Wait a few seconds and press **Use CineLog here** again in the tab you want.
+*Both tabs claim the other is open.* One of them is mid-save. Wait a few seconds and press **Use CineLog Here** again in the tab you want.
 
 *I worked offline in a private window and my edits are gone.* That's what the red banner warns about: a private window keeps nothing after the tab closes. Edits that reached the server before you closed it are safe.
 
-*Which browsers are safe to use?* Chrome, Edge, and Firefox, outside a private window. That's the combination CineLog itself recommends in its storage warnings. Other browsers may run fine, but those three are the ones with reliable offline storage.
+*Which browsers are safe to use?* Chrome, Edge, and Firefox, outside a private window, are the ones CineLog names in its storage warnings. Safari outside a private window keeps your offline copy too. Other browsers may run fine; if one shows the amber banner, don't rely on it for offline work.
+
+*A shortcut works in the desktop app but not in the browser.* The browser keeps that key. Give the command a different key in Keyboard Shortcuts.
+
+*A slide video opened in a new tab.* That's Firefox. Present from Chrome, Edge or Safari to play it on the slide.

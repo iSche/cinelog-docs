@@ -1,0 +1,97 @@
+---
+title: Popolamento automatico (Populate Shot List)
+lastUpdated: 2026-12-08
+description: "Costruisci una prima stesura della lista delle inquadrature dalla tua sceneggiatura: le scene dalle intestazioni e, per ogni scena, un master, le inquadrature che la sceneggiatura richiede, la copertura per i personaggi che parlano e primi piani dove qualcuno guarda qualcosa. Scegli quante con Shot Density, poi unisci o sostituisci."
+---
+
+Questa guida presuppone [Le basi](/it/guides/introduction) e [Fondamenti della lista delle inquadrature](/it/guides/shot-list/essentials).
+
+Populate Shot List legge la tua sceneggiatura e scrive per te una prima stesura della lista delle inquadrature. Ogni intestazione di scena diventa una scena, e ogni scena riceve un insieme di inquadrature con un tipo di inquadratura, una descrizione presa dalla sceneggiatura e il cast presente. È un punto di partenza. Dopo sposterai, taglierai e aggiungerai inquadrature, come faresti con qualsiasi prima stesura.
+
+## Dove trovarlo
+
+Populate Shot List si trova nella pagina dello Spoglio, perché legge la stessa sceneggiatura dello Spoglio.
+
+- **Desktop e tablet:** nell'Editor di Sceneggiatura, clicca su **Breakdown** (spoglio) nella barra superiore. Nella barra dello Spoglio, clicca su **Populate Shot List** (popola la lista delle inquadrature), accanto a Export.
+- **Telefono:** apri lo Spoglio dallo sheet **More** (altro), oppure dall'icona Breakdown nella barra dell'app dell'Editor di Sceneggiatura. **Populate Shot List** è un'icona nella barra dell'app dello Spoglio.
+
+La prima volta che apri lo Spoglio, CineLog chiede di bloccare i tuoi numeri di scena. Il blocco impedisce al numero di una scena di spostarsi quando si aggiungono o si tagliano scene, ed è questo che permette alla lista delle inquadrature, allo Spoglio e agli ordini del giorno di essere d'accordo su "scena 12". La pagina [Spoglio](/it/breakdown) e [Blocco e revisioni](/it/guides/script-lock-and-revisions) lo spiegano.
+
+C'è anche una scorciatoia da tastiera. Nell'Editor di Sceneggiatura, `Cmd / Ctrl + Shift + P` apre la stessa finestra di dialogo, anche mentre stai scrivendo. Non fa nulla finché la sceneggiatura non ha almeno un'intestazione di scena.
+
+Solo i membri che possono modificare la Lista delle Inquadrature vedono il pulsante o possono usare il tasto.
+
+## La finestra di dialogo
+
+La finestra per prima cosa legge la sceneggiatura e conta man mano ("Found: 12 scenes • 64 estimated shots"). Poi dice cosa ha trovato, come "Based on the script analysis we found 12 scenes and 64 shots.", e chiede tre cose.
+
+**Create** è che cosa costruire:
+
+- **Scenes + Shots** crea le scene e le inquadrature di ciascuna.
+- **Scenes Only** crea le scene con una sola inquadratura vuota ciascuna, per quando preferisci pianificare tu ogni inquadratura.
+
+**Shot Density** (densità delle inquadrature) compare con Scenes + Shots e imposta quante inquadrature riceve ogni scena:
+
+- **Light** scrive circa sei inquadrature ogni dieci di Standard: il master, la copertura di chi parla di più e i momenti d'azione più forti.
+- **Standard** è selezionato all'inizio. Punta al numero di inquadrature che le liste reali tendono ad avere per una scena simile.
+- **Detailed** scrive circa sedici inquadrature ogni dieci di Standard, e aggiunge grandezze più strette delle inquadrature già scelte (vedi sotto).
+
+I conteggi nella finestra seguono la densità mentre la cambi, così puoi confrontare prima di confermare.
+
+**Shot List** è cosa succede alle inquadrature che hai già:
+
+- Con una lista delle inquadrature vuota non c'è nulla da scegliere. Una riga dice cosa aggiungerà Populate, come "The shot list is empty. Populate adds 12 scenes and 64 shots."
+- Altrimenti scegli **Merge With Existing** (unisci a quelle esistenti) o **Replace Existing** (sostituisci quelle esistenti). Ciascuna dice cosa farà, con i numeri: "Add 3 scenes and 18 shots to the current shot list", oppure "Delete 9 scenes and 41 shots, then add 12 scenes and 64 shots".
+
+Clicca su **Populate** per costruire. Quando Replace eliminerebbe qualcosa, il pulsante lo dice: **Replace Shot List**. Una barra di avanzamento mostra le scene e le inquadrature man mano che vengono create, e alla fine CineLog apre la Lista delle Inquadrature Lineare.
+
+## Unire o sostituire
+
+**Merge With Existing** aggiunge solo le scene della sceneggiatura che la tua lista delle inquadrature non ha ancora, abbinate per numero di scena. Le scene che hai già mantengono le loro inquadrature. Se una di esse ha ancora la location vuota, oppure un momento della giornata o un INT/EXT predefiniti, l'intestazione della sceneggiatura li compila. Tutto ciò che hai impostato tu resta. Quando ogni scena della sceneggiatura è già nella tua lista, Merge è disattivato: "Nothing to merge, the shot list already has 12 scenes".
+
+**Replace Existing** elimina ogni scena e inquadratura della lista delle inquadrature, comprese quelle che hai aggiunto a mano, e ricostruisce la lista dalla sceneggiatura. Se la tua lista ha scene che la sceneggiatura non ha, un avviso le nomina prima che tu cominci, per esempio "Scene 14 is in the shot list but not in the script. Replace deletes it and its shots."
+
+## Cosa costruisce per ogni scena
+
+**La scena.** Il suo numero viene dalla sceneggiatura. La location, INT o EXT e il momento della giornata vengono dall'intestazione. DAWN e DUSK diventano Sunrise e Sunset, CONTINUOUS e LATER riprendono il momento della scena precedente, e un'intestazione senza momento della giornata è Day.
+
+**Le inquadrature.** Ogni scena ha un numero di inquadrature da riempire, tanto maggiore quanti più personaggi parlano e quanta più azione c'è. Populate lo riempie in questo ordine di priorità, e si ferma quando la scena è piena o la sceneggiatura non gli dà altro da girare:
+
+1. Un **Wide Shot** (campo largo) descritto come "Master".
+2. **Le inquadrature che la sceneggiatura richiede.** Una riga d'azione come `CLOSE ON the letter` o `INSERT - THE PHONE`, oppure una riga di inquadratura, diventa un'inquadratura della grandezza che nomina, descritta da quella riga.
+3. **Copertura per ogni personaggio che parla più di una volta,** partendo da chi ha più battute: un **Medium Close-Up** descritto come "ANNA coverage".
+4. **Un'inquadratura a due** quando nella scena parlano esattamente due personaggi: un **Medium Shot** descritto come "ANNA and LEO".
+5. **Momenti d'azione,** partendo dai migliori. Dove la sceneggiatura dice che qualcuno guarda qualcosa, un **Close-Up**. Poi entrate e uscite come **Medium Shots**. Ciascuno è descritto dalla sua frase della sceneggiatura.
+6. I personaggi che parlano una volta sola.
+
+Detailed aggiunge, prima di prendere altri momenti d'azione: un **Close-Up** più stretto per un personaggio con molte battute, un **Point of View** (soggettiva) dopo il Close-Up di ogni sguardo, e una seconda inquadratura in un paragrafo d'azione lungo.
+
+Le inquadrature finite vengono messe nell'ordine della sceneggiatura. Le parentetiche e le note dello sceneggiatore non generano mai un'inquadratura.
+
+**Il cast.** Quando i personaggi della scena sono collegati a Cast & Troupe tramite lo Spoglio, ogni inquadratura riceve il proprio cast. Un'inquadratura di copertura o a due riporta i personaggi che contiene, un'altra inquadratura riporta i personaggi nominati dalla sua riga, e il master, come ogni inquadratura che non nomina nessuno, riporta il cast di tutta la scena. La colonna Cast & Crew è nascosta per impostazione predefinita. Attivala nelle [Impostazioni di visualizzazione](/it/guides/shot-list/display-settings) per vederla.
+
+## Scene con numeri con lettera
+
+In una sceneggiatura con i numeri di scena bloccati, una scena aggiunta dopo riceve un numero con lettera come 12A. La lista delle inquadrature numera le scene solo con numeri interi, quindi Populate salta quelle scene e lo dice prima che tu cominci: "Scene 12A has a letter number and will not be added." Alla fine, un messaggio le nomina di nuovo. Aggiungi le loro inquadrature a mano con **New Shot**.
+
+## Annulla
+
+Un popolamento è un solo passo nella cronologia Undo della pagina da cui l'hai avviato: lo Spoglio, oppure l'Editor di Sceneggiatura se hai usato il tasto. Lì Undo annulla l'intero popolamento, e prima ti chiede conferma perché è una modifica grande. Vedi [Annulla e Aggiornamenti](/it/undo).
+
+## Nel piano gratuito
+
+Il piano gratuito include fino a 25 scene e 50 inquadrature per progetto (vedi [Cosa include il piano gratuito](/it/guides/free-plan)). La finestra lo dice in una nota, e i numeri su **Merge With Existing** e **Replace Existing** mostrano già ciò che Populate aggiungerà entro quel limite, non ciò che la sceneggiatura contiene. Populate prende le scene della sceneggiatura in ordine e si ferma prima della prima che non ci sta, così la tua lista non salta mai una scena. Quando non resta più alcuno spazio, Merge dice "Nothing can be added within your plan's limit".
+
+## Se qualcosa non funziona
+
+*"Non trovo Populate Shot List."* È nella pagina dello Spoglio, non nella barra dell'Editor di Sceneggiatura. Manca anche se il tuo ruolo non può modificare la Lista delle Inquadrature.
+
+*"La scorciatoia non fa nulla."* `Cmd / Ctrl + Shift + P` funziona solo nell'Editor di Sceneggiatura, e solo quando la sceneggiatura ha un'intestazione di scena.
+
+*"Populate mi ha dato scene in disordine."* Le scene vengono dalle tue intestazioni di scena. Sistemale nell'Editor di Sceneggiatura (`INT. KITCHEN - DAY`) ed esegui di nuovo Populate con Replace.
+
+*"Merge è disattivato."* O ogni scena della sceneggiatura è già nella tua lista delle inquadrature, o il limite del piano gratuito non lascia spazio.
+
+*"Le mie inquadrature non hanno cast."* Il cast viene dai personaggi dello Spoglio collegati a Cast & Troupe. Controlla il cast della scena nello Spoglio, poi esegui di nuovo Populate. E assicurati che la colonna Cast & Crew sia visibile.
+
+*"Undo nella Lista delle Inquadrature non annulla il popolamento."* È nella cronologia Undo della pagina da cui l'hai eseguito. Torna allo Spoglio, o all'Editor di Sceneggiatura se hai usato il tasto, e usa Undo lì.

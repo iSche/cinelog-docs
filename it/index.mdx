@@ -1,7 +1,7 @@
 ---
 title: Cos'è CineLog?
-lastUpdated: 2026-08-08
-description: "CineLog è un'app per la pre-produzione cinematografica per macOS, Windows, iOS, Android e per il browser su app.cinelog.com. Documentazione per liste delle inquadrature, editor di sceneggiatura, spoglio, piano di lavorazione, script AV, storyboard, ordini del giorno, cast & troupe e gestione media."
+lastUpdated: 2026-12-08
+description: "CineLog è un'app per la pre-produzione cinematografica per macOS, Windows, iOS, Android e per il browser su app.cinelog.com. Documentazione per editor di sceneggiatura, spoglio, script AV, liste delle inquadrature, storyboard, pitch deck, piano di lavorazione, ordini del giorno, cast & troupe, media e frame di riferimento."
 ---
 import { Card, CardGrid, Steps, Aside, LinkCard } from '@astrojs/starlight/components';
 
@@ -11,7 +11,7 @@ CineLog è un'applicazione moderna per la gestione della pre-produzione cinemato
 
 ## Scarica CineLog
 
-Visita il nostro sito principale per scaricare CineLog per **macOS**, **Windows**, **iOS** e **Android**. Tutti i link di download e le informazioni specifiche per piattaforma sono disponibili sulla homepage. Puoi anche usare CineLog nel browser su [app.cinelog.com](https://app.cinelog.com) — vedi [CineLog nel browser](/it/guides/cinelog-in-the-browser).
+Visita il nostro sito principale per scaricare CineLog per **macOS**, **Windows**, **iOS** e **Android**. Tutti i link di download e le informazioni specifiche per piattaforma sono disponibili sulla homepage. Puoi anche usare CineLog nel browser su [app.cinelog.com](https://app.cinelog.com), con gli stessi strumenti delle app installate. Vedi [CineLog nel browser](/it/guides/cinelog-in-the-browser).
 
 <a href="https://cinelog.com" target="_blank" rel="noopener noreferrer">Visita cinelog.com &rarr;</a>
 
@@ -49,9 +49,15 @@ Visita il nostro sito principale per scaricare CineLog per **macOS**, **Windows*
 />
 
 <LinkCard 
+  title="Pitch Deck" 
+  href="/it/pitchdeck" 
+  description="Costruisci il deck del tuo film dentro il progetto: slide dai template, i frame del tuo storyboard e i dati del progetto. Poi presentalo, esporta un PDF o condividi un link." 
+/>
+
+<LinkCard 
   title="Piano di Lavorazione" 
   href="/it/schedule" 
-  description="Disponi la lavorazione come un tabellone di strisce: trascina le strisce di scena tra le giornate di ripresa, dividi le scene in parti ed esporta il tabellone in PDF." 
+  description="Disponi la lavorazione come un tabellone di strisce: trascina le strisce di scena tra i giorni di riprese, dividi le scene in parti ed esporta il tabellone in PDF." 
 />
 
 <LinkCard 
@@ -67,20 +73,26 @@ Visita il nostro sito principale per scaricare CineLog per **macOS**, **Windows*
 />
 
 <LinkCard 
-  title="Scorciatoie da Tastiera" 
+  title="Scorciatoie da tastiera" 
   href="/it/keyboardshortcuts" 
-  description="Padroneggia CineLog con scorciatoie da tastiera per navigazione, editing, gestione delle inquadrature e altro ancora." 
+  description="Ogni scorciatoia da tastiera di CineLog, e come cambiarne una qualsiasi con i tasti che usi già." 
 />
 
 <LinkCard 
   title="Esplora Media" 
   href="/it/mediaexplorer" 
-  description="Carica, organizza e gestisci immagini di pre-visualizzazione e media di riferimento per le inquadrature della tua produzione." 
+  description="La libreria media del tuo workspace: carica, ordina in cartelle e scegli quali file usa ogni progetto." 
 />
 
 <LinkCard 
-  title="Roadmap del Progetto" 
-  href="https://roadmap.cinelog.com" 
-  description="Visualizza la roadmap di sviluppo interattiva con la timeline di funzionalità, milestone e avanzamento del progetto." 
+  title="Frame di Riferimento" 
+  href="/it/referenceframes" 
+  description="Cerca in una libreria partner di fotogrammi di film dal PreVis di un'inquadratura, da un pitch deck o da Esplora Media, e aggiungi alla tua libreria media i fotogrammi che scegli." 
+/>
+
+<LinkCard 
+  title="Annulla e Aggiornamenti" 
+  href="/it/undo" 
+  description="Torna indietro sugli ultimi passaggi in ogni pagina che puoi modificare, oppure ripristina una singola modifica più vecchia dagli Updates del progetto." 
 />
 </CardGrid>

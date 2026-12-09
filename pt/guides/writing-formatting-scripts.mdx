@@ -1,98 +1,130 @@
 ---
 title: Escrita e formatação de roteiros
-lastUpdated: 2026-08-08
-description: "Escreva em páginas US Letter reais com formatação Fountain ao vivo: a página de título, como a tecla Return move você entre os elementos, quebras de página com (MORE) e (CONT'D), zoom, analytics e exportação."
+lastUpdated: 2026-12-08
+description: "Escreva em páginas US Letter reais com formatação Fountain ao vivo: a página de título, como a tecla Return leva você pelos elementos, as teclas de elemento, negrito, itálico e sublinhado, busca de texto, Undo, quebras de página com (MORE) e (CONT'D), zoom, estatísticas e exportação."
 ---
 
-Este guia pressupõe [O básico](/pt/guides/introduction). A importação ganhou sua própria tela de revisão e seu próprio guia: [Importar roteiros](/pt/guides/importing-scripts). Bloqueio e revisões vivem em [Bloqueio e revisões](/pt/guides/script-lock-and-revisions).
+Este guia pressupõe [O básico](/pt/guides/introduction). A importação ganhou a própria tela de revisão e o próprio guia: [Importar roteiros](/pt/guides/importing-scripts). Bloqueio e revisões ficam em [Bloqueio e revisões](/pt/guides/script-lock-and-revisions).
 
-O Editor de Roteiro escreve em páginas reais. O que você vê é uma pilha de cartões de página US Letter, em Courier 12 pt, com o número da página no canto superior direito e as quebras de página caindo exatamente onde vão cair na impressão. As páginas do editor e o PDF exportado saem do mesmo layout. A página que você está olhando é a página.
+O Editor de Roteiro escreve em páginas reais. O que você vê é uma pilha de cartões de página US Letter, em Courier 12 pt, com o número da página no canto superior direito e as quebras de página caindo exatamente onde vão cair na impressão. As páginas do editor e o PDF exportado vêm do mesmo layout. A página que você está vendo é a página.
 
 Também não existe botão Salvar. Cada alteração é salva no seu dispositivo em cerca de meio segundo e sincronizada com a nuvem em segundo plano.
 
 ## A página de título
 
-Todo roteiro começa com uma página de título, e você a edita ali mesmo. Ela tem oito campos: Título, Crédito, Autor, Fonte, Contato, Copyright, Data do draft e Notas. Campos vazios mostram um placeholder acinzentado e não imprimem nada.
+Todo roteiro começa com uma página de título, e você a edita no próprio lugar. Ela tem oito campos: Title (título), Credit (crédito), Author (autor), Source (fonte), Contact (contato), Copyright, Draft date (data do draft) e Notes (notas). Campos vazios mostram um texto de exemplo acinzentado e não imprimem nada.
 
-`Tab` leva ao próximo campo com o valor já selecionado, então você pode digitar por cima. `Shift + Tab` volta. `Tab` no último campo joga você no corpo do roteiro. Return dentro de um campo adiciona uma linha dentro daquele campo, e cada campo tem um limite de linhas, para que a página de título fique sempre com exatamente uma página.
+`Tab` vai para o próximo campo com o valor já selecionado, então você pode digitar direto por cima. `Shift + Tab` volta. `Tab` no último campo leva você para o corpo do roteiro. Return dentro de um campo acrescenta uma linha naquele campo, e cada campo tem um limite de linhas para que a página de título fique sempre com exatamente uma página.
 
-Um documento novo chega com um pequeno roteiro inicial e uma página de título pré-preenchida, com seu nome já no campo Autor. Digite por cima de qualquer parte.
+Um documento novo chega com um pequeno roteiro inicial e uma página de título já preenchida, com o seu nome no campo Author. Digite por cima de qualquer parte.
 
-## Digitando um roteiro
+## Digitar um roteiro
 
-O CineLog usa as convenções do **Fountain** internamente, mas você não precisa conhecer Fountain para escrever. Digite naturalmente e o editor classifica cada linha conforme você avança.
+O CineLog usa as convenções do **Fountain** por baixo dos panos, mas você não precisa conhecer Fountain para escrever. Digite naturalmente e o editor classifica cada linha conforme você avança.
 
-A tecla Return faz a maior parte da movimentação entre os elementos:
+A tecla Return faz a maior parte da passagem entre elementos:
 
 - Depois de um cabeçalho de cena, Return dá ação.
 - Depois de um nome de personagem, Return dá diálogo.
-- Depois de diálogo, Return dá **mais diálogo**, então uma fala cresce parágrafo a parágrafo. Para encerrar a fala, pressione Return de novo na linha vazia, e ela vira ação ali mesmo. Ou seja, a saída de uma fala é Return, Return.
+- Depois de diálogo, Return dá **mais diálogo**, então uma fala cresce parágrafo por parágrafo. Para encerrar a fala, pressione Return de novo na linha vazia, e ela vira ação ali mesmo. Então a saída de uma fala é Return, Return.
 - Depois de uma transição, Return dá um cabeçalho de cena.
 - `Shift + Return` quebra a linha dentro do mesmo elemento.
 
-### Elementos Fountain
+### Elementos do Fountain
 
 Você também pode forçar qualquer elemento com os caracteres de sintaxe do Fountain:
 
-- **Cabeçalhos de cena**: inicie uma linha com `INT.` ou `EXT.`, ou force com um ponto inicial (`.`).
-- **Ação**: o texto padrão é ação. Force com um ponto de exclamação inicial (`!`).
-- **Personagens**: digite o nome em MAIÚSCULAS, ou force com um arroba inicial (`@`).
-- **Diálogo**: digite na linha seguinte a um nome de personagem.
-- **Parênteses**: envolva o texto com parênteses `(assim)`.
-- **Transições**: finais MAIÚSCULOS padrão como `CUT TO:`, ou force com um `>` inicial.
-- **Texto centralizado**: `> Centralizar este texto <`.
+- **Cabeçalhos de cena**: comece a linha com `INT.` ou `EXT.`, ou force um com um ponto inicial (`.`).
+- **Ação**: texto comum é ação. Force com um ponto de exclamação inicial (`!`).
+- **Personagens**: digite o nome em MAIÚSCULAS, ou force com uma arroba inicial (`@`).
+- **Diálogo**: digite na linha depois de um nome de personagem.
+- **Rubricas entre parênteses**: coloque o texto entre parênteses `(assim)`.
+- **Transições**: finais padrão em MAIÚSCULAS como `CUT TO:`, ou force uma com um `>` inicial.
+- **Texto centralizado**: `> Centralize este texto <`.
 - **Ênfase**: `*itálico*`, `**negrito**`, `_sublinhado_`.
 
-Ainda não suportados no editor: diálogo duplo (`^`), boneyards (`/* */`), seções (`#`) e sinopses (`=`), e notas inline (`[[ ]]`).
+Ainda não suportados no editor: diálogo duplo (`^`), boneyards (`/* */`), seções (`#`) e sinopses (`=`), e notas inline (`[[ ]]`). Um arquivo Fountain que você importa é outra história: ali, uma linha de seção que contém um cabeçalho de cena vira esse cabeçalho de cena. Veja [Importar roteiros](/pt/guides/importing-scripts#o-que-um-arquivo-fountain-traz).
 
-### Atalhos de substituição manual
+### Definir o elemento você mesmo
 
-Quando a detecção erra, defina o tipo do elemento você mesmo:
+Quando a detecção erra o palpite, defina você mesmo o tipo de elemento. No computador ou no tablet, uma coluna de botões fica à esquerda da página. Coloque o cursor na linha e clique em **Scene Heading** (cabeçalho de cena), **Action** (ação), **Character** (personagem), **Parenthetical** (rubrica), **Dialogue** (diálogo), **Transition** (transição), **Lyrics** (letra de música) ou **Centered** (centralizado). Em uma janela estreita, os botões usam nomes mais curtos.
 
-- `Cmd / Ctrl + 1`: Cabeçalho de Cena
-- `Cmd / Ctrl + 2`: Personagem
-- `Cmd / Ctrl + 3`: Diálogo
-- `Cmd / Ctrl + 4`: Ação
-- `Cmd / Ctrl + 5`: Parêntese
-- `Cmd / Ctrl + 6`: Transição
-- `Cmd / Ctrl + 7`: Letra de Música
-- `Cmd / Ctrl + E`: Centralizado
+Cada botão tem uma tecla, com `Cmd / Ctrl` pressionado, numerada na ordem em que os botões descem pela coluna, que é a ordem em que um roteiro corre:
+
+- `Cmd / Ctrl + 1`: Scene Heading
+- `Cmd / Ctrl + 2`: Action
+- `Cmd / Ctrl + 3`: Character
+- `Cmd / Ctrl + 4`: Parenthetical
+- `Cmd / Ctrl + 5`: Dialogue
+- `Cmd / Ctrl + 6`: Transition
+- `Cmd / Ctrl + 7`: Lyrics
+- `Cmd / Ctrl + E`: Centered
+
+Passe o mouse sobre um botão e a tecla dele aparece ao lado. Essas teclas mudaram na 2.0.0. Se as suas mãos conhecem as antigas (`2` Character, `3` Dialogue, `4` Action, `5` Parenthetical), você pode trazê-las de volta na lista Keyboard Shortcuts (atalhos de teclado): [Alterar atalhos de teclado](/pt/guides/keyboard-shortcuts#definir-de-volta-as-teclas-antigas-do-roteiro) mostra como.
+
+`Cmd / Ctrl + Alt + T` (Color Theming) tinge cada tipo de elemento com uma cor própria na página, o que deixa um elemento errado fácil de notar. Pressione de novo para desligar as cores.
+
+## Negrito, itálico e sublinhado
+
+Selecione algumas palavras e clique em **Bold** (negrito), **Italic** (itálico) ou **Underline** (sublinhado) na coluna de botões, ou pressione `Cmd / Ctrl + B`, `Cmd / Ctrl + I` ou `Cmd / Ctrl + U`. Sem seleção, a palavra onde está o cursor é formatada. Pressione o mesmo botão ou a mesma tecla de novo para tirar a formatação, da seleção inteira ou só de parte dela.
+
+A formatação é salva com o roteiro como marcas do Fountain, então ela permanece depois que você fecha o app, chega aos seus colaboradores e sai nas exportações em PDF e Fountain. Nomes de personagens, a página de título e as cenas omitidas não aceitam formatação.
+
+## Buscar texto
+
+Pressione `Cmd / Ctrl + F` e uma barra de busca abre sobre a página. Digite uma palavra ou uma frase, e a barra destaca cada ocorrência e as conta, como "3 of 17". Pressione `Enter` ou `Cmd / Ctrl + G` para a próxima ocorrência, e `Shift + Enter` ou `Cmd / Ctrl + Shift + G` para a anterior. `Esc` fecha a barra e devolve o cursor para onde estava.
+
+A busca ignora maiúsculas e minúsculas, acentos, pontuação e as marcas de negrito e itálico do Fountain, então você não precisa digitar uma linha exatamente. Ela pula a página de título e as cenas omitidas. Há mais detalhes na página do [Editor de Roteiro](/pt/scripteditor#buscar-texto).
+
+## Undo e Redo
+
+**Undo** (desfazer) e **Redo** (refazer) são os dois primeiros botões na ponta esquerda da barra de menu superior, e `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fazem o mesmo. Segure a tecla e ela continua avançando. Uma alteração feita no Editor de Roteiro também pode ser desfeita mais tarde em Updates. Veja [Desfazer e Atualizações](/pt/undo).
 
 ## Como as páginas quebram
 
-Uma página comporta 54 linhas, a contagem padrão da indústria. Quando um parágrafo não cabe, ele se divide na última frase que cabe e o resto continua na página seguinte, em vez de o parágrafo inteiro pular para a próxima página. Uma fala que continua depois da quebra imprime **(MORE)** no rodapé e repete o nome do personagem com **(CONT'D)** no topo, e o CineLog mantém pelo menos duas linhas de cada lado de uma divisão, para você nunca ficar com uma linha solta.
+Uma página comporta 54 linhas, a contagem padrão da indústria. Quando um parágrafo não cabe, ele se divide na última frase que cabe e o resto continua na página seguinte, em vez de o parágrafo inteiro pular para a próxima página. Uma fala que continua depois da quebra imprime **(MORE)** embaixo e repete o nome do personagem com **(CONT'D)** em cima, e o CineLog mantém pelo menos duas linhas de cada lado de uma divisão, para que você nunca fique com uma linha isolada.
 
-O editor, o contador de páginas e o PDF exportado rodam todos sobre esse mesmo layout, então eles não têm como discordar.
+O editor, o contador de páginas e o PDF exportado rodam todos sobre esse único layout, então não podem discordar.
 
 ## Zoom
 
-O grupo de zoom fica no meio da barra de menu superior: menos, a porcentagem atual, mais. O zoom vai de 50% a 200% em passos de 25%, e clicar na porcentagem volta para o ajuste à largura da janela. `Cmd / Ctrl + =` e `Cmd / Ctrl + -` aumentam e diminuem, `Cmd / Ctrl + 0` ajusta à largura, e `Cmd / Ctrl + scroll` ou um gesto de pinça fazem o mesmo sobre o ponteiro. O zoom escala a página inteira, então as linhas sempre quebram nos mesmos caracteres, seja qual for o nível, e a contagem de páginas nunca muda porque você deu zoom.
+O grupo de zoom fica no meio da barra de menu superior: menos, a porcentagem atual, mais. O zoom vai de 50% a 200% em passos de 25%, e clicar na porcentagem volta para o ajuste à largura da janela. `Cmd / Ctrl + =` e `Cmd / Ctrl + -` aproximam e afastam, `Cmd / Ctrl + 0` mostra a página em 100%, e `Cmd / Ctrl + Alt + 0` ajusta à largura, como clicar na porcentagem. `Cmd / Ctrl + rolagem` ou um gesto de pinça também dá zoom. O zoom escala a página inteira, então as linhas sempre quebram nos mesmos caracteres em qualquer nível, e a contagem de páginas nunca muda porque você deu zoom.
 
-## Analytics
+## Estatísticas
 
-A barra lateral de analytics mantém totais ao vivo enquanto você escreve: a contagem de páginas em oitavos de página (como 12 3/8), cenas, linhas, palavras e caracteres. Selecione um trecho de texto e aparecem mais duas linhas, mostrando a contagem de caracteres da seleção e seu tamanho em oitavos de página. Essa é a forma mais rápida de responder "que tamanho tem esta cena", porque oitavos de página é a unidade em que o cronograma fala.
+A barra lateral de estatísticas mantém totais ao vivo enquanto você escreve: a contagem de páginas em oitavos de página (como 12 3/8), cenas, linhas, palavras e caracteres. Selecione um texto e aparecem mais duas linhas, com a contagem de caracteres da seleção e o tamanho dela em oitavos de página. É o jeito mais rápido de responder "que tamanho tem esta cena", porque oitavos de página é a unidade em que o cronograma fala.
 
-## Escrevendo no celular
+## Escrever no celular
 
-O editor no celular é um editor completo, não um visualizador. O roteiro reflui para a tela em um tamanho de leitura confortável, em vez de encolher uma página Letter, e divisórias finas rotuladas **PAGE 7** marcam exatamente onde as páginas impressas quebram. Os números de página batem com os do desktop e os do PDF, porque vêm da mesma paginação.
+O editor do celular é um editor completo, não um visualizador. O roteiro se reorganiza para a tela em um tamanho confortável de leitura, em vez de encolher uma página Letter, e divisores finos com o rótulo **PAGE 7** marcam exatamente onde as páginas impressas quebram. Os números de página batem com o desktop e com o PDF, porque vêm da mesma paginação.
 
-## Exportação
+## Exportar
 
-Clique em **Export**, o primeiro botão da barra de menu superior. Escolha um formato:
+Clique em **Export** (exportar) perto da ponta esquerda da barra de menu superior, depois de Undo e Redo. O diálogo **Export Script** abre. Escolha um **Format** (formato):
 
-- **PDF Document (.pdf)** — paginado e com formatação da indústria, quebrando exatamente onde o editor quebra.
-- **Fountain Script (.fountain)** — markup em texto simples para máxima compatibilidade.
-- **FDX (.fdx)** — para levar o roteiro a outros softwares de produção.
-- **Plain Text (.txt)** — uma cópia simples para leitura.
-- **JSON Data (.json)** — dados estruturados para integrações e ferramentas personalizadas.
-- **Scene Report (.csv)** — uma listagem tabular de cenas para planilhas.
+- **PDF Document (.pdf)**: paginado e formatado no padrão da indústria, quebrando exatamente onde o editor quebra.
+- **Fountain Script (.fountain)**: marcação em texto simples para máxima compatibilidade.
+- O formato `.fdx`, para levar o roteiro a outros softwares de roteiro e de produção.
+- **Plain Text (.txt)**: uma cópia simples para leitura.
+- **JSON Data (.json)**: dados estruturados para integrações e ferramentas próprias.
+- **Scene Report (.csv)**: uma listagem de cenas em tabela, para planilhas.
 
-Em um roteiro bloqueado com uma rodada de revisão aberta, o PDF ganha duas opções: **Revised pages only** exporta a página de título mais as páginas que a rodada atual tocou, que é o conjunto que uma produção realmente distribui, e **Revision paper color** preenche cada página revisada com a cor da revisão. Deixe a cor desligada quando for imprimir em papel colorido de verdade. Veja [Bloqueio e revisões](/pt/guides/script-lock-and-revisions).
+Negrito, itálico e sublinhado saem no PDF e no arquivo Fountain.
 
-## Se isso não estiver funcionando
+Um PDF pode levar uma marca d'água. Ligue **Burn in a Recipient** (gravar um destinatário) para imprimir um nome na diagonal, no meio de cada página, de modo que uma cópia que vaze possa ser rastreada. **Fill From Cast & Crew** (preencher a partir de Elenco e Equipe) escolhe um nome entre as pessoas do projeto, ou digite-o em **Watermark Text** (texto da marca d'água). **Watermark Date** (data da marca d'água) acrescenta a data da exportação em uma segunda linha, abaixo do nome.
 
-*O Return não me tira do diálogo.* Pressione duas vezes: uma para abrir uma linha de continuação vazia, outra para transformar essa linha em ação.
+Em um roteiro bloqueado com uma rodada de revisão aberta, o PDF ganha mais duas opções: **Revised Pages Only** (só páginas revisadas) exporta a página de título mais as páginas que a rodada atual tocou, que é o conjunto que uma produção de fato distribui, e **Revision Paper Color** (cor do papel da revisão) preenche cada página revisada com a cor da revisão. Deixe a cor desligada quando for imprimir em papel colorido de verdade. Veja [Bloqueio e revisões](/pt/guides/script-lock-and-revisions).
 
-*A contagem de páginas parece diferente do meu draft antigo.* O CineLog pagina 54 linhas por página, a contagem padrão da indústria, com divisão real de parágrafos. Estimativas anteriores à v1.5.0 usavam um cálculo mais frouxo.
+## Se isto não estiver funcionando
 
-*Não consigo digitar em uma cena marcada como OMITIDA.* É uma cena omitida em um roteiro bloqueado. Restaure-a primeiro. Veja [Bloqueio e revisões](/pt/guides/script-lock-and-revisions).
+*Return não me tira do diálogo.* Pressione duas vezes: uma para abrir uma linha vazia de continuação, outra para transformar essa linha em ação.
+
+*`Cmd / Ctrl + 2` cria ação, não personagem.* As teclas de elemento mudaram na 2.0.0 para seguir a ordem da página. Você pode trazer as antigas de volta: veja [Alterar atalhos de teclado](/pt/guides/keyboard-shortcuts#definir-de-volta-as-teclas-antigas-do-roteiro).
+
+*`Cmd / Ctrl + I` não importa mais.* Agora é Italic. A importação é `Cmd / Ctrl + Shift + I`, ou o botão **Import**.
+
+*O negrito não entra em um nome de personagem.* Nomes de personagens não aceitam negrito, itálico nem sublinhado. Formate o diálogo ou a ação.
+
+*A contagem de páginas está diferente da do meu draft antigo.* O CineLog pagina com 54 linhas por página, a contagem padrão da indústria, com divisão real de parágrafos. As estimativas anteriores à v1.5.0 usavam um cálculo mais frouxo.
+
+*Não consigo digitar em uma cena marcada como OMITTED.* É uma cena omitida em um roteiro bloqueado. Restaure-a primeiro. Veja [Bloqueio e revisões](/pt/guides/script-lock-and-revisions).

@@ -1,0 +1,205 @@
+---
+title: Pitch Deck
+lastUpdated: 2026-12-08
+description: "Crea pitch decks dentro de un proyecto a partir de los datos de su guion, los fotogramas del storyboard, los planos del Guion AV y el plan de rodaje. Después preséntalos a pantalla completa, expórtalos en PDF o comparte un enlace que se abre en cualquier navegador."
+---
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+
+El Pitch Deck es donde creas las diapositivas con las que enseñas tu película a otras personas. Está dentro del proyecto, junto al guion del que trata, así que tu logline, tus personajes, tus fotogramas de storyboard, tus planos del Guion AV y tu plan de rodaje pueden ir a una diapositiva sin escribirlos otra vez. Cuando el deck está listo puedes presentarlo a pantalla completa, exportarlo en PDF o enviar un enlace que se abre en cualquier navegador.
+
+<CardGrid>
+<Card title="Varios decks por proyecto">
+  Un deck para inversores y otro para el equipo, una versión larga y una corta. Cada deck tiene sus propias diapositivas, su propio enlace y sus propios comentarios.
+</Card>
+
+<Card title="Tu proyecto, en una diapositiva">
+  Inserta fotogramas del storyboard, filas del Guion AV, el plan de rodaje y los datos de Project Settings directamente desde el proyecto.
+</Card>
+
+<Card title="Un editor de diapositivas de verdad">
+  Texto, imágenes, formas, tablas, degradados y enlaces de vídeo, con recorte, ajustes de imagen, opacidad, sombras, ajuste a guías y colores guardados.
+</Card>
+
+<Card title="Presenta, exporta, comparte">
+  Present a pantalla completa, un PDF con enlaces que funcionan y un enlace para el navegador con comentarios opcionales y un código de acceso.
+</Card>
+</CardGrid>
+
+Para ver recorridos paso a paso, consulta [Crear un Pitch Deck](/es/guides/pitch-deck/building-a-deck) y [Presentar y compartir](/es/guides/pitch-deck/presenting-and-sharing).
+
+## Dónde está
+
+- **Escritorio y tablet:** **Pitch Deck** en la barra lateral izquierda, justo encima de **Script Editor**. Mientras está abierto, los decks del proyecto aparecen debajo por su nombre (por su número cuando la barra lateral está colapsada). Haz clic en uno para abrirlo. Haz clic derecho en un deck ahí (mantén pulsado en pantallas táctiles) para ver **Rename** (renombrar) y **Delete Deck** (eliminar deck).
+- **Teléfono:** toca **More** (más) en la barra inferior y después **Pitch Deck**. Dentro de un deck, el nombre del deck está en la parte superior de la pantalla. Tócalo para abrir **Decks**, donde cambias de un deck a otro, empiezas un **New Deck** (nuevo deck), o usas **Rename** y **Delete Deck** con el deck abierto.
+
+Solo ves Pitch Deck cuando tu rol tiene acceso a él. Consulta [Quién puede usarlo](#quién-puede-usarlo).
+
+## La página de decks
+
+Al abrir Pitch Deck se muestran los decks del proyecto como tarjetas, del más antiguo al más reciente. Cada tarjeta muestra el nombre del deck y cuántas diapositivas tiene. Haz clic en una tarjeta para abrir el deck.
+
+**New Deck** en el extremo derecho de la barra superior (el **+** de la parte superior de la pantalla en un teléfono) empieza otro deck. Un deck nuevo se llama "Untitled Deck" hasta que lo renombras. Además de la barra lateral y del panel Decks del teléfono, puedes renombrar el deck abierto desde dentro del editor: **Display** (visualización) y después **Rename** en la fila **Deck**.
+
+Para actuar sobre varios decks a la vez, mantén pulsada una tarjeta o haz Cmd / Ctrl-clic en ella. Una barra de selección reemplaza la barra superior, con **Delete Selected** (eliminar lo seleccionado) y, mientras hay exactamente un deck seleccionado, **Rename**. Eliminar un deck pregunta primero. Su enlace compartido deja de funcionar y sus comentarios se eliminan, mientras que las imágenes que usaba se quedan en la biblioteca de medios. Un deck eliminado no se puede recuperar.
+
+Un proyecto que aún no tiene ningún deck muestra una frase: "No decks yet. Start by building a new deck from this project's script, storyboard and schedule." Haz clic en **new deck** dentro de ella para empezar.
+
+## Puntos de partida
+
+Todo deck nuevo empieza en el diálogo **New Pitch Deck**:
+
+- **Slide Ratio** (proporción de la diapositiva), arriba, empieza en 16:9. Elige cualquiera de las catorce proporciones, de 9:16 a 2.76:1, o **Custom** (personalizada) para cualquier valor entre 1:4 y 4:1. Las tarjetas de plantilla se redibujan con la proporción que elijas.
+- **CineLog Templates** (plantillas de CineLog) son decks ya hechos. Fíltralos con **All**, **Film**, **Commercial** o **Music Video**. **Blank Canvas** (lienzo en blanco, una diapositiva vacía) siempre está en la lista. La portada de una plantilla toma el nombre de tu proyecto. Cuando una plantilla de CineLog trae imágenes, se copian a la biblioteca de medios del proyecto al crear el deck.
+- **Workspace Templates** (plantillas del espacio de trabajo) son decks que tu espacio de trabajo guardó como plantillas. Guardas una a partir de un deck terminado con **Export** (exportar) y después **Save Template** (guardar plantilla). **Export Template** (exportar plantilla) escribe lo mismo en un archivo que puedes pasar a otros, e **Import Template** (importar plantilla), junto a Slide Ratio en este diálogo, trae un archivo así. Una plantilla guardada o exportada conserva la composición, el texto y los estilos, pero ninguna imagen: los marcos de imagen llegan vacíos, listos para rellenar. Guardar, exportar e importar plantillas del espacio de trabajo requiere un plan de pago. Las plantillas de CineLog y Blank Canvas son gratis para todos.
+
+Selecciona una tarjeta y pulsa **Create** (crear), o haz doble clic en la tarjeta.
+
+## El editor
+
+En escritorio y tablet la barra superior tiene, desde la izquierda: **Undo**, **Redo**, **Slides**, **Export**, **Share** y **Present**. En el centro está el zoom. A la derecha, **Insert**, **Comments**, **Format** y **Display**. Los botones que solo muestran un icono muestran su nombre cuando pasas el cursor sobre ellos.
+
+- **Slides** (diapositivas) abre la lista de diapositivas a la izquierda. Mientras está cerrada, un pequeño paginador en la parte inferior de la diapositiva muestra "3 / 12" con flechas (`Page Up` y `Page Down` hacen lo mismo). En la lista, mantén pulsada una diapositiva y arrástrala para moverla. Haz clic derecho en una diapositiva para ver **New Slide** (nueva diapositiva), **Duplicate** (duplicar), **Hide Slide** (ocultar diapositiva) y **Delete** (eliminar). Cmd / Ctrl-clic y Shift-clic seleccionan varias diapositivas, y el menú actúa entonces sobre todas. **+** al final de la lista añade una diapositiva, y también `Cmd / Ctrl + N`.
+- **Insert** (insertar) empieza con **New Slide** y después lista todo lo que puedes poner en una diapositiva (más abajo). Haz clic derecho en una parte vacía de la diapositiva y elige **Insert** para colocar algo exactamente donde hiciste clic.
+- **Format** (formato) es el panel donde das estilo a lo seleccionado. Se abre solo cuando seleccionas algo y se cierra cuando limpias la selección. Las imágenes son la excepción: un clic selecciona una imagen sin abrir el panel, así que pulsa **Format** (o `Cmd + Option + I`, `Ctrl + Alt + I` en Windows) cuando lo quieras.
+- **Slide Settings** (ajustes de la diapositiva), el botón redondo justo encima de la esquina superior derecha de la diapositiva, abre los ajustes propios de la diapositiva: su color de fondo, una imagen de fondo (**Fill**, rellenar, o **Fit**, encajar) y el interruptor **Hide Slide**.
+- **Display** contiene el nombre del deck con **Rename**, el **Slide Ratio** y **Format Sidebar** (barra lateral de formato): **Open on Selection** (abrir al seleccionar, la opción por defecto) o **Always Open** (siempre abierta), que mantiene el panel Format junto a la diapositiva todo el tiempo. En una pantalla táctil también contiene **Move Elements on Touch** (consulta [Teléfono y tablet](#teléfono-y-tablet)).
+- **Zoom**, en el centro, tiene un deslizador y valores predefinidos desde **Zoom to Fit** (ajustar a la ventana) hasta 200%. `Cmd / Ctrl + =` y `Cmd / Ctrl + -` acercan y alejan, `Cmd / Ctrl + 0` es 100%, y `Cmd / Ctrl + Option / Alt + 0` ajusta la diapositiva a la ventana.
+
+## Qué puedes poner en una diapositiva
+
+Todo lo que sigue sale de **Insert**.
+
+### Text
+
+**Text** (texto) deja una caja en el centro de la diapositiva, lista para escribir. Haz doble clic en una caja (o selecciónala y pulsa `Enter`) para volver a escribir en ella. `Esc` termina. La sección **Text** de Format tiene **Font** (fuente), **Size** (tamaño), **Style** (negrita, cursiva, subrayado y color), **Link** (enlace), **Case** (MAYÚSCULAS y minúsculas), **Text Align** (alineación, incluido justificado, y arriba, centro o abajo), **List** (viñetas, números y listas de verificación), **Spacing** (espaciado) y **Letters** (letras).
+
+Selecciona algunas palabras dentro de una caja abierta y el color, el tamaño y el estilo se aplican solo a esas palabras, así que un nombre a 64 y su descripción a 20 pueden compartir una caja. Los enlaces también van sobre palabras: selecciónalas y pulsa **Link**, o `Cmd / Ctrl + K` mientras escribes. Escribir `- ` al principio de una línea empieza una lista con viñetas, y `1. ` una numerada.
+
+### Image
+
+**Image** (imagen) ofrece **Choose from Media Library** (elegir de la biblioteca de medios), **Upload from Computer** (subir desde el ordenador, o Phone, Tablet o Device, según dónde estés) y **Find on /refs** (buscar en /refs), que busca en la biblioteca de fotogramas de películas [/refs](https://therefs.org) y guarda lo que elijas en tu biblioteca de medios ([Fotogramas de Referencia](/es/referenceframes)). Elige varias imágenes a la vez y CineLog pregunta si ponerlas **On This Slide** (en esta diapositiva) o en **New Slides** (diapositivas nuevas), con cuántas **Per Slide** (por diapositiva).
+
+La sección **Image** de Format tiene **Replace** (reemplazar), **Crop** (recortar, o haz doble clic en la imagen), **Fill** y **Fit**, **Flip Horizontal** y **Flip Vertical** (voltear), y **Link**, que convierte toda la imagen en un enlace. **Adjustments** (ajustes), plegado bajo los ajustes de la imagen, tiene Temperature, Tint, Brightness, Contrast, Highlights, Shadows, Blacks, Invert, Vibrance, Saturation, Sharpness, Clarity y Vignette, con **Reset All** (restablecer todo).
+
+También puedes pegar una imagen en la diapositiva con `Cmd / Ctrl + V`, o arrastrar archivos de imagen sobre ella. Hay algunos límites. Soltar archivos sobre una diapositiva funciona solo en el navegador, en app.cinelog.com. Pegar una imagen no funciona en iPhone ni en iPad. Solo las imágenes PNG, JPEG, GIF, WebP y HEIC van a una diapositiva. Una imagen pegada o soltada se sube a la biblioteca de medios del proyecto como cualquier otra.
+
+### Video Link
+
+**Video Link** (enlace de vídeo) pide un **YouTube or Vimeo Link** y pone el vídeo en la diapositiva como su póster con un botón de reproducción. Pegar un enlace de YouTube o Vimeo en la diapositiva abre el mismo diálogo. Solo funcionan esos dos sitios, y un tiempo de inicio incluido en el enlace no se conserva.
+
+Dónde se reproduce un vídeo depende de dónde estés:
+
+- **En el editor**, un clic solo selecciona el vídeo. Haz doble clic en él, o pulsa **Play** en la sección **Video** de Format, para reproducirlo. Se reproduce dentro de su caja en el navegador, en app.cinelog.com, y en iPhone, iPad y Android. En Mac y Windows se abre en tu navegador web. También se abre en tu navegador cuando el vídeo está girado o se ve pequeño en pantalla, y en Firefox. **Open** (abrir) en la sección Video siempre lo abre fuera de CineLog, en tu navegador o en la app del sitio de vídeo.
+- **En Present**, un clic en el vídeo lo reproduce de la misma manera.
+- **En un enlace compartido**, un clic en el póster lo reproduce en la propia página.
+- **En el PDF**, el póster y su botón de reproducción son un enlace al vídeo.
+
+El póster se guarda en la biblioteca de medios del proyecto cuando insertas el vídeo. Si no puedes añadir archivos a los medios del proyecto, o estás sin conexión, el vídeo llega como una caja oscura con su título, y **Get Poster** (obtener póster) trae el póster más tarde.
+
+### Gradient
+
+**Gradient** (degradado) añade una caja que funde un color en otro, o en nada. Arrastra los tiradores redondos de sus dos extremos para fijar dónde empieza y dónde termina el fundido, y haz clic en un tirador para cambiar su color. La sección **Gradient** de Format fija el **Kind** (tipo: **Linear** o **Radial**) y los colores **Start** (inicio) y **End** (fin). Puesto sobre una foto, un degradado que se funde en nada deja sitio para un título.
+
+### Shape
+
+**Shape** (forma) tiene **Rectangle**, **Square**, **Ellipse**, **Circle**, **Line** y **Arrow**. Las formas admiten un **Fill** (relleno), un **Outline** (contorno) con su grosor y su **Style** (continuo, discontinuo o punteado en rectángulos y líneas), y **Corners** (esquinas) en los rectángulos. Mantén Shift mientras arrastras una esquina para hacer un cuadrado o un círculo.
+
+### Table
+
+**Table** (tabla) añade cuatro filas por tres columnas con una fila de cabecera. Haz doble clic en una celda para escribir, y `Tab` pasa a la celda siguiente (en la última celda añade una fila). Mientras una celda está abierta, unas barras recorren el borde superior y el izquierdo de la tabla: haz clic en una barra para seleccionar una columna o una fila, arrástrala para moverla, y usa el **+** del final para añadir una. Haz clic derecho en una celda para ver **Insert Row Above** (insertar fila encima), **Delete Row** (eliminar fila), **Insert Column Left** (insertar columna a la izquierda) y el resto. Format tiene cuatro pestañas para una tabla: **Table**, **Cell**, **Text** y **Arrange**, así que las celdas pueden tener su propio relleno, sus bordes, su estilo de texto y su alineación.
+
+### Opacity y Shadow en todo
+
+Cada elemento tiene un deslizador **Opacity** (opacidad) y una **Shadow** (sombra): **None** (ninguna), **Drop Shadow** (sombra paralela) u **Outer Glow** (resplandor exterior), cada una con su propio Blur, Opacity y Color (y Offset y Angle para una sombra paralela).
+
+## From This Project y Project Info
+
+El final de la lista Insert trae el material propio del proyecto:
+
+- **From This Project** (de este proyecto) y después **AV Script**: marca los planos que quieres (la casilla de una escena marca la escena entera), elige cuántas filas van **Per Slide** (1, 2, 3 o 6) y pulsa **Insert**. Cada fila muestra el fotograma del plano con su tiempo, su VO y su descripción, y la sección **Shot** (plano) de Format activa otros campos, como Dialogue, SFX, MX y GFX.
+- **From This Project** y después **Storyboard**: el mismo selector, con 4, 6 o 9 fotogramas por diapositiva. Cada fotograma muestra la primera imagen PreVis del plano con su descripción, su tipo de plano y su movimiento.
+- **From This Project** y después **Shooting Schedule** (plan de rodaje): marca los días de rodaje y las **Columns** (columnas: Day, Date, Location, Scenes, Pages, Cast). Los días entran como una tabla en diapositivas nuevas, que continúa en tantas como necesite, y **Summary Line** (línea de resumen) pone encima el número de días de rodaje, el primer día y el fin de rodaje. Las páginas solo se pueden mostrar cuando el guion ha pasado Scene Lock (el bloqueo de escenas).
+- **Project Info** (información del proyecto) lista los datos escritos en [Project Settings](#project-info-viene-de-project-settings): Title, Written By, Draft, Draft Date, Pages, Logline, Synopsis, Genre, Format, Comparable Titles, Director, Producer, Company, Contact Details, Estimated Budget, cada personaje bajo **Characters** (personajes), y tus propios campos personalizados. Elige uno y llega como una caja de texto (un campo de imagen llega como una imagen). Los elementos que no tienen nada aparecen atenuados.
+
+Las inserciones de AV Script y Storyboard crean diapositivas nuevas después de la diapositiva en la que estás y dicen cuántas añadieron. Un solo Undo las quita todas otra vez.
+
+Lo que estas inserciones ponen en la diapositiva es una copia. Editar después un plano, un día del plan de rodaje o un dato del proyecto no cambia las diapositivas que ya has hecho, así que puedes reescribir la descripción de un fotograma en la diapositiva sin tocar la lista de planos. Para recoger cambios posteriores, inserta de nuevo.
+
+### Project Info viene de Project Settings
+
+Los datos que hay detrás de Project Info viven en la sección **Advanced** (avanzado) de **Project Settings** (ajustes del proyecto). En escritorio y tablet, abre el conmutador de proyectos en la parte superior de la barra lateral y pulsa **Settings** junto al proyecto actual. En un teléfono, toca **More** y después **Project Settings**. La sección está plegada hasta que pulsas **Advanced**. Sus grupos son **Script**, **Story**, **Team**, **Budget**, **Characters** y **Custom Fields**. Title y Written By siguen la portada del guion hasta que escribes algo propio. Los personajes son el elenco que has etiquetado en el [Desglose](/es/breakdown), cada uno con una descripción breve. **Add Field** (añadir campo) crea tus propios campos (Short Text, Long Text o Image) para cosas como una petición de financiación o un cartel.
+
+## Organizar los elementos
+
+- **Ajuste a guías.** Un elemento que mueves o redimensionas se ajusta a los bordes y al centro de la diapositiva, a otros elementos y a separaciones iguales entre elementos, con guías que muestran a qué se ajustó. Mientras redimensionas, unas pequeñas etiquetas muestran el tamaño y la separación con el elemento siguiente. Mantén Cmd / Ctrl para colocar las cosas libremente.
+- **Alinear y distribuir.** La sección **Arrange** (organizar) de Format tiene los botones de apilado (adelante, atrás, al frente, al fondo), Lock, Duplicate y Delete, y después **Align** (alinear: izquierda, centro, derecha, arriba, medio, abajo) y **Distribute** (distribuir: en horizontal o en vertical). Un elemento se alinea con la diapositiva. Varios se alinean entre sí. Distribute necesita tres o más. Los mismos comandos están en el menú del clic derecho.
+- **Bloquear.** Un elemento bloqueado no se puede mover ni redimensionar por accidente, lo que viene bien para una imagen de fondo. Bloquea desde Arrange o desde el menú del clic derecho, o con `Cmd / Ctrl + L`. Desbloquea con `Cmd / Ctrl + Option / Alt + L`. Haz clic en un elemento bloqueado para seleccionarlo.
+- **Girar.** Arrastra el tirador redondo que hay bajo una selección. Se detiene en 0°, 90°, 180° y 270°, y Shift gira en pasos de 15°. La sección **Position** (posición) tiene un campo Rotation exacto. Las líneas y las flechas giran arrastrando sus extremos.
+- **Copy Style y Paste Style.** Haz clic derecho en un elemento para ver **Copy Style** (copiar estilo), y después haz clic derecho en otros para **Paste Style** (pegar estilo) (`Cmd + Option + C` y `Cmd + Option + V`, `Ctrl + Alt + C` y `Ctrl + Alt + V` en Windows). Lleva el aspecto (fuente, tamaño, colores, rellenos, contornos, ajustes de imagen, opacidad y sombra) y nunca el contenido, el tamaño ni la posición.
+- **Redimensionar varios a la vez** escala todo lo que hay en la selección en conjunto, tamaños de texto incluidos.
+- **Proporción de la diapositiva.** **Display** y después **Slide Ratio** cambia la forma de todas las diapositivas del deck. Todo lo que hay en las diapositivas se escala para encajar, y un solo Undo lo deja todo como estaba.
+
+## Color
+
+Cada campo de color abre la misma ventana emergente de color:
+
+- **Colors** (colores) es una paleta fija, e **In This Deck** (en este deck) lista los colores ya usados en las diapositivas del deck.
+- **Saved** (guardados) contiene los colores guardados del propio deck. Pulsa **+** (Save Color) para conservar el color en el que estás, hasta 24. Todos los que editan el deck ven los mismos colores guardados. Haz clic derecho en un color guardado (mantén pulsado en pantallas táctiles) para quitarlo con **Remove**.
+- El cuadro del selector, la franja de tono, **Hex** y **Opacity** fijan cualquier color, y **None** lo borra.
+- El botón del cuentagotas en el campo Hex (Pick Color from Slide) toma un color de la propia diapositiva. La ventana emergente se cierra mientras eliges, una lupa sigue al puntero y muestra el color que tiene debajo, y un clic toma ese color y abre de nuevo la ventana emergente con él. `Esc`, o un clic fuera de la diapositiva, cancela. En un teléfono la diapositiva llena la pantalla para elegir, con **Cancel** arriba.
+
+## Fuentes
+
+Hay ocho familias integradas: Inter, Courier Prime, IBM Plex Sans Condensed, Montserrat, Raleway, Playfair Display, Lora y EB Garamond. Escribe en la búsqueda del menú **Font** para encontrar cerca de dos mil más de Google Fonts. La primera vez que alguien elige una, CineLog la descarga, así que la elección necesita conexión. Después, la fuente funciona para tus compañeros de equipo, en el PDF y en el enlace compartido. Escribir el nombre de una fuente de sistema común (Arial o Georgia, por ejemplo) sugiere una familia gratuita dibujada con las mismas medidas.
+
+Muchas fuentes no tienen negrita o no tienen cursiva. En esas, el botón de negrita o de cursiva aparece atenuado y lo dice, en lugar de simular el estilo. Algunos tipos de fuente no salen completos en un PDF: las fuentes de color pierden sus colores, y escrituras como la árabe, la hebrea, las índicas y la tailandesa no se componen correctamente. El diálogo de exportación a PDF nombra las fuentes del deck a las que esto afecta antes de que exportes.
+
+## Present, PDF, compartir y comentarios
+
+- **Present** (presentar) reproduce el deck a pantalla completa, empezando por la diapositiva en la que estás. Haz Option-clic en él (Alt-clic en Windows) para empezar desde la primera diapositiva.
+- **Export** y después **PDF** crea una página de PDF por diapositiva. Eliges la calidad de las imágenes y qué diapositivas entran, y los enlaces sobre palabras, las imágenes con enlace y los vídeos siguen funcionando en el PDF.
+- **Share** (compartir; el icono de compartir de la barra) abre **Share Deck**, donde creas un enlace que abre el deck en cualquier navegador, sin necesidad de cuenta. Decides si las personas que tienen el enlace pueden comentar y si necesitan un código, y puedes revocar el enlace en cualquier momento.
+- **Comments** (comentarios) abre los comentarios del deck. Tu equipo y, si lo permites, las personas que tienen el enlace pueden comentar las diapositivas.
+
+Todo esto se explica paso a paso en [Presentar y compartir](/es/guides/pitch-deck/presenting-and-sharing).
+
+## Hide Slide
+
+Una diapositiva que ocultas se queda en el deck y en el editor, pero queda fuera del enlace compartido, Present la salta, y queda fuera del PDF salvo que la pidas. Oculta una diapositiva con el interruptor **Hide Slide** de Slide Settings, o haz clic derecho en ella en la lista de diapositivas. Una diapositiva oculta conserva su número en la lista de diapositivas, su miniatura se atenúa con un ojo tachado, y una pequeña marca con un ojo aparece junto al botón Slide Settings mientras está en pantalla. **Show Slide** (mostrar diapositiva), en los mismos sitios, la trae de vuelta. Consulta [Ocultar una diapositiva](/es/guides/pitch-deck/presenting-and-sharing#ocultar-una-diapositiva) en la guía.
+
+## Deshacer
+
+**Undo** (deshacer) y **Redo** (rehacer) son los dos primeros botones de la barra, con `Cmd / Ctrl + Z` y `Cmd / Ctrl + Shift + Z`. Cada deck tiene su propio historial de hasta 200 pasos. Deshacer algo que hiciste en otra diapositiva te muestra primero esa diapositiva, y tu Undo nunca deshace el cambio de un compañero. Mientras escribes en una caja de texto o en una celda de tabla, `Cmd / Ctrl + Z` deshace lo escrito.
+
+Los cambios del deck aparecen en Updates como cualquier otro cambio, pero no se revierten desde ahí: los cambios del Pitch Deck se deshacen en el deck. Eliminar un deck, eliminar un comentario y revocar un enlace no se pueden deshacer. Más sobre deshacer en toda la app: [Deshacer y Actualizaciones](/es/undo).
+
+## Teléfono y tablet
+
+En un **teléfono** el deck tiene una barra arriba con el nombre del deck, Undo y Redo, **+** para Insert, y **⋯** (More) para Export, Share, Present, Comments, Slide Background, Slide Ratio y el zoom. Las diapositivas están en una tira de miniaturas a lo largo de la parte inferior. Mantenla pulsada, o usa su botón de cuadrícula, para abrir **All Slides** (todas las diapositivas), donde reordenas las diapositivas y usas el **⋯** de cada una para **Duplicate**, **Hide Slide** y **Delete**. Selecciona un elemento y una barra ocupa el lugar de la tira con **Style** (el formato, como un panel), **Duplicate**, **Delete** y **More**. Mantén pulsada la diapositiva para ver la lista Insert y el menú del elemento. Las tablas añaden en un teléfono **Previous Cell** (celda anterior) y **Next Cell** (celda siguiente) a la barra, ya que no hay tecla Tab. El editor se queda en vertical en un teléfono. Present puede girar a horizontal.
+
+En una **tablet** el editor se ve como en un ordenador. **Display** tiene **Move Elements on Touch** (mover elementos al tocar) con dos opciones: **Select, Then Drag** (la opción por defecto: toca para seleccionar y después arrastra para mover) o **Long-Press, Then Drag** (mantén pulsado y después arrastra). En pantalla táctil no hay tecla Shift, así que usa el botón **1:1** de Position para un cuadrado o un círculo.
+
+## Quién puede usarlo
+
+El acceso al Pitch Deck se da aparte del de las demás herramientas. El propietario del proyecto siempre lo tiene, y solo el propietario del proyecto puede dárselo a un rol, como View o Edit. Un rol con acceso completo al proyecto no recibe el Pitch Deck salvo que el propietario lo marque. Consulta [Roles y acceso](/es/guides/roles-and-access).
+
+- **View** (ver) abre todos los decks del proyecto, los presenta, lee y escribe comentarios, y muestra los datos de Advanced de Project Settings en solo lectura.
+- **Edit** (editar) añade todo lo demás: crear, editar, renombrar y eliminar decks, ocultar diapositivas, exportar el PDF, compartir el enlace, guardar plantillas y editar los datos de Advanced.
+
+## Plan gratuito
+
+En el plan gratuito cada proyecto puede tener 1 pitch deck. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
+
+## Si esto no funciona
+
+*"Pitch Deck no está en mi barra lateral."* Tu rol no tiene acceso al Pitch Deck. Pídeselo al propietario del proyecto. El acceso completo al proyecto no lo incluye.
+
+*"Cambié un plano, pero la diapositiva del storyboard sigue mostrando la versión anterior."* Es lo esperado. Los planos, los fotogramas y los datos insertados son copias. Insértalos de nuevo para recoger el cambio.
+
+*"Mi vídeo se abre en el navegador en lugar de reproducirse en la diapositiva."* Así funciona en Mac y Windows, en Firefox, y con un vídeo girado o pequeño. Se reproduce dentro de la diapositiva en el navegador, en app.cinelog.com (salvo en Firefox), y en iPhone, iPad y Android.
+
+*"El botón Bold está atenuado."* La fuente no tiene negrita. Elige otra fuente, o una de las familias integradas.
+
+<Aside type="note">
+El Pitch Deck funciona en Mac, Windows, iPhone, iPad, Android y en el navegador en app.cinelog.com.
+</Aside>

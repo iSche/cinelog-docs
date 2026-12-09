@@ -1,0 +1,135 @@
+---
+title: Roles y acceso
+lastUpdated: 2026-12-08
+description: "Quién puede abrir un proyecto y qué puede cambiar: acceso a la app por persona, la cuadrícula de View y Edit por rol, lo que ve un miembro con solo lectura, Change Role, la página Workspace Access y cómo se cuentan las licencias."
+---
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Esta guía da por sabidos los [Conceptos básicos](/es/guides/introduction) y [Gestionar elenco y equipo](/es/guides/managing-cast-crew).
+
+Todas las personas que trabajan contigo en un proyecto entran a través de un rol en el tablero de [Elenco y Equipo](/es/castandcrew). Dos cosas deciden lo que pueden hacer allí. La primera es si esa persona tiene siquiera **acceso a la app**: alguien puede figurar en tu plantilla y en tus órdenes de rodaje sin abrir nunca la app. La segunda es la **cuadrícula de acceso** del rol, que dice lo que cualquiera que tenga ese rol puede ver y editar en este proyecto.
+
+El acceso pertenece al rol, no a la persona. Si dos actores son ambos Principal, ven y hacen las mismas cosas, y cambiar el acceso de Principal lo cambia para los dos. Una persona que tiene varios roles en un proyecto obtiene todo lo que permite cualquiera de sus roles. El propietario del proyecto lo tiene siempre todo.
+
+## Dar acceso a la app a alguien
+
+Abre el diálogo del rol de la persona: en el tablero Cast & Crew, haz clic en su tarjeta (en un teléfono, tócala). El diálogo tiene a la persona a la izquierda y su acceso a la derecha. En la parte superior del lado derecho está **App Access** (acceso a la app): una línea que dice en qué situación está, y un interruptor.
+
+| La línea de estado dice | Qué significa |
+|---|---|
+| No app access | Está solo en la plantilla. Activa el interruptor para invitarla. |
+| Invitation will be sent | El interruptor está activado y el correo de invitación está en camino. |
+| Invited, not accepted yet | El correo salió. **Resend** (reenviar) lo envía otra vez. |
+| Has access | Aceptó y está trabajando en el proyecto. |
+| Declined the invitation | Dijo que no. **Invite Again** (invitar de nuevo), o el interruptor, envía una invitación nueva. |
+| Needs an email address to be invited | El contacto no tiene correo. Usa **Edit** en la fila Email para añadir uno. |
+| App access limit reached | Todas las licencias de tu plan están ocupadas. Consulta [Cómo se cuentan las licencias](#cómo-se-cuentan-las-licencias). |
+| Owner, full access | El propietario del proyecto. No hay interruptor. |
+
+Desactivar el interruptor le quita el acceso al instante. La persona sigue en la plantilla y en las órdenes de rodaje. Alguien que ya aceptó una invitación a otro proyecto de tu espacio de trabajo entra de inmediato, sin un correo nuevo.
+
+Después de **Resend** o **Invite Again** la app dice "Invitation sent to" y el nombre de la persona, y el botón descansa un minuto para que un doble clic envíe un solo correo. CineLog envía como máximo una invitación por minuto, y diez en total, a la misma persona para el mismo proyecto. Pasado ese límite, la app te dice por qué no envió.
+
+## La cuadrícula de acceso
+
+Debajo de App Access está la parte del diálogo propia del rol. Su título nombra el rol, por ejemplo **Principal Access**, y la línea de debajo dice a cuántas personas alcanza: "Applies to 2 people with this role". Debajo está la cuadrícula: una fila por herramienta, con una marca **View** (ver) y una marca **Edit** (editar).
+
+Las filas, de arriba abajo: **Full access**, **Shot List**, **Storyboard**, **AV Script**, **Schedule**, **Script**, **Call Sheets**, **Cast & Crew**, **Media Explorer**, **/refs** (la biblioteca [/refs](https://therefs.org) de fotogramas de películas) y **Pitch Deck**.
+
+Una marca se aplica en el momento en que haces clic en ella. No hay botón Save, y la cuadrícula muestra siempre lo que está guardado, así que si otra persona cambia el rol mientras lo tienes abierto, las marcas se mueven.
+
+Cómo funcionan juntas las marcas:
+
+- **Edit incluye View.** Marcar Edit marca View y lo mantiene. Desmarcar Edit deja View marcado.
+- **Shot List, Storyboard y AV Script comparten un solo Edit**, dibujado como una casilla alta junto a las tres filas, porque las tres editan los mismos planos.
+- **El View de Shot List incluye Storyboard, AV Script y Schedule.** Sin él, cada una de esas tres se puede marcar por separado. Así es como le das a un revisor del cliente el Guion AV y nada más.
+- **Schedule tiene su propio Edit.** Permite al rol reorganizar el [Plan de Rodaje](/es/schedule): el orden de las tiras, los cortes de día, los banners, las horas de inicio, las estimaciones y los colores del tablero. Un rol con Edit en Shot List sigue pudiendo cambiar el día de un plano o el elenco de una escena desde la Lista de Planos.
+- **El Edit de Media Explorer** incluye añadir archivos, además de moverlos, renombrarlos y eliminarlos.
+- **/refs** tiene una sola marca, su View: "Search and add reference frames" (consulta [Fotogramas de Referencia](/es/referenceframes)). Sin ella, todas las entradas de /refs del proyecto quedan ocultas para esa persona. Está activada por defecto para los departamentos Production y Creative, el Writer, el Director of Photography y el Cinematographer.
+- **Pitch Deck** lo fija el propietario del proyecto. Para cualquier otra persona la fila aparece atenuada y dice "Set by the project owner". View permite a una persona abrir, presentar y comentar el [Pitch Deck](/es/pitchdeck). Edit le permite cambiarlo, exportarlo y compartirlo.
+- **Full access** es la primera fila, un interruptor en lugar de marcas: "Everything except /refs and Pitch Deck". Con él activado, todas las marcas que cubre están activadas y fijas. Desactívalo y todas ellas se quedan marcadas en Edit, así que no pierdes nada y puedes bajar marcas sueltas a partir de ahí.
+
+Cuando el acceso de un rol en este proyecto difiere de su valor por defecto, aparece **Reset** junto al título y lo repone.
+
+### Quién puede cambiar el acceso
+
+Cualquiera cuyo rol tenga **Edit** en **Cast & Crew** puede cambiar la plantilla y el acceso de todos los roles, no solo el propietario. Eso te permite delegar las incorporaciones en un coordinador de producción. Algunas cosas se quedan con el propietario del proyecto sea cual sea el rol:
+
+- El acceso al Pitch Deck, y poner a alguien en un rol que tiene acceso al Pitch Deck.
+- Los perfiles de empresa de las órdenes de rodaje (crearlos, editarlos y sus logos).
+- La página [Workspace Access](#workspace-access).
+
+No puedes quitarte tu propio derecho a gestionar el acceso. Si un cambio dejara a todos tus roles sin Edit en Cast & Crew, la marca se queda donde estaba y la app dice "You would lose the right to manage access". Al propietario nunca se le impide.
+
+Alguien cuyo rol puede ver Cast & Crew pero no editarlo ve el mismo diálogo con todos los interruptores y marcas desactivados.
+
+## Lo que ve un miembro con solo lectura
+
+Un miembro cuyo rol da a una herramienta View pero no Edit puede abrir esa herramienta y leer todo lo que hay en ella. Nada en la página escribe:
+
+- Los botones que añaden, eliminan o mueven cosas desaparecen: **New Shot**, **New Banner**, **New Call Sheet**, **Send**, **Import**, **Add Role**, **Add Contact**, **Import CSV**, y Undo y Redo. **Display** también desaparece en la Lista de Planos, el Storyboard, las Órdenes de Rodaje y Elenco y Equipo. El Editor de Guion, el Desglose, el Guion AV y el Plan de Rodaje lo conservan.
+- Las filas y las celdas no se abren para editar, nada se puede seleccionar ni arrastrar, y los atajos de teclado que editan no hacen nada.
+- En el guion, el cursor se mueve y el texto se puede seleccionar y copiar, pero escribir no cambia nada. Los botones de elemento y de formato y el menú de escena desaparecen.
+- En las Órdenes de Rodaje, solo se listan los días que ya tienen una orden de rodaje, y abrir una no crea nada.
+- Export, Print, Find y el zoom se quedan.
+
+Una herramienta que el rol no puede ver en absoluto está cerrada para esa persona. **AV Script** y **Schedule** salen de la navegación. Las demás herramientas se abren en **Access Restricted** (acceso restringido), "You don't have permission to view Shot List." (con el nombre de la herramienta), y una lista bajo "You have access to" que enlaza a las herramientas que sí puede abrir.
+
+## Cambiar el rol de alguien
+
+El rol de una plaza puede cambiar después de creada, esté vacante o tenga a alguien. El caso habitual es una plaza de elenco que creó el [Desglose](/es/breakdown): supone Principal, Supporting o Day Player a partir del número de escenas en las que aparece el personaje, y la suposición no siempre acierta.
+
+<Steps>
+1. Inicia el cambio desde donde esté la plaza. En el diálogo del rol, pulsa **Change** (cambiar) en la fila **Role**. En una tarjeta vacante, pasa el cursor y pulsa el icono de intercambio (su texto de ayuda es **Change Role**). En un teléfono, abre el menú **⋯** de la tarjeta y elige **Change Role**.
+2. Elige el rol nuevo en la lista. Una plaza de Talent (Principal, Supporting, Day Player) solo ofrece otros roles de Talent. Cualquier otra plaza, Background incluido, solo ofrece roles fuera de Talent.
+3. Pulsa **Change Role**.
+</Steps>
+
+La plaza conserva a la persona que está en ella, su número de elenco y su vínculo con el personaje del Desglose. Volver a ejecutar el etiquetado automático del elenco no lo cambia de vuelta. La tarjeta se mueve al departamento del rol nuevo, y si la persona tiene acceso a la app, su acceso viene ahora de la cuadrícula del rol nuevo. Cambiar un rol requiere Edit en Cast & Crew.
+
+## Workspace Access
+
+El propietario del espacio de trabajo tiene una página que lista a todas las personas con acceso a la app, en todos los proyectos del espacio de trabajo. Ábrela desde **More** → **Workspace Access**, o con **Access** en la barra de Cast & Crew. En un teléfono está en el panel More, y **Access** es un icono en la barra de la app de Cast & Crew. Quien no es el propietario del espacio de trabajo lee allí "Only the workspace owner can manage access".
+
+La parte superior de la página cuenta las licencias en uso, por ejemplo "2 of 2 seats used", con la regla debajo: "One person takes one seat, in any number of projects. The owner takes none." Cuando todas las licencias están ocupadas, aparece **Upgrade** (mejorar el plan).
+
+Debajo, cada proyecto en el que alguien tiene acceso tiene una sección, con el proyecto abierto primero. Cada persona muestra su correo, sus roles y una línea de estado. Alguien que trabaja en varios proyectos lleva "Same seat in" y el otro proyecto, porque sigue ocupando una sola licencia. Los proyectos en los que nadie tiene acceso se omiten.
+
+Cada persona tiene un interruptor por proyecto. Desactivarlo le quita el acceso en ese proyecto, para todos sus roles allí a la vez, y libera su licencia si no tiene ninguna en otro sitio. La fila se queda en la página, atenuada y marcada "Access removed", hasta que sales, para que puedas volver a activarla. Volver a activar a una persona que ya había aceptado le da acceso otra vez sin un nuevo correo de invitación.
+
+### Cómo se cuentan las licencias
+
+- Una persona ocupa una licencia, por muchos roles y proyectos que tenga.
+- El propietario no ocupa ninguna.
+- Una persona ocupa una licencia en cuanto se la invita, antes de que acepte.
+- Desactivar su acceso, o que rechace la invitación, libera la licencia.
+
+El plan gratuito tiene 2 licencias, Filmmaker 20, Production Company 50 y Studio 100. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
+
+Cuando todas las licencias están ocupadas, el diálogo del rol de alguien sin acceso muestra "App access limit reached" y "Your plan includes app access for 2 people" (con el número de tu plan). Su interruptor está desactivado, **Upgrade** abre la página Subscription, y el propietario del espacio de trabajo tiene además un enlace **See who has access** (ver quién tiene acceso) a esta página. La persona sigue en tu plantilla y en tus órdenes de rodaje. Las personas que ya tienen acceso conservan un interruptor que funciona.
+
+## Deshacer y revertir cambios
+
+Undo y Redo solo deshacen lo que hiciste en este dispositivo. La página **Updates** (actualizaciones) lista los cambios recientes del proyecto, y cualquier miembro puede abrirla. Cada persona ve los cambios de las herramientas que su rol puede ver.
+
+Desde Updates, el propietario del proyecto puede revertir el cambio de cualquiera. Un miembro solo puede revertir los suyos. En la fila de otra persona la opción está desactivada con "Only the project owner can revert other people's changes". Consulta [Deshacer y Actualizaciones](/es/undo).
+
+## Compartir medios
+
+Los archivos de la biblioteca de medios del espacio de trabajo siguen su propio sistema de uso compartido, aparte de la cuadrícula del rol. El propietario del espacio de trabajo puede compartir la biblioteca, una de sus carpetas o un solo archivo con una persona o con un rol, en View o en Edit. Consulta [Explorador de Medios](/es/mediaexplorer).
+
+## Si esto no funciona
+
+*No puedo marcar Pitch Deck.* Solo el propietario del proyecto fija el acceso al Pitch Deck.
+
+*Mi marca volvió atrás y la app dijo "You would lose the right to manage access".* El cambio te habría dejado sin Edit en Cast & Crew. Pídele al propietario que lo haga.
+
+*El interruptor está atenuado y dice "Needs an email address to be invited".* Pulsa **Edit** en la fila Email, añade la dirección, y el interruptor se activa.
+
+*La app dijo "Access for this role was changed elsewhere. Try again."* Alguien cambió antes el mismo rol en otro dispositivo. El diálogo muestra ahora su versión. Haz tu cambio de nuevo.
+
+*Alguien aceptó la invitación pero ve Access Restricted.* Su rol no tiene View en esa herramienta. Márcalo en la cuadrícula del rol.
+
+<Aside type="note">
+El acceso se fija por proyecto. Cambiar lo que Principal puede hacer en un proyecto deja todos los demás proyectos como estaban.
+</Aside>

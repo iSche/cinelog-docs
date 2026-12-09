@@ -1,79 +1,83 @@
 ---
 title: Bloqueo y revisiones
-lastUpdated: 2026-08-08
-description: "Bloquea los números de escena, emite borradores y sigue las rondas de revisión por colores: asteriscos en las líneas cambiadas, historial de revisiones en la portada, escenas omitidas y exportación solo de páginas revisadas."
+lastUpdated: 2026-12-08
+description: "Bloquea los números de escena, emite borradores y sigue las rondas de revisión por colores: asteriscos en las líneas cambiadas, historial de revisiones en la portada, escenas omitidas y exportación solo de las páginas revisadas."
 ---
 
-Esta guía da por supuesto [Lo básico](/es/guides/introduction) y la guía de [Escritura y formato](/es/guides/writing-formatting-scripts).
+Esta guía da por supuesto [Conceptos básicos](/es/guides/introduction) y la guía de [Escritura y formato](/es/guides/writing-formatting-scripts).
 
-En cuanto un guion sale hacia el equipo, deja de ser un borrador privado y se convierte en un documento de referencia. La gente planifica contra sus números de escena y anota sus páginas. A partir de ese momento, los números tienen que quedarse quietos y cada cambio tiene que verse. De eso se ocupa el botón **Lock & Revisions** en la barra de menú superior del editor. Funciona en dos etapas, y no tienes que dar las dos a la vez.
+En cuanto un guion sale hacia el equipo, deja de ser un borrador privado y se convierte en un documento de referencia. La gente planifica según sus números de escena y anota sus páginas. A partir de ese momento, los números tienen que quedarse quietos y cada cambio tiene que verse. De eso se ocupa el botón **Lock & Revisions** (bloqueo y revisiones) de la barra de menú superior del editor (en un teléfono, el icono del candado de la barra superior). Funciona en dos etapas, y no tienes que dar las dos a la vez.
 
-## Etapa 1 — Bloquear los números de escena
+La parte superior del menú dice lo que ya está congelado, por ejemplo "Scene numbers locked 7/24/26" y "Pages locked 7/24/26 · White Draft". Las acciones están debajo.
 
-Abre el menú Lock & Revisions y elige **Lock scene numbers…**. El diálogo deja claro el trato: los números de todas tus escenas se congelan para el desglose y la planificación. A partir de ahí:
+## Etapa 1: Bloquear los números de escena
 
-- Una escena nueva entre la 78 y la 79 pasa a ser **78A**, así nada de lo que viene después se renumera.
-- Borrar el contenido de una escena la marca como **OMITTED** en lugar de cerrar el hueco. El número se queda.
+Abre el menú Lock & Revisions y elige **Lock Scene Numbers** (bloquear los números de escena). El diálogo **Lock Scene Numbers?** deja claro el trato: los números de todas tus escenas se congelan para el desglose y la planificación. Pulsa **Lock Scene Numbers** para confirmar. A partir de ahí:
+
+- Una escena nueva entre la 78 y la 79 pasa a ser la **78A**, así nada de lo que depende de ella se renumera.
+- Borrar el contenido de una escena la marca como **OMITTED** (omitida) en lugar de cerrar el hueco. El número se queda.
 - Las páginas siguen fluyendo libremente. Puedes continuar escribiendo, y la paginación se comporta exactamente igual que antes.
 
-Este es el bloqueo que pide el [Desglose del Guion](/es/breakdown) al entrar, y es todo lo que necesita la mayoría de proyectos hasta que las páginas salen a la calle.
+Este es el bloqueo que pide el [Desglose](/es/breakdown) al entrar, y es todo lo que necesita la mayoría de los proyectos hasta que las páginas se distribuyen.
 
-No hay Unlock. Es deliberado, porque en producción renumerar después de haber distribuido es una reparación, no una acción del día a día. Si de verdad necesitas otros números, importar un archivo con su propia numeración de producción te permite adoptarlos, con una confirmación que deja claras las consecuencias. Ver [Importar guiones](/es/guides/importing-scripts).
+No hay Unlock (desbloqueo). Es deliberado, porque en producción renumerar después de haber distribuido es una reparación, no una acción del día a día. Si de verdad necesitas otros números, importar un archivo con su propia numeración de producción te permite adoptarlos, con una confirmación que deja claras las consecuencias. Consulta [Importar guiones](/es/guides/importing-scripts).
 
-## Etapa 2 — Bloquear las páginas
+## Etapa 2: Bloquear las páginas
 
-Cuando el guion está a punto de distribuirse, elige **Lock pages…**. Eso congela la paginación de las páginas actuales y emite el borrador. Si te saltaste la etapa 1, esto bloquea también los números de escena.
+Cuando el guion está a punto de distribuirse, elige **Lock Pages** (bloquear las páginas). Eso congela la paginación de las páginas actuales y emite el borrador. Si te saltaste la etapa 1, esto bloquea también los números de escena.
 
-El diálogo tiene una fila **Issue as** con nueve muestras de color. Déjala en White salvo que esta producción ya haya distribuido revisiones de color hechas en otra parte. En ese caso, retoma desde el siguiente color sin usar.
+El diálogo **Lock Pages?** tiene una lista **Issue As** (emitir como) con los nueve colores de revisión. Déjala en White salvo que esta producción ya haya distribuido revisiones de color hechas en otra parte. En ese caso, continúa desde el siguiente color sin usar. Pulsa **Lock Pages** para emitir.
 
-Después del bloqueo de páginas:
+Después de Page Lock:
 
-- Los saltos de página se quedan donde se emitieron. El material nuevo se desborda hacia **páginas con letra** (A-pages) en lugar de recomponerlo todo, porque la página 40 del equipo tiene que seguir siendo la página 40.
-- La primera edición que hagas levanta un aviso: **Edit the White Draft?** El borrador ya se ha emitido, así que normalmente la siguiente tanda de cambios inicia un nuevo color. Elige **Start Blue Revisions** para hacerlo como toca, o **Edit anyway** si estás corrigiendo una errata antes de que nadie se dé cuenta. Una peculiaridad que conviene saber: la pulsación de tecla que levantó el aviso no llega a escribirse, así que vuelve a teclear ese carácter después de elegir.
+- Los saltos de página se quedan donde se emitieron. El material nuevo pasa a **A-pages** (páginas con letra) en lugar de recomponerlo todo, porque la página 40 del equipo tiene que seguir siendo la página 40.
+- La primera edición que hagas abre un aviso: **Edit the White Draft?** El borrador ya se ha emitido, así que normalmente la siguiente ronda de cambios inicia un nuevo color. El diálogo ofrece dos opciones. **Start Blue Revisions**, ya elegida para ti, lo hace como es debido. **Edit the White Draft Anyway** es para corregir una errata antes de que nadie se dé cuenta. El botón de abajo ejecuta la opción que elegiste, y **Cancel** no cambia nada. Una peculiaridad que conviene saber: la pulsación de tecla que abrió el aviso no llega a escribirse, así que vuelve a escribir ese carácter después de elegir.
 
 ## Rondas de revisión
 
-**New revision…** en el menú Lock & Revisions inicia la siguiente ronda. Los colores siguen el orden de la industria:
+**New Revision** (nueva revisión) en el menú Lock & Revisions inicia la siguiente ronda. Los colores siguen el orden de la industria:
 
-**White, Blue, Pink, Yellow, Green, Goldenrod, Buff, Salmon, Cherry**. Después de Cherry el ciclo se repite como Double Blue, Double Pink, etc. Puedes saltar hacia delante si esta producción ha quemado colores en otro sitio, y puedes adjuntar una nota a la ronda.
+**White, Blue, Pink, Yellow, Green, Goldenrod, Buff, Salmon, Cherry**. Después de Cherry el ciclo se repite como Double White, Double Blue, Double Pink, y así sucesivamente. El diálogo **Start a New Revision** ofrece el siguiente color en **Revision Color**. Puedes saltar hacia delante si esta producción ya ha gastado colores en otra parte, y **Note (Optional)** adjunta una nota a la ronda. El botón nombra la ronda que inicia, como **Start Blue Revisions**.
 
 Mientras una ronda está abierta, esto es lo que ves:
 
 - **Asteriscos en el margen derecho**, uno por línea cambiada, exactamente donde los espera quien lee en producción.
-- **Una nota en la esquina superior derecha** de cada página revisada — el color, la fecha y el número de página, del tipo `BLUE 1/29/26 - 21.`
+- **Una nota en la esquina superior derecha** de cada página revisada: el color, la fecha y el número de página, como `BLUE 1/29/26 - 21.`
 - **Un tinte del color de la revisión** en las tarjetas de página que ha tocado esta ronda. Iniciar una ronda nueva devuelve las páginas de la ronda anterior a papel liso en pantalla, porque el tinte significa "cambiado en la ronda actual".
 - **El propio botón Lock** toma el color y el nombre corto de la ronda, como "Blue" o "Blue 2".
-- **La portada gana un historial de revisiones**, una fila por ronda emitida, del tipo "Blue: revised 7/24/26".
+- **La portada gana un historial de revisiones**, una fila por ronda emitida, como "Blue: revised 7/24/26".
 
-Las fechas siguen tu preferencia de formato de fecha del menú **Display** del editor.
+Las fechas siguen el ajuste **Date Format** (formato de fecha) del menú **Display** del editor.
 
 ### Escenas que piden una segunda mirada
 
-Cuando cambia el contenido de una escena ya emitida, CineLog la marca y coloca una señal junto a su número de escena. La señal nunca se quita sola, porque la idea es que una persona confirme el cambio. Cuando la hayas mirado, haz clic derecho en la escena y elige **Mark scene reviewed**.
+Cuando cambia el contenido de una escena ya emitida, CineLog la señala y pone una marca junto a su número de escena. La señal nunca se quita sola, porque de lo que se trata es de que una persona confirme el cambio. Cuando la hayas mirado, haz clic derecho en la escena (pulsación larga en una pantalla táctil) y elige **Mark scene 12 reviewed** (marcar la escena 12 como revisada), con el número de esa escena.
 
 ## Escenas omitidas
 
-Con los números de escena bloqueados, quitas una escena omitiéndola. Haz clic derecho dentro de la escena y elige **Omit scene**, o usa la misma opción en el menú Lock & Revisions. El contenido de la escena se colapsa en una única línea gris que dice **OMITTED**, y el número se queda en el margen. Todas las escenas posteriores conservan su número, que es precisamente el objetivo.
+Con los números de escena bloqueados, una escena se quita omitiéndola. Haz clic derecho dentro de la escena (pulsación larga en una pantalla táctil) y elige **Omit scene 12** (omitir la escena 12), o pon el cursor en la escena y elige **Omit Scene 12** en el menú Lock & Revisions. El diálogo **Omit Scene 12?** pregunta antes. El contenido de la escena se reduce a una sola línea en gris que dice **OMITTED**, y el número se queda en el margen. Todas las escenas posteriores conservan su número, que es justo de lo que se trata.
 
-No se borra nada. **Restore scene** devuelve el contenido exactamente como estaba.
+No se borra nada. **Restore scene 12** (restaurar la escena 12) en el menú del clic derecho, o **Restore Scene 12** en el menú Lock & Revisions, devuelve el contenido exactamente como estaba.
 
 Dos movimientos relacionados:
 
-- Para añadir una escena justo después de una omitida, pulsa Return sobre la lápida (o al principio del siguiente encabezado). CineLog te ofrece añadir una escena con letra entre las dos, empezando por un encabezado de marcador de posición que sobrescribes.
-- En un guion con las páginas bloqueadas, una página cuyo contenido ha desaparecido por completo se renderiza como **PAGE 7 OMITTED**, manteniendo su sitio en el recuento.
+- Para añadir una escena justo después de una omitida, pulsa Return en la línea omitida (o al principio del encabezado siguiente). CineLog pregunta **Add Scene 12A Here?** y añade una escena con letra entre las dos, que empieza con un encabezado de ejemplo sobre el que escribes. Hacer clic derecho en la escena omitida y elegir **New scene after 12** hace lo mismo sin preguntar.
+- En un guion con las páginas bloqueadas, una página cuyo contenido ha desaparecido por completo se muestra como **PAGE 7 OMITTED**, y mantiene su lugar en la cuenta.
 
-Una escena omitida no se puede editar hasta que la restauras, y el encabezado de una escena bloqueada no se puede borrar. El editor te dice que uses Omit Scene en su lugar. Las escenas que añadas después del bloqueo se pueden borrar libremente hasta que se hayan emitido en una revisión.
+Una escena omitida no se puede editar hasta que la restauras, y el encabezado de una escena bloqueada no se puede borrar. El editor te dice que uses Omit Scene en su lugar. Las escenas que añades después del bloqueo se pueden borrar libremente hasta que se emiten en una revisión.
 
-## Distribuir páginas revisadas
+## Distribuir las páginas revisadas
 
-Cuando una ronda está terminada y las páginas están bloqueadas, el [diálogo de exportación](/es/guides/writing-formatting-scripts#exportar) gana dos opciones de PDF: **Revised pages only** exporta la portada más las páginas que ha tocado esta ronda, que es el conjunto que una producción distribuye realmente. **Revision paper color** rellena cada página revisada con su color. Déjalo desactivado cuando vayas a imprimir en papel de color real.
+Cuando hay una ronda abierta y las páginas están bloqueadas, el [diálogo de exportación](/es/guides/writing-formatting-scripts#exportar) gana dos opciones mientras **Format** está en PDF. **Revised Pages Only** (solo páginas revisadas) exporta la portada más las páginas que tocó esta ronda, que es el juego que una producción distribuye de verdad. **Revision Paper Color** (color del papel de revisión) rellena cada página revisada con su color. Déjalo desactivado cuando imprimas en papel de color real.
 
 ## Si esto no funciona
 
-*Quiero desbloquear el guion.* No hay desbloqueo, a propósito. Omite lo que no deba rodarse, revisa lo que haya cambiado o adopta números nuevos mediante una importación.
+*Quiero desbloquear el guion.* No hay desbloqueo, a propósito. Omite lo que no se deba rodar, revisa lo que cambió o adopta números nuevos mediante una importación.
 
-*El menú avisa de que unos números de escena han perdido su encabezado.* Borraste un encabezado que el registro todavía sigue. Deshaz el borrado, u omite la escena como corresponde.
+*El menú avisa de que hay números de escena que han perdido su encabezado.* Borraste un encabezado que el registro sigue rastreando. Si lo acabas de hacer, **Undo** (`Cmd / Ctrl + Z`) recupera el encabezado. Undo solo alcanza los cambios hechos desde que abriste el guion y desde su último bloqueo o revisión, así que para un borrado más antiguo, omite la escena como es debido.
 
-*Elegí "Start Blue Revisions" en el aviso de edición y me falta el primer carácter.* El aviso se come la pulsación que lo levantó. Vuelve a teclear el carácter.
+*Elegí "Start Blue Revisions" en el aviso de edición y falta mi primer carácter.* El aviso consume la pulsación de tecla que lo abrió. Vuelve a escribir el carácter.
 
-*He bloqueado las páginas por error.* No se rompe nada. La escritura continúa con normalidad y el material nuevo fluye hacia las A-pages. Pero no hay vuelta atrás a la paginación libre, así que trata Lock pages como el momento de la distribución.
+*Bloqueé las páginas por accidente.* No se rompe nada. La escritura continúa con normalidad y el material nuevo pasa a A-pages. Pero no hay vuelta a la paginación libre, así que trata Lock Pages como el momento de la distribución.
+
+*Omit Scene aparece en gris en el menú.* Dice "Place the cursor inside a scene". Haz clic primero en el texto de la escena.

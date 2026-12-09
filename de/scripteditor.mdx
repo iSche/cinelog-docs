@@ -1,129 +1,149 @@
 ---
 title: Drehbuch-Editor
-lastUpdated: 2026-08-08
-description: "Professionelle Drehbuch-Bearbeitung auf echten US-Letter-Seiten mit Echtzeit-Fountain-Formatierung, geprüften Importen, Drehbuchsperre und farbigen Revisionen, Auszugs-Tagging, Live-Analytik und Einstellungslisten-Integration."
+lastUpdated: 2026-12-08
+description: "Drehbücher auf echten US-Letter-Seiten schreiben, mit Live-Fountain-Formatierung, Fett, Kursiv und Unterstrichen, die im Export erhalten bleiben, Suche im Drehbuch, Rückgängig und Wiederholen, geprüften Importen, Drehbuchsperre und farbigen Revisionen, Auszugs-Tagging, Live-Statistik und Befüllung der Einstellungsliste."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Der Drehbuch-Editor von CineLog ist ein professionelles Drehbuch-Bearbeitungssystem für moderne Filmproduktions-Workflows. Du schreibst auf echten US-Letter-Seiten, die genau dort umbrechen, wo das gedruckte Drehbuch umbricht, importierst über ein Review Änderung für Änderung, sperrst Szenennummern und verfolgst farbige Revisionsrunden, taggst den [Drehbuchauszug](/de/breakdown) direkt auf der Seite und befüllst die Einstellungsliste aus dem Drehbuch.
+Im Drehbuch-Editor von CineLog wird das Drehbuch geschrieben, und alles andere im Projekt liest daraus. Du schreibst auf echten US-Letter-Seiten, die genau dort umbrechen, wo das gedruckte Drehbuch umbricht, importierst über eine Prüfung Änderung für Änderung, sperrst Szenennummern und verfolgst farbige Revisionsrunden, taggst den [Drehbuchauszug](/de/breakdown) direkt auf der Seite und befüllst die Einstellungsliste aus dem Drehbuch.
 
 ## Kernfunktionen
 
 <CardGrid>
-<Card title="Kontinuierliches automatisches Speichern">
-  Verabschiede dich vom "Speichern"-Button. Der Drehbuch-Editor speichert jede Änderung still innerhalb von etwa einer halben Sekunde auf deinem lokalen Gerät und synchronisiert sie im Hintergrund mit der Cloud – so verlierst du nie wieder ein Wort an Inspiration.
+<Card title="Fortlaufendes Speichern">
+  Es gibt keinen Speichern-Button. Der Drehbuch-Editor speichert jede Änderung innerhalb von etwa einer halben Sekunde auf deinem Gerät und synchronisiert sie dann im Hintergrund mit der Cloud.
 </Card>
 
-<Card title="Echtzeit-Fountain-Formatierung">
-  Live-Formatierung beim Tippen. Automatische Element-Klassifizierung für Szenenüberschriften, Figurennamen, Dialoge und Action mit manuellen Override-Hotkeys für präzise Kontrolle.
+<Card title="Fountain-Formatierung in Echtzeit">
+  Zeilen werden beim Tippen formatiert. Szenenüberschriften, Figurennamen, Dialog und Action werden automatisch erkannt, und mit einer Taste oder einem Button neben der Seite legst du das Element selbst fest, wenn die Erkennung danebenliegt.
 </Card>
 
 <Card title="Echtes Seitenlayout">
-  Der Editor rendert echte US-Letter-Seiten mit je 54 Zeilen, wobei Absätze über die Naht hinweg unter **(MORE)** und **(CONT'D)** getrennt werden. Die Seiten auf dem Bildschirm, der Seitenzähler und die exportierte PDF sind dieselben Seiten. Siehe [Schreiben & Formatieren](/de/guides/writing-formatting-scripts).
+  Der Editor zeigt echte US-Letter-Seiten mit je 54 Zeilen, und Absätze werden an der Seitengrenze unter **(MORE)** und **(CONT'D)** geteilt. Die Seiten auf dem Bildschirm, der Seitenzähler und das exportierte PDF sind dieselben Seiten. Siehe [Schreiben & Formatieren](/de/guides/writing-formatting-scripts).
+</Card>
+
+<Card title="Fett, Kursiv, Unterstrichen">
+  Formatierung, die du mit den Buttons oder mit `Cmd / Ctrl + B`, `I` und `U` setzt, wird mit dem Drehbuch gespeichert und erscheint in deinen PDF- und Fountain-Exporten. Drücke dieselbe Taste noch einmal, um sie wieder zu entfernen.
+</Card>
+
+<Card title="Suche im Drehbuch">
+  `Cmd / Ctrl + F` öffnet eine Suchleiste über der Seite. Tippe ein Wort und gehe alle Treffer der Reihe nach durch. Im [Drehbuchauszug](/de/breakdown) funktioniert das genauso.
+</Card>
+
+<Card title="Rückgängig und Wiederholen">
+  **Undo** (Rückgängig) und **Redo** (Wiederholen) sind die ersten beiden Buttons in der oberen Menüleiste, und `Cmd / Ctrl + Z` und `Cmd / Ctrl + Shift + Z` tun dasselbe. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
 </Card>
 
 <Card title="Geprüfter Import">
-  Importiere **FDX**-, **Fountain**-, **PDF**-, **TXT**- und **RTF**-Dateien über einen Review-Screen, der jede Änderung zeigt, bevor sie landet. Siehe [Drehbücher importieren](/de/guides/importing-scripts).
+  Importiere **FDX**-, **Fountain**-, **PDF**-, **TXT**- und **RTF**-Dateien über einen Prüfbildschirm, der jede Änderung zeigt, bevor sie übernommen wird. Siehe [Drehbücher importieren](/de/guides/importing-scripts).
 </Card>
 
 <Card title="Sperre & Revisionen">
-  Sperre Szenennummern, gib Fassungen aus und verfolge farbige Revisionsrunden mit Sternchen an den Zeilen, eingefärbten Seiten und dem Export nur der überarbeiteten Seiten. Siehe [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
+  Sperre Szenennummern, gib Fassungen aus und verfolge farbige Revisionsrunden mit Sternchen an den Zeilen, eingefärbten Seiten und dem Export nur der geänderten Seiten. Siehe [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
 </Card>
 
 <Card title="Drehbuchauszug">
   Tagge Cast, Requisiten, Kostüm und neun weitere Kategorien direkt auf der Drehbuchseite. Der Cast fließt in Cast & Crew und auf die Dispositionen. Siehe [Drehbuchauszug](/de/breakdown).
 </Card>
 
-<Card title="Live-Analytik">
-  Eine Statistik-Seitenleiste verfolgt die Seitenzahl in Drehbuch-Achteln, dazu Szenen, Zeilen, Wörter und Zeichen – und die Größe dessen, was du gerade ausgewählt hast.
+<Card title="Live-Statistik">
+  Eine Statistik-Seitenleiste zeigt die Seitenzahl in Drehbuch-Achteln, dazu Szenen, Zeilen, Wörter und Zeichen und den Umfang dessen, was du gerade ausgewählt hast.
 </Card>
 
-<Card title="Einstellungslisten-Integration">
-  **Befülle Einstellungslisten direkt aus dem Drehbuchinhalt** mit intelligenter Coverage-Schätzung, kontextbezogenen Beschreibungen und smarter Platzierung der Einstellungen nahe am Ausgangsmaterial.
+<Card title="Anbindung an die Einstellungsliste">
+  **Populate Shot List** (Einstellungsliste befüllen) baut Szenen und Einstellungen aus dem Drehbuch, mit einer Einstellungsdichte, die du wählst, und Beschreibungen aus den Drehbuchzeilen.
 </Card>
 
 </CardGrid>
 
-## Professionelles Schreiberlebnis
-
-<Aside type="tip">
-Der Drehbuch-Editor bietet eine professionelle Drehbuch-Umgebung mit branchenüblicher Formatierung und mächtigen Automatisierungs-Funktionen, die deinen Schreib-Workflow optimieren.
-</Aside>
+## Schreiben im Editor
 
 <Steps>
 <ol>
 
 <li>
 
-**Intelligente Element-Erkennung**
+**Automatische Element-Erkennung**
 
-Automatische Klassifizierung von Szenenüberschriften (INT./EXT.), Figurennamen, Dialogen, Action und Übergängen mit Echtzeit-Stilen. Schreibe natürlich und sieh zu, wie sich dein Drehbuch professionell selbst formatiert.
+Szenenüberschriften (INT./EXT.), Figurennamen, Dialog, Action und Übergänge werden beim Tippen erkannt und sofort gestaltet. Schreibe so, wie du es auf Papier tun würdest, und die Seite formatiert sich selbst.
 
 </li>
 <li>
 
-**Manuelle Override-Steuerung**
+**Das Element selbst festlegen**
 
-Präzise Kontrolle mit Hotkeys: **Cmd+1** für Szenenüberschrift, **Cmd+2** für Figur, **Cmd+3** für Dialog, **Cmd+4** für Action, **Cmd+5** für Klammerzusatz, **Cmd+6** für Übergang, **Cmd+7** für Songtext, **Cmd+E** zentriertes-Text-Element.
+Auf einem Computer oder Tablet steht links neben der Seite eine Spalte mit Buttons: **Scene Heading** (Szenenüberschrift), **Action**, **Character** (Figur), **Parenthetical** (Klammerzusatz), **Dialogue** (Dialog), **Transition** (Übergang) und **Lyrics** (Songtext), dann **Bold** (Fett), **Italic** (Kursiv), **Underline** (Unterstrichen) und **Centered** (Zentriert). Klicke auf einen Element-Button, um die Zeile festzulegen, in der der Cursor steht, oder auf einen Format-Button, um die ausgewählten Wörter zu formatieren. Jedes Element hat eine Taste, in derselben Reihenfolge wie die Spalte: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics und `Cmd / Ctrl + E` Centered. Halte die Maus über einen Button, um seine Taste zu sehen.
+
+Diese Tasten haben sich in 2.0.0 geändert und folgen jetzt der Reihenfolge, in der ein Drehbuch abläuft. Wenn dir die alten lieber sind, kannst du sie zurückstellen: siehe [Tastenkürzel ändern](/de/guides/keyboard-shortcuts#die-alten-drehbuch-tasten-zurückstellen).
 
 </li>
 <li>
 
 **Fountain-Unterstützung**
 
-Grundlegende Fountain-Unterstützung mit erzwungenen Syntax-Elementen (@Character, !Action, .Scene) und Textformatierung (\*kursiv\*, \*\*fett\*\*, \_unterstrichen\_). Abschnitte (#), Synopsen (=), Inline-Notizen ([[ ]]), Seitenumbrüche (===) und nebeneinander gesetzte Doppel-Dialoge werden nicht unterstützt.
+Grundlegende Fountain-Unterstützung mit erzwungenen Syntax-Elementen (@Character, !Action, .Scene) und Textformatierung (\*kursiv\*, \*\*fett\*\*, \_unterstrichen\_). Fett, Kursiv und Unterstrichen werden als diese Fountain-Zeichen gespeichert, deshalb überstehen sie Speichern und Exportieren. Synopsen (=), Inline-Notizen ([[ ]]), Seitenumbrüche (===) und nebeneinander gesetzter Doppeldialog werden im Editor nicht unterstützt. Abschnitte (#) auch nicht, aber ein Fountain-Import macht aus einem Abschnitt, der eine Szenenüberschrift enthält, diese Szenenüberschrift und aus jedem anderen Abschnitt eine Action-Zeile.
 
 </li>
 <li>
 
 **Branchenübliche Typografie**
 
-Zeichengenaue Positionierung mit der 12-Punkt-Schrift Courier Prime, ordentliche Ränder und elementspezifische Einrückungen nach professionellen Drehbuch-Standards.
+Zeichengenaue Positionierung in 12 Punkt Courier Prime, mit korrekten Rändern und elementspezifischen Einzügen nach den Drehbuch-Standards.
 
 </li>
 
 </ol>
 </Steps>
 
-## Import & Analytik
+## Text finden
 
-### Multiformat-Drehbuch-Import
+Drücke `Cmd / Ctrl + F`, und über der Seite öffnet sich eine Suchleiste, deren Feld sofort Tastatureingaben annimmt. Hattest du ein paar Wörter in einer Zeile ausgewählt, beginnt die Leiste mit ihnen.
 
-Möchtest du Texte aus einer anderen App übernehmen? Klicke auf den **Import**-Button in der oberen Menüleiste des Drehbuch-Editors. Die Datei wird geparst und mit deinem aktuellen Drehbuch verglichen, und ein Review-Screen zeigt jede Änderung nebeneinander, bevor irgendetwas angewendet wird – du nimmst sie Änderung für Änderung an oder ab. Bei einem gesperrten Drehbuch warten Änderungen, die ausgegebenes Material berühren, auf deine ausdrückliche Entscheidung. Die vollständige Anleitung steht in [Drehbücher importieren](/de/guides/importing-scripts).
+Beim Tippen wird jeder Treffer hervorgehoben, und die Leiste zählt sie, etwa "3 of 17", oder meldet "No results" (keine Treffer). Gehe die Treffer mit den Buttons **Next** (Weiter) und **Previous** (Zurück) der Leiste durch, mit `Enter` und `Shift + Enter`, mit den Pfeiltasten oder von überall auf der Seite mit `Cmd / Ctrl + G` und `Cmd / Ctrl + Shift + G`. Die Suche beginnt dort, wo dein Cursor stand, und fängt am Ende wieder von vorn an. `Esc` oder **Close** (Schließen) schließt die Leiste und bringt dich dorthin zurück, wo du warst.
+
+Die Suche ist bei Kleinigkeiten nachsichtig: Sie ignoriert Groß- und Kleinschreibung, Akzente, Satzzeichen, zusätzliche Leerzeichen, typografische Anführungszeichen und die Fountain-Zeichen für Fett und Kursiv, sodass "dont" auch "DON'T" findet. Tippfehler errät sie nicht, ein Treffer reicht nie von einer Zeile in die nächste, und Titelseite und omittierte Szenen überspringt sie. Sie liest das Drehbuch nur, funktioniert also auch in einem gesperrten Drehbuch und für Teammitglieder, die es nur ansehen können.
+
+Auf dem Smartphone gibt es keine Suchleiste.
+
+## Import & Statistik
+
+### Drehbuch-Import in mehreren Formaten
+
+Du möchtest Text aus einer anderen App übernehmen? Klicke auf den Button **Import** in der oberen Menüleiste des Drehbuch-Editors oder drücke `Cmd / Ctrl + Shift + I`, auch mitten im Tippen. Die Datei wird eingelesen und mit deinem aktuellen Drehbuch verglichen, und ein Prüfbildschirm zeigt jede Änderung nebeneinander, bevor irgendetwas angewendet wird. Du nimmst sie Änderung für Änderung an oder lehnst sie ab. In einem gesperrten Drehbuch warten Änderungen, die ausgegebenes Material berühren, auf deine ausdrückliche Entscheidung. Die vollständige Anleitung steht in [Drehbücher importieren](/de/guides/importing-scripts).
 
 <CardGrid>
 <Card title="FDX (.fdx)">
-  Professionelles XML-Parsing mit vollständiger Erhaltung von Metadaten, Figurenformatierung und Szeneneigenschaften.
+  XML-Parsing, das Titelseite, Figurenformatierung und Szeneneigenschaften erhält.
 </Card>
 
 <Card title="Fountain (.fountain)">
-  Native Format-Unterstützung mit erzwungenen Elementen, Titelseiten-Parsing und Entfernen von Boneyard-Kommentaren.
+  Erzwungene Elemente, Titelseiten und das Entfernen von Boneyard-Kommentaren. Abschnittszeilen, die eine Szenenüberschrift enthalten, werden zu Szenenüberschriften, und Titelseiten werden auf Englisch, Italienisch, Spanisch, Französisch, Deutsch und Portugiesisch gelesen.
 </Card>
 
 <Card title="PDF-Drehbücher">
-  Textextraktion aus PDF-Drehbüchern, mit einem Konfigurationsschritt dazu, wie der Text herausgezogen wird.
+  Textextraktion aus PDF-Drehbüchern, mit einem Konfigurationsschritt dafür, wie der Text übernommen wird.
 </Card>
 
-<Card title="Plain Text (.txt)">
-  Intelligente heuristische Erkennung anhand von Szenenmustern, Figurenerkennung und Kontexthinweisen.
+<Card title="Reiner Text (.txt)">
+  Erkennung anhand von Szenenmustern, Figurennamen und Hinweisen aus dem Kontext.
 </Card>
 
 <Card title="Rich Text (.rtf)">
-  RTF-Parsing mit Stilextraktion und sauberer Textkonvertierung für die Drehbuch-Formatierung.
+  RTF-Parsing mit Stilextraktion und sauberer Textumwandlung für die Drehbuch-Formatierung.
 </Card>
 </CardGrid>
 
-### Drehbuch-Analytik in Echtzeit
+### Drehbuch-Statistik in Echtzeit
 
 Eine Statistik-Seitenleiste im Desktop-Editor aktualisiert sich live beim Schreiben. Sie zeigt fünf Kennzahlen: Seiten, Szenen, Zeilen, Wörter und Zeichen.
 
 <CardGrid>
 <Card title="Seitenzahl in Achteln">
-  Die Seitenzahl liest sich in Drehbuch-Achteln, etwa 12 3/8 – der Einheit, die Drehpläne sprechen. Sie kommt aus derselben Paginierung, die der Editor rendert und die PDF druckt, ist also die echte Zahl und keine Schätzung.
+  Die Seitenzahl wird in Drehbuch-Achteln angegeben, etwa 12 3/8, der Einheit, in der Drehpläne rechnen. Sie kommt aus derselben Paginierung, die der Editor anzeigt und das PDF druckt, ist also die echte Zahl und keine Schätzung.
 </Card>
 
 <Card title="Szenen & Zeilen">
-  Live-Zählungen der Szenen im Dokument und der Gesamtzahl der Zeilen.
+  Live-Zählung der Szenen im Dokument und der Gesamtzahl der Zeilen.
 </Card>
 
 <Card title="Wörter & Zeichen">
@@ -131,54 +151,44 @@ Eine Statistik-Seitenleiste im Desktop-Editor aktualisiert sich live beim Schrei
 </Card>
 
 <Card title="Auswahl-Statistik">
-  Wähle einen beliebigen Abschnitt des Drehbuchs aus, und die Seitenleiste ergänzt die Zeichenzahl der Auswahl und ihre Länge in Seitenachteln – die schnelle Antwort auf "Wie lang ist diese Szene?".
+  Wähle einen beliebigen Abschnitt des Drehbuchs aus, und die Seitenleiste ergänzt die Zeichenzahl der Auswahl und ihre Länge in Seitenachteln, die schnelle Antwort auf "Wie lang ist diese Szene?".
 </Card>
 </CardGrid>
 
-## Einstellungslisten-Integration
+## Anbindung an die Einstellungsliste
 
-<Aside type="tip">
-Überbrücke die Lücke zwischen Drehbuch und Produktion mit intelligenter Einstellungslisten-Befüllung, die deinen Drehbuchinhalt analysiert und automatisch eine umfassende Coverage erstellt.
-</Aside>
+**Populate Shot List** liest das Drehbuch und baut daraus die Einstellungsliste. Der Button steht in der oberen Menüleiste der Seite [Drehbuchauszug](/de/breakdown), und auf dem Smartphone ist er ein Symbol in der App-Leiste des Drehbuchauszugs. Im Drehbuch-Editor drückst du `Cmd / Ctrl + Shift + P`.
 
 <Steps>
 <ol>
 
 <li>
 
-**Inhaltsanalyse**
+**Wähle, was erstellt wird**
 
-Das System analysiert deinen Drehbuchinhalt, um Szenen, Figureninteraktionen, Action-Sequenzen und Dialogmomente zu erfassen.
-
-</li>
-<li>
-
-**Intelligente Einstellungsschätzung**
-
-Erstellt Coverage-Shots basierend auf dem Inhaltstyp – Action-Coverage für Sequenzen, Dialog-Coverage für Gespräche und Reaktions-Shots für Figurenmomente.
+**Scenes + Shots** (Szenen + Einstellungen) erstellt die Szenen und für jede geschätzte Einstellungen. **Scenes Only** (Nur Szenen) erstellt die Szenen mit je einer leeren Einstellung.
 
 </li>
 <li>
 
-**Smarte Platzierung**
+**Wähle eine Shot Density**
 
-Einstellungen werden nahe ihrem Quellinhalt platziert, mit Beschreibungen, die tatsächlichen Drehbuchtext enthalten, sodass Regisseure verstehen, WARUM jede Einstellung gebraucht wird.
+**Light**, **Standard** oder **Detailed** legt fest, wie viele Einstellungen jede Szene bekommt.
 
 </li>
 <li>
 
-**Flexible Befüllung**
+**Zusammenführen oder ersetzen**
 
-Wähle zwischen Ersetzen- oder Zusammenführen-Modus, um die Integration in bestehende Einstellungslisten zu steuern, während deine manuellen Anpassungen erhalten bleiben.
+Wenn die Einstellungsliste schon Einstellungen enthält, ergänzt **Merge With Existing** (Mit Bestehendem zusammenführen) sie, und **Replace Existing** (Bestehendes ersetzen) löscht zuerst die aktuelle Liste. Der Dialog nennt, wie viele Szenen und Einstellungen jede Wahl hinzufügen oder entfernen würde, bevor du dich entscheidest.
 
 </li>
 
 </ol>
 </Steps>
 
-<Aside type="tip" title="Vorteile der Befüllung">
--   **Kontextbezogene Beschreibungen**: Einstellungs-Beschreibungen enthalten echten Drehbuchinhalt statt generischem Text
--   **Element-typbasierte Coverage**: Verschiedene Einstellungs-Typen, je nachdem ob Inhalt Action, Dialog oder Reaktionen ist
--   **Smarte Einstellungs-Platzierung**: Coverage-Shots werden intelligent nahe am Quellinhalt platziert, nicht am Szenenende abgekippt
--   **Umsetzbare Regieanweisungen**: Hilf Regisseuren, den Zweck jeder Einstellung im inhaltlichen Kontext zu verstehen
+Jede Einstellung bekommt ihren eigenen Cast und eine Beschreibung aus der Drehbuchzeile, aus der sie stammt. Die vollständige Anleitung steht in [Einstellungsliste automatisch befüllen](/de/guides/shot-list/populate).
+
+<Aside type="note">
+Im kostenlosen Tarif fasst ein Projekt bis zu 25 Szenen und 50 Einstellungen, und Populate hört auf, Szenen hinzuzufügen, wenn die nächste nicht mehr passen würde. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
 </Aside>

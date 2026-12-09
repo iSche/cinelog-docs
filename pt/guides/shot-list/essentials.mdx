@@ -1,65 +1,87 @@
 ---
-title: Decupagem essencial
-lastUpdated: 2026-08-08
-description: "Construa uma decupagem do zero — três maneiras de adicionar planos, como funciona a numeração, como reordenar e o que é apagado quando você remove um plano ou uma cena."
+title: O essencial da decupagem
+lastUpdated: 2026-12-08
+description: "Monte uma decupagem: adicione planos à mão, importe uma planilha ou preencha a partir do roteiro. Como a numeração funciona, como reordenar e editar, o que é excluído quando você remove um plano ou uma cena, e o Undo."
 ---
 
-A decupagem é onde a pré-produção vive: cada plano do roteiro, na ordem em que você planeja filmá-los. Este artigo cobre os blocos de construção — adicionar planos, o esquema de numeração, reordenação e o que acontece quando você apaga coisas.
+A decupagem é onde vive a pré-produção: cada plano do roteiro, na ordem em que você pretende filmá-los. Este artigo cobre as peças básicas: adicionar planos, o esquema de numeração, reordenar, editar e o que acontece quando você exclui coisas.
 
-Este guia assume [O básico](/pt/guides/introduction). O vocabulário de clicar-tocar-arrastar na decupagem é o mesmo de qualquer outra lista no app.
+Este guia assume [O básico](/pt/guides/introduction). O vocabulário de clicar, tocar e arrastar da decupagem é o mesmo de todas as outras listas do app.
 
-## Três formas de popular
+## Três formas de preencher a lista
 
-Um projeto novo te dá uma decupagem vazia. Há três formas de preenchê-la:
+Um projeto novo traz uma decupagem vazia. Há três formas de preenchê-la:
 
-- **Manualmente, um plano por vez.** Clique no botão `Novo Plano` à direita da barra de menu superior (desktop), ou no botão `+` na barra superior do app (celular). Ambos abrem um diálogo perguntando a qual número de cena adicionar o plano.
-- **Atalho.** `Cmd / Ctrl + N` abre o mesmo diálogo de número de cena, pré-preenchido com o maior número de cena. Em uma lista vazia ele pula o diálogo e cria o primeiro plano na cena 1.
-- **Populate from Script.** Abra o Editor de Roteiro e pressione `Shift + P` (ou use o botão Popular dele — o atalho não faz nada na tela da decupagem). Ele escaneia os cabeçalhos de cena do roteiro (linhas como `INT. COZINHA - DIA`) e mostra uma pré-visualização antes de qualquer alteração: Mesclar adiciona apenas as cenas que ainda não estão na sua lista, Substituir limpa a lista e a reconstrói a partir do roteiro. Por padrão ele cria vários planos sugeridos por cena com descrições e tipos de plano; escolha "apenas cenas" para um único plano placeholder por cena. Os nomes de locação dos cabeçalhos são levados para as cenas. No plano gratuito, a população para no limite do projeto de 25 cenas / 50 planos. A saída é tão limpa quanto seu roteiro — cabeçalhos malformados geram cenas malformadas.
+- **À mão, um plano por vez.** Na visualização Linear, clique em **New Shot** (novo plano) à direita da barra superior (desktop e tablet), ou no `+` (**Add New Shot**) na barra do app (celular). Os dois abrem **Add New Shot**, que pede o **Scene Number** (número da cena), já preenchido com o seu número de cena mais alto. Digite um número que ainda não existe para iniciar uma cena nova. Ligue **Shift Scenes** (deslocar cenas) para inserir uma cena nova naquele número e renumerar as cenas depois dela. Depois clique em **Add Shot** (adicionar plano). O atalho de teclado é `Cmd / Ctrl + N`. Em uma lista vazia, ele pula o diálogo e cria o primeiro plano na cena 1.
+- **Importar uma planilha.** **Import** (importar), na mesma barra, lê uma decupagem em Excel, CSV, TSV ou JSON. Veja [Importar uma decupagem](/pt/guides/shot-list/importing).
+- **Preencher a partir do roteiro.** **Populate Shot List** (preencher a decupagem), na página de Análise Técnica do Roteiro, monta uma primeira versão a partir das cenas do seu roteiro: um master, os planos que o roteiro pede, a cobertura dos personagens que falam. Veja [Preenchimento automático](/pt/guides/shot-list/populate). O atalho dele, `Cmd / Ctrl + Shift + P`, funciona no Editor de Roteiro.
 
-A maioria dos projetos começa com Popular a partir do Roteiro como uma primeira passada bruta e depois refina manualmente.
+A maioria dos projetos começa com uma importação ou um preenchimento automático como primeira versão, e depois é refinada à mão.
 
-## Numeração de planos
+Cuidado na visualização Produção: lá o botão da barra é **New Banner** (novo banner), tanto no celular quanto no desktop, e `Cmd / Ctrl + N` também adiciona um banner, porque um dia de produção é um cronograma e o que se adiciona a um cronograma é um evento. Para colocar um plano novo em um dia, adicione-o na Linear e depois atribua o dia a ele.
 
-Os planos são numerados automaticamente. Três formatos estão disponíveis nas [Configurações de Exibição](/pt/guides/shot-list/display-settings):
+No plano gratuito, um projeto comporta até 50 planos e 25 cenas. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
 
-- **US** — `1A`, `1B`, `2A`. Número da cena + letra por plano dentro da cena. Padrão.
-- **EU** — `1.1`, `1.2`, `2.1`.
-- **UK** — `1`, `2`, `3`, `47`. Contínuo ao longo do projeto.
+## Numeração dos planos
 
-Números e letras atualizam ao reordenar. Se você move `1C` para o topo da cena, a lista lê brevemente C, A, B antes de recomputar para A, B, C. Não anote a letra de um plano esperando que ela seja estável entre movimentos.
+Os planos são numerados automaticamente. Há três formatos disponíveis em **Shot Numbers** (números dos planos), em [Configurações de exibição](/pt/guides/shot-list/display-settings):
 
-Alterar o formato só muda como os números são exibidos — não altera os planos subjacentes, e você pode voltar a qualquer momento.
+- **US**: `1A`, `1B`, `2A`. Número da cena + letra por plano dentro da cena. Padrão.
+- **EU**: `1.1`, `1.2`, `2.1`.
+- **UK**: `1`, `2`, `3`, `47`. Contínuo pelo projeto inteiro.
 
-## Reordenando planos
+Números e letras são atualizados ao reordenar. Se você mover o `1C` para o topo da cena, a lista mostra por um instante C, A, B antes de recalcular para A, B, C. Não anote a letra de um plano esperando que ela continue a mesma depois de movê-lo.
 
-Arraste qualquer plano para movê-lo. O gesto é o arrastar universal de [O básico](/pt/guides/introduction#4-dragging-to-reorder):
+Trocar o formato muda apenas como os números são exibidos. Isso não altera os planos em si, e você pode voltar quando quiser.
 
-- **Dentro de uma cena** — arraste para cima ou para baixo. As letras se recompactam.
-- **Entre cenas** — arraste passando do limite da cena. O número de cena do plano muda para corresponder ao destino; as letras se recompactam tanto na cena de origem quanto na de destino.
-- **No espaço vazio entre duas cenas** — o plano se junta ao final da cena acima. Arrastar nunca cria uma nova cena; para criar uma, use o diálogo Novo Plano e digite um número de cena que ainda não existe, ou use Popular a partir do Roteiro.
+## Reordenar planos
 
-A visualização Produção adiciona uma regra de escopo de cena para multi-seleções; veja [Linear vs Produção](/pt/guides/shot-list/linear-vs-production).
+Arraste qualquer plano para movê-lo. O gesto é o arrastar universal de [O básico](/pt/guides/introduction#4-arrastando-para-reordenar):
 
-## Editando campos do plano
+- **Dentro de uma cena:** arraste para cima ou para baixo. As letras se reajustam.
+- **Entre cenas:** arraste para além do limite de uma cena. O número de cena do plano muda para o da cena de destino, e as letras se reajustam na cena de origem e na de destino.
+- **No espaço entre duas cenas:** o plano entra no fim da cena de cima. Arrastar nunca cria uma cena nova. Para criar uma, use **Add New Shot** e digite um número de cena que ainda não existe, ou preencha a partir do roteiro.
 
-Clique em uma célula (desktop) ou toque para expandir a linha e toque em um campo (celular). Os campos são conscientes do tipo: o número do plano abre um input de texto, dia e lente são dropdowns, status e pré-visualização são toggles ou botões picker. Todas as edições têm autosave — sem botão Salvar. Veja [O básico](/pt/guides/introduction#2-editing-fields) para os atalhos de teclado dentro do editor e as ressalvas do autosave.
+A visualização Produção acrescenta uma regra de escopo de cena para seleções múltiplas. Veja [Linear vs Produção](/pt/guides/shot-list/linear-vs-production).
 
-Colunas personalizadas que você adiciona nas [Configurações de Exibição](/pt/guides/shot-list/display-settings) aparecem automaticamente ao lado das embutidas.
+## Editar os campos do plano
 
-## Apagando
+**Desktop e tablet.** Clique em uma célula e o editor dela abre ao lado. O editor se adapta ao campo:
 
-No desktop, abra o diálogo de edição do plano e use o botão `Apagar Plano`, ou selecione a(s) linha(s) e pressione `Delete` / `Backspace` — um botão `Apagar Selecionados` também aparece na barra de seleção. No celular, deslize a linha do plano para revelar a ação de apagar. A cascata depende do que você apaga e onde:
+- Day e o número da cena são campos numéricos com um botão **Confirm** (confirmar). No editor de Day, `Return` também confirma, 0 tira o plano do dia e, quando a cena tem mais de um plano, **Apply to All Shots in Scene** (aplicar a todos os planos da cena) dá a todos o mesmo dia.
+- Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate e Aspect Ratio abrem uma lista em que você pode buscar. Digite em **Search or add** (buscar ou adicionar) para filtrá-la, ou para adicionar o que você digitou como uma opção nova. Suas próprias opções aparecem em **Custom** (personalizadas), cada uma com um botão de excluir. Clique de novo na opção marcada para limpar a célula.
+- Description, Notes e as colunas personalizadas são texto. No editor de Description, `Esc` fecha e devolve o texto com que ele abriu.
+- Cast & Crew lista as pessoas do projeto como caixas de seleção, agrupadas por departamento.
+- Status, Sound e VFX ligam e desligam com um clique.
 
-- **Um único plano na visualização Linear** — remove do projeto. Se era o último plano da cena, a cena também vai (não existe estado de cena vazia).
-- **Um único plano na visualização Produção** — remove do cronograma apenas daquele dia. O plano continua existindo na Linear e pode ser reagendado.
-- **Uma cena na visualização Linear** — remove a cena e todos os planos dela, em todo lugar. Apagar uma cena de um dia de Produção a remove apenas do cronograma daquele dia.
+Os outros editores salvam enquanto você trabalha. Não há botão Save. No desktop, abaixo de cada editor de célula há uma faixa de cores para a célula e um botão de excluir para o plano.
 
-O diálogo de confirmação sempre detalha o que está prestes a desaparecer antes de commitar. As semânticas completas de exclusão entre visualizações estão em [Linear vs Produção](/pt/guides/shot-list/linear-vs-production).
+**Celular.** Toque em um plano para expandi-lo e ver todos os valores, depois dê um toque duplo em um valor para editá-lo em um sheet. Escolher em uma lista salva e fecha o sheet na hora. Um sheet em que você digita termina em **Cancel** (cancelar) e **Save** (salvar), e só Save grava. Cancel, deslizar o sheet para baixo ou tocar fora dele descarta o que você digitou. Você também pode deslizar o plano para a esquerda e tocar no lápis: isso abre **Edit Shot** (editar plano), com todos os campos em uma página.
+
+As colunas personalizadas que você adiciona em [Configurações de exibição](/pt/guides/shot-list/display-settings) aparecem junto com as embutidas, no desktop e no plano expandido do celular.
+
+## Excluir
+
+No desktop, clique em qualquer célula do plano e use o botão de excluir na parte de baixo do editor. No desktop e no tablet você também pode selecionar as linhas e pressionar `Delete` / `Backspace`. Enquanto há linhas selecionadas, a barra superior vira uma barra de seleção com **Delete Selected** (excluir selecionados, com a contagem), **Select All** (selecionar tudo) e **Unselect All** (desmarcar tudo). `Esc` limpa a seleção. No celular, deslize o plano para a esquerda e toque na lixeira, ou pressione e segure para selecionar linhas e use **Delete Selected** na barra que substitui a barra do app. **Edit Shot** também tem um botão de excluir na parte de baixo.
+
+O efeito em cascata depende do que você exclui e de onde:
+
+- **Um único plano na visualização Linear** é removido do projeto. Se era o último plano da cena, a cena vai junto (não existe cena vazia).
+- **Um único plano na visualização Produção** é removido apenas do cronograma daquele dia. O plano continua existindo na Linear e pode ser reagendado.
+- **Uma cena na visualização Linear** é removida com todos os seus planos, em todo lugar. Remover uma cena de um dia de Produção só a tira do cronograma daquele dia.
+
+O diálogo de confirmação sempre diz com todas as letras o que está prestes a desaparecer antes de você confirmar. As regras completas de exclusão entre as visualizações estão em [Linear vs Produção](/pt/guides/shot-list/linear-vs-production).
+
+## Desfazer e refazer
+
+**Undo** (desfazer) e **Redo** (refazer) são os dois botões de seta na ponta esquerda da barra no desktop e no tablet, e os dois primeiros ícones da barra do app no celular. Eles aparecem para quem pode editar a decupagem, e ficam acinzentados quando não há nada para desfazer ou refazer. As teclas são `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` (`Ctrl + Y` também funciona no Windows, no Linux e no Android). Adicionar, excluir, mover e editar planos são passos que você pode desfazer, e uma importação inteira também. Veja [Desfazer e Atualizações](/pt/undo).
 
 ## Se isso não estiver funcionando
 
-*"Minhas letras de plano mudaram depois que arrastei."* Esperado — as letras são recomputadas após cada reordenação para ficarem em ordem de exibição.
+*"As letras dos meus planos mudaram depois que arrastei."* Esperado: as letras são recalculadas depois de cada reordenação para ficarem na ordem de exibição.
 
-*"Popular a partir do Roteiro me deu uma bagunça de cenas."* Abra o roteiro e limpe os cabeçalhos de cena (`INT. / EXT. LOCAÇÃO - HORÁRIO`), depois rode de novo.
+*"O preenchimento automático me deu uma bagunça de cenas."* Abra o roteiro e arrume os cabeçalhos de cena (`INT. / EXT. LOCATION - TIME`), depois rode de novo. Veja [Preenchimento automático](/pt/guides/shot-list/populate).
 
-*"Apaguei o último plano de uma cena e a cena inteira sumiu."* Também esperado — não existe estado de cena vazia. Para manter a cena, deixe um plano placeholder nela.
+*"Excluí o último plano de uma cena e a cena inteira sumiu."* Também esperado: não existe cena vazia. Para manter a cena, deixe nela um plano provisório, ou use Undo.
+
+*"Minha edição no celular não ficou."* Um sheet em que você digita só grava quando você toca em **Save**. Deslizar o sheet para fora descarta a alteração.

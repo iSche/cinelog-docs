@@ -1,0 +1,185 @@
+---
+title: Deshacer y Actualizaciones
+lastUpdated: 2026-12-08
+description: "Undo y Redo en cada página de producción, qué deshace un paso, y la página Updates, donde puedes revertir un único cambio anterior, restaurarlo o recuperar un archivo eliminado."
+---
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+CineLog guarda dos tipos de historial. Cada página de producción recuerda los cambios que hiciste en ella durante esta sesión, así que un arrastre equivocado o un plano eliminado están a una pulsación de **Undo** (deshacer). Detrás de eso, la página **Updates** (actualizaciones) del proyecto lista los cambios que hizo todo el equipo, y te deja revertir uno solo de ellos, por antiguo que sea.
+
+<CardGrid>
+<Card title="Deshacer en cada página">
+  Undo y Redo son los dos primeros botones de la barra de la Lista de Planos, el Storyboard, el Guion AV, el Plan de Rodaje, el Desglose, las Órdenes de Rodaje, Elenco y Equipo y el Editor de Guion. `Cmd / Ctrl + Z` también funciona.
+</Card>
+
+<Card title="Una acción, un paso">
+  Mover un plano renumera los planos de alrededor, y una importación de lista de planos puede añadir cientos de filas. Cualquiera de las dos vuelve atrás con un solo Undo.
+</Card>
+
+<Card title="Revertir desde Updates">
+  Elige un cambio del historial del proyecto y revierte solo ese cambio. Lo que pasó después se queda como está.
+</Card>
+
+<Card title="Los archivos eliminados vuelven">
+  Un archivo eliminado de un proyecto se puede restaurar desde Updates durante 30 días.
+</Card>
+</CardGrid>
+
+## Undo y Redo
+
+### Dónde están
+
+En un ordenador o una tablet, **Undo** y **Redo** (rehacer) son los dos botones con flecha del extremo izquierdo de la barra de la página, antes de todo lo demás. En un teléfono son los dos primeros iconos de la fila de botones de la parte superior de la pantalla. Los encontrarás en estas páginas:
+
+- Lista de Planos, en la vista Lineal y en los días de producción
+- Storyboard
+- Guion AV
+- Plan de Rodaje
+- Desglose
+- Órdenes de Rodaje, en la lista de órdenes de rodaje y en la orden de cada día
+- Elenco y Equipo
+- Editor de Guion
+
+Un botón aparece atenuado cuando no hay nada que deshacer o rehacer. Si tu rol te deja ver una página pero no editarla, esa página no muestra Undo ni Redo.
+
+El Pitch Deck tiene un Undo propio, descrito [más abajo](#pitch-deck).
+
+### Teclas
+
+`Cmd / Ctrl + Z` deshace y `Cmd / Ctrl + Shift + Z` rehace. En Windows y Android, `Ctrl + Y` también rehace. Mantén la tecla pulsada para seguir avanzando paso a paso. Las dos teclas se pueden cambiar en [Keyboard Shortcuts](/es/guides/keyboard-shortcuts).
+
+Pasa el cursor sobre cualquiera de los dos botones para ver su nombre y su tecla. Para ver qué cambio desharía Undo, abre Keyboard Shortcuts con `Cmd / Ctrl + K`. Undo aparece ahí con el paso que desharía, por ejemplo "Undo Move Shot 3B".
+
+Mientras escribes en un campo de texto, `Cmd / Ctrl + Z` pertenece al campo y deshace lo que escribes ahí. Cuando sales del campo, el Undo de la página deshace la edición entera. El Editor de Guion es la excepción: ahí las teclas siempre recorren el historial propio del guion.
+
+### Qué es un paso
+
+Un paso es una cosa que hiciste, sin importar cuántas filas cambió. Arrastrar un plano a otra escena renumera los planos de alrededor, y un solo Undo devuelve el plano y todos los números a su sitio. Una importación entera de lista de planos es un paso, y también una ejecución de **Populate Shot List**.
+
+Escribir en un campo es un paso, desde el momento en que haces clic en el campo hasta que sales de él, sin importar cuántas veces guardó CineLog por el camino.
+
+En el Editor de Guion, escribir en un párrafo es un paso hasta que pasas a otro párrafo, haces otro tipo de edición o dejas de escribir durante dos segundos. Cualquier otra edición es un paso propio: un párrafo nuevo, pegar, cortar, eliminar párrafos, un cambio de tipo de elemento, negrita, cursiva o subrayado. Undo devuelve el cursor a donde estaba antes del paso, y Redo lo pone donde estaba después.
+
+Los pasos se llaman como la página llama a las cosas, como "Move Shot 3B", "Delete 3 Shots" o "Unschedule Scene 12". Verás esos nombres en Keyboard Shortcuts y en cualquier mensaje sobre el paso.
+
+### Tus propios cambios, durante esta sesión
+
+- Cada página guarda su propio historial. Undo en el Plan de Rodaje deshace el último cambio que hiciste en el Plan de Rodaje, nunca uno que hiciste en la Lista de Planos. La vista Lineal de la Lista de Planos y sus días de producción guardan historiales separados, y también la lista de órdenes de rodaje y una orden de rodaje abierta.
+- Una página recuerda tus últimos 100 pasos.
+- Undo solo deshace cambios que hiciste en este dispositivo. Los cambios de un colaborador nunca están en tu historial, y tu Undo nunca deshace su trabajo.
+- El historial dura esta sesión. Cambiar a otro proyecto, cerrar sesión o cerrar la app lo borra.
+- Undo y Redo también funcionan sin conexión.
+
+### Cuando alguien lo cambió después
+
+Si un colaborador cambió algo después de tu paso, Undo conserva su cambio y devuelve el resto. Un paso que mueve, renumera, añade o elimina filas es la excepción: vuelve entero o no vuelve.
+
+La mayoría de las veces deshacer ocurre al instante y sin decir nada, porque el cambio en pantalla es la respuesta. Cuando parte de un paso se queda, un mensaje te lo dice, por ejemplo "Undid Move Shot 3B, except 2 fields changed later". Cuando nada de él puede volver, el mensaje dice "Couldn't undo Move Shot 3B because it was changed again".
+
+Un paso grande, o uno en el que algo cambió desde entonces, pregunta primero. El diálogo lleva por título el paso, como **Undo Move Shot 3B?**. Bajo **Will Change** (cambiará) lista lo que hará Undo, y bajo **Kept** (se conserva) lista lo que se queda como está ahora. Si tu paso creó algo que otros han editado desde entonces, una nota **Edited Since** (editado desde entonces) lo dice, porque deshacer lo quita junto con sus ediciones. Pulsa **Undo** para seguir adelante, o **Cancel** (cancelar) para dejarlo todo como está.
+
+### Lo que Undo no cubre
+
+Algunos cambios no se pueden deshacer. Cuando haces uno en una página que tiene Undo, el historial de esa página se borra primero, así que Undo nunca se lo salta. Son estos:
+
+- Cualquier cosa en el Explorador de Medios, y subir archivos o imágenes.
+- Cualquier cosa cambiada en **Project Settings**.
+- En Elenco y Equipo: plazas, personas, roles, acceso e invitaciones. El orden del elenco, los números de elenco y los nombres de personaje sí se pueden deshacer.
+- En el Desglose: etiquetar un personaje nuevo, porque eso crea una plaza de elenco, y fusionar o eliminar un personaje que tiene una.
+- Enviar una orden de rodaje, y los cambios en el perfil de la empresa.
+- Enviar un Guion AV a revisión del cliente, y los comentarios del Guion AV.
+- En el Editor de Guion: **Lock Scene Numbers** (bloquear los números de escena), **Lock Pages** (bloquear las páginas), **New Revision** (nueva revisión), omitir o restaurar una escena, e importar un guion. La revisión de importación es donde compruebas una importación antes de que se aplique.
+
+Los ajustes de visualización, como el formato de hora o los colores de las tiras, no son pasos. Cambiarlos deja el historial como está.
+
+## La página Updates
+
+**Updates** es la primera entrada de la barra lateral. En un teléfono está en el panel **More** (más). El propietario del proyecto y todos los que se han unido al proyecto pueden abrirla.
+
+Lista lo que hizo la gente en el proyecto, lo más reciente primero, bajo encabezados por día. Cada fila muestra quién lo hizo, qué hizo y cuándo. Cuando una persona hace el mismo tipo de cambio varias veces seguidas, los cambios se pliegan en una fila con un recuento junto a la hora, como x3. Los chips **All Time** (todo el tiempo) y **All Users** (todos los usuarios) de arriba limitan la lista a un intervalo de fechas o a una persona.
+
+Updates necesita conexión. Sin conexión, la página dice "Updates are available online only".
+
+Tus propios Undo y Redo también aparecen aquí, como filas que empiezan por "Reverted:" y "Restored:".
+
+### Quién ve qué
+
+Cada persona ve los cambios de las partes del proyecto que su rol le deja ver. Alguien que solo puede ver las Órdenes de Rodaje ve los cambios de las órdenes de rodaje y no las ediciones del guion. Encima de eso hay algunas reglas:
+
+- Los cambios en aquello a lo que un rol puede acceder se muestran solo al propietario y a las personas con **Full access** (acceso completo).
+- Los cambios del Pitch Deck se muestran solo a las personas cuyo rol incluye el Pitch Deck.
+- El propietario lo ve todo.
+
+Los roles se fijan en Elenco y Equipo. Consulta [Roles y acceso](/es/guides/roles-and-access).
+
+## Revertir un cambio
+
+Revert deshace un único cambio de cualquier punto del historial del proyecto. Llega más lejos que Undo: el cambio puede tener días, haberse hecho en otro dispositivo o, para el propietario, haberlo hecho otra persona.
+
+1. Abre **Updates** y busca el cambio.
+2. Abre el botón **More** del final de su fila y elige **Revert** (revertir).
+3. Se abre el diálogo **Revert Change?** (en un teléfono, como un panel desde abajo). Muestra el cambio, y después:
+   - **Will Change**: lo que hará la reversión, como "12 shots restored", "1 scene removed" o "3 fields set back".
+   - **Kept**: todo lo que se quedará como está ahora porque alguien lo cambió o lo eliminó después, con quién lo hizo y cuándo.
+   - **Edited Since**, cuando el cambio creó algo que otros han editado desde entonces. Revertir lo quita junto con esas ediciones.
+4. Pulsa **Revert**.
+
+Revert deshace ese único cambio y nada más. Un campo que alguien cambió después conserva su valor más reciente, y todos los cambios posteriores se quedan donde están.
+
+Un mensaje confirma el resultado: "Change reverted", o "Change reverted, except 2 fields changed later" cuando parte de él se conservó. Después la lista se recarga. La fila que revertiste lleva debajo una etiqueta **Reverted** (revertido), o **Partly Reverted** (revertido en parte) si algo se conservó. Pasa el cursor sobre la etiqueta para ver quién lo revirtió y cuándo. La reversión en sí es una fila nueva al principio de la lista, que empieza por "Reverted:".
+
+Cuando todo lo que había en un cambio se cambió de nuevo más tarde, no queda nada que revertir, y el diálogo dice "Everything in this change was changed again later, so there is nothing to revert".
+
+### Restaurar
+
+Una fila que empieza por "Reverted:" tiene **Restore** (restaurar) en su menú en lugar de Revert. Restore trae el cambio de vuelta, mediante el mismo tipo de diálogo, titulado **Restore Change?**. La fila nueva empieza por "Restored:", y su menú ofrece Revert otra vez.
+
+### Recuperar un archivo eliminado
+
+Cuando un archivo se elimina desde dentro de un proyecto con **Delete file everywhere** (eliminar el archivo en todas partes), la eliminación aparece en Updates como una fila **Deleted file** (archivo eliminado). Durante 30 días puedes elegir **Revert** en esa fila, y el archivo vuelve con su miniatura y con los sitios del proyecto donde se usaba. Restaurar funciona con un archivo que ningún otro proyecto estaba usando. Un archivo eliminado de cualquier otra manera, como desde la biblioteca del espacio de trabajo o mientras otros proyectos también lo usaban, no se puede restaurar aquí.
+
+- Si la carpeta del archivo se eliminó entretanto, el archivo vuelve al nivel superior del proyecto, y el mensaje dice "File restored to the project's top level".
+- Si restaurarlo hiciera que el espacio de trabajo superase su almacenamiento, se queda eliminado, y el diálogo dice "Not enough storage to restore this file".
+- Pasados 30 días el menú dice "Deleted more than 30 days ago".
+
+Un archivo restaurado no se puede revertir desde Updates. Para deshacerlo, elimina el archivo otra vez.
+
+### Quién puede revertir
+
+El propietario del proyecto puede revertir el cambio de cualquiera. Todos los demás solo pueden revertir los suyos. Revertir también requiere acceso de edición a lo que la reversión cambiaría. Sin él, el mensaje dice "You don't have permission to revert this change".
+
+### Cuando Revert está atenuado
+
+Revert se queda en el menú incluso cuando no puedes usarlo, y dice por qué:
+
+| El menú dice | Qué significa |
+|---|---|
+| Pitch Deck changes are undone in the deck | Usa el Undo propio del deck. Consulta [Pitch Deck](#pitch-deck). |
+| Made before reverting was available | El cambio es anterior a esta función. |
+| Already reverted | Alguien ya lo ha revertido. Su fila "Reverted:" puede restaurarlo. |
+| This change includes areas you can't view | Parte del cambio está en una parte del proyecto que tu rol no puede ver. |
+| Nothing to revert | El cambio en realidad no cambió nada. |
+| Changed again later | Todo lo que cambió se ha cambiado de nuevo desde entonces. |
+| Deleted more than 30 days ago | Un archivo eliminado se conserva durante 30 días. |
+| To undo a restored file, delete it again | Restaurar un archivo no se puede revertir a su vez. |
+| This kind of change can't be reverted | Por ejemplo las subidas, los bloqueos y las revisiones del guion, y los cambios en personas, roles y acceso. |
+| Only the project owner can revert other people's changes | No es tu cambio, y no eres el propietario. |
+| Connect to the internet to revert | Revertir necesita conexión. |
+
+Si algo cambia entre abrir el diálogo y pulsar Revert, puedes ver "Nothing was reverted because it was changed again", o "Couldn't revert this change" cuando otra persona lo revirtió antes. La lista se recarga para que la fila muestre cómo están las cosas.
+
+## Pitch Deck
+
+El [Pitch Deck](/es/pitchdeck) guarda sus propios Undo y Redo dentro del deck. Están en el mismo sitio, en el extremo izquierdo de la barra del deck, y usan las mismas teclas, pero recorren el historial propio del deck. Los cambios del deck aparecen en Updates para las personas que pueden ver el deck, y su Revert está atenuado con "Pitch Deck changes are undone in the deck".
+
+## Si esto no funciona
+
+*Undo está atenuado, pero acabo de cambiar algo.* O el cambio era uno que Undo no cubre, lo que borra el historial de la página, o lo hiciste en otra página, que guarda su propio historial. Cambiar de proyecto, cerrar sesión y reiniciar la app también lo borran. Para cualquier cosa más antigua, usa Revert en Updates.
+
+*No hay botones Undo y Redo en la página.* Tu rol te deja ver esta página pero no editarla.
+
+*Undo devolvió solo parte de mi cambio.* Alguien cambió esos campos después que tú, y Undo conserva su trabajo. El mensaje dice cuántos campos se quedaron.
+
+*Quiero deshacer el cambio de un colaborador.* Tu Undo solo cubre tus propios cambios. El propietario del proyecto puede revertir el cambio de cualquiera desde Updates.
+
+*No encuentro Updates en mi teléfono.* Está en el panel **More**.

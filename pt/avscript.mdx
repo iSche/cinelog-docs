@@ -1,99 +1,105 @@
 ---
 title: Roteiro AV
-lastUpdated: 2026-07-11
-description: "Escreva roteiros publicitários de duas colunas Áudio/Visual, cronometre-os ao segundo e conduza rodadas de aprovação do cliente — tudo em sincronia com a sua Decupagem."
+lastUpdated: 2026-12-08
+description: "Escreva roteiros comerciais de duas colunas Áudio/Visual, cronometre-os ao segundo e conduza rodadas de aprovação do cliente, tudo em sintonia com a sua Decupagem."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-O Roteiro AV do CineLog é o clássico roteiro de duas colunas para comerciais e publicidade: Áudio à esquerda, Visual à direita, uma linha por momento do filme. Adicione linhas diretamente no roteiro, ou monte os planos na sua Decupagem Linear — as duas ferramentas ficam em sincronia nas duas direções, então o roteiro sempre bate com o seu planejamento de filmagem. Cada projeto tem exatamente um Roteiro AV, e a ferramenta inteira é construída em torno do ciclo de aprovação do cliente: escreva, cronometre, envie, colete aprovações linha a linha e itere até a aprovação final.
+O Roteiro AV do CineLog é o clássico roteiro de duas colunas para comerciais e publicidade: Áudio à esquerda, Visual à direita, uma linha por batida. Acrescente linhas diretamente no roteiro, ou planeje planos na sua Decupagem Linear. As duas ficam em sintonia nos dois sentidos, então o roteiro sempre bate com o seu planejamento de planos. Cada projeto tem exatamente um Roteiro AV, e a ferramenta inteira é construída em torno do ciclo de aprovação do cliente: escrever, cronometrar, enviar, coletar aprovações linha a linha e iterar até a aprovação final.
 
-## Recursos principais
+## O que ele faz
 
 <CardGrid>
 <Card title="Linhas de roteiro em duas colunas">
-  A coluna de Áudio carrega as tags **VO**, **SFX**, **MX** e **DIALOGUE**, cada uma com seu próprio texto rico (negrito, itálico e links clicáveis). A coluna Visual combina a descrição do plano — compartilhada com a Decupagem — com sobreposições de GFX (**Lower Third**, **Super**, **Full Screen**, **Bug**, **End Card**) e uma imagem de pré-visualização.
+  A coluna Audio leva entradas **VO**, **SFX**, **MX** e **DIALOGUE**, cada uma com o próprio texto rico (negrito, itálico e links clicáveis). A coluna Visual junta a descrição do plano, compartilhada com a Decupagem, com sobreposições GFX (**Lower Third**, **Super**, **Full Screen**, **Bug**, **End Card**) e uma imagem de PreVis.
 </Card>
 
-<Card title="Escrita com controle de tempo">
-  Cada linha carrega uma duração MM:SS, e o cabeçalho mostra o total acumulado em tempo real contra a sua meta. Escolha uma duração de filme predefinida (:15, :30, :45, :60, :90) ou defina uma meta personalizada — o total fica vermelho no instante em que você estoura o tempo.
+<Card title="Escrita com noção de tempo">
+  Cada linha leva uma duração em minutos e segundos, e a barra mostra o total corrente contra a sua meta. Escolha uma duração predefinida de peça (15s, 30s, 45s, 60s, 90s) ou defina uma meta **Custom** (personalizada). O total fica vermelho no momento em que você estoura.
 </Card>
 
 <Card title="Links de revisão para o cliente">
-  Envie o roteiro para um cliente como um link de revisão em share.cinelog.com. Escolha o acesso **View only** (somente visualização) ou **Comment & Approve** (comentar e aprovar), proteja o link com um código de acesso opcional, e o revisor o abre em qualquer navegador — sem precisar de conta no CineLog.
+  Envie o roteiro a um cliente como um link de revisão. Escolha o acesso **View Only** (somente leitura) ou **Comment & Approve** (comentar e aprovar), ligue se quiser **Require Access Code** (exigir código de acesso), e o revisor abre em qualquer navegador sem conta no CineLog.
 </Card>
 
-<Card title="Fluxo de status por linha">
-  Cada linha passa por **Draft** (rascunho), **Review** (revisão), **Approved** (aprovada) e **Rewrite** (reescrita). O cliente decide linha a linha — aprova, pede uma reescrita ou deixa um comentário — e pode aprovar o documento inteiro em uma única ação quando tudo estiver certo.
+<Card title="Fluxo de status das linhas">
+  Cada linha passa por DRAFT, REVIEW, APPROVED e REWRITE. Os clientes decidem linha a linha (aprovar, pedir uma reescrita ou deixar um comentário) e podem aprovar o documento inteiro em uma ação quando tudo está certo.
 </Card>
 
-<Card title="Exportação profissional em PDF">
-  Aperte `Cmd / Ctrl + P` para abrir a exportação em PDF: um layout A4 de duas colunas com números de linha e durações, texto rico de Áudio e Visual com links clicáveis e imagens de pré-visualização. Status internos e comentários ficam fora da exportação, então as páginas estão sempre prontas para o cliente.
+<Card title="Exportação em PDF">
+  Pressione **Share** (compartilhar), ou `Cmd / Ctrl + P`, e o diálogo abre em **Export** (exportar). **Export PDF** salva um PDF A4 retrato, de duas colunas, com números de linha e tempos, texto rico de Áudio e Visual com links clicáveis, e imagens de PreVis. Os status das linhas e os comentários ficam fora da exportação, então as páginas estão prontas para o cliente.
+</Card>
+
+<Card title="Undo e Redo">
+  **Undo** (desfazer) e **Redo** (refazer) são os dois primeiros ícones na ponta esquerda da barra, e `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fazem o mesmo. Veja [Desfazer e Atualizações](/pt/undo).
 </Card>
 </CardGrid>
 
-## Uso detalhado e fluxos de trabalho
+## Trabalhar em um roteiro
 
 <Steps>
 <ol>
 
 <li>
 
-**Rascunhe suas linhas**
+**Rascunhe as suas linhas**
 
-Clique em **Add row** para criar um momento do filme, ou abra um projeto que já tenha uma Decupagem Linear — cada plano aparece como linha automaticamente. Ative as tags de áudio que cada momento precisa, escreva o texto, descreva o visual e adicione GFX por cima.
+Clique em **Add row** (adicionar linha) na barra, ou pressione `Cmd / Ctrl + N`. Em um roteiro vazio, a primeira linha aparece na hora, na cena 1. Depois disso, o diálogo **Add New Shot** (adicionar novo plano) pergunta em qual cena a linha entra, então uma linha pode ir para qualquer lugar, não só para o fim. Um projeto que já tem uma Decupagem Linear mostra cada plano como uma linha automaticamente. Ligue as entradas de áudio de que cada batida precisa, escreva o texto, descreva o visual e acrescente GFX.
 
 </li>
 <li>
 
 **Defina durações e uma meta**
 
-Dê a cada linha uma duração MM:SS e escolha uma duração-alvo no badge do cabeçalho. O total acumulado atualiza enquanto você escreve, então você sabe na hora quando um filme de :30 está derivando para :34.
+Dê uma duração a cada linha e escolha uma duração-meta no mostrador de tempo no meio da barra. O total corrente se atualiza enquanto você escreve, então você sabe na hora quando uma peça de 30 segundos está escorregando para 34.
 
 </li>
 <li>
 
 **Envie para revisão**
 
-Abra **Share**, crie um link de revisão com acesso **Comment & Approve** e aperte **Send for review**. Isso inicia uma rodada de revisão: todas as linhas voltam para Review, e o cliente recebe o link — com o código de acesso no mesmo e-mail, se você tiver ativado um.
+Pressione **Share** e mude para **Share Link** (link de compartilhamento). Escolha **Comment & Approve** em **Link Access** (acesso do link), pressione **Create Link** (criar link), digite o endereço do cliente em **Recipient Email** (e-mail do destinatário) e pressione **Send for Review** (enviar para revisão). Isso inicia uma rodada de revisão: todas as linhas voltam para REVIEW, e o cliente recebe o link, com o código de acesso no mesmo e-mail se você tiver ligado um.
 
 </li>
 <li>
 
 **O cliente revisa linha a linha**
 
-No site de revisão, o cliente aprova cada linha, pede uma reescrita ou deixa comentários — e qualquer comentário novo automaticamente marca a linha para Rewrite. Quando todas as linhas foram tratadas, ele aperta **Send responses** e seu time recebe um e-mail de resumo.
+No site de revisão, o cliente aprova cada linha, pede uma reescrita ou deixa comentários. Qualquer comentário novo sinaliza a linha como REWRITE por conta própria. Quando termina, ele pressiona **Send responses** (enviar respostas) e a sua equipe recebe um e-mail de resumo.
 
 </li>
 <li>
 
 **Trate o feedback e envie uma nova rodada**
 
-Reescreva as linhas marcadas no app e aperte **Send for review** de novo. Cada rodada dá ao cliente uma página limpa — ele vê apenas os comentários da rodada atual — enquanto seu time mantém dentro do app o histórico completo de comentários de todas as rodadas.
+Reescreva as linhas sinalizadas no app e pressione **Send for Review** de novo. Cada rodada dá ao cliente uma página limpa, mostrando só os comentários da rodada atual, enquanto a sua equipe mantém no app o histórico completo de comentários de todas as rodadas.
 
 </li>
 <li>
 
 **Aprovação final do documento inteiro**
 
-Quando o cliente aperta **Approve entire document**, todas as linhas são aprovadas de uma vez e o link de revisão trava em somente leitura. Essa é a aprovação final — o link de revisão permanece somente leitura para o cliente até você iniciar outra rodada.
+Quando o cliente pressiona **Approve entire document** (aprovar o documento inteiro), todas as linhas são aprovadas de uma vez e o link de revisão fica somente leitura para o cliente até você iniciar outra rodada. Se todas as linhas estão aprovadas mas o cliente não aprovou o documento como um todo, a barra mostra **Sign-Off Pending** (aprovação final pendente).
 
 </li>
 
 </ol>
 </Steps>
 
-## Ecossistema integrado de dados
+No plano gratuito, cada projeto pode enviar o seu Roteiro AV para revisão 3 vezes. Veja [o plano gratuito](/pt/guides/free-plan).
 
-O Roteiro AV e a Decupagem Linear ficam em sincronia nas duas direções. Adicione uma linha no Roteiro AV e um plano aparece na Decupagem; adicione um plano na [Decupagem](/pt/shotlist) Linear e uma linha aparece no Roteiro AV. Reordenação, descrições e imagens de pré-visualização fluem nas duas direções instantaneamente — as mesmas imagens de pré-visualização também alimentam seus [Storyboards](/pt/storyboards).
+## A conexão com a Decupagem
+
+O Roteiro AV e a Decupagem Linear ficam em sintonia nos dois sentidos. Acrescente uma linha no Roteiro AV e um plano aparece na Decupagem. Acrescente um plano na [Decupagem](/pt/shotlist) Linear e uma linha aparece no Roteiro AV. A ordem, as descrições e as imagens de PreVis são compartilhadas, e as mesmas imagens de PreVis também aparecem nos seus [Storyboards](/pt/storyboards).
 
 <Aside type="tip">
-Apagar uma linha do Roteiro AV apaga o plano da Decupagem também — o diálogo de confirmação te lembra disso antes de você confirmar.
+Excluir uma linha do Roteiro AV exclui o plano da Decupagem também. A confirmação avisa disso antes que qualquer coisa seja removida.
 </Aside>
 
-<Aside type="tip" title="Escrita pronta para offline">
-Escrever, cronometrar e comentar funcionam totalmente offline e sincronizam quando você reconecta. Apenas as ações de compartilhamento — criar o link, enviar uma rodada — precisam de conexão, e o próprio site de revisão é apenas online para o seu cliente.
+<Aside type="tip" title="Trabalhar offline">
+Escrever, cronometrar e comentar funcionam offline e sincronizam quando você reconecta. Só as ações de compartilhamento (criar o link, enviar uma rodada) precisam de conexão, e o próprio site de revisão só funciona online para o seu cliente.
 </Aside>
 
-As Configurações de Exibição cobrem Show PreVis, o aspect ratio da pré-visualização e o formato de numeração de planos — o aspect ratio e o formato de numeração são compartilhados com a Decupagem, então o roteiro sempre bate com o resto do seu projeto.
+**Display** (exibição) na barra cobre **Shot Numbers** (números dos planos), **Show PreVis** (mostrar PreVis) e **Date Format** (formato de data), além de **PreVis Aspect Ratio** (proporção do PreVis) enquanto o PreVis está à mostra. A numeração dos planos e a proporção são compartilhadas com a Decupagem, então o roteiro sempre bate com o resto do seu projeto.
 
-Pronto para escrever? Comece com [Roteiro AV essencial](/pt/guides/av-script/essentials), depois aprenda o ciclo completo de revisão em [Aprovação do cliente](/pt/guides/av-script/client-review).
+Pronto para escrever? Comece por [Roteiro AV essencial](/pt/guides/av-script/essentials) e depois aprenda o ciclo completo de revisão em [Aprovação do cliente](/pt/guides/av-script/client-review).

@@ -1,40 +1,46 @@
 ---
 title: Ordens do Dia
-lastUpdated: 2026-08-10
-description: "Gere e gerencie ordens do dia para elenco e equipe com agendamento, elenco preenchido automaticamente e detalhes de locação."
+lastUpdated: 2026-12-08
+description: "Gere e gerencie ordens do dia para elenco e equipe com cronograma, elenco preenchido automaticamente, detalhes de locação, envio por e-mail e confirmações."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-Transforme o CineLog de um utilitário de planejamento de planos em um escritório de produção completo. Ele agrega automaticamente Elenco, Equipe, Cronograma e detalhes de Locação em PDFs padrão da indústria, prontos para distribuição imediata, economizando horas de transcrição.
+As Ordens do Dia transformam seu plano na folha que a equipe recebe a cada dia. O CineLog reúne Elenco e Equipe, o cronograma do dia e os detalhes de locação em um PDF no padrão da indústria, pronto para enviar, para que ninguém precise digitar tudo de novo.
+
+Para o passo a passo completo, veja o [guia de Ordens do Dia](/pt/guides/generating-call-sheets).
 
 ## Recursos principais
 
 <CardGrid>
-<Card title="Motor de cronograma ao vivo">
-  Gere cronogramas com horários precisos automaticamente com base nos tempos estimados das suas cenas, ou nos tempos dos planos delas. Inserir uma "Hora de Apresentação" propaga horários para todo o dia, alertando inteligentemente sobre gargalos.
+<Card title="Cronograma ao vivo">
+  Os horários são calculados a partir dos tempos estimados das suas cenas, ou dos tempos dos planos delas. Informe a hora de apresentação geral e os horários de início descem pelo dia inteiro, com um aviso onde linhas se sobrepõem ou onde uma cena precisa de mais tempo do que tem.
 </Card>
 
-<Card title="PDFs globais multi-idioma">
-  Exportação pixel-perfect de ordens do dia em padrão Tier-1 da indústria, com fallback automático de fontes para **Árabe, Chinês, Japonês, Hebraico, Hindi, Ucraniano** e mais.
+<Card title="PDFs em qualquer idioma">
+  Exporte um PDF de ordem do dia padrão, com fontes alternativas para **árabe, chinês, japonês, hebraico, hindi, ucraniano** e mais. Defina as margens da página antes de exportar.
 </Card>
 
-<Card title="Logística automatizada">
-  Capture locações de filmagem com o autocompletar do Google Places e injete automaticamente uma previsão precisa do tempo para o dia da sua filmagem.
+<Card title="Locações e previsão do tempo">
+  Escolha o endereço do set entre as sugestões enquanto digita, adicione o estacionamento e o hospital mais próximo, e a previsão do dia se preenche sozinha. Oculte o bloco Nearest Hospital (hospital mais próximo) em **Display** (exibição) quando não precisar dele. Ele fica fora da folha e do PDF.
 </Card>
 
-<Card title="Confirmações em um toque">
-  Dispare ordens do dia para todo o seu time por e-mail com tecnologia anti-threading embutida. A equipe confirma o recebimento com um único toque, atualizando seu painel ao vivo.
+<Card title="Enviar e confirmar">
+  Envie a ordem do dia por e-mail para as pessoas que estão nela. Antes de enviar, o diálogo mostra quem pode receber e-mail e quem ainda não tem endereço. Cada pessoa confirma abrindo o próprio link, e **Confirmations** (confirmações) mostra quem já confirmou.
 </Card>
 
-<Card title="Controles mobile no set">
-  Sobreposições conscientes do teclado garantem que você possa fazer alterações rápidas de set pelo celular sem nunca obstruir o texto real do documento.
+<Card title="Desfazer e refazer">
+  **Undo** (desfazer) e **Redo** (refazer) são os primeiros botões da barra da ordem do dia, para alterações em horários, pessoas, locações, banners e no cronograma. Veja [Desfazer e Atualizações](/pt/undo).
+</Card>
+
+<Card title="No seu celular">
+  As ações do dia ficam na barra superior: Undo, Redo, Export e Display Settings, com Send e Confirmations no menu ⋯. Dê um toque duplo em um bloco para editá-lo em um sheet que termina em **Cancel** (cancelar) e **Save** (salvar), e use o botão flutuante do dia para pular para outro dia.
 </Card>
 </CardGrid>
 
 ## Uso detalhado e fluxos de trabalho
 
 <Aside type="tip">
-As ordens do dia puxam automaticamente os dados da sua Decupagem e dos rosters de Elenco e Equipe, o que significa que você gasta menos tempo configurando manualmente o documento e mais tempo se preparando para enquadrar seus planos.
+As ordens do dia puxam dados da sua Decupagem e de Elenco e Equipe, então você gasta menos tempo montando o documento e mais tempo se preparando para filmar.
 </Aside>
 
 <Steps>
@@ -42,37 +48,39 @@ As ordens do dia puxam automaticamente os dados da sua Decupagem e dos rosters d
 
 <li>
 
-**Gerando o cronograma diário**
+**Gerar um cronograma diário**
 
-Em vez de digitar manualmente todos os horários de plano, o motor de cronograma do CineLog faz as contas para você. Adicione uma hora de apresentação da equipe e o motor propaga esse horário para baixo, plotando automaticamente os horários exatos de início para todas as cenas e intervalos subsequentes com base em seus tempos estimados.
-
-</li>
-<li>
-
-**Gerenciando horários de elenco e equipe**
-
-Clique nas seções de Elenco ou Equipe para limitar a lista ao pessoal necessário naquele dia. Defina horários individuais de Apresentação, Cabelo e Maquiagem e Figurino por pessoa, depois arraste e solte para reordenar pela ordem esperada de chegada.
+Em vez de digitar cada horário de início à mão, deixe o CineLog fazer a conta. Defina a hora de apresentação geral e o horário desce pela lista, dando a cada cena e a cada pausa seu horário de início a partir dos tempos estimados acima dela. Todo seletor de horário segue a configuração de 12 ou 24 horas em **Display**.
 
 </li>
 <li>
 
-**Exportação em PDF e envios por e-mail**
+**Gerenciar os horários do elenco e da equipe**
 
-Garanta que todos saibam exatamente o que está acontecendo. Clique em **Export** para gerar um PDF padrão da indústria com o logotipo da sua produtora, ou aperte **Send** para disparar envios rastreados de e-mail direto para o bolso do seu time.
+Abra as seções Talent ou Crew para reduzir a lista a exatamente quem é necessário naquele dia. Defina uma hora de apresentação, um status e notas para cada pessoa, depois arraste para reordená-las pela chegada prevista.
+
+</li>
+<li>
+
+**Exportação em PDF e envio por e-mail**
+
+Clique em **Export** (exportar) para um PDF com o logo da sua produtora, ou em **Send** (enviar) para mandar a folha por e-mail. O diálogo Send marca todo mundo que tem uma hora de apresentação e um e-mail, sinaliza quem está sem e-mail e deixa você adicionar uma mensagem antes de **Send to N**.
 
 </li>
 
 </ol>
 </Steps>
 
-## Ecossistema integrado de dados
+No plano gratuito, um projeto pode enviar ordens do dia três vezes e ter ordens do dia para até cinco dias. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
+
+## Ecossistema de dados integrado
 
 <Aside type="tip">
-O cronograma das Ordens do Dia fica em sincronia com a sua visualização Produção. Reordenar uma cena ou banner, ou editar uma estimativa, na Ordem do Dia é a _mesma edição_ que fazê-la na Produção — as duas sempre mostram as mesmas cenas e banners na mesma ordem.
+O cronograma das Ordens do Dia fica em sincronia com a sua visualização Produção. Reordenar uma cena ou um banner, ou editar uma estimativa, na ordem do dia é a _mesma edição_ que fazer isso na Produção: as duas sempre mostram as mesmas cenas e banners na mesma ordem.
 </Aside>
 
-<Aside type="tip" title="Benefícios do roteamento de dados">
--   **Fluxos de Elenco e Equipe**: nomes de elenco, funções de equipe e detalhes de contato fluem estritamente do seu hub central de Elenco e Equipe. Uma nova ordem do dia inicia sua seção Elenco a partir do elenco das cenas agendadas para aquele dia, em ordem de número de elenco — a ponta final do fluxo que começa ao marcar o elenco na [Análise Técnica do Roteiro](/pt/breakdown). A equipe recorrente é levada adiante do dia anterior com suas horas de apresentação.
--   **Garantias de tratamento de erros**: qualquer gargalo inválido no cronograma exibe alertas amarelos/vermelhos chamativos na UI, evitando conflitos de timeline. Uma estimativa em vermelho mostra quanto os planos da cena somam quando isso é mais tempo do que o cronograma deixa antes do próximo horário de início fixado.
--   **Portal de confirmação**: qualquer pessoa que receba um e-mail de Ordem do Dia recebe um link protegido por token que abre um portal com a marca CineLog — abrir o link registra a confirmação de recebimento automaticamente, sem precisar de conta e sem nada para tocar.
+<Aside type="tip" title="De onde vêm os dados">
+-   **Elenco e Equipe**: os nomes do elenco, as funções da equipe e os dados de contato vêm de Elenco e Equipe do seu projeto. Uma folha nova preenche sua seção Talent com o elenco das cenas agendadas para aquele dia, em ordem de número de elenco, a ponta final do processo que começa quando você marca o elenco na [Análise Técnica do Roteiro](/pt/breakdown). A equipe recorrente segue do dia anterior com suas horas de apresentação.
+-   **Avisos do cronograma**: um horário de início que se sobrepõe à linha anterior fica vermelho, e uma estimativa de duração zero fica amarela. Uma estimativa vermelha mostra quanto os planos da cena somam quando isso é mais tempo do que o cronograma deixa antes do próximo horário de início fixado.
+-   **Confirmações**: quem recebe um e-mail de ordem do dia ganha seu próprio link de confirmação. Abri-lo registra a confirmação, sem precisar de conta e sem nada para tocar.
 </Aside>

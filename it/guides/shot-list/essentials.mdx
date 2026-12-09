@@ -1,65 +1,87 @@
 ---
-title: Le basi della lista delle inquadrature
-lastUpdated: 2026-08-08
-description: "Costruisci una lista delle inquadrature da zero — tre modi per aggiungere inquadrature, come funziona la numerazione, come riordinare e cosa viene eliminato quando rimuovi un'inquadratura o una scena."
+title: Fondamenti della lista delle inquadrature
+lastUpdated: 2026-12-08
+description: "Costruisci una lista delle inquadrature: aggiungi inquadrature a mano, importa un foglio di calcolo o popola dalla sceneggiatura. Come funziona la numerazione, come riordinare e modificare, cosa viene eliminato quando rimuovi un'inquadratura o una scena, e Undo."
 ---
 
-La lista delle inquadrature è dove vive la pre-produzione: ogni inquadratura del copione, nell'ordine in cui pianifichi di riprenderle. Questo articolo copre i mattoni di base — aggiungere inquadrature, lo schema di numerazione, il riordino e cosa succede quando elimini le cose.
+La lista delle inquadrature è dove vive la pre-produzione: ogni inquadratura della sceneggiatura, nell'ordine in cui prevedi di girarle. Questo articolo copre i mattoni di base: aggiungere inquadrature, lo schema di numerazione, il riordino, la modifica e cosa succede quando elimini qualcosa.
 
-Questa guida assume [Le basi](/it/guides/introduction). Il vocabolario click-tap-drag nella lista delle inquadrature è lo stesso di ogni altra lista nell'app.
+Questa guida presuppone [Le basi](/it/guides/introduction). Il vocabolario clic, tocco e trascinamento nella lista delle inquadrature è lo stesso di ogni altra lista nell'app.
 
-## Tre modi per popolare
+## Tre modi per riempire la lista
 
 Un nuovo progetto ti dà una lista delle inquadrature vuota. Ci sono tre modi per riempirla:
 
-- **Manualmente, un'inquadratura alla volta.** Clicca il pulsante `New Shot` a destra della barra del menu in alto (desktop), o il pulsante `+` nella top app bar (telefono). Entrambi aprono una finestra che chiede a quale numero di scena aggiungere l'inquadratura.
-- **Scorciatoia.** `Cmd / Ctrl + N` apre la stessa finestra del numero di scena, precompilata con il numero di scena più alto. Su una lista vuota salta la finestra e crea la prima inquadratura nella scena 1.
-- **Populate from Script.** (popola da sceneggiatura) Apri l'Editor di Sceneggiatura e premi `Shift + P` (o usa il suo pulsante Populate — la scorciatoia non fa nulla sulla schermata della lista delle inquadrature). Scansiona le intestazioni di scena del copione (righe come `INT. CUCINA - GIORNO`) e mostra un'anteprima prima che qualcosa cambi: Merge aggiunge solo le scene non ancora nella tua lista, Replace svuota la lista e la ricostruisce dal copione. Di default crea diverse inquadrature suggerite per scena con descrizioni e tipi di inquadratura; scegli "scenes only" per una sola inquadratura segnaposto per scena. I nomi delle location dalle intestazioni vengono riportati sulle scene. Sul piano gratuito, la popolazione si ferma al limite del progetto di 25 scene / 50 inquadrature. L'output è pulito solo quanto il tuo copione — intestazioni malformate generano scene malformate.
+- **A mano, un'inquadratura alla volta.** Nella vista Lineare, clicca su **New Shot** (nuova inquadratura) a destra della barra superiore (desktop e tablet), oppure sul `+` (**Add New Shot**) nella barra dell'app (telefono). Entrambi aprono **Add New Shot**, che chiede lo **Scene Number** (numero di scena), precompilato con il tuo numero di scena più alto. Digita un numero che non esiste ancora per avviare una nuova scena. Attiva **Shift Scenes** (sposta le scene) per inserire una nuova scena a quel numero e rinumerare le scene successive. Poi clicca su **Add Shot**. La scorciatoia da tastiera è `Cmd / Ctrl + N`. Su una lista vuota salta la finestra di dialogo e crea la prima inquadratura nella scena 1.
+- **Importa un foglio di calcolo.** **Import** nella stessa barra legge una lista delle inquadrature in Excel, CSV, TSV o JSON. Vedi [Importare una lista delle inquadrature](/it/guides/shot-list/importing).
+- **Popola dalla sceneggiatura.** **Populate Shot List**, nella pagina dello Spoglio, costruisce una prima stesura dalle scene della tua sceneggiatura: un master, le inquadrature che la sceneggiatura richiede, la copertura per i personaggi che parlano. Vedi [Popolamento automatico](/it/guides/shot-list/populate). La sua scorciatoia, `Cmd / Ctrl + Shift + P`, funziona nell'Editor di Sceneggiatura.
 
-La maggior parte dei progetti inizia con Populate from Script come prima passata grezza, poi rifinisce manualmente.
+La maggior parte dei progetti inizia con un'importazione o un popolamento come prima stesura grezza, poi si rifinisce a mano.
+
+Attenzione nella vista Produzione: lì il pulsante nella barra è **New Banner**, sul telefono come su desktop, e anche `Cmd / Ctrl + N` aggiunge un banner, perché un giorno di produzione è un programma e quello che aggiungi a un programma è un evento. Per mettere una nuova inquadratura in un giorno, aggiungila nella vista Lineare e poi assegnale il giorno.
+
+Nel piano gratuito, un progetto contiene fino a 50 inquadrature e 25 scene. Vedi [Cosa include il piano gratuito](/it/guides/free-plan).
 
 ## Numerazione delle inquadrature
 
-Le inquadrature sono numerate automaticamente. Tre formati sono disponibili nelle [Impostazioni di Visualizzazione](/it/guides/shot-list/display-settings):
+Le inquadrature sono numerate automaticamente. Sono disponibili tre formati sotto **Shot Numbers** (numeri delle inquadrature) nelle [Impostazioni di visualizzazione](/it/guides/shot-list/display-settings):
 
-- **US** — `1A`, `1B`, `2A`. Numero scena + lettera per inquadratura all'interno della scena. Default.
-- **EU** — `1.1`, `1.2`, `2.1`.
-- **UK** — `1`, `2`, `3`, `47`. Continuo attraverso il progetto.
+- **US**: `1A`, `1B`, `2A`. Numero di scena + lettera per ogni inquadratura della scena. Predefinito.
+- **EU**: `1.1`, `1.2`, `2.1`.
+- **UK**: `1`, `2`, `3`, `47`. Continuo lungo tutto il progetto.
 
-Numeri e lettere si aggiornano al riordino. Se sposti `1C` in cima alla sua scena, la lista legge brevemente C, A, B prima di ricalcolare in A, B, C. Non scriverti la lettera di un'inquadratura aspettandoti che sia stabile attraverso i movimenti.
+Numeri e lettere si aggiornano a ogni riordino. Se sposti `1C` in cima alla sua scena, la lista mostra per un attimo C, A, B prima di ricalcolare in A, B, C. Non annotarti la lettera di un'inquadratura aspettandoti che resti stabile dopo gli spostamenti.
 
-Cambiare il formato modifica solo il modo in cui i numeri vengono mostrati — non altera le inquadrature sottostanti, e puoi tornare indietro in qualsiasi momento.
+Cambiare formato cambia solo il modo in cui i numeri vengono mostrati. Non altera le inquadrature sottostanti, e puoi tornare indietro in qualsiasi momento.
 
 ## Riordinare le inquadrature
 
-Trascina qualsiasi inquadratura per spostarla. Il gesto è il drag universale da [Le basi](/it/guides/introduction#4-dragging-to-reorder):
+Trascina qualsiasi inquadratura per spostarla. Il gesto è il trascinamento universale descritto in [Le basi](/it/guides/introduction#4-trascinare-per-riordinare):
 
-- **All'interno di una scena** — trascina su o giù. Le lettere si ricompattano.
-- **Tra scene** — trascina oltre il confine di scena. Il numero di scena dell'inquadratura cambia per corrispondere alla destinazione; le lettere si ricompattano sia nella scena di origine che in quella di destinazione.
-- **Nello spazio vuoto tra due scene** — l'inquadratura si unisce alla fine della scena sopra. Trascinare non crea mai una nuova scena; per crearne una, usa la finestra New Shot e digita un numero di scena che non esiste ancora, oppure usa Populate from Script.
+- **Dentro una scena:** trascina su o giù. Le lettere si ricompattano.
+- **Tra scene:** trascina oltre il confine di una scena. Il numero di scena dell'inquadratura cambia per corrispondere alla destinazione, e le lettere si ricompattano sia nella scena di origine sia in quella di destinazione.
+- **Nello spazio tra due scene:** l'inquadratura si unisce alla fine della scena sopra. Il trascinamento non crea mai una nuova scena. Per crearne una, usa **Add New Shot** e digita un numero di scena che non esiste ancora, oppure popola dalla sceneggiatura.
 
-La vista Produzione aggiunge una regola di scope di scena per le selezioni multiple; vedi [Lineare vs Produzione](/it/guides/shot-list/linear-vs-production).
+La vista Produzione aggiunge una regola di ambito di scena per le selezioni multiple. Vedi [Lineare vs Produzione](/it/guides/shot-list/linear-vs-production).
 
 ## Modificare i campi delle inquadrature
 
-Clicca una cella (desktop) o tocca per espandere la riga e tocca un campo (mobile). I campi sono field-aware: il numero di inquadratura apre un input di testo, giorno e obiettivo sono dropdown, stato e pre-visualizzazione sono toggle o pulsanti picker. Tutte le modifiche si salvano automaticamente — nessun pulsante Salva. Vedi [Le basi](/it/guides/introduction#2-editing-fields) per le scorciatoie da tastiera all'interno dell'editor e le note sull'autosave.
+**Desktop e tablet.** Clicca su una cella e il suo editor si apre accanto. L'editor si adatta al campo:
 
-Le colonne personalizzate che aggiungi nelle [Impostazioni di Visualizzazione](/it/guides/shot-list/display-settings) appaiono automaticamente accanto a quelle integrate.
+- Day (giorno) e il numero di scena sono campi numerici con un pulsante **Confirm**. Nell'editor di Day, anche `Return` conferma, 0 toglie l'inquadratura dal suo giorno e, quando la scena ha più di un'inquadratura, **Apply to All Shots in Scene** (applica a tutte le inquadrature della scena) dà a tutte lo stesso giorno.
+- Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate e Aspect Ratio aprono un elenco in cui puoi cercare. Digita in **Search or add** (cerca o aggiungi) per filtrarlo, o per aggiungere quello che hai digitato come nuova opzione. Le tue opzioni sono elencate sotto **Custom**, ciascuna con un pulsante di eliminazione. Fai di nuovo clic sull'opzione selezionata per svuotare la cella.
+- Description, Notes e le colonne personalizzate sono testo. Nell'editor di Description, `Esc` lo chiude e rimette il testo con cui si era aperto.
+- Cast & Crew elenca le persone del progetto come caselle di controllo, raggruppate per reparto.
+- Status, Sound e VFX si attivano e disattivano con un clic.
+
+Gli altri editor salvano mentre lavori: non c'è un pulsante Save. Su desktop, sotto ogni editor di cella c'è una striscia di colori per la cella e un pulsante di eliminazione per l'inquadratura.
+
+**Telefono.** Tocca un'inquadratura per espanderla e vedere tutti i suoi valori, poi fai un doppio tocco su un valore per modificarlo in uno sheet. La scelta da un elenco salva e chiude subito lo sheet. Uno sheet in cui digiti termina con **Cancel** e **Save**, e solo Save scrive. Cancel, lo scorrimento dello sheet verso il basso o un tocco all'esterno scartano quello che hai digitato. Puoi anche scorrere l'inquadratura verso sinistra e toccare la matita: si apre **Edit Shot** (modifica inquadratura) con tutti i campi in una pagina.
+
+Le colonne personalizzate che aggiungi nelle [Impostazioni di visualizzazione](/it/guides/shot-list/display-settings) compaiono accanto a quelle integrate, su desktop e nell'inquadratura espansa sul telefono.
 
 ## Eliminare
 
-Su desktop, apri la finestra di modifica dell'inquadratura e usa il pulsante `Delete Shot`, oppure seleziona la/le riga/righe e premi `Delete` / `Backspace` — nella barra di selezione appare anche un pulsante `Delete Selected`. Su mobile, fai swipe sulla riga dell'inquadratura per rivelare l'azione di eliminazione. La cascata dipende da cosa elimini e dove:
+Su desktop, clicca su una cella qualsiasi dell'inquadratura e usa il pulsante di eliminazione in fondo al suo editor. Su desktop e tablet puoi anche selezionare le righe e premere `Delete` / `Backspace`. Mentre ci sono righe selezionate, la barra superiore diventa una barra di selezione con **Delete Selected** (elimina i selezionati, con il conteggio), **Select All** e **Unselect All**. `Esc` annulla la selezione. Sul telefono, scorri l'inquadratura verso sinistra e tocca il cestino, oppure tieni premuto per selezionare le righe e usa **Delete Selected** nella barra che sostituisce la barra dell'app. Anche **Edit Shot** ha un pulsante di eliminazione in fondo.
 
-- **Una singola inquadratura in vista Lineare** — la rimuove dal progetto. Se era l'ultima inquadratura della sua scena, anche la scena viene rimossa (non c'è uno stato di scena vuota).
-- **Una singola inquadratura in vista Produzione** — la rimuove dalla programmazione solo per quel giorno. L'inquadratura esiste ancora in Lineare e può essere ripianificata.
-- **Una scena in vista Lineare** — rimuove la scena e ogni inquadratura al suo interno, ovunque. Eliminare una scena da un giorno di Produzione la rimuove solo dalla programmazione di quel giorno.
+L'effetto a cascata dipende da cosa elimini e dove:
 
-La finestra di conferma esplicita sempre cosa sta per scomparire prima di committare. La semantica completa di eliminazione tra le viste è in [Lineare vs Produzione](/it/guides/shot-list/linear-vs-production).
+- **Una singola inquadratura nella vista Lineare** viene rimossa dal progetto. Se era l'ultima inquadratura della sua scena, sparisce anche la scena (non esiste lo stato di scena vuota).
+- **Una singola inquadratura nella vista Produzione** viene rimossa solo dal programma di quel giorno. L'inquadratura esiste ancora nella vista Lineare e può essere ripianificata.
+- **Una scena nella vista Lineare** viene rimossa con tutte le sue inquadrature, ovunque. Rimuovere una scena da un giorno di Produzione la toglie solo dal programma di quel giorno.
 
-## Se non funziona
+La finestra di conferma dice sempre con precisione cosa sta per sparire prima che tu confermi. Il comportamento completo dell'eliminazione nelle due viste è in [Lineare vs Produzione](/it/guides/shot-list/linear-vs-production).
 
-*"Le mie lettere di inquadratura sono cambiate dopo che ho trascinato."* È atteso — le lettere vengono ricalcolate dopo ogni riordino in modo che restino in ordine di visualizzazione.
+## Annulla e ripeti
 
-*"Populate from Script mi ha dato un casino di scene."* Apri il copione e pulisci le intestazioni di scena (`INT. / EXT. LOCATION - ORA`), poi riesegui.
+**Undo** (annulla) e **Redo** (ripeti) sono i due pulsanti a freccia all'estremità sinistra della barra su desktop e tablet, e le prime due icone nella barra dell'app sul telefono. Ci sono per chiunque possa modificare la lista delle inquadrature, e sono disattivati quando non c'è nulla da annullare o ripetere. I tasti sono `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` (su Windows, Linux e Android funziona anche `Ctrl + Y`). Aggiungere, eliminare, spostare e modificare inquadrature sono tutti passi che puoi annullare, e lo è anche un'intera importazione. Vedi [Annulla e Aggiornamenti](/it/undo).
 
-*"Ho eliminato l'ultima inquadratura di una scena e l'intera scena è scomparsa."* Anche questo è atteso — non c'è uno stato di scena vuota. Per mantenere la scena, lascia un'inquadratura segnaposto al suo interno.
+## Se qualcosa non funziona
+
+*"Le lettere delle mie inquadrature sono cambiate dopo il trascinamento."* È previsto: le lettere vengono ricalcolate dopo ogni riordino, così restano nell'ordine mostrato.
+
+*"Il popolamento mi ha dato scene in disordine."* Apri la sceneggiatura e sistema le intestazioni di scena (`INT. / EXT. LOCATION - TIME`), poi eseguilo di nuovo. Vedi [Popolamento automatico](/it/guides/shot-list/populate).
+
+*"Ho eliminato l'ultima inquadratura di una scena ed è sparita tutta la scena."* Anche questo è previsto: non esiste lo stato di scena vuota. Per tenere la scena, lasciaci un'inquadratura segnaposto, oppure usa Undo.
+
+*"La modifica fatta dal telefono non è rimasta."* Uno sheet in cui digiti scrive solo quando tocchi **Save**. Se lo chiudi scorrendo, la modifica va persa.

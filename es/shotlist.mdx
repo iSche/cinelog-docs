@@ -1,102 +1,117 @@
 ---
 title: Lista de Planos
-lastUpdated: 2026-09-04
-description: "Planifica y organiza tus planos con información detallada que incluye ángulos de cámara, elección de lentes y requisitos de escena."
+lastUpdated: 2026-12-08
+description: "Planifica y organiza tus planos con información detallada: ángulos de cámara, elección de lentes y necesidades de cada escena. Añade planos a mano, importa una hoja de cálculo o rellena la lista a partir del guion."
 ---
-import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
-El sistema de lista de planos es la funcionalidad más completa de CineLog, ofreciendo dos modos de visualización distintos y una gestión de datos sofisticada para los flujos de producción cinematográfica. Organiza los planos secuencialmente o programa por días de rodaje.
+La lista de planos es donde vive la mayor parte de tu preproducción. Te da dos vistas de los mismos planos: una en orden de guion, para construir la lista, y otra en orden de día de rodaje, para planificar las jornadas. Por debajo son los mismos planos, así que un cambio en una vista es un cambio en las dos, y nunca tienes que mantener dos documentos al día a mano.
 
 ## Dos vistas principales
 
-### Lista de Planos Lineal
+### Lista de planos Lineal
 
-La vista principal para construir tu lista de planos. Los planos se organizan en orden secuencial con una estructura jerárquica escena → plano, identificados como `1A`, `1B`, `2A`. Perfecto para la planificación inicial de planos y el desglose del guion. **La numeración de escenas y planos se actualiza automáticamente** a medida que haces cambios.
+La vista principal para construir tu lista de planos. Los planos se organizan en orden de guion con una estructura escena → plano, identificados como `1A`, `1B`, `2A`. Úsala para la planificación inicial de planos y el desglose del guion. **La numeración de escenas y planos se actualiza automáticamente** a medida que haces cambios.
 
-### Días de Producción
+### Días de producción
 
-Organiza tus planos por programación de rodaje en lugar de por orden narrativo. Cada día de producción muestra solo los planos que necesitas capturar ese día, con una barra lateral dedicada para navegar rápidamente entre días. El sistema gestiona de forma inteligente escenarios complejos de programación manteniendo **las relaciones entre escenas y la organización de planos automáticamente**.
+Organiza tus planos según el calendario de rodaje en lugar del orden de la historia. Cada día de producción muestra solo los planos que tienes que rodar ese día. La vista mantiene **las relaciones entre escenas y la organización de los planos** mientras reordenas el día.
 
-## Cómo usar la Lista de Planos Lineal
+## Rellenar la lista
 
-La vista Lineal es tu punto de partida para construir la lista de planos. Úsala para añadir escenas y planos, editar detalles de planos y establecer la estructura básica de tu producción.
+Un proyecto nuevo empieza con la lista vacía. Puedes rellenarla de tres maneras, y combinarlas:
 
-Añadir escenas y planos
+- **New Shot** (nuevo plano) añade planos a mano. Abre **Add New Shot**, donde eliges el número de escena. Un número que todavía no existe inicia una escena nueva.
+- **Import** (importar) lee una lista de planos que ya tienes, desde un archivo Excel, CSV, TSV o JSON. Consulta [Importar una lista de planos](/es/guides/shot-list/importing).
+- **Populate Shot List** (rellenar la lista de planos), en la página del Desglose, construye una primera versión a partir de tu guion: las escenas, un máster para cada una, los planos que el guion pide y la cobertura de los personajes que hablan. Consulta [Relleno automático](/es/guides/shot-list/populate).
 
-Crea nuevas escenas y planos en orden secuencial. Cada plano se numera automáticamente (1A, 1B, 2A) según su escena y posición.
+En el plan gratuito un proyecto admite hasta 50 planos y 25 escenas. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
 
-Editar detalles del plano
+## La barra
 
-En dispositivos de escritorio y tablet, la lista de planos se comporta como una hoja de cálculo profesional: simplemente **toca una vez** cualquier celda para editarla directamente en su sitio. En móviles, toca un plano para expandir sus detalles y luego **toca** cualquier propiedad específica.
+En escritorio y tablet, la barra de la vista Lineal empieza con **Undo** (deshacer) y **Redo** (rehacer), los dos botones de flecha, y sigue con **Script** (guion), **Export** (exportar) e **Import**. **New Shot** y **Display** (visualización) están en el extremo derecho. La barra de un día de producción tiene **Undo**, **Redo**, **Export** y **Call Sheet Day** con el número del día, que abre la orden de rodaje de ese día, y **New Banner** (nuevo banner) y **Display** en el extremo derecho. En una ventana estrecha algunos botones conservan solo el icono.
 
-Reordenar con arrastrar y soltar
+En el teléfono, las mismas acciones son iconos en la barra de la app: Undo, Redo, Export, Import, `+` para un plano nuevo (un banner nuevo en un día de producción) y Display Settings. Una barra flotante al pie de la lista cambia entre **Linear** y **Production**.
 
-Arrastra planos para reordenarlos dentro o entre escenas. El sistema gestiona automáticamente las actualizaciones de numeración de escenas y letras de planos.
+Undo, Redo, Import, New Shot, New Banner y Display solo se muestran a quienes pueden editar la lista de planos. Cualquiera que pueda abrirla puede exportarla. Consulta [Roles y acceso](/es/guides/roles-and-access).
 
-Asignar Días de Producción
+## Cómo usar la lista de planos Lineal
 
-Toca el campo de día de producción de cualquier plano para programarlo. Usa "Aplicar a todos los planos de la escena" para programar rápidamente escenas enteras a la vez.
+La vista Lineal es tu punto de partida para construir la lista de planos. Úsala para añadir escenas y planos, editar los detalles de los planos y montar la estructura básica de tu producción.
 
-## Cómo usar los Días de Producción
+### Añadir escenas y planos
 
-La vista Días de Producción transforma tu lista de planos secuencial en una programación de rodaje, con herramientas sofisticadas para gestionar la complejidad de las restricciones de producción del mundo real.
+Crea escenas y planos nuevos en orden secuencial. Cada plano se numera automáticamente (1A, 1B, 2A) según su escena y su posición. El estilo de numeración, US, EU o UK, se elige en los [Ajustes de visualización](/es/guides/shot-list/display-settings).
 
-Navegar entre días
+### Editar los detalles del plano
 
-Usa la barra lateral para cambiar entre diferentes días de producción. Cada día muestra solo los planos programados para ese día específico.
+En escritorio y tablet, la lista de planos se comporta como una hoja de cálculo: **haz clic** en cualquier celda y su editor se abre al lado. Los campos de lista, como Shot Type y Lens, abren una lista en la que puedes buscar, o a la que puedes añadir un valor nuevo escribiéndolo. Status, Sound y VFX se activan y se desactivan con un clic.
 
-Reordenar dentro del día
+En el teléfono, toca un plano para desplegar sus detalles y luego **toca dos veces** un valor para editarlo en un panel inferior. Elegir de una lista guarda al instante. Un panel en el que escribes termina en **Cancel** (cancelar) y **Save** (guardar), y solo Save escribe el cambio. Desliza un plano hacia la izquierda y toca el lápiz para abrir **Edit Shot** (editar plano), con todos los campos en una sola página.
 
-Arrastra planos dentro del mismo día de producción para fijar tu orden de rodaje. Mueve planos entre escenas o divide escenas en diferentes momentos del día según sea necesario.
+Los detalles de cada editor están en [Fundamentos de la lista de planos](/es/guides/shot-list/essentials#editar-los-campos-del-plano).
 
-Selección múltiple para operaciones por lotes
+### Reordenar arrastrando y soltando
 
-Mantén pulsado cualquier plano para entrar en modo selección, luego toca planos adicionales para seleccionar varios planos. Mantén pulsado los encabezados de escena para seleccionar escenas enteras.
+Arrastra los planos para reordenarlos dentro de una escena o entre escenas. CineLog actualiza por ti los números de escena y las letras de los planos.
 
-División inteligente de escenas
+### Asignar días de producción
 
-Cuando mueves algunos planos de una escena a diferentes posiciones dentro del mismo día de producción, el sistema crea automáticamente secciones de escena separadas. Esto te permite programar partes de la misma escena en distintos momentos del día manteniendo una organización clara.
+Abre el campo Day de cualquier plano para programarlo. Cuando la escena tiene más de un plano, **Apply to All Shots in Scene** (aplicar a todos los planos de la escena) les da a todos el mismo día.
 
-### Operaciones de Día de Producción
+### Leer el guion junto a la lista
 
-#### Operaciones dentro de la escena
+**Script** en la barra, o `Shift + S`, abre el guion en un panel junto a la lista Lineal, en escritorio y tablet. A medida que te desplazas por la lista, el guion te sigue hasta la escena que estás mirando. En Display Settings, **Script Width** (ancho del guion) fija el ancho del panel, y **Script Auto-scroll** activa o desactiva ese seguimiento.
 
-Arrastra planos dentro de una escena para reordenarlos — **los números de escena y plano persisten**.
+## Cómo usar los días de producción
 
-#### Operaciones parciales de escena
+La vista de días de producción convierte tu lista de planos secuencial en un calendario de rodaje, con herramientas para las limitaciones de una jornada de rodaje real.
 
-Cuando mueves algunos planos de una escena a diferentes posiciones dentro del mismo día de producción, el sistema crea automáticamente secciones de escena separadas. Esto te permite programar partes de la misma escena en distintos momentos del día manteniendo una organización clara.
+### Moverte entre días
 
-#### Operaciones de escena completa
+En escritorio y tablet, cada día aparece debajo de **Linear Shot List** en la barra lateral como **Production day** con su número. En el teléfono, toca **Production** en la barra flotante y luego el botón del día que está al lado para elegir otro día en **Select Day** (seleccionar día). Cada día muestra solo los planos programados para él.
 
-Selecciona un encabezado de escena para mover todos los planos de esa escena juntos a una posición diferente dentro del mismo día de producción.
+### Reordenar dentro del día
 
-#### Banners de Días de Producción
+Arrastra planos dentro del mismo día de producción para fijar tu orden de rodaje. Selecciona un encabezado de escena para mover juntos todos los planos de esa escena. Los números de escena y de plano se quedan como están.
 
-Añade descansos e información de programación a cualquier día de producción con banners personalizados. Incluye pausas para comer, cambios de equipo, traslados de localización o cualquier nota de programación que ayude a organizar la línea temporal de tu jornada de rodaje.
+### Seleccionar varias filas
 
-## Funcionalidades adicionales
+En escritorio y tablet, `Cmd / Ctrl` + clic añade una fila a la selección y `Shift` + clic selecciona un rango. En cualquier dispositivo, una pulsación larga sobre una fila la selecciona, y mientras hay filas seleccionadas un toque añade o quita una. En un día de producción, seleccionar un encabezado de escena selecciona todo su bloque, y una selección se queda dentro de un solo bloque de escena. Los banners pueden unirse a cualquier selección. **Select All** (seleccionar todo) toma el día entero, que puedes eliminar pero no arrastrar. Consulta [Lineal vs Producción](/es/guides/shot-list/linear-vs-production).
 
-### Visualización y personalización de la Lista de Planos
+### División inteligente de escenas
 
-Personaliza la vista de tu lista de planos con **modos de visualización compacto/expandido** para controlar la densidad de información. Elige entre **diseño ajustado** (todas las columnas visibles) o **diseño con desplazamiento** (desplazamiento horizontal para más columnas). **Activa o desactiva la visibilidad de columnas** para los campos incorporados opcionales (Estado, Plano y Día permanecen bloqueados), y añade tus propias **columnas personalizadas** para seguir información específica de tu producción. Una de las columnas opcionales es **Estimated Time**, minutos por plano y desactivada por defecto; el Plan de Rodaje y las Órdenes de Rodaje suman esos minutos por escena siempre que la estimación de una escena esté en **Auto**.
+Cuando mueves algunos planos de una escena a otro lugar del mismo día de producción, CineLog divide la escena en secciones separadas. Así puedes rodar partes de una escena a distintas horas del día y seguir viendo a qué escena pertenece cada parte.
+
+### Banners de los días de producción
+
+Añade pausas y notas de planificación a cualquier día de producción con banners: pausas para comer, cambios de equipo, traslados de localización o cualquier otra cosa que ayude a organizar la jornada de rodaje. Usa **New Banner** en la barra o `Cmd / Ctrl + N`. En el teléfono, toca `+`.
+
+## Deshacer y rehacer
+
+Los cambios que haces en la lista, una importación incluida, se pueden deshacer con **Undo** en la barra o `Cmd / Ctrl + Z`, y recuperar con **Redo** o `Cmd / Ctrl + Shift + Z`. La vista Lineal y la vista Producción guardan sus pasos por separado. Consulta [Deshacer y Actualizaciones](/es/undo).
+
+## Funciones adicionales
+
+### Visualización y personalización de la lista de planos
+
+Fija el **tamaño de las filas**, elige entre **Fit** (todas las columnas dentro de la ventana) o **Scroll** (desplazamiento horizontal para ver más columnas) y **muestra u oculta** las columnas integradas opcionales (Status, Shot y Day se quedan siempre). Añade tus propias **columnas personalizadas** para llevar la información específica de tu producción. Una de las columnas opcionales es **Estimated Time** (tiempo estimado), en minutos por plano y desactivada por defecto. El Plan de Rodaje y las órdenes de rodaje suman esos minutos por escena siempre que la estimación de una escena se deje en **Auto**. Consulta los [Ajustes de visualización](/es/guides/shot-list/display-settings).
 
 ### Compartir y exportar
 
-Genera documentos profesionales listos para producción directamente desde tu lista de planos. Crea **Planes de Acción en PDF** paginados para todo el equipo con cobertura organizada por orden de guion o por programación de rodaje. Personaliza las exportaciones filtrando columnas y seleccionando diseños de imagen distintos.
+Genera PDF listos para producción directamente desde tu lista de planos. **Export** en la barra, o `Cmd / Ctrl + P`, abre **Export Shot List** (exportar lista de planos), donde eliges la lista Lineal o un día de producción, las columnas y cómo se disponen las imágenes de PreVis.
 
 ### Sincronización local-first
 
-CineLog funciona **primero offline** con sincronización automática en tiempo real entre todos tus dispositivos y miembros del equipo cuando está conectado. Haz cambios en cualquier sitio y en cualquier momento — todo permanece sincronizado sin perder el ritmo. Perfecto para ajustes en set y planificación colaborativa donde la conectividad a internet puede ser poco fiable.
+CineLog funciona **primero sin conexión** y se sincroniza entre todos tus dispositivos y los miembros del equipo cuando hay conexión. Haz cambios en cualquier lugar y en cualquier momento, y todo se mantiene al día. Eso ayuda en el set y allí donde la conexión a internet va y viene.
 
 ### Valores de producción personalizados
 
-Define tus propias opciones para **Tipos de Plano**, **Ángulos de Cámara**, **Equipo**, **Movimiento**, **Tasa de Fotogramas** y **Relación de Aspecto**. Crea menús desplegables estandarizados que se ajusten a las necesidades específicas y al flujo de trabajo de tu producción, garantizando consistencia en todo tu equipo.
+Añade tus propias opciones para **Shot Type** (tipo de plano), **Camera Angle** (ángulo de cámara), **Equipment** (equipo), **Movement** (movimiento), **Lens** (lente), **Frame Rate** (cadencia de fotogramas) y **Aspect Ratio** (relación de aspecto). Escribe un valor nuevo en **Search or add** (buscar o añadir) en el editor del campo y se suma a la lista bajo **Custom** (personalizados), de modo que todo el equipo elige entre los mismos valores.
 
 ### Atajos de teclado
 
-Trabaja más rápido con atajos de teclado completos para navegación, creación de planos, cambio de vistas y operaciones por lotes. **[Consulta la referencia completa de atajos](/es/keyboardshortcuts)** para la lista completa de comandos que te ahorran tiempo. Agiliza tu flujo de trabajo con acceso rápido a todas las funciones principales sin tener que tocar el ratón.
+Entre las teclas de la lista de planos están `Cmd / Ctrl + N` para un plano nuevo, `Shift + S` para el panel del guion, `Shift + D` para Display Settings y `Cmd / Ctrl + P` para exportar. Pulsa `Cmd / Ctrl + K` para verlas todas en la app. **[Consulta la referencia completa de atajos](/es/keyboardshortcuts)**, o [cambia cualquier tecla](/es/guides/keyboard-shortcuts).
 
 ### Organización visual
 
-Organiza visualmente con **colores asignables a escenas**, **celdas de plano** individuales y **fondos de banners**. Crea sistemas de codificación visual para localizaciones, necesidades de equipo, niveles de complejidad o cualquier categorización que ayude a tu equipo de producción a identificar y organizar planos rápidamente. Construye esquemas de color personalizados que se ajusten al flujo de trabajo de tu producción.
+Organiza visualmente con **colores asignables a las escenas**, a las **celdas de plano** individuales y a los **fondos de los banners**. Crea códigos de color para localizaciones, necesidades de equipo, complejidad o cualquier categoría que ayude a tu equipo a localizar y organizar los planos con rapidez.

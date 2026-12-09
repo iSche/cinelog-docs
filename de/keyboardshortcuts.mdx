@@ -1,61 +1,233 @@
 ---
 title: Tastenkürzel
-lastUpdated: 2026-09-04
-description: "Alle Tastenkürzel in CineLog, nach Kontext gruppiert. Der In-App-Dialog (Cmd / Ctrl + K) ist eine separate, von Hand gepflegte Referenz, die hinterherhinken kann."
+lastUpdated: 2026-12-08
+description: "Jedes Standard-Tastenkürzel in CineLog, nach Seite gruppiert, so wie die Liste Keyboard Shortcuts der App sie gruppiert. Jede Taste lässt sich ändern, und deine Tasten werden in deinem Konto gespeichert."
 ---
+import { Aside } from '@astrojs/starlight/components';
 
-Mac-Nutzer sehen `Cmd`; Windows-Nutzer ersetzen es durch `Ctrl`. Der In-App-Dialog, der mit `Cmd / Ctrl + K` geöffnet wird, ist eine ähnliche Referenz, separat von Hand gepflegt, sodass er hinter dieser Seite zurückbleiben kann.
+Diese Seite listet die Tasten, mit denen CineLog ausgeliefert wird. Du kannst fast alle davon ändern, und die Tasten, die du festlegst, werden in deinem Konto gespeichert. So folgen sie dir auf deine anderen Computer. Wie du eine änderst, steht in [Tastenkürzel ändern](/de/guides/keyboard-shortcuts).
 
-Das Smartphone zeigt keine Hotkey-Referenz an – es gibt keinen In-App-Dialog für das Telefon, da die Nutzung am Smartphone normalerweise keine Tastenkürzel beinhaltet. Tablet-Nutzer mit einer Hardware-Tastatur können jedes hier gelistete Kürzel verwenden.
+## Die Liste in der App öffnen
 
-## Global
+Die App hat dieselbe Liste eingebaut, und sie zeigt immer die Tasten, die du jetzt hast, einschließlich der geänderten.
 
-- `[` — linke Seitenleiste umschalten (ausgeklappt ↔ eingeklappt)
-- `Cmd / Ctrl + K` — Dialog der Tastenkürzel öffnen
-- `Cmd / Ctrl + Shift + M` — Theme umschalten (hell / dunkel)
+- Öffne das **More**-Menü (das Zahnrad unten in der Seitenleiste) und wähle **Keyboard Shortcuts** (Tastenkürzel). Das öffnet eine Seite mit jedem Kürzel, nach Seite gruppiert.
+- Oder drücke `Cmd / Ctrl + K` auf einer beliebigen Seite, auch während du tippst. Ein Dialog öffnet sich, mit den Kürzeln der Seite, auf der du bist, zuerst. Drücke noch einmal `Cmd / Ctrl + K` oder `Esc`, um ihn zu schließen.
 
-## Einstellungsliste (Linear und Drehtage)
+## So liest du die Tasten
 
-- `Cmd / Ctrl + N` — Einstellung hinzufügen (oder Banner in der Drehtage-Ansicht)
-- `Shift + D` — [Anzeige-Einstellungen](/de/guides/shot-list/display-settings) umschalten
-- `Shift + L` — Spalten-Layout umschalten (fit ↔ scroll)
-- `Shift + M` — kompakte ↔ erweiterte Zeilenhöhe umschalten
-- `Shift + S` — Drehbuch-Seitenleiste umschalten. Nur in der linearen Ansicht, in der Drehtage-Ansicht passiert nichts
-- `1` bis `9` — Sichtbarkeit der ersten neun Spalten nach den angehefteten Spalten Status / Einstellung / Tag umschalten
-- `Esc` — aktuelle Auswahl aufheben
-- `Delete` / `Backspace` — ausgewählte Elemente in Masse löschen
+`Cmd / Ctrl` bedeutet `Cmd` auf einem Mac und einem iPad und `Ctrl` unter Windows, Linux und Android. Im Browser unter app.cinelog.com richtet es sich nach deinem Computer. Ein Browser auf dem Mac nutzt also `Cmd`. `Alt` ist die Option-Taste auf einem Mac.
 
-## Drehbuch-Editor
+Die Kürzel einer Seite funktionieren nur auf dieser Seite, und die unter General funktionieren überall. Breakdown zählt als eigene Seite. Die Tasten des Script Editor laufen dort also nicht. Ein Kürzel braucht genau seine Tasten: `Cmd / Ctrl + Shift + 1` setzt kein Scene Heading.
 
-- `Cmd / Ctrl + 1` bis `7` — Typ des aktuellen Absatzes setzen (1 Szenenüberschrift, 2 Figur, 3 Dialog, 4 Action, 5 Klammerzusatz, 6 Übergang, 7 Songtext)
-- `Cmd / Ctrl + B` / `I` / `U` — fett / kursiv / unterstrichen
-- `Cmd / Ctrl + E` — den aktuellen Absatz auf den zentrierten-Text-Elementtyp setzen (kein allgemeines Ausrichtungs-Toggle)
-- `Cmd / Ctrl + I` — steht der Cursor auf Text, schaltet es kursiv um. Sonst startet es einen Drehbuch-Import (die Dateiauswahl und das [Import-Review](/de/guides/importing-scripts)) – dasselbe wie der **Import**-Button, der das Kürzel auf seinem Label trägt
-- `Shift + Return` — Zeilenumbruch innerhalb des aktuellen Elements
-- `Shift + P` — Aus Drehbuch befüllen (läuft hier im Drehbuch-Editor; inaktiv auf der Einstellungsliste)
+"Keine Taste" bedeutet, dass das Kürzel ohne Taste ausgeliefert wird. Es steht trotzdem in der Liste, und du kannst ihm eine Taste geben.
 
-### Zoom
+## General
 
-- `Cmd / Ctrl + =` / `Cmd / Ctrl + -` — hinein- / herauszoomen (25-%-Schritte, 50–200 %)
-- `Cmd / Ctrl + 0` — Zoom auf Breite anpassen zurücksetzen
-- `Cmd / Ctrl + Scrollen` — am Zeiger zoomen (Pinch funktioniert auch)
+| Kürzel | Standardtaste |
+|---|---|
+| Keyboard Shortcuts | `Cmd / Ctrl + K` |
+| Toggle Sidebar | `Cmd / Ctrl + \` |
+| Toggle Light / Dark | Keine Taste |
+| Clear Selection | `Esc` |
+| Delete Selected | `Delete` oder `Backspace` |
+| Export | `Cmd / Ctrl + P` |
+| Undo | `Cmd / Ctrl + Z` |
+| Redo | `Cmd / Ctrl + Shift + Z`, und unter Windows, Linux und Android auch `Ctrl + Y` |
 
-### Titelseite
+**Export** speichert die Seite als PDF in der Einstellungsliste, in der Produktionsansicht der Einstellungsliste und im Storyboard. Im AV-Skript öffnet es den Teilen-Dialog auf seiner Export-Seite. **Undo** und **Redo** wirken auf die Seite, auf der du bist, genau wie die beiden Buttons am linken Ende ihrer Leiste. Siehe [Rückgängig, Wiederholen und Updates](/de/undo). **Delete Selected** fragt nach, bevor es löscht.
 
-- `Tab` / `Shift + Tab` — nächstes / vorheriges Titelseiten-Feld, mit vorausgewähltem Wert; `Tab` im letzten Feld setzt dich in den Drehbuchtext
+## Projects
 
-## Tag-Editor des Drehbuchauszugs
+| Kürzel | Standardtaste |
+|---|---|
+| New Project | `Cmd / Ctrl + N` |
 
-- `1` bis `9` — eine der ersten neun Kategorien wählen (solange kein Feld den Fokus hat)
-- `Tab` — mit ausgewähltem Text ins Element-Feld springen
-- `Enter` — den Tag speichern
-- `Esc` — schließen, ohne zu speichern
+## Pitch Deck
 
-## Exporte
+| Kürzel | Standardtaste |
+|---|---|
+| Duplicate | `Cmd / Ctrl + D` |
+| Copy | `Cmd / Ctrl + C` |
+| Cut | `Cmd / Ctrl + X` |
+| Paste | `Cmd / Ctrl + V` |
+| Select All | `Cmd / Ctrl + A` |
+| Bring Forward | `Cmd / Ctrl + ]` |
+| Send Backward | `Cmd / Ctrl + [` |
+| To Front | `Cmd / Ctrl + Shift + ]` |
+| To Back | `Cmd / Ctrl + Shift + [` |
+| Lock | `Cmd / Ctrl + L` |
+| Unlock | `Cmd / Ctrl + Alt + L` |
+| Copy Style | `Cmd / Ctrl + Alt + C` |
+| Paste Style | `Cmd / Ctrl + Alt + V` |
+| Flip Horizontal | Keine Taste |
+| Flip Vertical | Keine Taste |
+| Nudge Left, Right, Up, Down | Die Pfeiltasten |
+| Nudge Left, Right, Up, Down by 10 | `Shift` + die Pfeiltasten |
+| Next Element | `Tab` |
+| Previous Element | `Shift + Tab` |
+| Edit Element | `Enter` (`Return` auf einem Mac) |
+| New Slide | `Cmd / Ctrl + N` |
+| Previous Slide | `Page Up` |
+| Next Slide | `Page Down` |
+| Zoom In | `Cmd / Ctrl + =` oder `Cmd / Ctrl + Shift + =` |
+| Zoom Out | `Cmd / Ctrl + -` |
+| Actual Size | `Cmd / Ctrl + 0` |
+| Zoom to Fit | `Cmd / Ctrl + Alt + 0` |
+| Zoom to Selection | `Cmd / Ctrl + Shift + 0` |
+| Format Panel | `Cmd / Ctrl + Alt + I` |
+| Present | `Cmd / Ctrl + Alt + P` |
+| Present from the First Slide | `Cmd / Ctrl + Alt + Shift + P` |
+| Link | `Cmd / Ctrl + K`, während du in einem Textfeld tippst |
 
-- `Cmd / Ctrl + P` — aktuelle Ansicht als PDF exportieren auf der Einstellungsliste und im Storyboard; im AV-Skript öffnet es den Share-Dialog im Export-Modus. Nicht bei Dispositionen belegt – nutze dort stattdessen den Export-Button in der oberen Menüleiste der Disposition.
+Duplicate, Select All und Delete Selected wirken auf Folien statt auf Elemente, solange die Folienliste den Tastaturfokus hat. In einem Textfeld ist `Cmd / Ctrl + K` Link, nicht die Kürzel-Liste.
 
-## Hinweise
+Diese Pitch-Deck-Tasten stehen in der Liste, lassen sich aber nicht ändern:
 
-- `Cmd / Ctrl + N` ist kontextabhängig: eine Einstellung in der linearen Ansicht, ein Banner in der Drehtage-Ansicht. `Shift + S` funktioniert nur linear. Die Liste oben dokumentiert beides.
-- Der In-App-Dialog (`Cmd / Ctrl + K`) zeigt die meisten dieser Kürzel, aber nicht alle – er hat keinen AV-Skript-Abschnitt, und seine Liste wird von Hand gepflegt, sodass er hinter dieser Seite zurückbleiben kann.
+| Kürzel | Taste |
+|---|---|
+| Bold, Italic, Underline in einem Textfeld | `Cmd / Ctrl + B`, `Cmd / Ctrl + I`, `Cmd / Ctrl + U` |
+| Presenting: Next Slide | `→`, `↓`, `Space`, `Enter` oder `Page Down` |
+| Presenting: Previous Slide | `←`, `↑`, `Backspace` (`Delete` auf einem Mac) oder `Page Up` |
+| Presenting: First Slide | `Home` |
+| Presenting: Last Slide | `End` |
+| Stop Presenting | `Esc` |
+| Presenting: Black Screen | `B` |
+| Presenting: White Screen | `W` |
+| Presenting: Keys | `/` oder `?` |
+
+Mehr zu Decks unter [Pitch Deck](/de/pitchdeck).
+
+## Script
+
+Diese laufen auf der Seite Script Editor (Drehbuch-Editor), und alle funktionieren, während du im Drehbuch tippst.
+
+| Kürzel | Standardtaste |
+|---|---|
+| Import Script | `Cmd / Ctrl + Shift + I` |
+| Populate Shot List | `Cmd / Ctrl + Shift + P` |
+| Scene Heading | `Cmd / Ctrl + 1` |
+| Action | `Cmd / Ctrl + 2` |
+| Character | `Cmd / Ctrl + 3` |
+| Parenthetical | `Cmd / Ctrl + 4` |
+| Dialogue | `Cmd / Ctrl + 5` |
+| Transition | `Cmd / Ctrl + 6` |
+| Lyrics | `Cmd / Ctrl + 7` |
+| Centered | `Cmd / Ctrl + E` |
+| Bold | `Cmd / Ctrl + B` |
+| Italic | `Cmd / Ctrl + I` |
+| Underline | `Cmd / Ctrl + U` |
+| Color Theming | `Cmd / Ctrl + Alt + T` |
+| Zoom In | `Cmd / Ctrl + =` oder `Cmd / Ctrl + Shift + =` |
+| Zoom Out | `Cmd / Ctrl + -` |
+| Actual Size | `Cmd / Ctrl + 0` |
+| Fit Width | `Cmd / Ctrl + Alt + 0` |
+| Find | `Cmd / Ctrl + F` |
+| Find Next | `Cmd / Ctrl + G` |
+| Find Previous | `Cmd / Ctrl + Shift + G` |
+
+<Aside type="note" title="Die Element-Tasten haben sich in 2.0.0 geändert">
+Die Element-Tasten folgen jetzt der Reihenfolge, in der ein Drehbuch abläuft: `1` Scene Heading (Szenenüberschrift), `2` Action, `3` Character (Figur), `4` Parenthetical (Klammerzusatz), `5` Dialogue (Dialog), bei gehaltenem `Cmd / Ctrl`. Die Element-Buttons neben der Seite stehen in derselben Reihenfolge. Wenn deine Hände die alten Tasten kennen, kannst du sie in der Liste zurückstellen. Siehe [Tastenkürzel ändern](/de/guides/keyboard-shortcuts).
+</Aside>
+
+**Color Theming** blendet die Elementfarben auf der Seite ein oder aus. **Actual Size** zeigt die Seite in 100 %, und **Fit Width** passt sie an das Fenster an, genau wie ein Klick auf die Zoom-Prozentzahl in der Leiste. Auf einem Smartphone hat das Drehbuch keinen Zoom und keine Suchleiste. Diese Tasten tun dort also nichts.
+
+## Breakdown
+
+| Kürzel | Standardtaste |
+|---|---|
+| Find | `Cmd / Ctrl + F` |
+| Find Next | `Cmd / Ctrl + G` |
+| Find Previous | `Cmd / Ctrl + Shift + G` |
+
+## AV Script
+
+| Kürzel | Standardtaste |
+|---|---|
+| New Row | `Cmd / Ctrl + N` |
+
+## Shot List
+
+| Kürzel | Standardtaste |
+|---|---|
+| New Shot | `Cmd / Ctrl + N` |
+| Script Panel | `Shift + S` |
+| Import | Keine Taste |
+| Display Settings | `Shift + D` |
+| Columns Layout | `Shift + L` |
+| Display Mode | `Shift + M` |
+| Column 1 to Column 9 | Keine Taste |
+
+**Columns Layout** wechselt zwischen scrollenden und eingepassten Spalten, und **Display Mode** zwischen kompakten und erweiterten Zeilen. **Column 1** bis **Column 9** blenden die Spalten der Liste der Reihe nach ein oder aus. Früher waren das die bloßen Zifferntasten. Jetzt haben sie keine Taste, bis du ihnen eine gibst.
+
+## Production Shot List
+
+| Kürzel | Standardtaste |
+|---|---|
+| New Banner | `Cmd / Ctrl + N` |
+| Display Settings | `Shift + D` |
+| Columns Layout | `Shift + L` |
+| Display Mode | `Shift + M` |
+| Column 1 to Column 9 | Keine Taste |
+
+## Storyboard
+
+| Kürzel | Standardtaste |
+|---|---|
+| New Shot | `Cmd / Ctrl + N` |
+| Display Settings | `Shift + D` |
+
+## Cast & Crew
+
+| Kürzel | Standardtaste |
+|---|---|
+| Display Settings | `Shift + D` |
+
+## Media
+
+Diese funktionieren im Medien-Explorer. Alle außer Rename Folder brauchen den Tastaturfokus im Raster: Klicke in das Raster, um ihm den Fokus zu geben.
+
+| Kürzel | Standardtaste |
+|---|---|
+| Rename Folder | `F2` |
+| Select Left, Right, Up, Down | Die Pfeiltasten |
+| Extend Selection Left, Right, Up, Down | `Shift` + die Pfeiltasten |
+| Select All | `Cmd / Ctrl + A` |
+| Open | `Enter` (`Return` auf einem Mac) oder `Space` |
+
+## Tasten, die nicht in der Liste stehen
+
+Ein paar Tasten gehören zu einem einzelnen Bedienelement. Sie sind keine Kürzel, stehen also nicht in der Liste und lassen sich nicht ändern.
+
+**Im Drehbuch**
+
+- `Shift + Return`: ein Zeilenumbruch innerhalb desselben Elements.
+- `Tab` und `Shift + Tab` auf der Titelseite: das nächste und das vorherige Feld, mit ausgewähltem Text. `Tab` im letzten Feld führt ins Drehbuch.
+- `Cmd / Ctrl` + Scrollen, oder eine Pinch-Geste: die Seite zoomen.
+
+**In der Suchleiste** (Script Editor und Breakdown)
+
+- `↓` oder `Enter`: der nächste Treffer.
+- `↑` oder `Shift + Enter`: der vorherige Treffer.
+- `Esc`: die Leiste schließen und dorthin zurückkehren, wo du im Drehbuch warst.
+
+**Im Tag-Editor des Drehbuchauszugs**
+
+- `1` bis `9`: eine der ersten neun Kategorien wählen, solange kein Feld den Tastaturfokus hat.
+- `Tab`: ins Feld Element springen, mit ausgewähltem Text.
+- `Enter`: taggen.
+- `Esc`: schließen, ohne zu taggen.
+
+**In einem Kommentarfeld des Pitch Deck**
+
+- `Cmd / Ctrl + Enter`: den Kommentar abschicken. `Enter` allein beginnt eine neue Zeile.
+
+## Im Browser
+
+Ein Browser behält ein paar Tasten für sich und gibt sie nie an die Seite weiter: neues Fenster, neuer Tab, Tab schließen und Tab wieder öffnen (`Cmd / Ctrl + N`, `T`, `W`, `Shift + N` und `Shift + T`), und auf einem Mac auch `Cmd + Q`. Im Browser öffnen die Tasten für New Shot, New Banner, New Row, New Project und New Slide stattdessen ein Browserfenster. In den Desktop- und Mobil-Apps funktionieren sie. Wenn du im Browser arbeitest, gib diesen Kürzeln in der Liste eine andere Taste oder nutze die Buttons. Mehr dazu in [CineLog im Browser](/de/guides/cinelog-in-the-browser).
+
+## Auf einem Smartphone oder Tablet
+
+Mit einer Hardware-Tastatur nutzt ein iPad oder ein Android-Tablet jedes Kürzel auf dieser Seite. Ein iPad nutzt `Cmd`.
+
+Auf einem Smartphone mit Hardware-Tastatur funktionieren die Tasten der Seiten, und `Cmd / Ctrl + K` öffnet die Liste. Auf einem Smartphone ist die Liste aber nur zum Lesen und zum Ausführen von Befehlen da: Tasten änderst du auf einem Computer oder Tablet. Das More-Sheet des Smartphones hat keine Zeile Keyboard Shortcuts.

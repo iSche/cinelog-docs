@@ -1,76 +1,135 @@
 ---
 title: Explorador de Mídia
-lastUpdated: 2026-06-22
-description: "Envie, organize e gerencie imagens de pré-visualização e mídia de referência para os planos da sua produção."
+lastUpdated: 2026-12-08
+description: "A biblioteca de mídia do seu workspace: os arquivos pertencem ao workspace e cada projeto usa o que precisa. Pastas, seleção, o visualizador, onde um arquivo é usado, exclusão, restauração e compartilhamento."
 ---
-import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 
-Lidar com gigabytes de fotos de locação, vídeos de referência e frames de storyboard é crucial para a produção cinematográfica. O Explorador de Mídia do CineLog oferece recursos completos de gerenciamento de arquivos, alimentados por um motor de upload inteligente projetado para manter você trabalhando suavemente mesmo quando sua conexão está ruim.
+O Explorador de Mídia guarda os arquivos da sua produção: fotos de locação, frames de referência, imagens de PreVis e de storyboard, PDFs, áudio e vídeo. Os arquivos pertencem ao seu workspace, não a um único projeto. Cada projeto usa os arquivos de que precisa, então uma foto que você enviou para um filme pode ir para o próximo sem um segundo envio.
 
-## Capacidades principais
+Abra-o pelo menu **More** (mais) enquanto um projeto está aberto. No celular fica no sheet **More**.
 
-<CardGrid>
-<Card title="Abordagem em duas telas">
-  Acesse sua mídia tanto pelo Explorador de Mídia Completo, no nível do projeto inteiro, quanto pela Tela de Mídia Simplificada e contextual de cada recurso.
-</Card>
+## Project e Workspace
 
-<Card title="Processamento local instantâneo">
-  Antes de enviar qualquer coisa para a nuvem, as imagens são miniaturizadas localmente no seu dispositivo com qualidade, garantindo referência visual imediata sem esperar o upload terminar.
-</Card>
+Uma chave **Project** / **Workspace** no topo do painel de pastas escolhe o que você vê.
 
-<Card title="Uploads em background resilientes">
-  As transferências de arquivos acontecem inteiramente em segundo plano. Se você perder a conexão no meio de um upload, o arquivo é recolocado na fila e um serviço em segundo plano o reenvia para você — na próxima vez que reconectar ou reabrir o app.
-</Card>
+- **Project** mostra os arquivos que o projeto aberto usa, nas pastas desse projeto. O explorador abre aqui.
+- **Workspace** mostra toda a biblioteca a que você tem acesso. A pasta **Projects** dela tem uma pasta por projeto, e **Companies** (empresas) e as pastas que você cria neste nível ficam ao lado dela. Os arquivos no nível superior da visualização Workspace ainda não estão em nenhum projeto.
 
-<Card title="Analytics de armazenamento">
-  Cálculo em tempo real do espaço usado por projeto, com detalhamento por recurso e tipo de arquivo.
-</Card>
-</CardGrid>
+O proprietário do workspace vê a biblioteca inteira. Os outros membros veem os arquivos dos seus projetos e o que o proprietário compartilhou com eles (veja [Compartilhamento](#compartilhamento)).
 
-## Uso detalhado e fluxos de trabalho
+No computador ou no tablet as pastas são um painel à esquerda. **Folders** (pastas) na barra de ferramentas o mostra ou oculta, e o caminho ao lado abre qualquer pasta acima daquela em que você está. No celular, toque no nome no topo da tela (ele diz **All Files** no nível superior) para abrir as pastas como um sheet, com a mesma chave no topo.
 
-### Uploads inteligentes de arquivos
+## Envio
 
-Disponibilidade Instantânea (Pré-visualização)
+**Upload** (enviar) na barra de ferramentas abre um menu:
 
-Como o CineLog favorece seu dispositivo local, o app gera instantaneamente uma miniatura local otimizada, para que você possa continuar organizando, visualizando e classificando seus planos imediatamente. Você nunca precisa esperar um upload terminar para continuar trabalhando.
+- **Upload Files** (enviar arquivos) escolhe arquivos do seu dispositivo.
+- **Upload Folder** (enviar pasta) escolhe uma pasta e envia todas as imagens, vídeos, arquivos de áudio e PDFs dela, incluindo as subpastas. Todo o resto é pulado. Não é oferecido no navegador.
+- **Find on /refs** (buscar no /refs) pesquisa a biblioteca de frames de filmes [/refs](https://therefs.org) e adiciona os que você escolher. Veja [Frames de referência](/pt/referenceframes).
 
-Sincronização em Background
+No celular, o botão de envio pergunta por **Files**, **Photo Library** (biblioteca de fotos) ou **Find on /refs**. **Photo Library** traz as imagens no tamanho em que a câmera as fez.
 
-O app transmite com segurança o arquivo original pesado diretamente para o armazenamento em nuvem em segundo plano.
+Os novos arquivos chegam à pasta que você tem aberta. Se você não pode adicionar arquivos a essa pasta, Upload fica acinzentado e a dica dele diz por quê.
 
-Recuperação
+Os envios rodam em segundo plano, então você pode continuar trabalhando enquanto eles acontecem. Um arquivo cujo envio foi cortado por uma queda de conexão sobe de novo na próxima vez que você estiver online ou abrir o app. Cada arquivo leva duas pequenas marcas no canto: uma fica brilhante quando o arquivo está neste dispositivo (**Available offline**), a outra quando ele está guardado na nuvem (**Synced to cloud**).
 
-Se você perder a conexão durante um upload, o CineLog enfileira o arquivo. Um serviço especializado em segundo plano recupera automaticamente as transferências paralisadas, silenciosamente, entre sessões.
+O botão **Storage** (armazenamento) na barra de ferramentas mostra quanto a pasta na tela ocupa e, para o proprietário do workspace, quanto do armazenamento do workspace está em uso. Todo arquivo conta para o armazenamento do workspace, que é de 50 MB no plano gratuito e de 3 GB, 20 GB ou 60 GB nos planos Filmmaker, Production Company e Studio, e quando ele enche os novos envios são recusados até você liberar espaço ou fazer upgrade (veja [O que o plano gratuito inclui](/pt/guides/free-plan)).
 
-### Operando as interfaces
+## Pastas
 
-#### Explorador de Mídia Completo
+**New Folder** (nova pasta) na barra de ferramentas cria uma pasta dentro daquela que você tem aberta. No celular é o pequeno botão no final do título do sheet de pastas.
 
-Acessado pelo menu "MAIS" na navegação principal do projeto. Esta é sua interface abrangente de gerenciamento de arquivos no nível do projeto inteiro. Inclui filtragem global (por recurso ou status), operações em lote (exclusão multi-seleção) e limites gerais de analytics de armazenamento.
+Clique com o botão direito em uma pasta, no painel ou como bloco na grade, para o menu dela: **New Folder**, **Rename** (renomear), **Move To** (mover para), **Share** (compartilhar, para o proprietário, em pastas do workspace) e **Delete** (excluir). Em uma tela de toque, pressione e segure uma pasta no painel; no celular, cada bloco de pasta tem um botão **Folder Actions**. `F2` renomeia a pasta selecionada, ou aquela em que você está.
 
-#### Tela de Mídia Simplificada
+As pastas ficam do seu lado da biblioteca. Uma pasta dentro da pasta de um projeto pertence a esse projeto e fica dentro dele, uma pasta no nível do workspace fica fora dos projetos, e **Projects** e **Companies** ficam onde estão.
 
-Acessada diretamente de recursos individuais (ex.: clicando no botão de pré-visualização de um plano). Esta é uma visão leve e focada, pré-filtrada para aquele elemento específico. Você pode enviar, reordenar ou excluir arquivos especificamente associados àquele item sem perder o contexto.
+Excluir uma pasta não exclui os arquivos dela. Eles ficam na biblioteca e vão para o nível superior do projeto da pasta, ou do workspace. As subpastas são excluídas com ela, e a confirmação diz quantas.
 
-## Estados visuais e percepção offline
+### Mover arquivos
 
-Cada miniatura de mídia sempre mostra um selo de status no canto inferior direito, com dois ícones que indicam disponibilidade:
+Com um mouse ou um trackpad, arraste um arquivo para um bloco de pasta ou para uma pasta no painel. Uma seleção se move junta quando você arrasta qualquer arquivo dela. Uma pasta que não pode receber o que você está arrastando não aceita a soltura.
 
-#### Pin Offline
+Em uma tela de toque, selecione os arquivos e pressione **Move to folder** (mover para a pasta) na barra de seleção (**Move to Folder** no celular). Uma lista de pastas abre; as que não podem receber os arquivos ficam esmaecidas, com o motivo ao passar o mouse. Escolha uma e pressione **Move**. As pastas se movem das mesmas formas.
 
-Sempre visível no selo inferior direito. Aparece brilhante quando o arquivo está disponível no seu dispositivo, atenuado quando não está armazenado localmente.
+Soltar um arquivo na pasta de outro projeto o adiciona a esse projeto e o deixa onde estava: um arquivo nunca é movido para fora de um projeto, só adicionado a mais projetos. O proprietário do workspace pode fazer isso para qualquer projeto. Os outros membros podem fazer para o projeto que têm aberto.
 
-#### Nuvem Concluída
+## Seleção
 
-Sempre visível no selo inferior direito, ao lado do pin offline. Aparece brilhante quando sincronizado com a CDN na nuvem, atenuado quando ainda não foi enviado.
+Como um toque ou clique se comporta depende do que você usa para pressionar, não do dispositivo.
 
-## Dicas e especificidades por plataforma
+**Com um mouse ou um trackpad:**
 
-### Reconhecimento offline
+- Um clique seleciona um arquivo ou uma pasta. Clicar com `Cmd / Ctrl` adiciona um item ou o tira. Clicar com `Shift` seleciona tudo a partir do item em que você clicou por último.
+- Um clique duplo abre: um arquivo no visualizador, uma pasta entrando nela.
+- Pressionar no espaço vazio entre os blocos e arrastar desenha uma caixa. Tudo o que ela toca é selecionado. Segure `Shift` para somar ao que já está selecionado, ou `Cmd / Ctrl` para inverter cada bloco que ela toca. Perto da borda de cima ou de baixo a grade rola, e `Esc` durante o arrastar devolve a seleção como estava.
+- Um clique no espaço vazio limpa a seleção.
 
-Se você tirar fotos de scouting de locação sem conexão com a internet, pode enviá-las inteiramente dentro do CineLog. O app as armazena localmente, vincula às suas cenas e enfileira automaticamente o upload em segundo plano assim que você chegar a uma área com sinal.
+**Com o dedo:**
 
-### Filtragem multi-seleção
+- Um toque abre. Pressionar e segurar começa a seleção, e a partir daí um toque adiciona ou tira.
+- **Select** (o ícone de caixa de seleção) começa a seleção sem nada escolhido. Ele está sempre na barra do celular, e na barra de ferramentas do tablet enquanto você usa o toque. A barra do celular então diz **Select Items**.
+- Durante a seleção, arraste de lado sobre os blocos para varrer: todos os blocos do primeiro até o que está sob o seu dedo são selecionados. Comece em um bloco selecionado e a varredura tira os blocos. Arraste de volta para desfazer parte de uma varredura. Arrastar para cima ou para baixo ainda rola.
+- **Cancel**, **Unselect All** ou **Clear Selection** encerra a seleção.
 
-Ao gerenciar grandes quantidades de assets rejeitados no Explorador de Mídia Completo, use a multi-seleção para excluir em lote arquivos não utilizados de uma só vez e liberar sua cota de armazenamento.
+**Com o teclado**, depois de clicar na grade: as teclas de seta selecionam o próximo arquivo ou pasta, `Shift` com uma seta aumenta a seleção, `Cmd / Ctrl + A` seleciona tudo na pasta, `Enter` ou `Space` abre, e `Esc` limpa. Essas teclas podem ser alteradas: veja [Alterar atalhos de teclado](/pt/guides/keyboard-shortcuts).
+
+Com algo selecionado, a barra de ferramentas vira a barra de seleção: **Delete Selected (N)**, **Remove from project (N)**, **Move to folder (N)**, **Share (1)** para um arquivo da biblioteca (o proprietário, na visualização Workspace), **Download Selected (N)**, **Select All** e **Unselect All**. Cada uma aparece só onde você pode usá-la. Clicar com o botão direito em um arquivo abre as mesmas ações como um menu: **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** e **Delete**.
+
+**Download** salva os arquivos no computador e abre a folha de compartilhamento no celular ou no tablet. No navegador, baixe um arquivo de cada vez.
+
+## O visualizador
+
+Abrir um arquivo o mostra em tela cheia, com o resto da pasta em volta. **Previous** e **Next** (anterior e próximo) nas laterais, ou as teclas de seta, passam de um para outro. **Close** (fechar), `Esc` ou um toque fora da imagem sai. Vídeos, arquivos de áudio e PDFs mostram o ícone do seu tipo e não tocam aqui.
+
+Os botões no canto superior direito agem no arquivo que está na tela: **Info**, **Share**, **Download**, **Move to Folder**, depois **Delete** um pouco afastado. Cada um aparece só onde você pode usá-lo.
+
+**Info** lista o nome do arquivo, **Type** (tipo), **Size** (tamanho), **Dimensions** (dimensões), quando foi **Uploaded** (enviado), **Uploaded By** (enviado por) e **Used In** (usado em): cada projeto que usa o arquivo e o que nele usa o arquivo, como "Rooftop: 2 shots, 1 pitch deck". Em uma janela larga é um painel ao lado da imagem que fica aberto enquanto você passa pelos arquivos. No celular é um sheet.
+
+## Onde um arquivo é usado
+
+Antes de fazer uma limpeza, confira o que um arquivo está fazendo.
+
+- Um arquivo usado em dois ou mais projetos leva uma etiqueta no canto, como **Used in 3 projects**.
+- **Info** no visualizador lista cada projeto e o que usa o arquivo ali.
+- **Display** (exibição), depois o filtro **Used In**, restringe a grade: **This project only** (só este projeto), **Also elsewhere** (também em outros lugares), ou **Unattached** (sem vínculo) para arquivos que não estão em nenhum plano, slide ou outro item de nenhum projeto.
+
+**Display** também tem a ordenação (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), os filtros **Type** e **Status**, **Include Subfolders** (incluir subpastas), o **Aspect Ratio** (proporção) dos blocos e o **Date Format** (formato de data). No celular, Display é um botão na barra.
+
+## Exclusão
+
+Selecione os arquivos e pressione **Delete Selected (N)**, ou pressione `Delete`. Dentro de um projeto, o CineLog pergunta o que você quer dizer:
+
+- **Remove from this project** (remover deste projeto) tira os arquivos deste projeto. Eles ficam na biblioteca e onde mais forem usados.
+- **Delete file everywhere** (ou **Delete files everywhere**, excluir de todos os lugares) os exclui de todos os projetos, objetos e slides em que são usados.
+
+Para o proprietário do workspace, e para qualquer pessoa com acesso de edição à biblioteca, o diálogo também lista em **Used In** onde cada arquivo é usado, para você ver o que uma exclusão levaria embora antes de pressionar. **Remove from project (N)** na barra de seleção abre o mesmo diálogo com Remove já escolhido.
+
+Os outros membros só podem excluir um arquivo de todos os lugares enquanto nenhum outro projeto o usa e ele não está guardado em uma pasta do workspace. Caso contrário a opção fica acinzentada com o motivo, como "used in 1 other project", e **Remove from this project** é o caminho. Na visualização Workspace, fora de todos os projetos, não há projeto do qual remover, então uma exclusão ali é sempre uma exclusão de todos os lugares.
+
+### Recuperar um arquivo
+
+Um arquivo excluído de dentro de um projeto, e que só esse projeto usava, pode ser recuperado durante 30 dias. Abra a página **Updates** (atualizações) do projeto, encontre a exclusão e reverta-a: o arquivo volta para o projeto e para os planos em que estava. Undo (`Cmd / Ctrl + Z`) não traz arquivos de volta. Veja [Desfazer e Atualizações](/pt/undo).
+
+Um arquivo que você removeu de um projeto ainda está na biblioteca, então você pode adicioná-lo de novo por lá. Um arquivo excluído na visualização Workspace, ou excluído de todos os lugares enquanto outro projeto também o usava, não pode ser recuperado.
+
+## Compartilhamento
+
+O proprietário do workspace pode compartilhar partes da biblioteca com pessoas que não a têm por meio dos seus projetos.
+
+Na visualização **Workspace**, abra uma pasta no nível do workspace (fora de **Projects**) e pressione **Share** na barra de ferramentas, ou clique com o botão direito na pasta e escolha **Share**. Bem no topo da visualização Workspace, **Share** compartilha a biblioteca inteira. Para compartilhar um arquivo, selecione-o e pressione **Share (1)**, ou use **Share** no visualizador.
+
+No painel, escolha **View** (ver) ou **Edit** (editar), digite um nome, um e-mail ou uma função em **Add People or Roles** (adicionar pessoas ou funções), e escolha o resultado. **View** deixa que vejam os arquivos; **Edit** deixa que também os alterem e excluam. Compartilhar com uma função alcança todos que têm essa função em qualquer projeto do workspace, pelo tempo em que a tiverem. Cada pessoa ou função que você adicionou tem sua própria chave View / Edit e um botão **Remove Access** (remover acesso), e cada alteração é salva na hora em que você a faz.
+
+As pastas de projeto não são compartilhadas por aqui. Quem vê os arquivos de um projeto é definido pelas funções desse projeto: veja [Funções e acesso](/pt/guides/roles-and-access).
+
+## A mesma biblioteca nos seletores
+
+Você não precisa do Explorador de Mídia aberto para reutilizar um arquivo.
+
+- **Choose from Media Library** (escolher da biblioteca de mídia) em um espaço de PreVis vazio abre o diálogo de PreVis do plano na aba **Library** (biblioteca). Ela mostra a biblioteca inteira, começando na pasta do projeto. Escolha arquivos de qualquer pasta e pressione **Choose** (escolher): eles vão para o plano, e um arquivo de fora do projeto é adicionado ao projeto ao mesmo tempo.
+- O seletor de arquivos que abre quando você escolhe uma imagem em um [pitch deck](/pt/pitchdeck) tem a mesma chave **Project** / **Workspace** acima das pastas. Escolha em qualquer uma das visualizações e pressione **Choose**; um arquivo de outro lugar é adicionado ao projeto quando você o escolhe.
+
+<Aside type="tip">
+Um passo a passo de como reutilizar um arquivo, organizar pastas, fazer uma limpeza e compartilhar está em [A biblioteca de mídia do workspace](/pt/guides/media-library).
+</Aside>

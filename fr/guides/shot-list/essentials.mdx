@@ -1,65 +1,87 @@
 ---
-title: Essentiels
-lastUpdated: 2026-08-08
-description: "Construis un découpage technique à partir de zéro — trois façons d'ajouter des plans, comment fonctionne la numérotation, comment réorganiser et ce qui est supprimé quand tu enlèves un plan ou une scène."
+title: Les essentiels du Découpage Technique
+lastUpdated: 2026-12-08
+description: "Construis un découpage technique : ajoute des plans à la main, importe un tableur ou remplis la liste depuis le scénario ; comment fonctionne la numérotation, comment réorganiser et modifier, ce qui est supprimé quand tu enlèves un plan ou une scène, et Undo."
 ---
 
-Le découpage technique est l'endroit où vit la préproduction : chaque plan du scénario, dans l'ordre où tu prévois de les tourner. Cet article couvre les blocs de construction — ajouter des plans, le schéma de numérotation, la réorganisation et ce qui se passe quand tu supprimes des choses.
+Le découpage technique est l'endroit où vit la préproduction : chaque plan du scénario, dans l'ordre où tu prévois de les tourner. Cet article couvre les éléments de base : ajouter des plans, le système de numérotation, la réorganisation, la modification et ce qui se passe quand tu supprimes des choses.
 
-Ce guide suppose [Les bases](/fr/guides/introduction). Le vocabulaire clic-tap-glissement dans le découpage technique est le même que celui de toutes les autres listes de l'application.
+Ce guide suppose que tu as lu [Les bases](/fr/guides/introduction). Le vocabulaire clic, toucher, glisser du découpage technique est le même que dans toutes les autres listes de l'application.
 
-## Trois façons de remplir
+## Trois façons de remplir la liste
 
 Un nouveau projet te donne un découpage technique vide. Il y a trois façons de le remplir :
 
-- **Manuellement, un plan à la fois.** Clique sur le bouton `New Shot` à droite de la barre de menu supérieure (bureau), ou le bouton `+` dans la barre supérieure (téléphone). Les deux ouvrent une boîte de dialogue demandant à quel numéro de scène ajouter le plan.
-- **Raccourci clavier.** `Cmd / Ctrl + N` ouvre la même boîte de dialogue de numéro de scène, pré-remplie avec le numéro de scène le plus élevé. Sur une liste vide, elle saute la boîte de dialogue et crée le premier plan dans la scène 1.
-- **Populate from Script.** (remplir depuis le scénario) Ouvre le Logiciel de Scénario et appuie sur `Shift + P` (ou utilise son bouton Populate — le raccourci ne fait rien sur l'écran du découpage technique). Il scanne les en-têtes de scène du scénario (lignes comme `INT. CUISINE - JOUR`) et affiche un aperçu avant tout changement : Merge (fusionner) n'ajoute que les scènes pas encore dans ta liste, Replace (remplacer) efface la liste et la reconstruit à partir du scénario. Par défaut, il crée plusieurs plans suggérés par scène avec descriptions et types de plan ; choisis « scenes only » (scènes uniquement) pour un seul plan-marqueur par scène à la place. Les noms de lieu des en-têtes sont reportés sur les scènes. Sur l'offre gratuite, le remplissage s'arrête à la limite du projet de 25 scènes / 50 plans. Le résultat n'est jamais plus propre que ton scénario — des en-têtes mal formés donnent des scènes mal formées.
+- **À la main, un plan à la fois.** Dans la vue Linéaire, clique sur **New Shot** (nouveau plan) à droite de la barre supérieure (ordinateur et tablette), ou sur le `+` (**Add New Shot**) dans la barre de l'application (téléphone). Les deux ouvrent **Add New Shot** (ajouter un nouveau plan), qui demande le **Scene Number** (numéro de scène), prérempli avec ton numéro de scène le plus élevé. Tape un numéro qui n'existe pas encore pour créer une nouvelle scène. Active **Shift Scenes** (décaler les scènes) pour insérer une nouvelle scène à ce numéro et renuméroter les scènes suivantes. Clique ensuite sur **Add Shot** (ajouter le plan). Le raccourci clavier est `Cmd / Ctrl + N`. Sur une liste vide, il saute la boîte de dialogue et crée le premier plan dans la scène 1.
+- **Importer un tableur.** **Import** (importer), dans la même barre, lit un découpage technique au format Excel, CSV, TSV ou JSON. Voir [Importer un découpage technique](/fr/guides/shot-list/importing).
+- **Remplir depuis le scénario.** **Populate Shot List** (remplir le découpage technique), sur la page Dépouillement, construit une première passe à partir des scènes de ton scénario : un plan maître, les plans que le scénario demande, la couverture des personnages qui parlent. Voir [Remplissage automatique](/fr/guides/shot-list/populate). Son raccourci, `Cmd / Ctrl + Shift + P`, fonctionne dans le Logiciel de Scénario.
 
-La plupart des projets commencent avec Populate from Script comme première passe approximative, puis affinent manuellement.
+La plupart des projets commencent par un import ou un remplissage automatique comme première passe approximative, puis s'affinent à la main.
+
+Attention dans la vue Production : là, le bouton de la barre est **New Banner** (nouvelle bannière), sur téléphone comme sur ordinateur, et `Cmd / Ctrl + N` ajoute aussi une bannière, parce qu'un jour de production est un planning et que ce qu'on ajoute à un planning est un événement. Pour mettre un nouveau plan sur un jour, ajoute-le dans Linéaire puis attribue-lui le jour.
+
+Avec le forfait gratuit, un projet contient jusqu'à 50 plans et 25 scènes ; voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
 
 ## Numérotation des plans
 
-Les plans sont numérotés automatiquement. Trois formats sont disponibles dans les [Paramètres d'affichage](/fr/guides/shot-list/display-settings) :
+Les plans sont numérotés automatiquement. Trois formats sont disponibles sous **Shot Numbers** (numéros de plan) dans les [Paramètres d'affichage](/fr/guides/shot-list/display-settings) :
 
-- **US** — `1A`, `1B`, `2A`. Numéro de scène + lettre par plan dans la scène. Par défaut.
-- **EU** — `1.1`, `1.2`, `2.1`.
-- **UK** — `1`, `2`, `3`, `47`. Continu à travers le projet.
+- **US** : `1A`, `1B`, `2A`. Numéro de scène + lettre par plan dans la scène. Par défaut.
+- **EU** : `1.1`, `1.2`, `2.1`.
+- **UK** : `1`, `2`, `3`, `47`. Continu sur tout le projet.
 
-Les numéros et lettres se mettent à jour à la réorganisation. Si tu déplaces `1C` en haut de sa scène, la liste lit brièvement C, A, B avant de recalculer en A, B, C. N'écris pas la lettre d'un plan en t'attendant à ce qu'elle soit stable entre les déplacements.
+Les numéros et les lettres se mettent à jour à chaque réorganisation. Si tu déplaces `1C` en haut de sa scène, la liste affiche brièvement C, A, B avant de recalculer en A, B, C. Ne note pas la lettre d'un plan en comptant qu'elle reste stable d'un déplacement à l'autre.
 
-Changer de format change uniquement la façon dont les numéros sont affichés — cela ne modifie pas les plans sous-jacents, et tu peux revenir en arrière à tout moment.
+Changer de format change seulement la façon dont les numéros s'affichent. Cela ne modifie pas les plans eux-mêmes, et tu peux revenir en arrière à tout moment.
 
 ## Réorganiser les plans
 
-Fais glisser n'importe quel plan pour le déplacer. Le geste est le glissement universel des [Bases](/fr/guides/introduction#4-dragging-to-reorder) :
+Fais glisser n'importe quel plan pour le déplacer. Le geste est le glissement universel décrit dans [Les bases](/fr/guides/introduction#4-faire-glisser-pour-réorganiser) :
 
-- **Dans une scène** — fais glisser vers le haut ou vers le bas. Les lettres se recompactent.
-- **Entre les scènes** — fais glisser au-delà d'une limite de scène. Le numéro de scène du plan change pour correspondre à la destination ; les lettres se recompactent dans les scènes source et destination.
-- **Dans l'espace vide entre deux scènes** — le plan rejoint la fin de la scène au-dessus. Le glissement ne crée jamais de nouvelle scène ; pour en créer une, utilise la boîte de dialogue New Shot et tape un numéro de scène qui n'existe pas encore, ou utilise Populate from Script.
+- **Dans une scène :** fais glisser vers le haut ou vers le bas. Les lettres se recalculent.
+- **D'une scène à l'autre :** fais glisser au-delà d'une limite de scène. Le numéro de scène du plan change pour correspondre à la destination ; les lettres se recalculent dans la scène de départ et dans la scène d'arrivée.
+- **Dans l'espace entre deux scènes :** le plan rejoint la fin de la scène du dessus. Un glissement ne crée jamais de nouvelle scène ; pour en créer une, utilise **Add New Shot** et tape un numéro de scène qui n'existe pas encore, ou remplis depuis le scénario.
 
-La vue Production ajoute une règle de portée de scène pour les multi-sélections ; voir [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production).
+La vue Production ajoute une règle de périmètre de scène pour les sélections multiples ; voir [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production).
 
-## Éditer les champs de plan
+## Modifier les champs d'un plan
 
-Clique sur une cellule (bureau) ou tape pour étendre la ligne et tape un champ (mobile). Les champs sont sensibles au type : le numéro de plan ouvre une saisie de texte, jour et objectif sont des listes déroulantes, statut et prévisualisation sont des bascules ou boutons sélecteurs. Toutes les modifications sont sauvegardées automatiquement — pas de bouton Sauvegarder. Voir [Les bases](/fr/guides/introduction#2-editing-fields) pour les raccourcis clavier dans l'éditeur et les mises en garde de la sauvegarde automatique.
+**Ordinateur et tablette.** Clique sur une cellule et son éditeur s'ouvre à côté. L'éditeur s'adapte au champ :
 
-Les colonnes personnalisées que tu ajoutes dans les [Paramètres d'affichage](/fr/guides/shot-list/display-settings) apparaissent automatiquement aux côtés des colonnes intégrées.
+- Le jour et le numéro de scène sont des champs numériques avec un bouton **Confirm** (confirmer). Dans l'éditeur Day, `Return` confirme aussi, 0 retire le plan de son jour, et quand la scène compte plus d'un plan, **Apply to All Shots in Scene** (appliquer à tous les plans de la scène) leur donne à tous le même jour.
+- Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate et Aspect Ratio ouvrent une liste dans laquelle tu peux chercher. Tape dans **Search or add** (chercher ou ajouter) pour la filtrer, ou pour ajouter ce que tu as tapé comme nouvelle option. Tes propres options sont listées sous **Custom**, chacune avec un bouton de suppression. Clique à nouveau sur l'option cochée pour vider la cellule.
+- Description, Notes et les colonnes personnalisées sont du texte. Dans l'éditeur Description, `Esc` le ferme et remet le texte avec lequel il s'est ouvert.
+- Cast & Crew liste les personnes du projet sous forme de cases à cocher, regroupées par département.
+- Status, Sound et VFX s'activent et se désactivent d'un clic.
+
+Les autres éditeurs enregistrent au fur et à mesure ; il n'y a pas de bouton Save. Sur ordinateur, sous chaque éditeur de cellule, il y a une bande de couleurs pour la cellule et un bouton de suppression pour le plan.
+
+**Téléphone.** Touche un plan pour le déplier et voir toutes ses valeurs, puis touche deux fois une valeur pour la modifier dans un panneau. Choisir dans une liste enregistre et ferme le panneau tout de suite. Un panneau où tu tapes du texte se termine par **Cancel** (annuler) et **Save** (enregistrer), et seul Save enregistre ; Cancel, glisser le panneau vers le bas ou toucher en dehors abandonnent ce que tu as tapé. Tu peux aussi faire glisser le plan vers la gauche et toucher le crayon : cela ouvre **Edit Shot** (modifier le plan) avec tous les champs sur une seule page.
+
+Les colonnes personnalisées que tu ajoutes dans les [Paramètres d'affichage](/fr/guides/shot-list/display-settings) apparaissent à côté des colonnes intégrées, sur ordinateur et dans le plan déplié du téléphone.
 
 ## Supprimer
 
-Sur bureau, ouvre la boîte de dialogue d'édition du plan et utilise le bouton `Delete Shot`, ou sélectionne la ou les lignes et appuie sur `Delete` / `Backspace` — un bouton `Delete Selected` apparaît aussi dans la barre de sélection. Sur mobile, glisse la ligne du plan pour révéler l'action de suppression. La cascade dépend de ce que tu supprimes et où :
+Sur ordinateur, clique sur n'importe quelle cellule du plan et utilise le bouton de suppression en bas de son éditeur. Sur ordinateur et tablette, tu peux aussi sélectionner les lignes et appuyer sur `Delete` / `Backspace`. Tant que des lignes sont sélectionnées, la barre supérieure devient une barre de sélection avec **Delete Selected** (supprimer la sélection, avec le nombre), **Select All** (tout sélectionner) et **Unselect All** (tout désélectionner) ; `Esc` efface la sélection. Sur téléphone, fais glisser le plan vers la gauche et touche la corbeille, ou fais un appui long pour sélectionner des lignes et utilise **Delete Selected** dans la barre qui remplace la barre de l'application. **Edit Shot** a aussi un bouton de suppression en bas.
 
-- **Un seul plan en vue Linéaire** — le retire du projet. Si c'était le dernier plan de sa scène, la scène disparaît aussi (il n'y a pas d'état scène-vide).
-- **Un seul plan en vue Production** — le retire du planning de ce jour seulement. Le plan existe toujours dans Linéaire et peut être replanifié.
-- **Une scène en vue Linéaire** — supprime la scène et chaque plan dedans, partout. Supprimer une scène d'un jour de Production la retire du planning de ce jour seulement.
+La cascade dépend de ce que tu supprimes et de l'endroit :
 
-La boîte de dialogue de confirmation énonce toujours ce qui est sur le point de disparaître avant que tu valides. La sémantique complète de suppression à travers les vues est dans [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production).
+- **Un seul plan dans la vue Linéaire** est retiré du projet. Si c'était le dernier plan de sa scène, la scène part aussi (il n'existe pas d'état « scène vide »).
+- **Un seul plan dans la vue Production** est retiré du planning de ce jour seulement. Le plan existe toujours dans Linéaire et peut être replanifié.
+- **Une scène dans la vue Linéaire** supprime la scène et tous ses plans, partout. Retirer une scène d'un jour de Production l'enlève du planning de ce jour seulement.
+
+La boîte de dialogue de confirmation énonce toujours ce qui va disparaître avant que tu valides. Le détail complet de la suppression selon les vues se trouve dans [Linéaire vs Production](/fr/guides/shot-list/linear-vs-production).
+
+## Annuler et rétablir
+
+**Undo** (annuler) et **Redo** (rétablir) sont les deux boutons fléchés à l'extrémité gauche de la barre sur ordinateur et tablette, et les deux premières icônes de la barre de l'application sur téléphone. Ils sont là pour toute personne qui peut modifier le découpage technique, et grisés quand il n'y a rien à annuler ou à rétablir. Les touches sont `Cmd / Ctrl + Z` et `Cmd / Ctrl + Shift + Z` (`Ctrl + Y` fonctionne aussi sous Windows, Linux et Android). Ajouter, supprimer, déplacer et modifier des plans sont autant d'étapes que tu peux annuler, tout comme un import entier. Voir [Annuler et Mises à jour](/fr/undo).
 
 ## Si ça ne marche pas
 
-*« Les lettres de mes plans ont changé après que j'ai fait glisser. »* Attendu — les lettres sont recalculées après chaque réorganisation pour qu'elles restent dans l'ordre d'affichage.
+*« Les lettres de mes plans ont changé après un glissement. »* C'est normal : les lettres sont recalculées après chaque réorganisation pour rester dans l'ordre d'affichage.
 
-*« Populate from Script m'a donné un fouillis de scènes. »* Ouvre le scénario et nettoie les en-têtes de scène (`INT. / EXT. LIEU - HEURE`), puis relance.
+*« Populate m'a donné un fouillis de scènes. »* Ouvre le scénario et nettoie les en-têtes de scène (`INT. / EXT. LOCATION - TIME`), puis relance. Voir [Remplissage automatique](/fr/guides/shot-list/populate).
 
-*« J'ai supprimé le dernier plan d'une scène et toute la scène a disparu. »* Aussi attendu — il n'y a pas d'état scène-vide. Pour garder la scène, laisse un plan-marqueur dedans.
+*« J'ai supprimé le dernier plan d'une scène et toute la scène a disparu. »* C'est normal aussi : il n'existe pas d'état « scène vide ». Pour garder la scène, laisse-y un plan provisoire, ou fais Undo.
+
+*« Ma modification sur téléphone n'a pas été gardée. »* Un panneau où tu tapes du texte n'enregistre que quand tu touches **Save**. Le fermer d'un glissement abandonne la modification.

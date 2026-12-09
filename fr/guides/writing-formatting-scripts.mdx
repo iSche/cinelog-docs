@@ -1,98 +1,130 @@
 ---
-title: Écrire et formater des scénarios
-lastUpdated: 2026-08-08
-description: "Écris sur de vraies pages US Letter avec un formatage Fountain en direct : la page de titre, la façon dont la touche Entrée te fait passer d'un élément à l'autre, les sauts de page avec (MORE) et (CONT'D), le zoom, les analyses et l'export."
+title: Écriture et formatage de scénarios
+lastUpdated: 2026-12-08
+description: "Écris sur de vraies pages US Letter avec le formatage Fountain en direct : la page de titre, comment la touche Return te fait passer d'un élément à l'autre, les touches d'élément, le gras, l'italique et le souligné, la recherche de texte, Undo, les coupures de page avec (MORE) et (CONT'D), le zoom, les analyses et l'export."
 ---
 
-Ce guide suppose que tu connais [Les bases](/fr/guides/introduction). L'import a désormais son propre écran de vérification et son propre guide : [Importer des scénarios](/fr/guides/importing-scripts). Le verrouillage et les révisions sont traités dans [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
+Ce guide suppose [Les bases](/fr/guides/introduction). L'import a désormais son propre écran de vérification et son propre guide : [Importer des scénarios](/fr/guides/importing-scripts). Le verrouillage et les révisions sont dans [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
 
-Le Logiciel de Scénario écrit sur de vraies pages. Ce que tu vois, c'est une pile de cartes au format US Letter, en Courier 12 points, avec le numéro de page dans le coin supérieur droit et des sauts de page qui tombent exactement là où ils tomberont à l'impression. Les pages de l'éditeur et le PDF exporté proviennent de la même mise en page. La page que tu regardes est la page.
+Le Logiciel de Scénario écrit sur de vraies pages. Ce que tu vois est une pile de pages US Letter, en Courier 12 points, avec le numéro de page dans le coin supérieur droit et des coupures de page qui tombent exactement là où elles tomberont à l'impression. Les pages de l'éditeur et le PDF exporté proviennent de la même mise en page. La page que tu regardes est la page.
 
-Il n'y a pas non plus de bouton Sauvegarder. Chaque changement est enregistré sur ton appareil en environ une demi-seconde, puis synchronisé vers le cloud en arrière-plan.
+Il n'y a pas non plus de bouton Save. Chaque modification est enregistrée sur ton appareil en une demi-seconde environ et synchronisée vers le cloud en arrière-plan.
 
 ## La page de titre
 
-Chaque scénario commence par une page de titre, et tu la modifies directement sur place. Elle comporte huit champs : Titre, Crédit, Auteur, Source, Contact, Copyright, Date de version et Notes. Les champs vides affichent un texte indicatif grisé et n'impriment rien.
+Chaque scénario commence par une page de titre, et tu la modifies sur place. Elle a huit champs : Title, Credit, Author, Source, Contact, Copyright, Draft date et Notes (titre, mention, auteur, source, contact, copyright, date de la version et notes). Les champs vides affichent un texte indicatif grisé et n'impriment rien.
 
-`Tab` passe au champ suivant avec sa valeur présélectionnée, pour que tu puisses taper directement par-dessus. `Shift + Tab` revient en arrière. `Tab` sur le dernier champ te dépose dans le corps du scénario. Entrée à l'intérieur d'un champ ajoute une ligne dans ce champ, et chaque champ dispose d'un quota de lignes pour que la page de titre tienne toujours sur exactement une page.
+`Tab` passe au champ suivant avec sa valeur présélectionnée, pour que tu puisses taper directement par-dessus. `Shift + Tab` revient en arrière. `Tab` sur le dernier champ t'amène dans le corps du scénario. Return dans un champ ajoute une ligne à l'intérieur de ce champ, et chaque champ a un nombre de lignes limité pour que la page de titre tienne toujours sur une page exactement.
 
-Un nouveau document arrive avec un petit scénario de départ et une page de titre pré-remplie, ton nom figurant déjà dans le champ Auteur. Tape par-dessus tout ce que tu veux.
+Un nouveau document arrive avec un petit scénario de départ et une page de titre préremplie, avec ton nom déjà dans le champ Author. Tape par-dessus ce que tu veux.
 
 ## Écrire un scénario
 
-CineLog utilise les conventions **Fountain** sous le capot, mais tu n'as pas besoin de connaître Fountain pour écrire. Tape naturellement : l'éditeur classe chaque ligne au fur et à mesure.
+CineLog utilise les conventions **Fountain** en coulisses, mais tu n'as pas besoin de connaître Fountain pour écrire. Tape naturellement et l'éditeur classe chaque ligne au fur et à mesure.
 
-La touche Entrée assure l'essentiel des déplacements entre les éléments :
+La touche Return fait l'essentiel des passages d'un élément à l'autre :
 
-- Après un en-tête de scène, Entrée donne une action.
-- Après un nom de personnage, Entrée donne un dialogue.
-- Après un dialogue, Entrée donne **encore du dialogue** : une réplique s'étoffe donc paragraphe par paragraphe. Pour terminer la réplique, appuie de nouveau sur Entrée sur la ligne vide, et elle se transforme en action sur place. La sortie d'une réplique, c'est donc Entrée, Entrée.
-- Après une transition, Entrée donne un en-tête de scène.
-- `Shift + Return` casse une ligne à l'intérieur du même élément.
+- Après un en-tête de scène, Return te donne de l'action.
+- Après un nom de personnage, Return te donne du dialogue.
+- Après un dialogue, Return te donne **encore du dialogue**, donc une réplique grandit paragraphe par paragraphe. Pour terminer la réplique, appuie de nouveau sur Return sur la ligne vide, et elle devient de l'action sur place. La sortie d'une réplique, c'est donc Return, Return.
+- Après une transition, Return te donne un en-tête de scène.
+- `Shift + Return` fait un retour à la ligne à l'intérieur du même élément.
 
 ### Éléments Fountain
 
 Tu peux aussi forcer n'importe quel élément avec les caractères de syntaxe de Fountain :
 
 - **En-têtes de scène** : commence une ligne par `INT.` ou `EXT.`, ou force-en un avec un point initial (`.`).
-- **Action** : le texte standard est de l'action. Force-la avec un point d'exclamation initial (`!`).
+- **Action** : le texte ordinaire est de l'action. Force-la avec un point d'exclamation initial (`!`).
 - **Personnages** : tape le nom en MAJUSCULES, ou force-le avec une arobase initiale (`@`).
 - **Dialogue** : tape sur la ligne qui suit un nom de personnage.
-- **Parenthèses** : entoure le texte de parenthèses `(comme ceci)`.
-- **Transitions** : terminaisons standard en MAJUSCULES comme `CUT TO:`, ou force-en une avec un `>` initial.
-- **Texte centré** : `> Centrer ce texte <`.
+- **Parenthèses** : mets le texte entre parenthèses `(comme ceci)`.
+- **Transitions** : les fins classiques en MAJUSCULES comme `CUT TO:`, ou force-en une avec un `>` initial.
+- **Texte centré** : `> Centre ce texte <`.
 - **Emphase** : `*italique*`, `**gras**`, `_souligné_`.
 
-Pas encore pris en charge dans l'éditeur : le dialogue double (`^`), les boneyards (`/* */`), les sections (`#`) et synopsis (`=`), et les notes en ligne (`[[ ]]`).
+Pas encore pris en charge dans l'éditeur : le double dialogue (`^`), les boneyards (`/* */`), les sections (`#`) et les synopsis (`=`), ainsi que les notes en ligne (`[[ ]]`). Un fichier Fountain que tu importes, c'est une autre histoire : là, une ligne de section qui contient un en-tête de scène devient cet en-tête de scène. Voir [Importer des scénarios](/fr/guides/importing-scripts#ce-que-contient-un-fichier-fountain).
 
-### Raccourcis de remplacement manuel
+### Définir l'élément toi-même
 
-Quand la détection se trompe, définis toi-même le type d'élément :
+Quand la détection se trompe, définis toi-même le type d'élément. Sur un ordinateur ou une tablette, une colonne de boutons se trouve à gauche de la page. Place le curseur sur la ligne et clique sur **Scene Heading** (en-tête de scène), **Action**, **Character** (personnage), **Parenthetical** (parenthèse), **Dialogue**, **Transition**, **Lyrics** (paroles) ou **Centered** (centré). Dans une fenêtre étroite, les boutons portent des noms plus courts.
 
-- `Cmd / Ctrl + 1` : En-tête de scène
-- `Cmd / Ctrl + 2` : Personnage
-- `Cmd / Ctrl + 3` : Dialogue
-- `Cmd / Ctrl + 4` : Action
-- `Cmd / Ctrl + 5` : Parenthèse
+Chaque bouton a une touche, avec `Cmd / Ctrl` maintenu, numérotée dans l'ordre où les boutons descendent la colonne, qui est l'ordre dans lequel un scénario se déroule :
+
+- `Cmd / Ctrl + 1` : Scene Heading
+- `Cmd / Ctrl + 2` : Action
+- `Cmd / Ctrl + 3` : Character
+- `Cmd / Ctrl + 4` : Parenthetical
+- `Cmd / Ctrl + 5` : Dialogue
 - `Cmd / Ctrl + 6` : Transition
-- `Cmd / Ctrl + 7` : Paroles
-- `Cmd / Ctrl + E` : Centré
+- `Cmd / Ctrl + 7` : Lyrics
+- `Cmd / Ctrl + E` : Centered
+
+Laisse la souris sur un bouton et sa touche s'affiche à côté. Ces touches ont changé dans la version 2.0.0. Si tes mains connaissent les anciennes (`2` Character, `3` Dialogue, `4` Action, `5` Parenthetical), tu peux les remettre dans la liste Keyboard Shortcuts (raccourcis clavier) : [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts#remettre-les-anciennes-touches-du-scénario) explique comment faire.
+
+`Cmd / Ctrl + Alt + T` (Color Theming) teinte chaque type d'élément dans sa propre couleur sur la page, ce qui rend un mauvais élément facile à repérer. Appuie de nouveau pour désactiver les couleurs.
+
+## Gras, italique et souligné
+
+Sélectionne quelques mots et clique sur **Bold** (gras), **Italic** (italique) ou **Underline** (souligné) dans la colonne de boutons, ou appuie sur `Cmd / Ctrl + B`, `Cmd / Ctrl + I` ou `Cmd / Ctrl + U`. Sans sélection, c'est le mot où se trouve le curseur qui est formaté. Appuie de nouveau sur le même bouton ou la même touche pour retirer la mise en forme, sur toute la sélection ou sur une partie seulement.
+
+La mise en forme est enregistrée avec le scénario sous forme de marques Fountain, donc elle reste après la fermeture de l'application, parvient à tes collaborateurs et ressort dans les exports PDF et Fountain. Les noms de personnages, la page de titre et les scènes omises ne prennent pas de mise en forme.
+
+## Rechercher du texte
+
+Appuie sur `Cmd / Ctrl + F` et une barre de recherche s'ouvre au-dessus de la page. Tape un mot ou une expression, et la barre surligne chaque occurrence et les compte, par exemple "3 of 17" (3 sur 17). Appuie sur `Enter` ou `Cmd / Ctrl + G` pour l'occurrence suivante, et sur `Shift + Enter` ou `Cmd / Ctrl + Shift + G` pour la précédente. `Esc` ferme la barre et remet le curseur là où il était.
+
+La recherche ignore la casse, les accents, la ponctuation et les marques Fountain de gras et d'italique, donc tu n'as pas besoin de taper une ligne à l'identique. Elle saute la page de titre et les scènes omises. Plus de détails sur la page [Logiciel de Scénario](/fr/scripteditor#rechercher-du-texte).
+
+## Undo et Redo
+
+**Undo** (annuler) et **Redo** (rétablir) sont les deux premiers boutons à l'extrémité gauche de la barre de menu supérieure, et `Cmd / Ctrl + Z` et `Cmd / Ctrl + Shift + Z` font la même chose. Maintiens la touche et elle continue d'avancer pas à pas. Une modification faite dans le Logiciel de Scénario peut aussi être annulée plus tard depuis Updates (mises à jour). Voir [Annuler et Mises à jour](/fr/undo).
 
 ## Comment les pages se coupent
 
-Une page contient 54 lignes, le nombre standard de l'industrie. Quand un paragraphe ne tient pas, il se coupe à la dernière phrase qui rentre et le reste continue au verso, au lieu que le paragraphe entier saute à la page suivante. Une réplique qui se poursuit après la coupure imprime **(MORE)** en bas et répète le nom du personnage avec **(CONT'D)** en haut, et CineLog conserve au moins deux lignes de chaque côté d'une coupure pour que tu n'aies jamais de ligne isolée.
+Une page contient 54 lignes, le nombre standard du métier. Quand un paragraphe ne tient pas, il se coupe à la dernière phrase qui tient et le reste continue au verso, au lieu que tout le paragraphe saute à la page suivante. Une réplique qui continue après la coupure imprime **(MORE)** en bas et répète le nom du personnage avec **(CONT'D)** en haut, et CineLog garde au moins deux lignes de chaque côté d'une coupure pour que tu n'aies jamais de ligne isolée.
 
-L'éditeur, le compteur de pages et le PDF exporté tournent tous sur cette même mise en page : ils ne peuvent donc pas se contredire.
+L'éditeur, le compteur de pages et le PDF exporté reposent tous sur cette seule mise en page, donc ils ne peuvent pas se contredire.
 
 ## Zoom
 
-Le groupe de zoom se trouve au milieu de la barre de menu supérieure : moins, le pourcentage actuel, plus. Le zoom va de 50 % à 200 % par paliers de 25 %, et cliquer sur le pourcentage réinitialise à la largeur de la fenêtre. `Cmd / Ctrl + =` et `Cmd / Ctrl + -` zooment et dézooment, `Cmd / Ctrl + 0` ajuste à la largeur, et `Cmd / Ctrl + molette` ou un pincement font la même chose au niveau du pointeur. Le zoom met à l'échelle la page entière : les lignes se coupent donc toujours aux mêmes caractères quel que soit le niveau, et le nombre de pages ne bouge jamais parce que tu as zoomé.
+Le groupe de zoom se trouve au milieu de la barre de menu supérieure : moins, le pourcentage actuel, plus. Le zoom va de 50 % à 200 % par pas de 25 %, et un clic sur le pourcentage revient à l'ajustement à la largeur de la fenêtre. `Cmd / Ctrl + =` et `Cmd / Ctrl + -` zooment et dézooment d'un pas, `Cmd / Ctrl + 0` affiche la page à 100 %, et `Cmd / Ctrl + Alt + 0` ajuste à la largeur, comme un clic sur le pourcentage. `Cmd / Ctrl + molette` ou un pincement zoome aussi. Le zoom met à l'échelle la page entière, donc les lignes reviennent toujours à la ligne aux mêmes caractères quel que soit le niveau, et le nombre de pages ne bouge jamais parce que tu as zoomé.
 
 ## Analyses
 
-La barre latérale d'analyses tient des totaux à jour pendant que tu écris : le nombre de pages en huitièmes de scénario (par exemple 12 3/8), les scènes, les lignes, les mots et les caractères. Sélectionne du texte et deux lignes supplémentaires apparaissent, indiquant le nombre de caractères de la sélection et sa taille en huitièmes de page. C'est le moyen le plus rapide de répondre à « quelle est la longueur de cette scène », parce que le huitième de page est l'unité que parle le plan de travail.
+La barre latérale d'analyses tient des totaux en direct pendant que tu écris : le nombre de pages en huitièmes de page (par exemple 12 3/8), les scènes, les lignes, les mots et les caractères. Sélectionne du texte et deux lignes de plus apparaissent, avec le nombre de caractères de la sélection et sa taille en huitièmes de page. C'est le moyen le plus rapide de répondre à « quelle est la longueur de cette scène », parce que le huitième de page est l'unité que parle le plan de travail.
 
-## Écrire sur téléphone
+## Écrire sur un téléphone
 
-L'éditeur téléphone est un véritable éditeur, pas une visionneuse. Le scénario se recompose à la taille de l'écran dans un corps de lecture confortable au lieu de rétrécir une page Letter, et de fins séparateurs intitulés **PAGE 7** marquent exactement l'endroit où les pages imprimées se coupent. Les numéros de page correspondent à ceux du bureau et du PDF, parce qu'ils proviennent de la même pagination.
+L'éditeur du téléphone est un éditeur complet, pas une visionneuse. Le scénario se recompose à la taille de l'écran, à une taille de lecture confortable, au lieu de rétrécir une page Letter, et de fins séparateurs marqués **PAGE 7** indiquent exactement où les pages imprimées se coupent. Les numéros de page correspondent à ceux de l'ordinateur et du PDF, parce qu'ils viennent de la même pagination.
 
 ## Exporter
 
-Clique sur **Export**, le premier bouton de la barre de menu supérieure. Choisis un format :
+Clique sur **Export** près de l'extrémité gauche de la barre de menu supérieure, après Undo et Redo. La boîte de dialogue **Export Script** (exporter le scénario) s'ouvre. Choisis un **Format** :
 
-- **PDF Document (.pdf)** — paginé et formaté aux normes de l'industrie, avec des coupures exactement là où l'éditeur les place.
-- **Fountain Script (.fountain)** — balisage en texte brut pour une compatibilité maximale.
-- **FDX (.fdx)** — pour transférer le scénario vers un autre logiciel de production.
-- **Plain Text (.txt)** — une simple copie de lecture.
-- **JSON Data (.json)** — données structurées pour les intégrations et l'outillage personnalisé.
-- **Scene Report (.csv)** — une liste de scènes en tableau pour les feuilles de calcul.
+- **PDF Document (.pdf)** : paginé et formaté aux normes du métier, avec des coupures exactement là où l'éditeur coupe.
+- **Fountain Script (.fountain)** : un balisage en texte brut pour une compatibilité maximale.
+- Le format `.fdx`, pour faire passer le scénario dans d'autres logiciels d'écriture et de production.
+- **Plain Text (.txt)** : une simple copie de lecture.
+- **JSON Data (.json)** : des données structurées pour les intégrations et les outils sur mesure.
+- **Scene Report (.csv)** : une liste des scènes en tableau, pour les tableurs.
 
-Sur un scénario verrouillé avec une série de révisions ouverte, le PDF gagne deux options : **Revised pages only** (pages révisées uniquement) exporte la page de titre plus les pages que la série en cours a touchées, c'est-à-dire l'ensemble qu'une production distribue réellement, et **Revision paper color** (couleur du papier de révision) remplit chaque page révisée de sa couleur de révision. Laisse la couleur désactivée si tu imprimes sur du vrai papier de couleur. Voir [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
+Le gras, l'italique et le souligné ressortent dans le PDF et dans le fichier Fountain.
+
+Un PDF peut porter un filigrane. Active **Burn in a Recipient** (incruster un destinataire) pour imprimer un nom en diagonale au milieu de chaque page, afin qu'une copie qui fuite puisse être tracée. **Fill From Cast & Crew** (remplir depuis Casting et Équipe) choisit un nom parmi les personnes du projet, ou tape-le dans **Watermark Text** (texte du filigrane). **Watermark Date** (date du filigrane) ajoute la date d'export sur une deuxième ligne sous le nom.
+
+Sur un scénario verrouillé avec une série de révisions ouverte, le PDF gagne deux options de plus : **Revised Pages Only** (pages révisées uniquement) exporte la page de titre plus les pages touchées par la série en cours, c'est-à-dire le jeu qu'une production diffuse réellement, et **Revision Paper Color** (couleur du papier de révision) remplit chaque page révisée de sa couleur de révision. Laisse la couleur désactivée quand tu imprimes sur du vrai papier de couleur. Voir [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
 
 ## Si ça ne marche pas
 
-*Entrée ne me fait pas sortir du dialogue.* Appuie deux fois : une fois pour ouvrir une ligne de continuation vide, une fois de plus pour transformer cette ligne en action.
+*Return ne me sort pas du dialogue.* Appuie deux fois : une fois pour ouvrir une ligne de continuation vide, une fois de plus pour transformer cette ligne en action.
 
-*Le nombre de pages diffère de celui de mon ancienne version.* CineLog pagine à 54 lignes par page, le nombre standard de l'industrie, avec une vraie coupure des paragraphes. Les estimations d'avant la v1.5.0 utilisaient un calcul plus approximatif.
+*`Cmd / Ctrl + 2` donne de l'action, pas un personnage.* Les touches d'élément ont changé dans la version 2.0.0 pour suivre l'ordre de la page. Tu peux remettre les anciennes : voir [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts#remettre-les-anciennes-touches-du-scénario).
+
+*`Cmd / Ctrl + I` n'importe plus.* C'est Italic. L'import, c'est `Cmd / Ctrl + Shift + I`, ou le bouton **Import**.
+
+*Le gras ne s'applique pas à un nom de personnage.* Les noms de personnages ne prennent ni gras, ni italique, ni souligné. Formate plutôt le dialogue ou l'action.
+
+*Le nombre de pages est différent de celui de mon ancienne version.* CineLog pagine à 54 lignes par page, le nombre standard du métier, avec une vraie coupure des paragraphes. Les estimations d'avant la v1.5.0 utilisaient un calcul plus approximatif.
 
 *Je ne peux pas taper dans une scène marquée OMITTED.* C'est une scène omise sur un scénario verrouillé. Restaure-la d'abord. Voir [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).

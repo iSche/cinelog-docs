@@ -1,84 +1,98 @@
 ---
-title: Vista Lineare vs Vista Produzione
-lastUpdated: 2026-07-11
-description: "Due viste sulle stesse inquadrature — ordine di sceneggiatura vs ordine giorno di ripresa. Copre la regola di split di scena parziale, banner, selezione scene-scoped, selezione di intestazione scena, sincronizzazione tra viste e come l'eliminazione differisce tra le due viste."
+title: Vista Lineare vs vista Produzione
+lastUpdated: 2026-12-08
+description: "Due viste sulle stesse inquadrature: ordine della sceneggiatura e ordine dei giorni di riprese. Come cambiare vista, la regola di divisione parziale delle scene, la selezione limitata alla scena, i banner, come le due viste si aggiornano a vicenda, come cambia l'eliminazione tra l'una e l'altra, e l'esportazione in PDF."
 ---
 
-Lineare e Produzione sono due viste delle stesse inquadrature. Lineare è in ordine di sceneggiatura — il modo in cui regista e segretario di edizione la leggono. Produzione è in ordine di giorno di ripresa — il modo in cui l'Aiuto Regista pianifica il programma. Tutto il resto in questa guida riguarda le differenze.
+Lineare e Produzione sono due viste delle stesse inquadrature. La vista Lineare segue l'ordine della sceneggiatura, come la leggono il regista e la segretaria di edizione. La vista Produzione segue l'ordine dei giorni di riprese, come l'aiuto regista pianifica il calendario. Tutto il resto di questa guida riguarda le differenze.
 
-Questa guida assume [Le basi](/it/guides/introduction) e [Le basi della lista delle inquadrature](/it/guides/shot-list/essentials).
+Questa guida presuppone [Le basi](/it/guides/introduction) e [Fondamenti della lista delle inquadrature](/it/guides/shot-list/essentials).
 
 ## Cambiare vista
 
-Usa la barra di navigazione a sinistra: clicca **Linear Shot List** per la vista lineare, o una delle voci **Production day N** sotto di essa per un giorno di produzione. Su telefono, usa invece la navigazione inferiore. `Shift + L` non cambia vista — alterna il layout delle colonne (fit ↔ scroll) all'interno di ciascuna vista, utile quando vuoi vedere più colonne contemporaneamente.
+Su desktop e tablet, usa la sidebar: clicca su **Linear Shot List** per la vista lineare, oppure su una delle voci **Production day** sotto di essa, una per ogni giorno, per un giorno di produzione.
 
-Lineare mostra ogni inquadratura del progetto; Produzione mostra solo le inquadrature assegnate a un giorno di ripresa. Per le inquadrature pianificate, entrambe le viste mostrano la stessa inquadratura — le modifiche fatte in una appaiono nell'altra immediatamente.
+Sul telefono, la barra flottante in fondo alla lista ha **Linear** e **Production**. In Production, un secondo pulsante accanto mostra il giorno in cui ti trovi. Toccalo per scegliere un altro giorno da **Select Day** (seleziona giorno), che elenca ogni giorno con il suo numero di inquadrature, e con la data quando l'ordine del giorno di quella giornata ne ha una.
 
-## La regola di split di scena parziale (solo Produzione)
+`Shift + L` non cambia vista. Fa passare le colonne dall'adattarsi alla finestra allo scorrere in orizzontale, in entrambe le viste, il che aiuta quando vuoi vedere più colonne insieme.
 
-In vista Produzione riorganizzerai le inquadrature per giorno di ripresa. La maggior parte delle volte sposterai interi blocchi di scena. Ma se sposti *parte* di una scena in un giorno diverso, CineLog suddivide la scena alla sorgente: le inquadrature spostate diventano un segmento separato alla destinazione, e le inquadrature non spostate restano dove erano sotto un'intestazione separata. Entrambi i segmenti appartengono ancora narrativamente alla stessa scena, ma sono pianificati indipendentemente.
+La vista Lineare mostra ogni inquadratura del progetto. La vista Produzione mostra solo le inquadrature assegnate a un giorno di riprese. Per le inquadrature pianificate, le due viste mostrano la stessa inquadratura, e le modifiche fatte in una compaiono subito nell'altra.
 
-Questo è l'unico modo in cui la programmazione può rappresentare "abbiamo girato metà della scena 14 martedì e l'altra metà venerdì". Può sembrare un bug la prima volta che succede; non lo è.
+## La regola di divisione parziale delle scene (solo Produzione)
 
-## Selezionare in vista Produzione
+Nella vista Produzione riorganizzi le inquadrature per giorno di riprese. Il più delle volte sposti interi blocchi di scena. Ma se trascini *una parte* di una scena in un altro punto della giornata, prima dell'intestazione di un'altra scena o dopo un'altra scena, CineLog divide la scena: le inquadrature spostate ricevono una propria intestazione nel punto in cui le hai rilasciate, e quelle non spostate restano dov'erano, sotto l'intestazione originale. Entrambe le parti appartengono ancora alla stessa scena, ma sono pianificate in modo indipendente. Un banner rilasciato tra due inquadrature di una scena la divide allo stesso modo. Vedi [Banner](#banner).
 
-La vista Produzione applica una regola di scope di scena alla selezione multipla per proteggere il raggruppamento per giorno di ripresa:
+È così che il programma mostra "giriamo la prima metà della scena 14 al mattino e il resto dopo pranzo". La prima volta può sembrare un bug, ma non lo è.
 
-- Puoi selezionare qualsiasi sottoinsieme di inquadrature **all'interno di una singola scena**.
-- Puoi selezionare uno o più **interi** blocchi di scena (con le loro intestazioni).
-- **Non puoi** mescolare selezioni parziali da scene diverse.
+Per girare parte di una scena in un altro giorno, assegna a quelle inquadrature l'altro giorno nel campo Day. La scena compare allora in entrambi i giorni, con le inquadrature che ciascun giorno ha.
 
-Mentre trascini, lo spazio di rilascio scatta allo slot valido più vicino — una posizione non valida non viene mai offerta, quindi non c'è ritorno di scatto al rilascio.
+## Selezionare nella vista Produzione
 
-**La vista Lineare non ha tale restrizione.** Mischia liberamente.
+La vista Produzione mantiene una selezione multipla dentro un solo blocco di scena, per proteggere il raggruppamento dei giorni di riprese:
+
+- Puoi selezionare qualsiasi insieme di inquadrature **dentro un singolo blocco di scena**.
+- Selezionare un'intestazione di scena seleziona tutto il suo blocco, intestazione e inquadrature. Selezionare tutte le inquadrature di un blocco seleziona anche la sua intestazione.
+- Una volta selezionato qualcosa, le righe degli altri blocchi di scena si attenuano e non possono unirsi. I **banner** sono l'eccezione: un banner può unirsi a qualsiasi selezione.
+- **Select All** (seleziona tutto) nella barra di selezione prende l'intera giornata. Puoi eliminare quella selezione, ma non trascinarla.
+
+Le due parti di una scena divisa contano come due blocchi. Su desktop e tablet, `Shift` + clic può selezionare un intervallo che attraversa entrambe le parti di una scena divisa. Come con Select All, quella selezione si può eliminare ma non trascinare.
+
+Mentre trascini, uno spazio si apre solo dove la selezione può atterrare. Una posizione non valida non viene mai offerta, quindi al rilascio non c'è alcun ritorno indietro.
+
+**La vista Lineare non ha questa restrizione.** Combina liberamente: lì solo le intestazioni di scena non si possono selezionare.
 
 ### Selezionare un'intera scena
 
-In vista Produzione, seleziona l'intestazione di scena — questo seleziona l'intera scena. In vista Lineare, le intestazioni di scena non possono essere selezionate; seleziona invece le inquadrature stesse. Trascina qualsiasi riga selezionata e l'intero blocco di scena si muove insieme.
+Nella vista Produzione, seleziona l'intestazione di scena: così selezioni tutto il suo blocco. Nella vista Lineare le intestazioni di scena non si possono selezionare: seleziona invece le inquadrature stesse. Trascina una qualsiasi riga selezionata e l'intero blocco si sposta insieme.
 
 ## Banner
 
-I banner sono righe non-inquadratura che marcano pause pasto, spostamenti di compagnia, wrap o altri marcatori di programmazione. Esistono solo in vista Produzione.
+I banner sono righe che non sono inquadrature e che segnano pause pasto, spostamenti di location, fine riprese o altri riferimenti del programma. Ogni banner ha un tipo (Lunch, Crew Call, Company Move e altri), un titolo e un colore. Esistono solo nella vista Produzione.
 
-- **Aggiungere un banner.** In Produzione, `Cmd / Ctrl + N` aggiunge un banner invece di un'inquadratura (le scorciatoie da tastiera funzionano sui layout desktop e tablet, non sui telefoni). Oppure usa l'azione **+ Aggiungi banner** della programmazione dell'ordine del giorno — aggiunge allo stesso giorno di produzione, tra scene intere.
-- **Spostare un banner.** Stesso meccanismo di drag delle inquadrature.
-- **Eliminare un banner.** Tasto destro → Elimina.
+- **Aggiungere un banner.** Su desktop e tablet, clicca su **New Banner** nella barra: il banner arriva a metà delle righe visibili sullo schermo. `Cmd / Ctrl + N` ne aggiunge uno alla fine della giornata. Sul telefono, tocca `+` nella barra dell'app per aprire **New Banner**, imposta tipo, titolo e colore e tocca **Add Banner**: va in cima alla giornata. Puoi anche usare **Add Banner** (`+`) nel programma dell'ordine del giorno, che aggiunge un banner in cima allo stesso giorno di produzione.
+- **Modificare un banner.** Su desktop e tablet, clicca sul banner per cambiarne tipo, titolo e colore. Sul telefono, fai un doppio tocco, oppure scorrilo verso sinistra e tocca la matita. Lo sheet **Banner** termina con **Cancel** e **Save**.
+- **Spostare un banner.** Stessa meccanica di trascinamento delle inquadrature.
+- **Eliminare un banner.** Su desktop, clicca sul banner e usa il pulsante **Delete Banner** nel suo editor. Su desktop e tablet puoi anche selezionarlo e premere `Delete` / `Backspace`. Sul telefono, scorrilo verso sinistra e tocca il cestino, oppure usa l'icona del cestino in cima al suo sheet **Banner**.
 
-Inserire un banner a metà scena suddivide la scena circostante al banner: le inquadrature sopra restano sotto l'intestazione originale, le inquadrature sotto ottengono una nuova intestazione inserita sopra di loro. Eliminare un banner che si trova tra due segmenti della stessa scena li fonde di nuovo in uno.
+Inserire un banner a metà scena divide la scena circostante in corrispondenza del banner: le inquadrature sopra restano sotto l'intestazione originale, quelle sotto ricevono una nuova intestazione inserita sopra di loro. Eliminare un banner che si trova tra due parti della stessa scena le riunisce in una sola.
 
-## Sincronizzazione tra viste
+## Sincronizzazione tra le viste
 
-Le modifiche e i riordini sono immediati e bidirezionali all'interno della stessa vista, ma le due viste si aggiornano a vicenda in modo leggermente diverso:
+Le modifiche compaiono subito in entrambe le viste, ma le due viste si aggiornano a vicenda in modo leggermente diverso:
 
-- Modifica la descrizione di un'inquadratura in Lineare → la stessa modifica è visibile in Produzione.
-- Aggiungi un'inquadratura in Lineare → appare in Produzione una volta che la assegni a un giorno.
-- Riordina in Lineare → **non** cambia la programmazione di Produzione; la programmazione ha il suo ordine.
-- Riordina in Produzione → cambia solo la programmazione, non l'ordine di sceneggiatura in Lineare.
+- Modifichi la descrizione di un'inquadratura in Lineare → la stessa modifica è visibile in Produzione.
+- Aggiungi un'inquadratura in Lineare → compare in Produzione quando la assegni a un giorno.
+- Riordini in Lineare → il programma di Produzione **non** cambia. Il programma ha un ordine suo.
+- Riordini in Produzione → cambia solo il programma, non l'ordine della sceneggiatura in Lineare.
 
-## L'eliminazione differisce tra le viste
+## L'eliminazione cambia tra le viste
 
-Questo confonde i nuovi utenti:
+Qui i nuovi utenti inciampano:
 
-- **Eliminare in Lineare** rimuove l'inquadratura dal progetto interamente. Scompare anche da ogni giorno di Produzione.
-- **Eliminare in Produzione** rimuove l'inquadratura dalla programmazione solo per quel giorno. L'inquadratura esiste ancora in Lineare e può essere ripianificata più tardi.
+- **Eliminare in Lineare** rimuove del tutto l'inquadratura dal progetto. Sparisce anche da ogni giorno di Produzione. La conferma lo dice: "Delete this shot from every list and production day?" (eliminare questa inquadratura da ogni lista e giorno di produzione?).
+- **Eliminare in Produzione** rimuove l'inquadratura solo dal programma di quel giorno. L'inquadratura esiste ancora in Lineare e può essere ripianificata in seguito.
 
-Quindi "elimina in Lineare" significa *rimuovi*; "elimina in Produzione" significa *deprogramma*.
+Quindi "eliminare in Lineare" significa *rimuovere*, mentre "eliminare in Produzione" significa *togliere dal programma*.
 
-## L'esportazione PDF si adatta alla vista
+## L'esportazione in PDF si adatta alla vista
 
-`Cmd / Ctrl + P` esporta la vista attiva in PDF. Il rendering è locale — nessun upload, nessun render lato server.
+**Export** nella barra, oppure `Cmd / Ctrl + P`, apre **Export Shot List**. Parte dalla vista in cui ti trovi, e **Shot List Type** passa da **Linear** a **Production**. Il PDF viene creato sul tuo dispositivo: non viene caricato nulla.
 
-- **Da Lineare** — un PDF dell'intera lista, raggruppato per scena in ordine di sceneggiatura. Utile per il segretario di edizione.
-- **Da Produzione** — un PDF di un singolo giorno: inserisci il numero del giorno nella finestra di esportazione e il PDF contiene solo le inquadrature di quel giorno. Per esportare più giorni, esegui l'esportazione una volta per giorno. Utile per l'Aiuto Regista.
+- **Linear:** un PDF di tutta la lista, raggruppata per scena nell'ordine della sceneggiatura. Utile per la segretaria di edizione.
+- **Production:** un PDF di un solo giorno. Inserisci il numero del giorno sotto **Day** (**Production Day** sul telefono) e il PDF contiene solo le inquadrature di quel giorno. Per esportare più giorni, esegui l'esportazione una volta per giorno. Utile per l'aiuto regista.
 
-I media grandi sulle inquadrature vengono ridimensionati prima dell'esportazione.
+Le immagini PreVis grandi vengono ridotte prima dell'esportazione.
 
-## Se non funziona
+Ogni PDF di lista delle inquadrature, storyboard, Script AV e piano di lavorazione stampa nell'intestazione il momento in cui è stato creato, come `Exported 8/8/26 02:45 PM`, negli stessi formati di data e ora impostati nel resto dell'app. Su un set dove girano tre versioni dello stesso documento, quella riga è il modo in cui la troupe capisce qual è quella attuale.
 
-*"La mia scena si è suddivisa quando ne ho ripianificato una parte."* È la regola di split di scena parziale. Sposta l'intero blocco di scena per evitare la suddivisione.
+## Se qualcosa non funziona
 
-*"Non riesco a trascinare la mia selezione multipla in vista Produzione."* La tua selezione probabilmente attraversa più scene. O restringila a una singola scena, o seleziona interi blocchi di scena (con le loro intestazioni).
+*"La mia scena si è divisa quando ne ho ripianificato una parte."* È la regola di divisione parziale delle scene. Sposta l'intero blocco di scena per evitare la divisione.
 
-*"Ho eliminato un'inquadratura in Produzione ma è tornata."* La stai vedendo in Lineare, dove esiste ancora. Eliminare in Produzione significa deprogrammare, non rimuovere.
+*"Non riesco a trascinare la mia selezione multipla nella vista Produzione."* Probabilmente la tua selezione copre più di un blocco di scena, oppure è l'intera giornata presa con **Select All**. Restringila a un solo blocco di scena, o seleziona un'intestazione di scena per prendere tutto il suo blocco.
 
-*"Il mio banner ha eliminato un'intestazione di scena quando l'ho rimosso."* Quando un banner si trova tra due segmenti della stessa scena e elimini il banner, i segmenti si fondono di nuovo. L'intestazione che vedevi era quella del secondo segmento; è atteso.
+*"Non riesco a selezionare un'inquadratura di un'altra scena."* La vista Produzione mantiene una selezione dentro un solo blocco di scena. Annulla la selezione con `Esc` (o **Unselect All**) e ricomincia nell'altra scena.
+
+*"Ho eliminato un'inquadratura in Produzione ma è tornata."* La stai vedendo in Lineare, dove esiste ancora. Eliminare in Produzione significa togliere dal programma, non rimuovere.
+
+*"Quando ho rimosso il mio banner è sparita un'intestazione di scena."* Quando un banner si trova tra due parti della stessa scena e lo elimini, le parti si riuniscono. L'intestazione che vedevi era quella della seconda parte: è previsto.
