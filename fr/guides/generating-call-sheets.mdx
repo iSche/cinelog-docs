@@ -1,7 +1,7 @@
 ---
 title: Feuilles de Service
-lastUpdated: 2026-12-08
-description: "Les feuilles de service quotidiennes dans CineLog : en-tête et heure de convocation, lieux, planning avec cascade des heures, météo, comédiens remplis automatiquement avec leurs statuts, envoi avec un message, suivi des confirmations, export PDF."
+lastUpdated: 2026-12-26
+description: "Les feuilles de service quotidiennes dans CineLog : en-tête et heure de convocation, lieux, planning avec cascade des heures, météo, comédiens remplis automatiquement avec leurs statuts, envoi avec un message tout de suite ou à une heure fixée, suivi des confirmations, export PDF."
 ---
 
 Une feuille de service dans CineLog est le plan de production d'une journée : le planning, le lieu, les personnes, la météo et le message qui part avec l'e-mail. Elle est étroitement liée au reste du projet. Le planning, ce sont les mêmes données que la vue Production pour ce jour, et les personnes viennent directement de Casting et Équipe.
@@ -14,12 +14,14 @@ Les feuilles de service fonctionnent par jour : une par jour de production. Chaq
 
 La page **Call Sheets** affiche une carte par jour. Un jour de production du Découpage Technique qui n'a pas encore de feuille de service affiche une carte **+ Create** (créer). **New Call Sheet** (nouvelle feuille de service), dans la barre de la page, demande un **Production Day Number** (numéro du jour de production) ; sur téléphone, le + de la barre supérieure liste les jours qui n'ont pas encore de feuille de service, plus le prochain nouveau jour.
 
-Quand tu crées une nouvelle feuille de service, CineLog l'amorce à partir de tes jours précédents plutôt que de partir de zéro :
+Quand tu crées une nouvelle feuille de service, CineLog la remplit plutôt que de partir de zéro. Le casting et les noms des lieux viennent des scènes planifiées ce jour-là. Le reste vient des feuilles de service que tu as déjà :
 
-- Si un jour précédent a utilisé **le même lieu**, ta nouvelle feuille de service commence avec l'équipe et les adresses de ce lieu déjà remplies.
-- Sinon, si tu as **trois feuilles de service précédentes ou plus** qui partagent la même équipe, ces affectations d'équipe sont reportées.
-- Sinon, la feuille de service est **clonée à partir du jour immédiatement précédent**.
-- Si aucun de ces cas ne s'applique (premier jour du projet), tu obtiens une feuille de service vide.
+- Si les scènes d'un autre jour partagent **le même lieu** et que ce jour a une feuille de service, la nouvelle copie ses lieux, avec leurs adresses, leur stationnement et leur hôpital, ainsi que son équipe.
+- Sinon, si tu as **trois feuilles de service ou plus**, les membres de l'équipe qui figurent sur la plupart d'entre elles sont reportés.
+- Sinon, l'équipe vient de **ta feuille de service la plus récente**, celle qui a le numéro de jour le plus élevé.
+- La **première feuille de service** d'un projet n'a rien à copier, donc elle commence avec une convocation générale à 8:00 AM et les personnes de tes départements Production comme Key Crew. La section Crew, c'est à toi de la remplir.
+
+Les membres de l'équipe qui sont reportés gardent leurs heures de convocation. L'heure de convocation générale est copiée de ta feuille de service la plus récente, et la date est fixée au lendemain de la date de cette feuille. Si les scènes du jour n'ont pas encore de casting, les comédiens sont reportés aussi, depuis la même feuille que l'équipe.
 
 Tu peux modifier tout ce qui a été amorcé ; ce n'est qu'un point de départ.
 
@@ -29,9 +31,9 @@ Avec le forfait gratuit, un projet peut avoir des feuilles de service pour cinq 
 
 Sur ordinateur, la barre au-dessus d'une feuille de service contient **Undo** (annuler) et **Redo** (rétablir), puis **Export** (exporter), **Send** (envoyer) et **Confirmations**, avec **Display** (affichage) à l'extrémité droite.
 
-Sur téléphone, la barre supérieure indique "Day 3" avec une flèche de retour, puis **Undo**, **Redo**, **Export** et **Display Settings** sous forme d'icônes. Le menu ⋯ contient **Send** et **Confirmations**. Un petit bouton flottant près du bas de l'écran nomme le jour où tu te trouves ; touche-le pour choisir un autre jour.
+Sur téléphone, la barre supérieure indique "Day 3" avec une flèche de retour, puis **Undo**, **Redo**, **Export** et **Display Settings** sous forme d'icônes. Le menu ⋯ contient **Send** et **Confirmations**. Tant qu'un envoi est programmé, l'entrée du menu affiche le même texte que le bouton sur ordinateur ("Scheduled at 6:00 PM"), et une pastille avec les mêmes mots se trouve sous la barre supérieure ; touche-la pour ouvrir les envois programmés. Un petit bouton flottant près du bas de l'écran nomme le jour où tu te trouves ; touche-le pour choisir un autre jour.
 
-**Send**, **Display** et les boutons Undo n'apparaissent que si ton rôle te permet de modifier les feuilles de service. Avec un accès en lecture, tu peux ouvrir une feuille de service, l'exporter et voir Confirmations.
+**Send**, **Display** et les boutons Undo n'apparaissent que si ton rôle te permet de modifier les feuilles de service. Avec un accès en lecture, tu peux ouvrir une feuille de service, l'exporter et voir Confirmations. Tant qu'un envoi est programmé, en cours ou vient d'échouer, tu vois aussi le bouton Send, qui ouvre la liste des [envois programmés](#envoyer-plus-tard), à lire et non à modifier.
 
 ### Annuler
 
@@ -136,13 +138,13 @@ Cinq sections distinctes, chacune avec son rôle et sa mise en page. Les personn
 
 ### Key Crew (ligne d'en-tête)
 
-Une liste de référence rapide dans la deuxième ligne de l'en-tête, qui montre les fonctions clés du jour (Director, DP, 1st AD, Producer, etc.) avec les noms et les numéros de téléphone. Jusqu'à six emplacements environ. Clique sur le bouton de modification pour choisir quelles fonctions apparaissent.
+Une liste de référence rapide dans la deuxième ligne de l'en-tête, qui montre les fonctions clés du jour (Director, DP, 1st AD, Producer, etc.) avec les noms et les numéros de téléphone. Sur ordinateur, clique sur la liste pour afficher ou masquer des personnes.
 
 ### Talent
 
-Tableau à trois colonnes : **NAME**, **ROLE**, **CALL**. Une nouvelle feuille de service remplit cette section pour toi : elle lit quels comédiens sont dans les scènes planifiées ce jour-là, dans l'ordre des numéros de casting. C'est le bout de la chaîne qui commence dans le [Dépouillement du Scénario](/fr/breakdown) : marque le casting une fois, et la feuille de chaque jour convoque exactement les personnes dont ses scènes ont besoin. Retire quelqu'un d'une scène et il sort de la feuille de ce jour.
+Tableau à trois colonnes : **NAME**, **ROLE**, **CALL**. Une nouvelle feuille de service remplit cette section pour toi : elle lit quels comédiens sont dans les scènes planifiées ce jour-là, dans l'ordre des numéros de casting. C'est le bout de la chaîne qui commence dans le [Dépouillement du Scénario](/fr/breakdown) : marque le casting une fois, et la feuille de chaque jour convoque exactement les personnes dont ses scènes ont besoin. La liste est lue à la création de la feuille ; un changement ultérieur du casting d'une scène ne modifie pas une feuille que tu as déjà.
 
-Les numéros de casting viennent de l'emplacement dans [Casting et Équipe](/fr/castandcrew) et sont lus en direct, donc renuméroter le casting met à jour toutes les feuilles. Un emplacement sans comédien encore engagé imprime **TBD**, avec le personnage qu'il représente porté sur le rôle, comme "PRINCIPAL - JOHN".
+Les numéros de casting viennent de l'emplacement dans [Casting et Équipe](/fr/castandcrew) et sont lus en direct, donc renuméroter le casting met à jour toutes les feuilles. Un emplacement sans comédien encore engagé imprime **TBD** comme nom et son personnage comme rôle, par exemple "JOHN". Si l'emplacement n'a pas non plus de personnage, le rôle est sa catégorie, comme "PRINCIPAL". Dans la boîte de dialogue Send, le même emplacement s'affiche "TBD (JOHN)".
 
 Tu peux toujours ajouter des personnes à la main, et une fois qu'une feuille existe, son ordre t'appartient. CineLog amorce les nouvelles feuilles dans l'ordre des numéros de casting mais ne réarrange jamais une feuille que tu as touchée. Clique sur n'importe quelle ligne pour ajouter des notes, régler une heure de convocation ou régler un statut. Fais un appui long sur une ligne pour réordonner.
 
@@ -176,6 +178,8 @@ Chaque personne contrôle sa propre photo de profil depuis son écran Account. L
 
 Sur ton propre écran Account, toucher ton avatar te donne **Change photo** (changer de photo), **Reposition** (recadrer) et **Remove** (retirer). Reposition rouvre l'outil de recadrage sur la photo d'origine que tu as téléversée et non sur la petite version que l'application dessine, donc tu peux recadrer la même image autant de fois que tu veux sans qu'elle perde en netteté à chaque passage.
 
+En plus du JPEG et du PNG, une photo de profil ou un logo de société peut être un fichier TIFF, BMP ou HEIC : CineLog le convertit sur ton appareil avant de le téléverser. Le HEIC fonctionne sur iPhone, iPad, Mac et Android, et dans Safari ; partout ailleurs, exporte-le d'abord en JPEG ou en PNG.
+
 Pour les contacts qui n'ont pas encore rejoint CineLog (tu les as ajoutés à Casting et Équipe mais ils n'ont pas accepté l'invitation), l'avatar à initiales est la seule option. Une fois qu'ils se connectent et téléversent leur propre photo, elle s'affiche partout où ils sont référencés, y compris sur les anciennes feuilles de service où ils figuraient.
 
 Désactive **Profile Pictures** dans Display si tu veux des avatars à initiales pour tout le monde dans tous les cas.
@@ -197,11 +201,29 @@ Quand la feuille de service est prête, **Send** dans la barre (dans le menu ⋯
 1. **Recipients** (destinataires). Une liste groupée en Talent, Crew, Extras et Clients & Agency, triée par département et par fonction. Chaque ligne montre la fonction de la personne et son heure, comme "Call 7:00 AM", ou "General Call" pour quelqu'un qui vient à l'heure de convocation générale ; l'heure suit ton réglage 12h / 24h. Toutes les personnes qui ont à la fois une heure de convocation sur la feuille et un e-mail sont cochées au départ. Au-dessus de la liste, "N of M selected" avec **Select All** (tout sélectionner) et **Unselect All** (tout désélectionner), et une case à cocher sur chaque en-tête de section prend toute la section.
 
    Avant l'envoi, la boîte de dialogue te dit qui peut recevoir un e-mail. Une personne sans e-mail dans Casting et Équipe est listée en grisé avec "No email" et ne peut pas être cochée, et une ligne sous le décompte dit combien peuvent recevoir un e-mail, comme "2 of 3 can be emailed." Si personne sur la feuille n'a d'e-mail, la boîte de dialogue indique "Add an email in Cast & Crew to send them the call sheet." avec un lien vers Casting et Équipe. **Next** (suivant) reste désactivé tant qu'aucune personne avec un e-mail n'est cochée.
-2. **Add a Message** (ajouter un message). Un message facultatif pour cet envoi, avec **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** et **Clear Formatting**. Text Color propose huit échantillons : White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage et Parchment. Insert Image prend une image de 1 Mo au plus, qui s'affiche dans le corps de l'e-mail. **Back** (retour) revient à la liste, et **Send to N** envoie.
+2. **Add a Message** (ajouter un message). Un message facultatif pour cet envoi, avec **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** et **Clear Formatting**. Text Color propose huit échantillons : White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage et Parchment. Insert Image prend une image de 1 Mo au plus, qui s'affiche dans le corps de l'e-mail. **Back** (retour) revient à la liste, **Send to N** envoie tout de suite, et **Send Later** (envoyer plus tard) fixe une heure d'envoi (voir [Envoyer plus tard](#envoyer-plus-tard)).
 
 Le message est le même pour tous les destinataires ; pour des consignes individuelles, utilise les notes par personne ci-dessus.
 
 Avec le forfait gratuit, un projet peut envoyer des feuilles de service trois fois ; chaque appui sur **Send to N** compte pour une fois. Voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
+
+### Envoyer plus tard
+
+Une feuille de service peut partir toute seule à l'heure que tu choisis, par exemple la veille au soir du tournage. L'envoi programmé est réservé aux forfaits payants, et la feuille doit avoir une date de tournage.
+
+À la deuxième étape de la boîte de dialogue Send, appuie sur **Send Later** au lieu de **Send to N**. La page **Send Later** demande :
+
+- **When** (quand) : une **Date** et une heure (**Time**), au moins 15 minutes après maintenant et au plus tard à la fin de la date de tournage. Elle propose 6:00 PM la veille du tournage tant que ce moment n'est pas passé.
+- **Time Zone** (fuseau horaire) : l'horloge que suit cette heure. Il est rempli à partir du lieu de tournage si tu as choisi son adresse parmi les suggestions, et sinon à partir de ton appareil. Touche-le pour en chercher un autre par ville ou par région. Si ta propre horloge indique une autre heure, une ligne sous l'heure le dit, comme "6:00 PM in Los Angeles is 3:00 AM on Dec 19 for you."
+- **Send To** (envoyer à) : **The N people you picked** (les N personnes que tu as choisies, du moins celles qui figurent encore sur la feuille de service à ce moment-là), ou **Everyone on the call sheet** (toutes les personnes de la feuille de service : celles qui y figurent quand elle part, y compris celles ajoutées entre-temps).
+
+Appuie sur **Schedule Send** (programmer l'envoi) pour valider. La feuille de service part telle qu'elle est à ce moment-là, donc les modifications que tu fais d'ici là sont incluses. Le message part tel que tu l'as écrit. Quand la feuille part, ou si elle ne peut pas partir, CineLog envoie un e-mail à la personne qui a programmé l'envoi.
+
+Tant qu'un envoi est en attente, le bouton **Send** dit pour quand : "Scheduled at 6:00 PM" pour aujourd'hui, "Scheduled Dec 26, 6:00 PM" pour un autre jour, avec "+2" à la fin si deux autres sont en attente. Il affiche "Sending now" pendant que les e-mails partent, et "Send failed" si un envoi a échoué, jusqu'à ce que tu l'ouvres.
+
+Appuyer sur le bouton ouvre alors **Scheduled Sends** (envois programmés), la liste de ce qui est en attente et de ce qui est parti ou a échoué depuis un jour. Chaque envoi en attente a **Change Time** (changer l'heure), **Send Now** (envoyer maintenant) et **Cancel Send** (annuler l'envoi), et **Show Message** (afficher le message) si tu en as écrit un (**Hide Message** le referme). **New Send** (nouvel envoi) t'amène aux étapes habituelles. Une feuille de service peut avoir jusqu'à 10 envois en attente à la fois.
+
+Programmer, modifier ou annuler un envoi programmé demande une connexion. Une fois l'envoi programmé, ton appareil n'a pas besoin d'être allumé. Si l'espace de travail est au forfait gratuit le moment venu, l'envoi ne part pas.
 
 ### Ce que reçoivent les destinataires
 
@@ -214,7 +236,7 @@ Chaque destinataire reçoit :
 
 ### Page Confirmations
 
-**Confirmations** dans la barre (dans le menu ⋯ sur téléphone) ouvre la liste des personnes à qui la feuille de service a été envoyée. Les destinataires sont groupés par **lot d'envoi** : chaque envoi crée un nouveau lot, donc renvoyer après des modifications garde tout l'historique. Chaque en-tête de lot affiche un décompte "N / M confirmed".
+**Confirmations** dans la barre (dans le menu ⋯ sur téléphone) ouvre la liste des personnes à qui la feuille de service a été envoyée. Les destinataires sont groupés par **lot d'envoi** : chaque envoi crée un nouveau lot, donc renvoyer après des modifications garde tout l'historique. Chaque en-tête de lot affiche un décompte "N / M confirmed", et un lot issu d'un envoi programmé porte une étiquette **Scheduled** (programmé).
 
 Chaque ligne de destinataire montre :
 
@@ -251,15 +273,15 @@ Les écritures internationales (arabe, hébreu, devanagari, CJC, thaï) s'affich
 
 ## Autorisations
 
-Ce que tu peux faire avec les feuilles de service suit ton rôle dans le projet. Avec un accès en lecture, tu peux ouvrir les feuilles de service, les exporter et voir Confirmations. Avec un accès en modification, tu peux aussi changer le planning, les personnes et les lieux, changer Display et envoyer. Choisir une société fait partie de la modification ; créer ou modifier une société revient au propriétaire. Voir [Rôles et accès](/fr/guides/roles-and-access).
+Ce que tu peux faire avec les feuilles de service suit ton rôle dans le projet. Avec un accès en lecture, tu peux ouvrir les feuilles de service, les exporter, voir Confirmations et lire la liste des envois programmés. Avec un accès en modification, tu peux aussi changer le planning, les personnes et les lieux, changer Display et envoyer. Choisir une société fait partie de la modification ; créer ou modifier une société revient au propriétaire. Voir [Rôles et accès](/fr/guides/roles-and-access).
 
 ## Comportement hors ligne
 
-La modification des feuilles de service fonctionne hors ligne. Les changements s'enregistrent sur l'appareil et se synchronisent quand tu te reconnectes, comme tout le reste dans CineLog. **L'envoi** a besoin d'une connexion (c'est un e-mail sortant). **L'export** fonctionne hors ligne.
+La modification des feuilles de service fonctionne hors ligne. Les changements s'enregistrent sur l'appareil et se synchronisent quand tu te reconnectes, comme tout le reste dans CineLog. **L'envoi** a besoin d'une connexion (c'est un e-mail sortant), tout comme programmer un envoi ou modifier un envoi programmé. **L'export** fonctionne hors ligne.
 
 ## Si ça ne marche pas
 
-*« Ma nouvelle feuille de service s'est préremplie avec des choses que je n'ai pas demandées. »* C'est l'amorçage. CineLog copie à partir d'une feuille de service précédente qui correspond (même lieu → même équipe + mêmes lieux, sinon le jour immédiatement précédent) pour que tu ne partes pas d'une feuille vide chaque jour. Modifie ou efface ce que tu ne veux pas, ou appuie sur **Undo**.
+*« Ma nouvelle feuille de service s'est préremplie avec des choses que je n'ai pas demandées. »* C'est l'amorçage. CineLog prend le casting dans les scènes du jour et copie l'équipe depuis tes feuilles de service précédentes (un jour au même lieu s'il y en a un), pour que tu ne partes pas d'une feuille vide chaque jour. Modifie ou efface ce que tu ne veux pas, ou appuie sur **Undo**.
 
 *« Je ne peux pas ajouter un sixième jour. »* Le forfait gratuit autorise des feuilles de service pour cinq jours par projet. Voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
 
@@ -273,10 +295,14 @@ La modification des feuilles de service fonctionne hors ligne. Les changements s
 
 *« Quelqu'un n'est pas coché dans Send Call Sheet. »* Les personnes ne sont cochées au départ que si elles ont une heure de convocation sur la feuille et un e-mail. Une ligne grisée avec "No email" n'a pas d'adresse dans Casting et Équipe ; ajoutes-en une là-bas et rouvre Send.
 
+*« Je ne peux pas programmer un envoi. »* La page ou le bouton **Schedule Send** dit pourquoi. La feuille doit avoir une date de tournage qui n'est pas passée, et l'heure doit être au moins 15 minutes plus tard et au plus tard à la fin de cette date. Si 10 envois sont déjà en attente, annules-en un d'abord. Send Later est réservé aux forfaits payants ; avec le forfait gratuit, il ouvre la fenêtre de passage à un forfait supérieur.
+
+*« Le bouton Send affiche Send failed. »* Appuie dessus : l'entrée dans **Scheduled Sends** dit pourquoi. En général, la date de tournage a été retirée ou avancée avant l'envoi, l'espace de travail est au forfait gratuit, la personne qui l'a programmé ne peut plus modifier les feuilles de service, ou aucun des destinataires prévus ne figure encore sur la feuille avec un e-mail. Corrige cela, puis renvoie avec **New Send**.
+
 *« Un membre de l'équipe dit qu'il n'a pas reçu la feuille de service. »* Ouvre Confirmations pour ce jour et trouve sa ligne. **Delivered** ou **Opened** veut dire que l'e-mail a quitté CineLog et a été accepté par son fournisseur de messagerie ; le problème est de son côté (dossier spam, règles de boîte, suppression par accident). **Spam** veut dire que la personne ou son application de messagerie l'a marqué comme spam. **Bounced** ou **Failed** veut dire que l'e-mail ne lui est jamais parvenu ; vérifie l'adresse dans Casting et Équipe et renvoie. **Queued** veut dire qu'il est encore en route ; laisse-lui une minute.
 
 *« Le nombre de confirmations n'augmente pas. »* La confirmation demande que le destinataire ouvre le lien dans l'e-mail. La remise seule ne suffit pas.
 
 *« L'image de mon message ne s'est pas téléversée. »* L'image doit faire 1 Mo ou moins.
 
-*« Display n'est pas dans la barre de ma feuille de service. »* Display, Send et Undo ne s'affichent que pour les personnes qui peuvent modifier les feuilles de service.
+*« Display n'est pas dans la barre de ma feuille de service. »* Display, Send et Undo ne s'affichent que pour les personnes qui peuvent modifier les feuilles de service. Avec un accès en lecture, tu ne vois le bouton Send que lorsqu'il a un envoi programmé à signaler.

@@ -1,6 +1,6 @@
 ---
 title: Pitch Deck
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Baue Pitch Decks direkt im Projekt aus seinen Drehbuchdaten, Storyboard-Frames, AV-Skript-Einstellungen und dem Drehplan. Dann präsentierst du sie im Vollbild, exportierst ein PDF oder teilst einen Link, der sich in jedem Browser öffnet."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -21,7 +21,7 @@ Im Pitch Deck baust du die Folien, mit denen du anderen deinen Film zeigst. Es l
 </Card>
 
 <Card title="Präsentieren, exportieren, teilen">
-  Present im Vollbild, ein PDF mit funktionierenden Links und ein Browser-Link mit optionalen Kommentaren und einem Zugangscode.
+  Present im Vollbild, ein PDF mit funktionierenden Links und ein Browser-Link mit eigenem Zugangscode und optionalen Kommentaren.
 </Card>
 </CardGrid>
 
@@ -30,7 +30,7 @@ Schritt-für-Schritt-Anleitungen findest du in [Ein Pitch Deck erstellen](/de/gu
 ## Wo es zu finden ist
 
 - **Desktop und Tablet:** **Pitch Deck** in der linken Seitenleiste, direkt über **Script Editor**. Solange es geöffnet ist, stehen die Decks des Projekts mit ihrem Namen darunter (bei eingeklappter Seitenleiste mit ihrer Nummer). Klicke auf eines, um es zu öffnen. Ein Rechtsklick auf ein Deck dort (langes Drücken auf Touch-Geräten) bietet **Rename** (Umbenennen) und **Delete Deck** (Deck löschen).
-- **Smartphone:** Tippe in der unteren Leiste auf **More**, dann auf **Pitch Deck**. In einem Deck steht der Name des Decks oben am Bildschirm. Tippe darauf, um **Decks** zu öffnen. Dort wechselst du zwischen Decks, beginnst ein **New Deck** (Neues Deck) oder wendest **Rename** und **Delete Deck** auf das geöffnete an.
+- **Smartphone:** Tippe in der unteren Leiste auf **Pitch Deck**. Es ist dort das erste Werkzeug. Wische die Leiste seitwärts, wenn du es nicht siehst. In einem Deck steht der Name des Decks oben am Bildschirm. Tippe darauf, um **Decks** zu öffnen. Dort wechselst du zwischen Decks, beginnst ein **New Deck** (Neues Deck) oder wendest **Rename** und **Delete Deck** auf das geöffnete an.
 
 Du siehst Pitch Deck nur, wenn deine Rolle Zugriff darauf hat. Siehe [Wer es nutzen kann](#wer-es-nutzen-kann).
 
@@ -53,7 +53,7 @@ Ein Projekt, das noch kein Deck hat, zeigt einen Satz: "No decks yet. Start by b
 Jedes neue Deck beginnt im Dialog **New Pitch Deck**:
 
 - **Slide Ratio** (Folienformat), ganz oben, steht zu Beginn auf 16:9. Wähle eines von vierzehn Seitenverhältnissen von 9:16 bis 2.76:1 oder **Custom** für alles von 1:4 bis 4:1. Die Vorlagenkarten werden im gewählten Verhältnis neu gezeichnet.
-- **Workspace Templates** sind Decks, die dein Workspace als Vorlagen gespeichert hat. Du speicherst eine aus einem fertigen Deck mit **Export**, dann **Save Template** (Vorlage speichern). **Export Template** schreibt dasselbe als Datei, die du weitergeben kannst, und **Import Template**, neben Slide Ratio in diesem Dialog, holt eine solche Datei herein. Eine gespeicherte oder exportierte Vorlage behält Layout, Text und Stile, aber keine Bilder: Bildrahmen kommen leer an und können gefüllt werden. Das Speichern, Exportieren und Importieren von Workspace-Vorlagen braucht einen bezahlten Tarif. Die CineLog-Vorlagen und Blank Canvas sind für alle kostenlos.
+- **Workspace Templates** sind Decks, die dein Workspace als Vorlagen gespeichert hat. Du speicherst eine aus einem fertigen Deck mit **Export**, dann **Save Template** (Vorlage speichern). **Export Template** schreibt dasselbe als Datei, die du weitergeben kannst, und **Import Template**, neben Slide Ratio in diesem Dialog, holt eine solche Datei herein. Eine gespeicherte oder exportierte Vorlage behält Layout, Text und Stile, aber keine Bilder: Bildrahmen kommen leer an und können gefüllt werden. Das **⋯** auf der Karte einer gespeicherten Vorlage enthält **Rename**, **Export** und **Delete** (Löschen). Das Speichern, Exportieren, Importieren und Umbenennen von Workspace-Vorlagen braucht einen bezahlten Tarif, ebenso ein Deck aus einer zu beginnen. Eine zu löschen ist kostenlos, und die CineLog-Vorlagen und Blank Canvas sind es auch.
 - **CineLog Templates** sind fertige Decks. Grenze sie mit **All**, **Film**, **Commercial** oder **Music Video** ein. **Blank Canvas** (Leere Arbeitsfläche, eine leere Folie) ist immer in der Liste. Das Cover einer Vorlage übernimmt den Namen deines Projekts. Wenn eine CineLog-Vorlage Bilder mitbringt, werden sie beim Erstellen des Decks in die Medienbibliothek des Projekts kopiert.
 
 Wähle eine Karte aus und drücke **Create** (Erstellen), oder doppelklicke die Karte.
@@ -64,7 +64,7 @@ Auf Desktop und Tablet enthält die Leiste oben, von links: **Undo**, **Redo**, 
 
 ![Der Deck-Editor mit der Folienliste links, der Folie in der Mitte und der Leiste des Editors oben.](../_images/deck-editor.jpg)
 
-- **Slides** (Folien) öffnet die Folienliste links. Solange sie geschlossen ist, zeigt ein kleiner Pager unten an der Folie "3 / 12" mit Pfeilen (`Page Up` und `Page Down` tun dasselbe). Halte in der Liste eine Folie gedrückt und ziehe sie dann, um sie zu verschieben. Ein Rechtsklick auf eine Folie bietet **New Slide** (Neue Folie), **Duplicate** (Duplizieren), **Hide Slide** (Folie ausblenden) und **Delete** (Löschen). Cmd / Ctrl-Klick und Shift-Klick wählen mehrere Folien aus, und das Menü wirkt dann auf alle. **+** am Ende der Liste fügt eine Folie hinzu, ebenso `Cmd / Ctrl + N`.
+- **Slides** (Folien) öffnet die Folienliste links. Solange sie geschlossen ist, zeigt ein kleiner Pager unten an der Folie "3 / 12" mit Pfeilen (`Page Up` und `Page Down` tun dasselbe). Halte in der Liste eine Folie gedrückt und ziehe sie dann, um sie zu verschieben. Ein Rechtsklick auf eine Folie bietet **New Slide** (Neue Folie), **Duplicate** (Duplizieren), **Hide Slide** (Folie ausblenden) und **Delete**. Cmd / Ctrl-Klick und Shift-Klick wählen mehrere Folien aus, und das Menü wirkt dann auf alle. **+** am Ende der Liste fügt eine Folie hinzu, ebenso `Cmd / Ctrl + N`.
 - **Insert** (Einfügen) beginnt mit **New Slide** und listet dann alles, was du auf eine Folie setzen kannst (siehe unten). Klicke mit der rechten Maustaste auf einen leeren Teil der Folie und wähle **Insert**, um etwas genau dort zu platzieren, wo du geklickt hast.
 - **Format** ist das Panel, in dem du gestaltest, was ausgewählt ist. Es öffnet sich von selbst, wenn du etwas auswählst, und schließt sich, wenn du die Auswahl aufhebst. Bilder sind die Ausnahme: Ein Klick wählt ein Bild aus, ohne das Panel zu öffnen. Drücke also **Format** (oder `Cmd + Option + I`, unter Windows `Ctrl + Alt + I`), wenn du es brauchst.
 - **Slide Settings** (Folieneinstellungen), der runde Button direkt über der oberen rechten Ecke der Folie, öffnet die eigenen Einstellungen der Folie: ihre Hintergrundfarbe, ein Hintergrundbild (**Fill** oder **Fit**) und den Schalter **Hide Slide**.
@@ -108,7 +108,7 @@ Das Posterbild wird in der Medienbibliothek des Projekts gespeichert, wenn du da
 
 ### Shape (Form)
 
-**Shape** hat **Rectangle** (Rechteck), **Square** (Quadrat), **Ellipse**, **Circle** (Kreis), **Line** (Linie) und **Arrow** (Pfeil). Formen bekommen eine Füllung unter **Fill**, eine Kontur unter **Outline** mit ihrer Breite und ihrem **Style** (durchgezogen, gestrichelt oder gepunktet bei Rechtecken und Linien) und bei Rechtecken **Corners** (Ecken). Halte Shift, während du eine Ecke ziehst, um ein Quadrat oder einen Kreis zu erhalten.
+**Shape** hat **Rectangle** (Rechteck), **Square** (Quadrat), **Ellipse**, **Circle** (Kreis), **Line** (Linie) und **Arrow** (Pfeil). Formen bekommen eine Füllung unter **Fill**, eine Kontur unter **Outline** mit ihrer Breite und ihrem **Style** (durchgezogen, gestrichelt oder gepunktet bei Rechtecken und Linien) und bei Rechtecken **Corners** (Ecken). **Kind** (Art) macht aus einem Rechteck eine Ellipse und umgekehrt. Halte Shift, während du eine Ecke ziehst, um ein Quadrat oder einen Kreis zu erhalten.
 
 ### Table (Tabelle)
 
@@ -163,8 +163,8 @@ Viele Schriften haben kein Fett oder kein Kursiv. Bei ihnen ist der Button für 
 ## Present, PDF, Teilen und Kommentare
 
 - **Present** (Präsentieren) spielt das Deck im Vollbild ab, beginnend mit der Folie, auf der du bist. Klicke mit gedrückter Option-Taste darauf (Alt-Klick unter Windows), um bei der ersten Folie zu beginnen.
-- **Export**, dann **PDF**, erzeugt eine PDF-Seite pro Folie. Du wählst die Bildqualität und welche Folien hineinkommen, und Links auf Wörtern, verlinkte Bilder und Videos funktionieren im PDF weiter.
-- **Share** (Teilen, das Teilen-Symbol auf der Leiste) öffnet **Share Deck**. Dort erstellst du einen Link, der das Deck in jedem Browser öffnet, ohne dass ein Konto nötig ist. Du entscheidest, ob Personen mit dem Link kommentieren dürfen und ob sie einen Code brauchen, und du kannst den Link jederzeit widerrufen.
+- **Export**, dann **PDF**, erzeugt eine PDF-Seite pro Folie, dazu eine Schlussseite mit Quellenangaben, wenn die Folien Frames aus [/refs](/de/referenceframes) enthalten. Du wählst die Bildqualität und welche Folien hineinkommen, und Links auf Wörtern, verlinkte Bilder und Videos funktionieren im PDF weiter.
+- **Share** (Teilen, das Teilen-Symbol auf der Leiste) öffnet **Share Deck**. Dort erstellst du einen Link, der das Deck in jedem Browser öffnet, ohne dass ein Konto nötig ist. Jeder Link hat einen Code, den die Personen eingeben, bevor sich das Deck öffnet. Du entscheidest, ob sie kommentieren dürfen, und du kannst den Link jederzeit widerrufen.
 - **Comments** (Kommentare) öffnet die Kommentare des Decks. Dein Team und, wenn du es erlaubst, Personen mit dem Link können Folien kommentieren.
 
 All das wird Schritt für Schritt in [Präsentieren & teilen](/de/guides/pitch-deck/presenting-and-sharing) behandelt.
@@ -181,13 +181,17 @@ Deck-Änderungen erscheinen wie jede andere Änderung in Updates, werden aber ni
 
 ## Smartphone und Tablet
 
-Auf einem **Smartphone** hat das Deck oben eine Leiste mit einem Zurück-Pfeil zur Decks-Seite, dem Namen des Decks, Undo und Redo, **+** für Insert und **⋯** (More) für Export, Share, Present, Comments, Slide Background, Slide Ratio und den Zoom. Die Folien liegen in einem Streifen aus Miniaturen am unteren Rand. Drücke lange darauf oder nutze seinen Raster-Button, um **All Slides** (Alle Folien) zu öffnen. Dort ordnest du Folien um und nutzt das **⋯** jeder Folie für **Duplicate**, **Hide Slide** und **Delete**. Wähle ein Element aus, und eine Leiste tritt an die Stelle des Streifens, mit **Style** (die Formatierung, als Sheet), **Duplicate**, **Delete** und **More**. Drücke lange auf die Folie für die Insert-Liste und das Element-Menü. Tabellen bekommen auf einem Smartphone zusätzlich **Previous Cell** und **Next Cell** in der Leiste, weil es keine Tab-Taste gibt. Der Editor bleibt auf einem Smartphone im Hochformat. Present kann sich ins Querformat drehen.
+Auf einem **Smartphone** hat das Deck oben eine Leiste mit einem Zurück-Pfeil zur Decks-Seite, dem Namen des Decks, Undo und Redo, **+** für Insert und **⋯** (More) für Export, Share, Present, Comments, Slide Background, Slide Ratio, den Zoom und **Move Elements on Touch** (Elemente per Touch bewegen, siehe unten). Die Folien liegen in einem Streifen aus Miniaturen am unteren Rand. Drücke lange darauf oder nutze seinen Raster-Button, um **All Slides** (Alle Folien) zu öffnen. Dort ordnest du Folien um und nutzt das **⋯** jeder Folie für **Duplicate**, **Hide Slide** und **Delete**. Um mehrere Folien auf einmal zu bearbeiten, tippe oben in All Slides auf **Select** (Auswählen) und hake sie an, oder nutze **Select All** (Alle auswählen) und **Unselect All** (Auswahl aufheben) neben der Anzahl ("2 of 12 selected"). **Duplicate** und **Delete** gelten dann für die angehakten Folien, und **Done** (Fertig) verlässt den Modus. Ein Deck behält mindestens eine Folie. Seine letzte Folie lässt sich also nicht löschen.
+
+Wähle ein Element aus, und eine Leiste tritt an die Stelle des Streifens, mit **Style** (die Formatierung, als Sheet), **Duplicate**, **Delete**, **More** und **Clear Selection** (Auswahl aufheben). Drücke lange auf die Folie für die Insert-Liste und das Element-Menü. Tabellen bekommen auf einem Smartphone zusätzlich **Previous Cell** und **Next Cell** in der Leiste, weil es keine Tab-Taste gibt. Der Editor bleibt auf einem Smartphone im Hochformat. Present kann sich ins Querformat drehen.
 
 ![Ein geöffnetes Deck auf einem Smartphone: der Zurück-Pfeil, der Name des Decks, Undo, Redo, + und ⋯ in der oberen Leiste, die Folie in der Mitte und der Streifen aus Folienminiaturen mit seinem Raster-Button über der unteren Leiste.](../_images/phone-pitch-deck.jpg)
 
 ![Das Insert-Sheet, das + in der oberen Leiste eines Decks auf einem Smartphone öffnet: Text, Image, Video Link, Gradient und Table, dann die Gruppen Shape und From This Project.](../_images/phone-add-menu.jpg)
 
-Auf einem **Tablet** sieht der Editor aus wie auf einem Computer. **Display** hat **Move Elements on Touch** mit zwei Möglichkeiten: **Select, Then Drag** (der Standard: tippen zum Auswählen, dann ziehen zum Verschieben) oder **Long-Press, Then Drag**. Touch hat keine Shift-Taste. Nutze also den Button **1:1** in Position für ein Quadrat oder einen Kreis.
+Auf einem **Tablet** sieht der Editor aus wie auf einem Computer.
+
+**Move Elements on Touch**, auf einem Tablet in **Display** und auf einem Smartphone in **⋯**, hat zwei Möglichkeiten: **Select, Then Drag** (der Standard: tippen zum Auswählen, dann ziehen zum Verschieben) oder **Long-Press, Then Drag**. Um mehrere Elemente per Touch auszuwählen, öffne das Menü eines Elements und wähle **Select Multiple** (Mehrere auswählen), tippe die anderen an und drücke **Done**, wenn du fertig bist. Touch hat keine Shift-Taste. Nutze also den Button **1:1** in Position für ein Quadrat oder einen Kreis.
 
 ## Wer es nutzen kann
 

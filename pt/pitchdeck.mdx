@@ -1,6 +1,6 @@
 ---
 title: Pitch Deck
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Monte pitch decks dentro de um projeto a partir dos dados do roteiro, dos quadros do storyboard, dos planos do Roteiro AV e do cronograma. Depois apresente em tela cheia, exporte um PDF ou compartilhe um link que abre em qualquer navegador."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -21,7 +21,7 @@ O Pitch Deck é onde você monta os slides que mostra às pessoas sobre o seu fi
 </Card>
 
 <Card title="Apresentar, exportar, compartilhar">
-  Present em tela cheia, um PDF com links que funcionam e um link de navegador com comentários opcionais e um código de acesso.
+  Present em tela cheia, um PDF com links que funcionam e um link de navegador com seu próprio código de acesso e comentários opcionais.
 </Card>
 </CardGrid>
 
@@ -30,7 +30,7 @@ Para os passo a passos, veja [Criar um Pitch Deck](/pt/guides/pitch-deck/buildin
 ## Onde fica
 
 - **Desktop e tablet:** **Pitch Deck** na barra lateral esquerda, logo acima de **Script Editor** (Editor de Roteiro). Enquanto ele está aberto, os decks do projeto aparecem abaixo dele pelo nome (pelo número quando a barra lateral está recolhida). Clique em um para abri-lo. Clique ali com o botão direito em um deck (pressione e segure em telas de toque) para **Rename** (renomear) e **Delete Deck** (excluir deck).
-- **Celular:** toque em **More** (mais) na barra inferior, depois em **Pitch Deck**. Dentro de um deck, o nome do deck fica no topo da tela. Toque nele para abrir **Decks**, onde você troca de deck, começa um **New Deck** (novo deck), ou usa **Rename** e **Delete Deck** no deck aberto.
+- **Celular:** toque em **Pitch Deck** na barra inferior. É a primeira ferramenta ali; deslize a barra para o lado se não a vir. Dentro de um deck, o nome do deck fica no topo da tela. Toque nele para abrir **Decks**, onde você troca de deck, começa um **New Deck** (novo deck), ou usa **Rename** e **Delete Deck** no deck aberto.
 
 Você só vê o Pitch Deck quando a sua função tem acesso a ele. Veja [Quem pode usar](#quem-pode-usar).
 
@@ -53,7 +53,7 @@ Um projeto ainda sem deck mostra uma frase: "No decks yet. Start by building a n
 Todo deck novo começa no diálogo **New Pitch Deck**:
 
 - **Slide Ratio** (proporção do slide), no topo, começa em 16:9. Escolha qualquer uma das catorze proporções de 9:16 a 2.76:1, ou **Custom** (personalizada) para qualquer coisa de 1:4 a 4:1. Os cartões de template são redesenhados na proporção que você escolher.
-- **Workspace Templates** são decks que o seu workspace salvou como templates. Você salva um a partir de um deck pronto com **Export** (exportar), depois **Save Template** (salvar template). **Export Template** grava a mesma coisa como um arquivo que você pode repassar, e **Import Template**, ao lado de Slide Ratio neste diálogo, traz um arquivo desses. Um template salvo ou exportado mantém o layout, o texto e os estilos, mas nenhuma imagem: as molduras de imagem chegam vazias, prontas para preencher. Salvar, exportar e importar templates do workspace exige um plano pago; os templates do CineLog e o Blank Canvas são gratuitos para todos.
+- **Workspace Templates** são decks que o seu workspace salvou como templates. Você salva um a partir de um deck pronto com **Export** (exportar), depois **Save Template** (salvar template). **Export Template** grava a mesma coisa como um arquivo que você pode repassar, e **Import Template**, ao lado de Slide Ratio neste diálogo, traz um arquivo desses. Um template salvo ou exportado mantém o layout, o texto e os estilos, mas nenhuma imagem: as molduras de imagem chegam vazias, prontas para preencher. O **⋯** no cartão de um template salvo tem **Rename**, **Export** e **Delete** (excluir). Salvar, exportar, importar e renomear templates do workspace exige um plano pago, e também começar um deck a partir de um deles. Excluir um é gratuito, assim como os templates do CineLog e o Blank Canvas.
 - **CineLog Templates** são decks prontos. Filtre com **All** (todos), **Film** (filme), **Commercial** (comercial) ou **Music Video** (videoclipe). **Blank Canvas** (um slide vazio) está sempre na lista. A capa de um template leva o nome do seu projeto. Quando um template do CineLog vem com imagens, elas são copiadas para a biblioteca de mídia do projeto enquanto o deck é criado.
 
 Selecione um cartão e pressione **Create** (criar), ou dê um clique duplo no cartão.
@@ -108,7 +108,7 @@ O pôster é salvo na biblioteca de mídia do projeto quando você insere o víd
 
 ### Forma
 
-**Shape** (forma) tem **Rectangle**, **Square**, **Ellipse**, **Circle**, **Line** e **Arrow** (retângulo, quadrado, elipse, círculo, linha e seta). As formas aceitam um **Fill** (preenchimento), um **Outline** (contorno) com sua espessura e **Style** (sólido, tracejado ou pontilhado em retângulos e linhas), e **Corners** (cantos) em retângulos. Segure Shift enquanto arrasta um canto para fazer um quadrado ou um círculo.
+**Shape** (forma) tem **Rectangle**, **Square**, **Ellipse**, **Circle**, **Line** e **Arrow** (retângulo, quadrado, elipse, círculo, linha e seta). As formas aceitam um **Fill** (preenchimento), um **Outline** (contorno) com sua espessura e **Style** (sólido, tracejado ou pontilhado em retângulos e linhas), e **Corners** (cantos) em retângulos. **Kind** (tipo) transforma um retângulo em elipse e vice-versa. Segure Shift enquanto arrasta um canto para fazer um quadrado ou um círculo.
 
 ### Tabela
 
@@ -133,7 +133,7 @@ O que essas inserções colocam no slide é uma cópia. Editar um plano, um dia 
 
 ### Project Info vem de Project Settings
 
-Os dados por trás de Project Info ficam na seção **Advanced** (avançado) de **Project Settings** (configurações do projeto). No desktop e no tablet, abra o seletor de projeto no topo da barra lateral e pressione **Settings** ao lado do projeto atual. No celular, toque em **More**, depois em **Project Settings**. A seção fica recolhida até você pressionar **Advanced**. Os grupos dela são **Script**, **Story**, **Team**, **Budget**, **Characters** e **Custom Fields** (roteiro, história, equipe, orçamento, personagens e campos personalizados). Title e Written By seguem a página de título do roteiro até você digitar algo seu. Characters são o elenco que você marcou na [Análise Técnica](/pt/breakdown), cada um com uma descrição curta. **Add Field** (adicionar campo) cria seus próprios campos (Short Text, Long Text ou Image) para coisas como um pedido de financiamento ou um pôster.
+Os dados por trás de Project Info ficam na seção **Advanced** (avançado) de **Project Settings** (configurações do projeto). No desktop e no tablet, abra o seletor de projeto no topo da barra lateral e pressione **Settings** ao lado do projeto atual. No celular, toque em **More** (mais), depois em **Project Settings**. A seção fica recolhida até você pressionar **Advanced**. Os grupos dela são **Script**, **Story**, **Team**, **Budget**, **Characters** e **Custom Fields** (roteiro, história, equipe, orçamento, personagens e campos personalizados). Title e Written By seguem a página de título do roteiro até você digitar algo seu. Characters são o elenco que você marcou na [Análise Técnica](/pt/breakdown), cada um com uma descrição curta. **Add Field** (adicionar campo) cria seus próprios campos (Short Text, Long Text ou Image) para coisas como um pedido de financiamento ou um pôster.
 
 ## Organização
 
@@ -163,8 +163,8 @@ Muitas fontes não têm negrito ou não têm itálico. Nelas, o botão de negrit
 ## Present, PDF, compartilhamento e comentários
 
 - **Present** exibe o deck em tela cheia, começando do slide em que você está. Clique nele com Option (com Alt no Windows) para começar do primeiro slide.
-- **Export**, depois **PDF**, gera uma página de PDF por slide. Você escolhe a qualidade das imagens e quais slides entram, e os links em palavras, as imagens com link e os vídeos continuam funcionando no PDF.
-- **Share** (o ícone de compartilhar na barra) abre **Share Deck**, onde você cria um link que abre o deck em qualquer navegador, sem precisar de conta. Você decide se as pessoas com o link podem comentar e se precisam de um código, e pode revogar o link a qualquer momento.
+- **Export**, depois **PDF**, gera uma página de PDF por slide, mais uma página final de créditos quando os slides têm frames do [/refs](/pt/referenceframes). Você escolhe a qualidade das imagens e quais slides entram, e os links em palavras, as imagens com link e os vídeos continuam funcionando no PDF.
+- **Share** (o ícone de compartilhar na barra) abre **Share Deck**, onde você cria um link que abre o deck em qualquer navegador, sem precisar de conta. Todo link tem um código, que as pessoas digitam antes de o deck abrir. Você decide se elas podem comentar, e pode revogar o link a qualquer momento.
 - **Comments** abre os comentários do deck. Sua equipe e, se você permitir, as pessoas com o link podem comentar nos slides.
 
 Tudo isso está explicado passo a passo em [Apresentar e compartilhar um deck](/pt/guides/pitch-deck/presenting-and-sharing).
@@ -181,13 +181,17 @@ As alterações do deck aparecem em Updates como qualquer outra alteração, mas
 
 ## Celular e tablet
 
-No **celular** o deck tem uma barra no topo com uma seta de voltar para a página de decks, o nome do deck, Undo e Redo, **+** para Insert, e **⋯** (More) para Export, Share, Present, Comments, Slide Background, Slide Ratio e o zoom. Os slides ficam em uma faixa de miniaturas na parte de baixo; pressione e segure a faixa, ou use o botão de grade dela, para abrir **All Slides** (todos os slides), onde você reordena os slides e usa o **⋯** de cada slide para **Duplicate**, **Hide Slide** e **Delete**. Selecione um elemento e uma barra toma o lugar da faixa com **Style** (a formatação, como um sheet), **Duplicate**, **Delete** e **More**. Pressione e segure o slide para a lista Insert e o menu do elemento. As tabelas no celular adicionam **Previous Cell** (célula anterior) e **Next Cell** (próxima célula) à barra, já que não há tecla Tab. O editor fica na vertical no celular; Present pode virar na horizontal.
+No **celular** o deck tem uma barra no topo com uma seta de voltar para a página de decks, o nome do deck, Undo e Redo, **+** para Insert, e **⋯** (More) para Export, Share, Present, Comments, Slide Background, Slide Ratio, o zoom e **Move Elements on Touch** (abaixo). Os slides ficam em uma faixa de miniaturas na parte de baixo; pressione e segure a faixa, ou use o botão de grade dela, para abrir **All Slides** (todos os slides), onde você reordena os slides e usa o **⋯** de cada slide para **Duplicate**, **Hide Slide** e **Delete**. Para agir em vários slides, toque em **Select** (selecionar) no topo de All Slides e marque-os, ou use **Select All** (selecionar tudo) e **Unselect All** (desmarcar tudo) ao lado da contagem ("2 of 12 selected"); **Duplicate** e **Delete** então agem nos slides marcados, e **Done** (concluído) sai do modo. Um deck mantém pelo menos um slide, então o último slide dele não pode ser excluído.
+
+Selecione um elemento e uma barra toma o lugar da faixa com **Style** (a formatação, como um sheet), **Duplicate**, **Delete**, **More** e **Clear Selection** (limpar seleção). Pressione e segure o slide para a lista Insert e o menu do elemento. As tabelas no celular adicionam **Previous Cell** (célula anterior) e **Next Cell** (próxima célula) à barra, já que não há tecla Tab. O editor fica na vertical no celular; Present pode virar na horizontal.
 
 ![Um deck aberto no celular: a seta de voltar, o nome do deck, Undo, Redo, + e ⋯ na barra superior, o slide no meio e a faixa de miniaturas com o botão de grade acima da barra inferior.](../_images/phone-pitch-deck.jpg)
 
 ![O sheet Insert que + na barra superior de um deck abre no celular: Text, Image, Video Link, Gradient e Table, depois os grupos Shape e From This Project.](../_images/phone-add-menu.jpg)
 
-No **tablet** o editor é igual ao do computador. **Display** tem **Move Elements on Touch** (mover elementos com o toque) com duas opções: **Select, Then Drag** (o padrão: toque para selecionar, depois arraste para mover) ou **Long-Press, Then Drag** (pressione e segure, depois arraste). O toque não tem tecla Shift, então use o botão **1:1** em Position para um quadrado ou círculo.
+No **tablet** o editor é igual ao do computador.
+
+**Move Elements on Touch** (mover elementos com o toque), em **Display** no tablet e em **⋯** no celular, tem duas opções: **Select, Then Drag** (o padrão: toque para selecionar, depois arraste para mover) ou **Long-Press, Then Drag** (pressione e segure, depois arraste). Para selecionar vários elementos com o toque, abra o menu de um elemento e escolha **Select Multiple** (selecionar vários), toque nos outros e pressione **Done** quando terminar. O toque não tem tecla Shift, então use o botão **1:1** em Position para um quadrado ou círculo.
 
 ## Quem pode usar
 

@@ -1,6 +1,6 @@
 ---
 title: Importar roteiros
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Importe arquivos FDX, Fountain, PDF, TXT e RTF por uma tela de revisão: veja cada alteração lado a lado, aceite ou rejeite uma a uma, resolva conflitos com material bloqueado e adote números de cena. Seções do Fountain e páginas de título em seis idiomas também são lidas."
 ---
 
@@ -10,7 +10,7 @@ O CineLog nunca aplica uma importação às cegas. Ele analisa o arquivo na mem�
 
 ## Iniciar uma importação
 
-Clique em **Import** (importar) na barra de menu superior do Editor de Roteiro, ou pressione `Cmd / Ctrl + Shift + I`. A tecla funciona mesmo enquanto você digita no roteiro. No celular, é o ícone de importação na barra do app. Os formatos suportados são **FDX, Fountain, PDF, TXT e RTF**. Um PDF passa antes por uma etapa a mais, um pequeno diálogo sobre como o texto é trazido.
+Clique em **Import** (importar) na barra de menu superior do Editor de Roteiro, ou pressione `Cmd / Ctrl + Shift + I`. A tecla funciona mesmo enquanto você digita no roteiro. No celular, é o ícone de importação na barra do app. Os formatos suportados são **FDX, Fountain, PDF, TXT e RTF**. Um PDF passa antes por uma etapa a mais, um pequeno diálogo sobre como o texto é trazido. Um PDF de roteiro exportado do CineLog volta com as cenas e os números delas.
 
 Antes da 2.0.0 a tecla era `Cmd / Ctrl + I`. Essa tecla agora é Italic.
 
@@ -18,7 +18,9 @@ Membros da equipe que só podem visualizar o roteiro não têm o botão Import n
 
 ## Importar em um projeto novo
 
-Se o projeto ainda tem o roteiro inicial intocado, o CineLog dispensa a cerimônia e mostra um único diálogo com o título e o tamanho do arquivo, como "46 scenes · 512 lines". **Import** substitui o roteiro inicial de uma vez. **Review First** (revisar antes) leva você à tela de revisão mesmo assim, onde cada cena se recolhe em uma linha com uma escolha **Skip / Include** (pular / incluir), caso você queira deixar algumas cenas de fora.
+Se o projeto ainda tem o roteiro inicial intocado, o CineLog dispensa a cerimônia e mostra um único diálogo com o título do arquivo, o tamanho dele, como "46 scenes · 512 lines", e a linha "Replaces the starter script." (substitui o roteiro inicial). **Import** traz o arquivo de uma vez. O link **Review First** (revisar antes) no diálogo leva você à tela de revisão mesmo assim, onde cada cena se recolhe em uma linha com uma escolha **Skip / Include** (pular / incluir), caso você queira deixar algumas cenas de fora.
+
+Se o arquivo traz numeração real de produção (letras, saltos, buracos, em vez de um simples 1, 2, 3), o diálogo acrescenta uma dica: "This file already carries production scene numbers — lock scene numbers after import to adopt them." (este arquivo já traz números de cena de produção, bloqueie os números de cena depois da importação para adotá-los). A tela de revisão mostra a mesma linha como um aviso enquanto os seus números de cena não estão bloqueados.
 
 No momento em que você digita um único caractere no roteiro inicial, ele deixa de contar como intocado e toda importação passa pela revisão completa.
 
@@ -27,6 +29,7 @@ No momento em que você digita um único caractere no roteiro inicial, ele deixa
 Arquivos Fountain muitas vezes carregam mais do que os elementos do roteiro, e a importação lê alguns desses extras.
 
 - **Seções.** Uma linha de seção (que começa com `#`) que contém um cabeçalho de cena vira esse cabeçalho de cena, e um número na frente dele vira o número da cena. Então `# 66 INT. KITCHEN - DAY` entra como a cena 66, INT. KITCHEN - DAY. Qualquer outra seção, como `# ACT TWO`, entra como uma linha de ação sem o `#`.
+- **Números de cena.** Um número entre marcas `#` no fim de um cabeçalho, como `INT. KITCHEN - DAY #12A#`, vira o número da cena. A exportação Fountain do próprio CineLog de um roteiro com números de cena bloqueados os escreve assim.
 - **Páginas de título em seis idiomas.** As chaves da página de título são lidas em inglês, italiano, espanhol, francês, alemão e português, em maiúsculas ou minúsculas e com ou sem acentos. `Titolo:`, `Título:`, `Titre:` e `Titel:` preenchem todas o campo Title, e o mesmo vale para crédito, autor, fonte, contato, copyright, data do draft e notas. Uma chave que o CineLog não conhece vai para Notes.
 - **Ênfase.** As marcas de negrito, itálico e sublinhado entram como formatação.
 

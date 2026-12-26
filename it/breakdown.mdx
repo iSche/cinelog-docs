@@ -1,6 +1,6 @@
 ---
 title: Spoglio della Sceneggiatura
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Tagga cast, attrezzeria, costumi e ogni altro elemento di produzione direttamente nella sceneggiatura. Gli elementi si raggruppano per categoria, confluiscono in Cast & Troupe e negli ordini del giorno, e si esportano come schede di spoglio."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -27,7 +27,7 @@ Uno spoglio è la lista di tutto ciò che la sceneggiatura ti chiede di portare 
 
 ## Aprire lo spoglio
 
-Lo Spoglio vive dentro l'Editor di Sceneggiatura. Su computer, clicca **Breakdown** (spoglio) nella barra del menu in alto dell'editor. Compare anche nella sidebar come sottovoce di **Script Editor** mentre sei nell'editor. Sul telefono, tocca l'icona Breakdown nella barra superiore dell'Editor di Sceneggiatura, oppure apri lo sheet **More** (altro), dove **Breakdown** sta subito sotto **Script Editor**. Per tornare alla sceneggiatura, premi **Editor** sulla barra dello spoglio.
+Lo Spoglio vive dentro l'Editor di Sceneggiatura. Su computer, clicca **Breakdown** (spoglio) nella barra del menu in alto dell'editor. Compare anche nella sidebar come sottovoce di **Script Editor** mentre sei nell'editor. Sul telefono, tocca l'icona Breakdown nella barra superiore dell'Editor di Sceneggiatura, oppure **Breakdown** nella barra inferiore, subito dopo **Script Editor**. Se non lo vedi, scorri la barra di lato. Per tornare alla sceneggiatura, premi **Editor** sulla barra dello spoglio.
 
 La prima volta che lo apri, CineLog ti chiede di bloccare i numeri di scena. Non è burocrazia. Uno spoglio aggancia gli elementi ai numeri di scena, quindi quei numeri devono smettere di muoversi, perché uno spoglio che dice "il revolver è nella scena 12" non vale nulla il giorno in cui la scena 12 diventa la scena 13. Dal blocco in poi, le nuove scene ricevono numeri con lettera come 78A e le scene rimosse diventano OMITTED invece di sparire. Le pagine continuano a scorrere liberamente e puoi continuare a scrivere. Tutti i dettagli sono in [Blocco e revisioni](/it/guides/script-lock-and-revisions).
 
@@ -83,13 +83,19 @@ Premi `Cmd / Ctrl + F` per aprire la stessa barra di ricerca dell'Editor di Scen
 
 **Undo** (annulla) e **Redo** (ripeti) sono i primi due pulsanti sulla barra dello spoglio, o le prime due icone nella sua barra superiore sul telefono. `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fanno la stessa cosa. Taggare, togliere un tag e le azioni sugli elementi descritte sotto si annullano ciascuna in un solo passo. Fanno eccezione i passi che cambiano anche Cast & Troupe: taggare un nuovo personaggio, unire o eliminare un personaggio, e collegarne uno a uno slot del cast. Undo non può annullarli, né tornare più indietro di essi. Vedi [Annulla e Aggiornamenti](/it/undo).
 
+## Zoom e Display
+
+Su computer, il centro della barra dello spoglio contiene lo zoom: riduci, la percentuale attuale e ingrandisci. Clicca la percentuale per tornare alla dimensione predefinita, che adatta la pagina alla colonna e non supera mai il 100%. Quando la barra è stretta resta solo la percentuale, che apre un menu con **Zoom In** (ingrandisci), **Zoom Out** (riduci) e **Reset Zoom** (reimposta zoom).
+
+**Display**, all'estremità destra della barra, contiene **Date Format** (formato data), la stessa impostazione condivisa dagli altri strumenti.
+
 ## Il pannello degli elementi
 
-Il pannello di destra (la pagina **Tags** sui telefoni) è la lista degli elementi del progetto, raggruppata per categoria. Quando la finestra è stretta il pannello si nasconde, e **Elements** sulla barra lo riporta. Ogni riga mostra l'elemento, la sua quantità quando è superiore a 1, in quante scene compare e, su computer, delle frecce per passare da un'occorrenza all'altra. Cliccare una riga porta la sceneggiatura all'occorrenza successiva. Passare il mouse su una riga evidenzia il suo testo nella sceneggiatura, e passarlo sul testo taggato evidenzia la sua riga.
+Il pannello di destra (la pagina **Tags** sui telefoni) è la lista degli elementi del progetto, raggruppata per categoria. Quando la finestra è stretta il pannello si nasconde, e **Elements** sulla barra lo riporta. L'intestazione di ogni categoria conta gli elementi in uso, poi quelli che nessuna scena usa, come "4 · 1 unused". Ogni riga mostra l'elemento, la quantità massima che serve in una singola scena quando è superiore a 1 ("Up to 3 in a scene", fino a 3 in una scena), in quante scene compare e, su computer, delle frecce per passare da un'occorrenza all'altra. Cliccare una riga porta la sceneggiatura all'occorrenza successiva. Passare il mouse su una riga evidenzia il suo testo nella sceneggiatura, e passarlo sul testo taggato evidenzia la sua riga.
 
 Le righe possono portare tre avvisi, ognuno spiegato nel suo tooltip: tag in attesa di revisione (cast trovato automaticamente, vedi sotto), tag che si trovano in una scena che non esiste più, e testo taggato che dopo le modifiche non è stato più trovato.
 
-Ogni sezione di categoria termina con una riga **Add** con il nome della categoria, come **Add Props**. Tagga un'intera scena senza marcare alcun testo. Serve per le cose che la sceneggiatura implica ma non scrive mai, come l'impianto per la pioggia di cui ha bisogno una scena EXT. STREET - NIGHT. Scegli la scena e scrivi l'elemento, oppure scegline uno tra quelli esistenti elencati sotto il campo.
+Ogni sezione di categoria termina con una riga **Add** con il nome della categoria, come **Add Props**. Tagga un'intera scena senza marcare alcun testo. Serve per le cose che la sceneggiatura implica ma non scrive mai, come l'impianto per la pioggia di cui ha bisogno una scena EXT. STREET - NIGHT. Apre una finestra di dialogo, come **Add New Props**. Lì scegli la scena in **Scene** e scrivi l'elemento in **Element**, oppure scegline uno tra quelli esistenti elencati sotto il campo. La riga **Add** è in grigio finché la sceneggiatura non ha una scena bloccata a cui aggiungere qualcosa.
 
 Il menu `⋯` di ogni elemento offre **Edit** (modifica), **Find Similar**, **Merge Into** (unisci a), **Archive** (archivia) e **Delete** (elimina). Merge sposta ogni tag sull'elemento che scegli ed elimina quello unito. Archive toglie un elemento da ogni scena ma lo conserva, ed è la scelta più sicura quando non sei certo. Gli elementi del cast aggiungono **Link to Cast Slot** (collega a uno slot del cast), che diventa **Change Cast Slot** una volta collegato, così puoi collegare a mano un personaggio a uno slot Talent.
 
@@ -107,7 +113,7 @@ Ogni personaggio rilevato riceve anche uno **slot Talent** vacante in [Cast & Tr
 
 ## Dove va poi il cast
 
-Il cast taggato nello spoglio finisce sulla scena stessa, e tutto ciò che sta a valle legge dalla scena. **Populate Shot List** (popola la lista delle inquadrature) sulla barra dello spoglio crea scene e inquadrature con il loro cast. Quando viene generato un ordine del giorno per un giorno di riprese, la sua sezione Talent si riempie con il cast di quel giorno in ordine di numero di cast. Lo tagghi una volta e compare ovunque. Vedi [Ordini del giorno](/it/callsheets) per l'estremità finale di questo percorso.
+Il cast taggato nello spoglio finisce sulla scena stessa, e tutto ciò che sta a valle legge dalla scena. **Populate Shot List** (popola la lista delle inquadrature) sulla barra dello spoglio crea scene e inquadrature con il loro cast. Le scene della sceneggiatura con un numero con lettera, come 78A, per ora restano fuori, e la finestra di dialogo lo dice. Vedi [Popolamento automatico](/it/guides/shot-list/populate). Quando viene generato un ordine del giorno per un giorno di riprese, la sua sezione Talent si riempie con il cast di quel giorno in ordine di numero di cast. Lo tagghi una volta e compare ovunque. Vedi [Ordini del giorno](/it/callsheets) per l'estremità finale di questo percorso.
 
 ## Esportare le schede di spoglio
 

@@ -1,6 +1,6 @@
 ---
 title: Storyboards
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Des outils de planification visuelle pour t'aider à cartographier tes scènes et à visualiser ta vision créative."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
@@ -25,7 +25,7 @@ La fonctionnalité Storyboard de CineLog est une extension visuelle de ton déco
 </Card>
 
 <Card title="Présentation personnalisable">
-  Avec les paramètres d'affichage, personnalise en profondeur le rendu des cases. En mode Grille, règle explicitement le nombre de colonnes (de 1 à 10). En mode Linéaire, définis la largeur exacte des cases. Tu peux aussi régler l'espacement entre les cases de façon globale.
+  Avec les paramètres d'affichage, personnalise en profondeur le rendu des cases. En mode Grille, règle explicitement le nombre de colonnes (de 1 à 10). En mode Linéaire, définis la largeur exacte des cases, de 200 à 800 px. Tu peux aussi régler l'espacement entre les cases.
 </Card>
 </CardGrid>
 
@@ -40,6 +40,8 @@ Touche la zone d'image d'une case vide. CineLog demande d'où vient l'image, dan
 - **Choose from Media Library** (choisir dans la bibliothèque de médias) ouvre la boîte de dialogue PreVis du plan sur son onglet **Library** (bibliothèque), avec toute la bibliothèque de ton espace de travail. Choisis des images de n'importe quel projet ou dossier et appuie sur **Choose** (choisir).
 - **Upload from Computer** (téléverser depuis l'ordinateur) ouvre le sélecteur de ton appareil (il indique Phone, Tablet ou Device selon l'appareil sur lequel tu es). Les images sont téléversées sur ce plan et apparaissent dans l'[Explorateur de Médias](/fr/mediaexplorer) du projet.
 - **Find on /refs** (trouver sur /refs) cherche dans la bibliothèque d'images de films [/refs](https://therefs.org), et les images que tu ajoutes deviennent les images du plan. Voir [Images de Référence](/fr/referenceframes).
+
+Une image TIFF ou BMP fonctionne aussi : CineLog la convertit sur ton appareil en JPEG, ou en PNG si elle a de la transparence, avant de la téléverser. Les photos HEIC sont converties en JPEG de la même façon sur iPhone, iPad, Android 9 ou version ultérieure, et dans Safari.
 
 Une image est un seul fichier dans ta bibliothèque, donc la même peut se trouver sur plusieurs plans, et dans d'autres projets, sans deuxième téléversement.
 
@@ -59,11 +61,28 @@ La première image dans l'ordre d'une case est la couverture affichée en vue Gr
 
 #### Vue Linéaire (ordinateur/tablette)
 
-Une frise horizontale. Tu peux régler le zoom pour voir environ 2 grandes cases ou environ 4 cases plus petites à l'écran. La vue Linéaire sert à revoir la séquence : le réordonnancement par glissement se fait en vue Grille, pas ici.
+Une frise horizontale. **Size** (taille) dans Display (affichage) règle la largeur de chaque case, donc tu peux remplir l'écran avec quelques grandes cases ou en faire tenir davantage de petites. La vue Linéaire sert à revoir la séquence : le réordonnancement par glissement se fait en vue Grille, pas ici.
 
 #### Vue Scène / Grille
 
 Ouvre une grille verticale (jusqu'à 10 colonnes) des plans de tout ton projet, regroupés par scène avec des repères entre les scènes. Cela donne une excellente vue d'ensemble de ta couverture, et c'est là que se fait le réordonnancement : fais un appui long sur une carte et fais-la glisser, en la déposant dans la section d'une autre scène pour l'y déplacer. Le réordonnancement s'applique aux plans sous-jacents, donc les lettres des plans se mettent à jour en conséquence.
+
+#### Le scénario à côté de la grille
+
+Sur un ordinateur ou une tablette, **Script** (scénario) dans la barre de la vue Grille ouvre le scénario dans un volet à gauche des plans. Appuie de nouveau pour fermer le volet. Quand **Script Auto-scroll** (défilement automatique du scénario) est activé, le scénario suit la scène jusqu'à laquelle tu as fait défiler la grille. **Script Width** (largeur du scénario) règle la part de la fenêtre que prend le volet, de 30 % à 50 %. Les deux réglages sont dans **Display**.
+
+### Ajouter un plan
+
+**New Shot** (nouveau plan) dans la barre, ou `Cmd / Ctrl + N`, ajoute un plan à la scène nommée au milieu de la barre. Sur un téléphone, c'est l'icône **Add New Shot** (ajouter un nouveau plan) en haut. Il te faut Edit sur le Découpage Technique, dont le Storyboard partage les droits ; sans cela, New Shot ne s'affiche pas.
+
+### Paramètres d'affichage
+
+**Display** dans la barre, ou `Shift + D`, ouvre les réglages en deux groupes :
+
+- **This Storyboard** (ce storyboard) : **Columns** (colonnes, de 1 à 10) en vue Grille ou **Size** (de 200 à 800 px) en vue Linéaire, **Spacing** (espacement) et, en vue Grille, **Script Width** et **Script Auto-scroll**.
+- **Across the Project** (dans tout le projet) : **PreVis Aspect Ratio** (format d'image des PreVis), **Shot Numbers** (numéros de plan) et **Date Format** (format de date). Le [Découpage Technique](/fr/shotlist), le [Script AV](/fr/avscript) et les exports utilisent les trois mêmes, donc un changement ici les change là-bas aussi.
+
+Un téléphone n'a que les réglages Across the Project, avec les couleurs des lignes et la visibilité des colonnes du Découpage Technique dans le même panneau. Comme New Shot, Display est réservé aux personnes qui ont Edit sur le Découpage Technique.
 
 ## Astuces et particularités des plateformes
 
@@ -77,8 +96,8 @@ Sur les téléphones, tous les champs que l'on peut toucher demandent un **doubl
 
 ### Formats d'image des PreVis
 
-Les vues du storyboard affichent automatiquement tes images dans leur vrai format, celui que tu as choisi, y compris les formats verticaux hauts comme le 9:16, sans recadrage.
+Les vues du storyboard affichent automatiquement tes images dans leur vrai format, celui que tu as choisi, y compris les formats verticaux hauts comme le 9:16, sans recadrage. Le format se règle une seule fois pour le projet, pas storyboard par storyboard.
 
 ### Export PDF professionnel
 
-Génère des planches PDF propres et prêtes pour la production directement depuis tes vues de storyboard. **Export** dans la barre, ou `Cmd / Ctrl + P`, ouvre **Export Storyboard** (exporter le storyboard), avec des réglages pour le format d'image, l'ajustement de l'image, le nombre de colonnes par page, l'orientation de la page, la plage de scènes et l'espacement. Chaque case affiche son image accompagnée des métadonnées de son plan.
+Génère des planches PDF propres et prêtes pour la production directement depuis tes vues de storyboard. **Export** dans la barre, ou `Cmd / Ctrl + P`, ouvre **Export Storyboard** (exporter le storyboard), avec des réglages pour le format d'image, l'ajustement de l'image, le nombre de colonnes par page, l'orientation de la page, la plage de scènes et l'espacement. Chaque case affiche son image accompagnée des métadonnées de son plan. Une image illisible est laissée de côté, et le reste du storyboard s'exporte quand même. Avec le forfait gratuit, les en-têtes de page portent le logo CineLog ; avec un forfait payant, non.

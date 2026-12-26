@@ -1,6 +1,6 @@
 ---
 title: Changing keyboard shortcuts
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Open the Keyboard Shortcuts list, search it, run a command from it, give any shortcut the key your hands already know, and put keys back to their defaults. Your keys are saved to your account."
 ---
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -14,13 +14,13 @@ The full table of default keys is on the [Keyboard shortcuts](/keyboardshortcuts
 There are two ways in, and both show the same list.
 
 - Press `Cmd / Ctrl + K` on any page. A dialog called **Keyboard Shortcuts** opens over the page. Press `Cmd / Ctrl + K` again, `Esc`, or **Close** to leave it.
-- Open the **More** menu (the gear at the bottom of the sidebar) and choose **Keyboard Shortcuts**. This opens the list as a page of its own.
+- Open the **More** menu (the gear at the bottom of the sidebar), choose **Settings**, then **Keyboard Shortcuts**. This shows the list as a section of Settings.
 
-The dialog has a switch at the top. **This Page** shows the shortcuts of the page you opened it on, then the General ones that work everywhere. **All Shortcuts** shows every shortcut, grouped by page. The Keyboard Shortcuts page always shows all of them.
+The dialog has a switch at the top. **This Page** shows the shortcuts of the page you opened it on, then the General ones that work everywhere. **All Shortcuts** shows every shortcut, grouped by page. The list in Settings always shows all of them.
 
 Each row has the shortcut's name, one line on what it does, and its keys at the right end. A shortcut with no key shows **None**. On a Mac, keys are written with the Mac symbols: ⌘ for Cmd, ⇧ for Shift, ⌥ for Option and ⌃ for Control.
 
-![The Keyboard Shortcuts page, with each shortcut's name, what it does and its keys.](../_images/keyboard-shortcuts.jpg)
+![Keyboard Shortcuts in Settings, with each shortcut's name, what it does and its keys.](../_images/keyboard-shortcuts.jpg)
 
 ## Finding a shortcut
 
@@ -44,7 +44,7 @@ The dialog also works as a command menu, which helps when you don't remember a k
 
 </Steps>
 
-A row that can't run on the page you're on right now is dimmed, and `Enter` does nothing on it. You can still change its key. Nothing runs from the Keyboard Shortcuts page in the More menu, because there's no page under it.
+A row that can't run on the page you're on right now is dimmed, and `Enter` does nothing on it. You can still change its key. Nothing runs from the list in Settings, because there's no page under it.
 
 ## Changing a key
 
@@ -70,7 +70,7 @@ Some keys would break typing or moving around, so the row refuses them and says 
 
 - A modifier on its own, like `Shift` or `Cmd`.
 - A letter, a digit or a punctuation key on its own, because it types.
-- The arrows, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Home`, `End`, `Page Up` and `Page Down` without `Cmd / Ctrl` or `Alt` (or `Control` on a Mac).
+- The arrows, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Insert`, `Home`, `End`, `Page Up` and `Page Down` without `Cmd / Ctrl` or `Alt` (or `Control` on a Mac).
 - For a shortcut that also works while you type, like the script's: `Shift` with a letter or a digit, since that types a capital or a symbol. On a Mac, `Option` with a letter is refused for these too, because it types a character.
 
 The function keys, `F1` to `F12`, are fine with or without a modifier.
@@ -111,7 +111,7 @@ The element buttons beside the page keep their order, but each one shows the key
 ## Putting keys back
 
 - **One shortcut.** A row whose keys differ from the default shows a second button next to the pencil when you hover it, **Reset to Default**. Click it and the shortcut has its default keys again.
-- **Everything.** **Reset All to Defaults** sits next to **Close** at the bottom of the dialog, and at the end of the Keyboard Shortcuts page. It asks first ("Reset All Shortcuts?") and says how many shortcuts will change. Click **Reset All** to confirm. The button is greyed out while every key is already the default.
+- **Everything.** **Reset All to Defaults** sits next to **Close** at the bottom of the dialog, and at the end of the list in Settings. It asks first ("Reset All Shortcuts?") and says how many shortcuts will change. Click **Reset All** to confirm. The button is greyed out while every key is already the default.
 
 <Aside type="tip">
 If a key does something you didn't expect, search the list for the key itself. The row that holds it tells you what it does, and Reset to Default is right there if you changed it by accident.
@@ -127,7 +127,7 @@ One set of keys serves every platform. A shortcut you move to `Cmd + Shift + D` 
 
 ## Seeing a button's key
 
-You don't need the list to learn a key. Rest the mouse on a button that has a shortcut, like **Import** in the Script Editor or **Add row** in the AV Script, and a small badge with its key grows out of the button. The same happens when you move to the button with `Tab`. Menu rows show their key at the right end. Both always show your current keys, so a change shows up at once.
+You don't need the list to learn a key. Rest the mouse on a button that has a shortcut, like **Import** in the Script Editor or **Add row** in the AV Script, and a small badge with its key grows out of the button. The same happens when you move to the button with `Tab`. On the tool pages `Tab` moves from one control to the next, and `Enter` or `Space` presses the one you're on. While you type, and on the Pitch Deck canvas, those keys keep their own jobs. Menu rows show their key at the right end. Both always show your current keys, so a change shows up at once.
 
 Badges don't appear on touch screens, and a disabled button shows none.
 

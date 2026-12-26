@@ -1,7 +1,7 @@
 ---
 title: Editor de Roteiro
-lastUpdated: 2026-12-08
-description: "Edição de roteiros em páginas US Letter reais, com formatação Fountain ao vivo, negrito, itálico e sublinhado que saem na exportação, busca no roteiro, Undo e Redo, importações revisadas, bloqueio de roteiro e revisões coloridas, marcação da análise técnica, estatísticas ao vivo e preenchimento da decupagem."
+lastUpdated: 2026-12-26
+description: "Edição de roteiros em páginas US Letter reais, com formatação Fountain ao vivo, negrito, itálico e sublinhado que saem na exportação, busca no roteiro, Go to Scene, Undo e Redo, importações revisadas, bloqueio de roteiro e revisões coloridas, marcação da análise técnica, estatísticas ao vivo e preenchimento da decupagem."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -28,6 +28,10 @@ O Editor de Roteiro do CineLog é onde o roteiro é escrito, e todo o resto do p
 
 <Card title="Busca no roteiro">
   `Cmd / Ctrl + F` abre uma barra de busca sobre a página. Digite uma palavra e percorra cada ocorrência. Funciona do mesmo jeito na [Análise Técnica](/pt/breakdown).
+</Card>
+
+<Card title="Go to Scene">
+  `Cmd / Ctrl + J` vai direto para uma cena (**Go to Scene**, ir para a cena) pelo número dela ou por palavras do cabeçalho.
 </Card>
 
 <Card title="Undo e Redo">
@@ -72,7 +76,7 @@ Cabeçalhos de cena (INT./EXT.), nomes de personagens, diálogos, ação e trans
 
 **Definir o elemento você mesmo**
 
-No computador ou no tablet, uma coluna de botões fica à esquerda da página: **Scene Heading** (cabeçalho de cena), **Action** (ação), **Character** (personagem), **Parenthetical** (rubrica), **Dialogue** (diálogo), **Transition** (transição) e **Lyrics** (letra de música), depois **Bold** (negrito), **Italic** (itálico), **Underline** (sublinhado) e **Centered** (centralizado). Clique em um botão de elemento para definir a linha em que o cursor está, ou em um botão de formato para formatar as palavras selecionadas. Cada elemento tem uma tecla, na mesma ordem da coluna: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics e `Cmd / Ctrl + E` Centered. Passe o mouse sobre um botão para ver a tecla dele.
+No computador ou no tablet, uma coluna de botões fica à esquerda da página: **Scene Heading** (cabeçalho de cena), **Action** (ação), **Character** (personagem), **Parenthetical** (rubrica), **Dialogue** (diálogo), **Transition** (transição) e **Lyrics** (letra de música), depois **Bold** (negrito), **Italic** (itálico), **Underline** (sublinhado) e **Centered** (centralizado). Clique em um botão de elemento para definir a linha em que o cursor está, ou em um botão de formato para formatar as palavras selecionadas. Cada elemento tem uma tecla, na mesma ordem da coluna: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics e `Cmd / Ctrl + E` Centered. Passe o mouse sobre um botão para ver a tecla dele. Em uma janela estreita como um celular, a coluna fica oculta.
 
 Essas teclas mudaram na 2.0.0 para seguir a ordem em que um roteiro corre. Se você prefere as antigas, pode trazê-las de volta: veja [Alterar atalhos de teclado](/pt/guides/keyboard-shortcuts#definir-de-volta-as-teclas-antigas-do-roteiro).
 
@@ -105,7 +109,15 @@ Enquanto você digita, cada ocorrência é destacada e a barra as conta, como "3
 
 A busca é tolerante com as coisas pequenas: ela ignora maiúsculas e minúsculas, acentos, pontuação, espaços a mais, aspas curvas e as marcas de negrito e itálico do Fountain, então "dont" encontra "DON'T". Ela não adivinha erros de digitação, uma ocorrência nunca passa de uma linha para a seguinte, e ela pula a página de título e as cenas omitidas. Ela só lê o roteiro, então funciona em um roteiro bloqueado e para membros da equipe que só podem visualizá-lo.
 
-Não há barra de busca no celular.
+Não há barra de busca no celular, nem em uma janela tão estreita quanto um.
+
+## Ir para uma cena
+
+Pressione `Cmd / Ctrl + J` e o diálogo **Go to Scene** abre. Ele não tem botão na página: o caminho é a tecla, ou **Go to Scene** na lista [Keyboard Shortcuts](/pt/guides/keyboard-shortcuts) (atalhos de teclado).
+
+O diálogo lista todas as cenas, como "12A · INT. KITCHEN - DAY", com uma marca naquela em que o cursor está. As cenas omitidas também aparecem, marcadas como "Omitted" (omitida). Digite um número de cena ou algumas palavras de um cabeçalho para restringir a lista, depois clique em uma linha, ou escolha uma com as setas e pressione `Enter`. `Enter` ou **Go** (ir) também leva você à cena com o número exato que você digitou. Se ela não existe, o diálogo avisa, como "No scene 12B." (não há cena 12B).
+
+O cursor cai no cabeçalho da cena, no topo da página. Go to Scene não muda nada no roteiro, então funciona para membros da equipe que só podem visualizá-lo.
 
 ## Importação e estatísticas
 
@@ -137,7 +149,7 @@ Precisa trazer o que escreveu em outro app? Clique no botão **Import** (importa
 
 ### Estatísticas do roteiro em tempo real
 
-Uma barra lateral de estatísticas no editor desktop se atualiza ao vivo enquanto você escreve. Ela mostra cinco métricas: Pages (páginas), Scenes (cenas), Lines (linhas), Words (palavras) e Characters (caracteres).
+Em uma janela larga, uma barra lateral de estatísticas ao lado da página se atualiza ao vivo enquanto você escreve. Ela some quando a janela é estreita demais, ou o zoom da página é grande demais, para sobrar espaço para ela. Ela mostra cinco métricas: Pages (páginas), Scenes (cenas), Lines (linhas), Words (palavras) e Characters (caracteres).
 
 <CardGrid>
 <Card title="Contagem de páginas em oitavos">

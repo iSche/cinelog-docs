@@ -1,7 +1,7 @@
 ---
 title: Écriture et formatage de scénarios
-lastUpdated: 2026-12-08
-description: "Écris sur de vraies pages US Letter avec le formatage Fountain en direct : la page de titre, comment la touche Return te fait passer d'un élément à l'autre, les touches d'élément, le gras, l'italique et le souligné, la recherche de texte, Undo, les coupures de page avec (MORE) et (CONT'D), le zoom, les analyses et l'export."
+lastUpdated: 2026-12-26
+description: "Écris sur de vraies pages US Letter avec le formatage Fountain en direct : la page de titre, comment la touche Return te fait passer d'un élément à l'autre, les touches d'élément, le gras, l'italique et le souligné, la recherche de texte, Go to Scene, Undo, les coupures de page avec (MORE) et (CONT'D), le zoom, les analyses et l'export."
 ---
 
 Ce guide suppose [Les bases](/fr/guides/introduction). L'import a désormais son propre écran de vérification et son propre guide : [Importer des scénarios](/fr/guides/importing-scripts). Le verrouillage et les révisions sont dans [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
@@ -25,9 +25,12 @@ CineLog utilise les conventions **Fountain** en coulisses, mais tu n'as pas beso
 La touche Return fait l'essentiel des passages d'un élément à l'autre :
 
 - Après un en-tête de scène, Return te donne de l'action.
-- Après un nom de personnage, Return te donne du dialogue.
+- Après de l'action, Return te donne encore de l'action.
+- Après un nom de personnage ou une parenthèse, Return te donne du dialogue.
 - Après un dialogue, Return te donne **encore du dialogue**, donc une réplique grandit paragraphe par paragraphe. Pour terminer la réplique, appuie de nouveau sur Return sur la ligne vide, et elle devient de l'action sur place. La sortie d'une réplique, c'est donc Return, Return.
 - Après une transition, Return te donne un en-tête de scène.
+- Après des paroles, Return te donne encore des paroles. Après un texte centré, il te donne de l'action.
+- Au milieu d'un élément, Return le coupe en deux et les deux moitiés gardent leur type.
 - `Shift + Return` fait un retour à la ligne à l'intérieur du même élément.
 
 ### Éléments Fountain
@@ -47,7 +50,7 @@ Pas encore pris en charge dans l'éditeur : le double dialogue (`^`), les boneya
 
 ### Définir l'élément toi-même
 
-Quand la détection se trompe, définis toi-même le type d'élément. Sur un ordinateur ou une tablette, une colonne de boutons se trouve à gauche de la page. Place le curseur sur la ligne et clique sur **Scene Heading** (en-tête de scène), **Action**, **Character** (personnage), **Parenthetical** (parenthèse), **Dialogue**, **Transition**, **Lyrics** (paroles) ou **Centered** (centré). Dans une fenêtre étroite, les boutons portent des noms plus courts.
+Quand la détection se trompe, définis toi-même le type d'élément. Sur un ordinateur ou une tablette, une colonne de boutons se trouve à gauche de la page. Place le curseur sur la ligne et clique sur **Scene Heading** (en-tête de scène), **Action**, **Character** (personnage), **Parenthetical** (parenthèse), **Dialogue**, **Transition**, **Lyrics** (paroles) ou **Centered** (centré). Dans une fenêtre étroite, les boutons portent des noms plus courts, et dans une fenêtre aussi étroite qu'un téléphone ils sont masqués.
 
 Chaque bouton a une touche, avec `Cmd / Ctrl` maintenu, numérotée dans l'ordre où les boutons descendent la colonne, qui est l'ordre dans lequel un scénario se déroule :
 
@@ -78,13 +81,17 @@ Appuie sur `Cmd / Ctrl + F` et une barre de recherche s'ouvre au-dessus de la pa
 
 La recherche ignore la casse, les accents, la ponctuation et les marques Fountain de gras et d'italique, donc tu n'as pas besoin de taper une ligne à l'identique. Elle saute la page de titre et les scènes omises. Plus de détails sur la page [Logiciel de Scénario](/fr/scripteditor#rechercher-du-texte).
 
+## Aller à une scène
+
+Appuie sur `Cmd / Ctrl + J` pour ouvrir **Go to Scene** (aller à une scène). Tape un numéro de scène ou quelques mots d'un en-tête, puis appuie sur `Enter` ou clique sur une scène de la liste, et le curseur saute à son en-tête. Il n'y a pas de bouton pour cela, seulement la touche et la liste [Keyboard Shortcuts](/fr/guides/keyboard-shortcuts). Plus de détails sur la page [Logiciel de Scénario](/fr/scripteditor#aller-à-une-scène).
+
 ## Undo et Redo
 
 **Undo** (annuler) et **Redo** (rétablir) sont les deux premiers boutons à l'extrémité gauche de la barre de menu supérieure, et `Cmd / Ctrl + Z` et `Cmd / Ctrl + Shift + Z` font la même chose. Maintiens la touche et elle continue d'avancer pas à pas. Une modification faite dans le Logiciel de Scénario peut aussi être annulée plus tard depuis Updates (mises à jour). Voir [Annuler et Mises à jour](/fr/undo).
 
 ## Comment les pages se coupent
 
-Une page contient 54 lignes, le nombre standard du métier. Quand un paragraphe ne tient pas, il se coupe à la dernière phrase qui tient et le reste continue au verso, au lieu que tout le paragraphe saute à la page suivante. Une réplique qui continue après la coupure imprime **(MORE)** en bas et répète le nom du personnage avec **(CONT'D)** en haut, et CineLog garde au moins deux lignes de chaque côté d'une coupure pour que tu n'aies jamais de ligne isolée.
+Une page contient 54 lignes, le nombre standard du métier. Quand un paragraphe d'action ou de dialogue ne tient pas, il remplit la page et le reste continue sur la suivante, au lieu que tout le paragraphe change de page. Si une phrase se termine dans la dernière ligne qui tient, la coupure tombe là. Sinon, elle tombe à la fin de cette ligne, au milieu de la phrase. Tout autre élément passe en entier à la page suivante. Une réplique qui continue après la coupure imprime **(MORE)** en bas et répète le nom du personnage avec **(CONT'D)** en haut, et CineLog garde au moins deux lignes de chaque côté d'une coupure pour que tu n'aies jamais de ligne isolée.
 
 L'éditeur, le compteur de pages et le PDF exporté reposent tous sur cette seule mise en page, donc ils ne peuvent pas se contredire.
 
@@ -94,7 +101,7 @@ Le groupe de zoom se trouve au milieu de la barre de menu supérieure : moins, l
 
 ## Analyses
 
-La barre latérale d'analyses tient des totaux en direct pendant que tu écris : le nombre de pages en huitièmes de page (par exemple 12 3/8), les scènes, les lignes, les mots et les caractères. Sélectionne du texte et deux lignes de plus apparaissent, avec le nombre de caractères de la sélection et sa taille en huitièmes de page. C'est le moyen le plus rapide de répondre à « quelle est la longueur de cette scène », parce que le huitième de page est l'unité que parle le plan de travail.
+Dans une fenêtre large, la barre latérale d'analyses tient des totaux en direct pendant que tu écris : le nombre de pages en huitièmes de page (par exemple 12 3/8), les scènes, les lignes, les mots et les caractères. Sélectionne du texte et deux lignes de plus apparaissent, avec le nombre de caractères de la sélection et sa taille en huitièmes de page. C'est le moyen le plus rapide de répondre à « quelle est la longueur de cette scène », parce que le huitième de page est l'unité que parle le plan de travail.
 
 ## Écrire sur un téléphone
 
@@ -105,7 +112,7 @@ L'éditeur du téléphone est un éditeur complet, pas une visionneuse. Le scén
 Clique sur **Export** près de l'extrémité gauche de la barre de menu supérieure, après Undo et Redo. La boîte de dialogue **Export Script** (exporter le scénario) s'ouvre. Choisis un **Format** :
 
 - **PDF Document (.pdf)** : paginé et formaté aux normes du métier, avec des coupures exactement là où l'éditeur coupe.
-- **Fountain Script (.fountain)** : un balisage en texte brut pour une compatibilité maximale.
+- **Fountain Script (.fountain)** : un balisage en texte brut pour une compatibilité maximale. Les éléments que tu as forcés gardent leurs marques. Sur un scénario aux numéros de scène verrouillés, chaque en-tête porte son numéro, comme `INT. KITCHEN - DAY #12A#`, et une scène omise s'écrit `.OMITTED #12#`.
 - Le format `.fdx`, pour faire passer le scénario dans d'autres logiciels d'écriture et de production.
 - **Plain Text (.txt)** : une simple copie de lecture.
 - **JSON Data (.json)** : des données structurées pour les intégrations et les outils sur mesure.

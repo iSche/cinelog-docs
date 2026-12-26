@@ -1,6 +1,6 @@
 ---
 title: Explorador de Medios
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "La biblioteca de medios de tu espacio de trabajo: los archivos pertenecen al espacio de trabajo y cada proyecto usa lo que necesita. Carpetas, selección, el visor, dónde se usa un archivo, eliminar, restaurar y compartir."
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -27,16 +27,18 @@ En un ordenador o una tablet las carpetas son un panel a la izquierda. **Folders
 **Upload** (subir) en la barra de herramientas abre un menú:
 
 - **Upload Files** (subir archivos) elige archivos de tu dispositivo.
-- **Upload Folder** (subir carpeta) elige una carpeta y sube todas las imágenes, los vídeos, los archivos de audio y los PDF que contiene, subcarpetas incluidas. Todo lo demás se salta. No se ofrece en el navegador.
-- **Find on /refs** (buscar en /refs) busca en la biblioteca de fotogramas de películas [/refs](https://therefs.org) y añade los que elijas. Consulta [Fotogramas de Referencia](/es/referenceframes).
+- **Upload Folder** (subir carpeta) elige una carpeta y sube todos los archivos de un tipo admitido que contiene, subcarpetas incluidas. Todo lo demás se salta. No se ofrece en el navegador.
+- **Find on /refs** (buscar en /refs) busca en la biblioteca de fotogramas de películas [/refs](https://therefs.org) y añade los que elijas. Se muestra cuando tu rol incluye /refs. Consulta [Fotogramas de Referencia](/es/referenceframes).
 
-En un teléfono, el botón de subida pregunta por **Files** (archivos), **Photo Library** (fototeca) o **Find on /refs**. **Photo Library** trae las imágenes con el tamaño con el que las hizo la cámara.
+El Explorador de Medios admite imágenes (JPG, JPEG, PNG, GIF, WebP, HEIC), vídeo (MP4, MOV, AVI, MKV), audio (WAV, MP3) y PDF.
 
-Los archivos nuevos llegan a la carpeta que tienes abierta. Si no puedes añadir archivos a esa carpeta, Upload aparece atenuado y su texto de ayuda dice por qué.
+En un teléfono, el botón de subida pregunta por **Files** (archivos), **Photo Library** (fototeca) o, si tu rol incluye /refs, **Find on /refs**. **Photo Library** trae las imágenes con el tamaño con el que las hizo la cámara.
+
+Los archivos nuevos llegan a la carpeta que tienes abierta. Si no puedes añadir archivos a esa carpeta, Upload aparece atenuado y su texto de ayuda dice por qué. Si puedes subir archivos a un proyecto pero no editar sus medios, puedes añadirlos a la carpeta del proyecto pero no a sus subcarpetas.
 
 Las subidas se ejecutan en segundo plano, así que puedes seguir trabajando mientras avanzan. Un archivo cuya subida se cortó por una pérdida de conexión se sube de nuevo la próxima vez que estás en línea o abres la app. Cada archivo lleva dos pequeñas marcas en su esquina: una se ilumina cuando el archivo está en este dispositivo (**Available offline**, disponible sin conexión), la otra cuando está guardado en la nube (**Synced to cloud**, sincronizado con la nube).
 
-El botón **Storage** (almacenamiento) de la barra de herramientas muestra cuánto ocupa la carpeta en pantalla y, para el propietario del espacio de trabajo, cuánto almacenamiento del espacio de trabajo se ha usado. Cada archivo cuenta para el almacenamiento del espacio de trabajo, que es de 50 MB en el plan gratuito y de 3 GB, 20 GB o 60 GB en los planes Filmmaker, Production Company y Studio, y cuando está lleno las subidas nuevas se rechazan hasta que liberes espacio o mejores el plan (consulta [Qué incluye el plan gratuito](/es/guides/free-plan)).
+El botón **Storage** (almacenamiento) de la barra de herramientas muestra cuánto ocupa la carpeta en pantalla y, para el propietario del espacio de trabajo, cuánto almacenamiento del espacio de trabajo se ha usado. Cada archivo cuenta para el almacenamiento del espacio de trabajo, que es de 50 MB en el plan gratuito y de 3 GB, 20 GB o 60 GB en los planes Filmmaker, Production Company y Studio, y cuando está lleno las subidas nuevas se rechazan hasta que liberes espacio o mejores el plan (consulta [Qué incluye el plan gratuito](/es/guides/free-plan)). Un solo archivo de más de 5 GB se rechaza, y cada subida tiene 10 minutos para terminar, así que quizá tengas que reducir antes un vídeo largo si la conexión es lenta.
 
 ## Carpetas
 
@@ -54,7 +56,7 @@ Con un ratón o un trackpad, arrastra un archivo sobre un mosaico de carpeta o s
 
 En una pantalla táctil, selecciona los archivos y pulsa **Move to folder** (mover a carpeta) en la barra de selección (**Move to Folder** en un teléfono). Se abre una lista de carpetas. Las que no pueden recibir los archivos aparecen atenuadas, con el motivo al pasar el cursor. Elige una y pulsa **Move** (mover). Las carpetas se mueven de las mismas maneras.
 
-Soltar un archivo sobre la carpeta de otro proyecto lo añade a ese proyecto y lo deja donde estaba: un archivo nunca se saca de un proyecto, solo se añade a más proyectos. El propietario del espacio de trabajo puede hacerlo con cualquier proyecto. Los demás miembros pueden hacerlo con el proyecto que tienen abierto.
+Soltar un archivo sobre la carpeta de otro proyecto lo añade a ese proyecto y lo deja donde estaba: un archivo nunca se saca de un proyecto, solo se añade a más proyectos. El propietario del espacio de trabajo puede hacerlo con cualquier proyecto. Los demás miembros pueden hacerlo con el proyecto que tienen abierto, si pueden editar sus medios.
 
 ## Seleccionar
 
@@ -76,17 +78,17 @@ Cómo se comporta una pulsación depende de con qué pulsas, no del dispositivo.
 
 **Con el teclado**, una vez que has hecho clic en la cuadrícula: las teclas de flecha seleccionan el archivo o la carpeta siguiente, `Shift` con una flecha amplía la selección, `Cmd / Ctrl + A` selecciona todo lo que hay en la carpeta, `Enter` o `Space` abre, y `Esc` limpia. Estas teclas se pueden cambiar: consulta [Cambiar los atajos de teclado](/es/guides/keyboard-shortcuts).
 
-Con algo seleccionado, la barra de herramientas se convierte en la barra de selección: **Delete Selected (N)** (eliminar lo seleccionado), **Remove from project (N)** (quitar del proyecto), **Move to folder (N)**, **Share (1)** para un archivo de la biblioteca (el propietario, en la vista Workspace), **Download Selected (N)** (descargar lo seleccionado), **Select All** (seleccionar todo) y **Unselect All**. Cada una se muestra solo donde tienes permiso para hacerlo. Hacer clic derecho en un archivo abre las mismas acciones como un menú: **Open** (abrir), **Share**, **Download** (descargar), **Move to Folder**, **Remove from Project** y **Delete**.
+Con algo seleccionado, la barra de herramientas se convierte en la barra de selección: **Delete Selected (N)** (eliminar lo seleccionado), **Remove from project (N)** (quitar del proyecto), **Move to folder (N)**, **Share (1)** para un archivo de la biblioteca (el propietario, en la vista Workspace), **Download Selected (N)** (descargar lo seleccionado), **Select All** (seleccionar todo) y **Unselect All**. Cada una se muestra solo donde tienes permiso para hacerlo. En un teléfono la barra tiene **Move to Folder**, **Share**, **Download Selected** y Delete, sin los recuentos y sin Remove from project. Pulsa Delete ahí y elige **Remove from this project** (quitar de este proyecto). Hacer clic derecho en un archivo abre las mismas acciones como un menú: **Open** (abrir), **Share**, **Download** (descargar), **Move to Folder**, **Remove from Project** y **Delete**.
 
 **Download** guarda los archivos en un ordenador y abre el panel de compartir en un teléfono o una tablet. En el navegador, descarga los archivos de uno en uno.
 
 ## El visor
 
-Abrir un archivo lo muestra a pantalla completa, con el resto de la carpeta alrededor. **Previous** (anterior) y **Next** (siguiente) a los lados, o las teclas de flecha, pasan de uno a otro. **Close** (cerrar), `Esc` o un toque fuera de la imagen salen. Los vídeos, los archivos de audio y los PDF muestran el icono de su tipo y no se reproducen aquí.
+Abrir un archivo lo muestra a pantalla completa, con el resto de la carpeta alrededor. **Previous** (anterior) y **Next** (siguiente) a los lados, o las teclas de flecha, pasan de uno a otro. **Close** (cerrar), `Esc` o un toque fuera de la imagen salen. Los vídeos, los archivos de audio y los PDF muestran el icono de su tipo con **No preview available** (vista previa no disponible) y no se abren ni se reproducen aquí.
 
 Los botones de la esquina superior derecha actúan sobre el archivo en pantalla: **Info**, **Share**, **Download**, **Move to Folder**, y después **Delete**, un poco apartado. Cada uno se muestra solo donde tienes permiso para usarlo.
 
-**Info** lista el nombre del archivo, **Type** (tipo), **Size** (tamaño), cuándo se subió (**Uploaded**), **Uploaded By** (subido por) y **Used In** (usado en): cada proyecto que usa el archivo y qué lo usa dentro de él, como "Rooftop: 2 shots, 1 pitch deck". En una ventana ancha es un panel junto a la imagen que se queda abierto mientras pasas de un archivo a otro. En un teléfono es un panel inferior.
+**Info** lista el nombre del archivo, **Type** (tipo), **Size** (tamaño), **Dimensions** (dimensiones) si es una imagen, cuándo se subió (**Uploaded**), **Uploaded By** (subido por; tus propias subidas muestran tu nombre, o "You", tú, si no estás en los contactos del espacio de trabajo) y **Used In** (usado en): cada proyecto que usa el archivo y qué lo usa dentro de él, como "Rooftop: 2 shots, 1 pitch deck". En una ventana ancha es un panel junto a la imagen que se queda abierto mientras pasas de un archivo a otro. En un teléfono es un panel inferior.
 
 ![Una imagen abierta en el visor del Media Explorer, con el panel Info que muestra Type, Size, Uploaded, Uploaded By y Used In.](../_images/media-explorer-info.jpg)
 
@@ -98,7 +100,7 @@ Antes de hacer limpieza, comprueba qué está haciendo un archivo.
 - **Info** en el visor lista cada proyecto y qué usa el archivo ahí.
 - **Display** (visualización) y después el filtro **Used In** reducen la cuadrícula: **This project only** (solo este proyecto), **Also elsewhere** (también en otros sitios), o **Unattached** (sin asignar) para los archivos que no están en ningún plano, diapositiva u otro elemento de ningún proyecto.
 
-**Display** también contiene el orden (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), los filtros **Type** y **Status**, **Include Subfolders** (incluir subcarpetas), el **Aspect Ratio** (relación de aspecto) de los mosaicos y el **Date Format** (formato de fecha). En un teléfono, Display es un botón de la barra.
+**Display** también contiene el orden (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), los filtros **Type** y **Status**, **Include Subfolders** (incluir subcarpetas), el **Aspect Ratio** (relación de aspecto) de los mosaicos y el **Date Format** (formato de fecha). **Grid** (cuadrícula) fija cuántos mosaicos caben en una fila, de 2 a 5, o hasta 8 en una ventana ancha. **My Files** (mis archivos) muestra tus propios archivos personales, como tu foto de perfil, en lugar de las carpetas. En un teléfono, Display es un botón de la barra, sin el control deslizante Grid.
 
 ## Eliminar
 
@@ -107,9 +109,11 @@ Selecciona los archivos y pulsa **Delete Selected (N)**, o pulsa `Delete`. Dentr
 - **Remove from this project** (quitar de este proyecto) saca los archivos de este proyecto. Se quedan en la biblioteca y en cualquier otro sitio donde se usen.
 - **Delete file everywhere** (o **Delete files everywhere**, eliminar el archivo en todas partes) los elimina de todos los proyectos, objetos y diapositivas en los que se usan.
 
-Para el propietario del espacio de trabajo, y para cualquiera con acceso de edición a la biblioteca, el diálogo también lista bajo **Used In** dónde se usa cada archivo, así que puedes ver qué se llevaría una eliminación antes de pulsar. **Remove from project (N)** en la barra de selección abre el mismo diálogo con Remove ya elegido.
+El diálogo se abre en **Remove from this project** siempre que puedas quitar los archivos, sea cual sea el botón que pulsaste. Para eliminarlos, elige la segunda opción.
 
-Los demás miembros pueden eliminar un archivo en todas partes solo mientras ningún otro proyecto lo usa y no está archivado en una carpeta del espacio de trabajo. Si no, la opción aparece atenuada con el motivo, como "used in 1 other project", y **Remove from this project** es el camino. En la vista Workspace, fuera de todos los proyectos, no hay proyecto del que quitar, así que una eliminación ahí es siempre una eliminación en todas partes.
+Para el propietario del espacio de trabajo, y para cualquiera con acceso de edición a la biblioteca, el diálogo también lista bajo **Used In** dónde se usa cada archivo, así que puedes ver qué se llevaría una eliminación antes de pulsar. **Remove from project (N)** en la barra de selección abre el mismo diálogo.
+
+Los demás miembros pueden eliminar un archivo en todas partes solo mientras ningún otro proyecto lo usa y no está archivado en una carpeta del espacio de trabajo. Si no, la opción aparece atenuada con el motivo ("used in 1 other project", usado en otro proyecto; "filed in the workspace library", archivado en la biblioteca del espacio de trabajo; o "you may not delete it", no tienes permiso para eliminarlo), y **Remove from this project** es el camino. En la vista Workspace, fuera de todos los proyectos, no hay proyecto del que quitar, así que una eliminación ahí es siempre una eliminación en todas partes.
 
 ### Recuperar un archivo
 

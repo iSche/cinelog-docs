@@ -1,6 +1,6 @@
 ---
 title: Importare sceneggiature
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Importa file FDX, Fountain, PDF, TXT e RTF attraverso una schermata di revisione: vedi ogni modifica affiancata, accetta o rifiuta ciascuna, risolvi i conflitti con il materiale bloccato e adotta i numeri di scena. Vengono lette anche le sezioni Fountain e le pagine del titolo in sei lingue."
 ---
 
@@ -10,7 +10,7 @@ CineLog non applica mai un'importazione alla cieca. Analizza il file in memoria,
 
 ## Avviare un'importazione
 
-Clicca **Import** (importa) nella barra del menu in alto dell'Editor di Sceneggiatura, o premi `Cmd / Ctrl + Shift + I`. Il tasto funziona anche mentre stai scrivendo nella sceneggiatura. Sul telefono è l'icona di importazione nella barra dell'app. I formati supportati sono **FDX, Fountain, PDF, TXT e RTF**. Un PDF ha prima un passaggio in più, una piccola finestra di dialogo su come viene estratto il testo.
+Clicca **Import** (importa) nella barra del menu in alto dell'Editor di Sceneggiatura, o premi `Cmd / Ctrl + Shift + I`. Il tasto funziona anche mentre stai scrivendo nella sceneggiatura. Sul telefono è l'icona di importazione nella barra dell'app. I formati supportati sono **FDX, Fountain, PDF, TXT e RTF**. Un PDF ha prima un passaggio in più, una piccola finestra di dialogo su come viene estratto il testo. Un PDF di sceneggiatura esportato da CineLog rientra con le sue scene e i loro numeri.
 
 Prima della 2.0.0 il tasto era `Cmd / Ctrl + I`. Ora quel tasto è Italic (corsivo).
 
@@ -18,7 +18,9 @@ I membri del team che possono solo visualizzare la sceneggiatura non hanno né i
 
 ## Importare in un progetto nuovo
 
-Se il progetto contiene ancora la sceneggiatura di partenza intatta, CineLog salta le formalità e mostra una sola finestra di dialogo con il titolo e le dimensioni del file, per esempio "46 scenes · 512 lines". **Import** sostituisce la sceneggiatura di partenza in un colpo solo. **Review First** (prima rivedi) ti porta comunque alla schermata di revisione, dove ogni scena si riduce a una riga con una scelta **Skip / Include** (salta / includi), nel caso tu voglia lasciare fuori qualche scena.
+Se il progetto contiene ancora la sceneggiatura di partenza intatta, CineLog salta le formalità e mostra una sola finestra di dialogo con il titolo del file, le sue dimensioni, per esempio "46 scenes · 512 lines", e la riga "Replaces the starter script." (sostituisce la sceneggiatura di partenza). **Import** porta dentro il file, in un colpo solo. Il link **Review First** (prima rivedi) nella finestra ti porta comunque alla schermata di revisione, dove ogni scena si riduce a una riga con una scelta **Skip / Include** (salta / includi), nel caso tu voglia lasciare fuori qualche scena.
+
+Se il file porta una vera numerazione di produzione (lettere, salti, buchi invece di un semplice 1, 2, 3), la finestra aggiunge un suggerimento: "This file already carries production scene numbers — lock scene numbers after import to adopt them." (questo file porta già numeri di scena di produzione: blocca i numeri di scena dopo l'importazione per adottarli). La schermata di revisione mostra la stessa riga come banner finché i tuoi numeri di scena non sono bloccati.
 
 Appena hai scritto anche un solo carattere nella sceneggiatura di partenza, questa non conta più come intatta e ogni importazione passa per la revisione completa.
 
@@ -27,6 +29,7 @@ Appena hai scritto anche un solo carattere nella sceneggiatura di partenza, ques
 I file Fountain spesso contengono più dei soli elementi della sceneggiatura, e l'importazione legge alcuni di questi extra.
 
 - **Sezioni.** Una riga di sezione (una che inizia con `#`) che contiene un'intestazione di scena diventa quell'intestazione di scena, e un numero davanti diventa il numero di scena. Quindi `# 66 INT. KITCHEN - DAY` entra come scena 66, INT. KITCHEN - DAY. Ogni altra sezione, come `# ACT TWO`, entra come riga di azione senza il `#`.
+- **Numeri di scena.** Un numero tra segni `#` alla fine di un'intestazione, come `INT. KITCHEN - DAY #12A#`, diventa il numero di scena. L'esportazione Fountain di CineLog li scrive così quando la sceneggiatura ha i numeri di scena bloccati.
 - **Pagine del titolo in sei lingue.** Le chiavi della pagina del titolo vengono lette in inglese, italiano, spagnolo, francese, tedesco e portoghese, in maiuscolo o minuscolo e con o senza accenti. `Titolo:`, `Título:`, `Titre:` e `Titel:` riempiono tutte il campo Title, e lo stesso vale per credito, autore, fonte, contatto, copyright, data della bozza e note. Una chiave che CineLog non conosce finisce in Notes.
 - **Enfasi.** I segni di grassetto, corsivo e sottolineato entrano come formattazione.
 

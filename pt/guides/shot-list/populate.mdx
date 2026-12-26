@@ -1,6 +1,6 @@
 ---
 title: Preenchimento automático
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Monte uma primeira versão da decupagem a partir do seu roteiro: cenas a partir dos cabeçalhos e, para cada cena, um master, os planos que o roteiro pede, a cobertura dos personagens que falam e primeiros planos onde alguém olha. Escolha a quantidade com Shot Density, depois mescle ou substitua."
 ---
 
@@ -13,7 +13,7 @@ Populate Shot List (preencher a decupagem) lê seu roteiro e escreve para você 
 Populate Shot List fica na página de Análise Técnica do Roteiro (Breakdown), porque lê o mesmo roteiro que ela.
 
 - **Desktop e tablet:** no Editor de Roteiro, clique em **Breakdown** na barra superior. Na barra do Breakdown, clique em **Populate Shot List**, ao lado de Export.
-- **Celular:** abra o Breakdown pelo sheet **More** (mais), ou pelo ícone do Breakdown na barra do app do Editor de Roteiro. **Populate Shot List** é um ícone na barra do app do Breakdown.
+- **Celular:** abra o Breakdown pela barra inferior, ou pelo ícone do Breakdown na barra do app do Editor de Roteiro. **Populate Shot List** é um ícone na barra do app do Breakdown.
 
 Na primeira vez que você abre o Breakdown, o CineLog pede para bloquear os números das cenas. Bloquear impede que o número de uma cena mude quando cenas são adicionadas ou cortadas, e é isso que faz a decupagem, o Breakdown e as ordens do dia concordarem sobre a "cena 12". A página [Análise Técnica do Roteiro](/pt/breakdown) e [Bloqueio e revisões](/pt/guides/script-lock-and-revisions) explicam isso.
 
@@ -49,7 +49,7 @@ Clique em **Populate** para montar. Quando Replace excluiria alguma coisa, o bot
 
 ## Mesclar ou substituir
 
-**Merge With Existing** adiciona apenas as cenas do roteiro que sua decupagem ainda não tem, comparadas pelo número de cena. As cenas que você já tem mantêm seus planos. Se uma delas ainda tem a locação em branco, ou um período do dia ou INT/EXT padrão, o cabeçalho do roteiro preenche isso. O que você mesmo definiu fica. Quando todas as cenas do roteiro já estão na sua lista, Merge fica acinzentado: "Nothing to merge, the shot list already has 12 scenes" (nada a mesclar, a decupagem já tem 12 cenas).
+**Merge With Existing** adiciona apenas as cenas do roteiro que sua decupagem ainda não tem, comparadas pelo número de cena, e coloca cada cena nova na posição que o número dela ocupa na lista. As cenas que você já tem mantêm seus planos. Se uma delas ainda tem a locação em branco, ou um período do dia ou INT/EXT padrão, o cabeçalho do roteiro preenche isso. O que você mesmo definiu fica. Quando todas as cenas do roteiro já estão na sua lista, Merge fica acinzentado: "Nothing to merge, the shot list already has 12 scenes" (nada a mesclar, a decupagem já tem 12 cenas).
 
 **Replace Existing** exclui todas as cenas e todos os planos da decupagem, inclusive os que você adicionou à mão, e monta a lista de novo a partir do roteiro. Se sua decupagem tem cenas que o roteiro não tem, um aviso as nomeia antes de você começar, por exemplo "Scene 14 is in the shot list but not in the script. Replace deletes it and its shots." (a cena 14 está na decupagem mas não no roteiro, e Replace a exclui com seus planos).
 
@@ -74,7 +74,14 @@ Os planos prontos são colocados na ordem do roteiro. Rubricas e notas do roteir
 
 ## Cenas com números com letra
 
-Em um roteiro com números de cena bloqueados, uma cena adicionada depois recebe um número com letra, como 12A. A decupagem numera as cenas apenas com números inteiros, então o Populate pula essas cenas e avisa antes de você começar: "Scene 12A has a letter number and will not be added." (a cena 12A tem um número com letra e não será adicionada). Quando termina, uma mensagem as nomeia de novo. Adicione os planos delas à mão com **New Shot** (novo plano).
+Em um roteiro com números de cena bloqueados, uma cena adicionada depois recebe um número com letra, como 12A. A decupagem numera as cenas apenas com números inteiros, então o Populate pula essas cenas e avisa antes de você começar: "Scene 12A has a letter number and will not be added. The shot list numbers scenes with whole numbers only." (a cena 12A tem um número com letra e não será adicionada, a decupagem numera as cenas apenas com números inteiros). Quando termina, uma mensagem as nomeia de novo. Adicione os planos delas à mão com **New Shot** (novo plano), em um número inteiro.
+
+O mesmo aviso nomeia as cenas deixadas de fora por outro motivo:
+
+- O número não é um que a decupagem consiga ler.
+- Ele tem mais de 8 caracteres.
+- Ele passa de 999.999, o número de cena mais alto.
+- Ele é igual ao de outra cena: "The shot list holds each scene number once." (a decupagem guarda cada número de cena uma única vez).
 
 ## Desfazer
 

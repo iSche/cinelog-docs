@@ -1,7 +1,7 @@
 ---
 title: Drehbuch-Editor
-lastUpdated: 2026-12-08
-description: "Drehbücher auf echten US-Letter-Seiten schreiben, mit Live-Fountain-Formatierung, Fett, Kursiv und Unterstrichen, die im Export erhalten bleiben, Suche im Drehbuch, Rückgängig und Wiederholen, geprüften Importen, Drehbuchsperre und farbigen Revisionen, Auszugs-Tagging, Live-Statistik und Befüllung der Einstellungsliste."
+lastUpdated: 2026-12-26
+description: "Drehbücher auf echten US-Letter-Seiten schreiben, mit Live-Fountain-Formatierung, Fett, Kursiv und Unterstrichen, die im Export erhalten bleiben, Suche im Drehbuch, Go to Scene, Rückgängig und Wiederholen, geprüften Importen, Drehbuchsperre und farbigen Revisionen, Auszugs-Tagging, Live-Statistik und Befüllung der Einstellungsliste."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -28,6 +28,10 @@ Im Drehbuch-Editor von CineLog wird das Drehbuch geschrieben, und alles andere i
 
 <Card title="Suche im Drehbuch">
   `Cmd / Ctrl + F` öffnet eine Suchleiste über der Seite. Tippe ein Wort und gehe alle Treffer der Reihe nach durch. Im [Drehbuchauszug](/de/breakdown) funktioniert das genauso.
+</Card>
+
+<Card title="Go to Scene">
+  `Cmd / Ctrl + J` springt zu einer Szene, über ihre Nummer oder über Wörter aus ihrer Überschrift.
 </Card>
 
 <Card title="Rückgängig und Wiederholen">
@@ -72,7 +76,7 @@ Szenenüberschriften (INT./EXT.), Figurennamen, Dialog, Action und Übergänge w
 
 **Das Element selbst festlegen**
 
-Auf einem Computer oder Tablet steht links neben der Seite eine Spalte mit Buttons: **Scene Heading** (Szenenüberschrift), **Action**, **Character** (Figur), **Parenthetical** (Klammerzusatz), **Dialogue** (Dialog), **Transition** (Übergang) und **Lyrics** (Songtext), dann **Bold** (Fett), **Italic** (Kursiv), **Underline** (Unterstrichen) und **Centered** (Zentriert). Klicke auf einen Element-Button, um die Zeile festzulegen, in der der Cursor steht, oder auf einen Format-Button, um die ausgewählten Wörter zu formatieren. Jedes Element hat eine Taste, in derselben Reihenfolge wie die Spalte: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics und `Cmd / Ctrl + E` Centered. Halte die Maus über einen Button, um seine Taste zu sehen.
+Auf einem Computer oder Tablet steht links neben der Seite eine Spalte mit Buttons: **Scene Heading** (Szenenüberschrift), **Action**, **Character** (Figur), **Parenthetical** (Klammerzusatz), **Dialogue** (Dialog), **Transition** (Übergang) und **Lyrics** (Songtext), dann **Bold** (Fett), **Italic** (Kursiv), **Underline** (Unterstrichen) und **Centered** (Zentriert). Klicke auf einen Element-Button, um die Zeile festzulegen, in der der Cursor steht, oder auf einen Format-Button, um die ausgewählten Wörter zu formatieren. Jedes Element hat eine Taste, in derselben Reihenfolge wie die Spalte: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics und `Cmd / Ctrl + E` Centered. Halte die Maus über einen Button, um seine Taste zu sehen. In einem Fenster, das so schmal ist wie ein Smartphone, ist die Spalte ausgeblendet.
 
 Diese Tasten haben sich in 2.0.0 geändert und folgen jetzt der Reihenfolge, in der ein Drehbuch abläuft. Wenn dir die alten lieber sind, kannst du sie zurückstellen: siehe [Tastenkürzel ändern](/de/guides/keyboard-shortcuts#die-alten-drehbuch-tasten-zurückstellen).
 
@@ -105,7 +109,15 @@ Beim Tippen wird jeder Treffer hervorgehoben, und die Leiste zählt sie, etwa "3
 
 Die Suche ist bei Kleinigkeiten nachsichtig: Sie ignoriert Groß- und Kleinschreibung, Akzente, Satzzeichen, zusätzliche Leerzeichen, typografische Anführungszeichen und die Fountain-Zeichen für Fett und Kursiv, sodass "dont" auch "DON'T" findet. Tippfehler errät sie nicht, ein Treffer reicht nie von einer Zeile in die nächste, und Titelseite und omittierte Szenen überspringt sie. Sie liest das Drehbuch nur, funktioniert also auch in einem gesperrten Drehbuch und für Teammitglieder, die es nur ansehen können.
 
-Auf dem Smartphone gibt es keine Suchleiste.
+Auf dem Smartphone gibt es keine Suchleiste, ebenso wenig in einem Fenster, das so schmal ist wie eines.
+
+## Zu einer Szene springen
+
+Drücke `Cmd / Ctrl + J`, und der Dialog **Go to Scene** (Zu Szene springen) öffnet sich. Auf der Seite hat er keinen Button: Du öffnest ihn mit der Taste oder über **Go to Scene** in der Liste [Keyboard Shortcuts](/de/guides/keyboard-shortcuts).
+
+Der Dialog listet jede Szene auf, etwa "12A · INT. KITCHEN - DAY", mit einem Häkchen an der, in der dein Cursor steht. Auch omittierte Szenen stehen in der Liste, mit der Markierung "Omitted". Tippe eine Szenennummer oder ein paar Wörter einer Überschrift, um die Liste einzugrenzen, und klicke dann auf eine Zeile, oder wähle eine mit den Pfeiltasten und drücke `Enter`. `Enter` oder **Go** (Los) bringt dich auch zu der Szene, deren genaue Nummer du getippt hast. Gibt es keine solche Szene, sagt der Dialog das, etwa "No scene 12B."
+
+Der Cursor landet in der Überschrift der Szene, am oberen Rand der Seite. Go to Scene ändert nichts am Drehbuch, funktioniert also auch für Teammitglieder, die es nur ansehen können.
 
 ## Import & Statistik
 
@@ -137,7 +149,7 @@ Du möchtest Text aus einer anderen App übernehmen? Klicke auf den Button **Imp
 
 ### Drehbuch-Statistik in Echtzeit
 
-Eine Statistik-Seitenleiste im Desktop-Editor aktualisiert sich live beim Schreiben. Sie zeigt fünf Kennzahlen: Seiten, Szenen, Zeilen, Wörter und Zeichen.
+In einem breiten Fenster aktualisiert sich neben der Seite eine Statistik-Seitenleiste live beim Schreiben. Sie blendet sich aus, wenn das Fenster zu schmal oder die Seite zu stark vergrößert ist, um ihr Platz zu lassen. Sie zeigt fünf Kennzahlen: Seiten, Szenen, Zeilen, Wörter und Zeichen.
 
 <CardGrid>
 <Card title="Seitenzahl in Achteln">

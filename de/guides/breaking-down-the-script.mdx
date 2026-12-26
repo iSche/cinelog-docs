@@ -1,6 +1,6 @@
 ---
 title: Drehbuchauszug erstellen
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Ein Workflow-Guide zum Drehbuchauszug: Szenennummern sperren, Elemente auf der Seite taggen, CineLog den Cast finden lassen, die ungeschriebenen Anforderungen aufspüren und jeder Abteilung ihre Liste geben."
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -11,7 +11,7 @@ Dieser Guide geht den Workflow vom fertigen Drehbuch bis zu exportierten Auszugs
 
 ## Beginne mit einem gesperrten Drehbuch
 
-Öffne dein Drehbuch und drücke **Breakdown** in der oberen Menüleiste des Editors. Auf dem Smartphone tippst du auf das Breakdown-Symbol in der oberen Leiste des Editors oder findest **Breakdown** im Sheet **More**, direkt unter **Script Editor**. Der Drehbuchauszug braucht dein echtes Drehbuch: Ein Projekt, das noch nur sein Beispieldrehbuch enthält, schickt dich zurück mit "Write or import your script before starting a breakdown."
+Öffne dein Drehbuch und drücke **Breakdown** in der oberen Menüleiste des Editors. Auf dem Smartphone tippst du auf das Breakdown-Symbol in der oberen Leiste des Editors oder auf **Breakdown** in der unteren Leiste, direkt nach **Script Editor**. Wische die Leiste seitwärts, wenn du es nicht siehst. Der Drehbuchauszug braucht dein echtes Drehbuch: Ein Projekt, das noch nur sein Beispieldrehbuch enthält, schickt dich zurück mit "Write or import your script before starting a breakdown."
 
 Wenn du ihn zum ersten Mal öffnest, bittet CineLog dich, deine Szenennummern zu sperren. Sag ja, denn ein Drehbuchauszug heftet jedes Element an eine Szenennummer, und diese Nummern dürfen sich nicht mehr bewegen. Ein Auszug, der sagt "der Revolver ist in Szene 12", ist an dem Tag wertlos, an dem Szene 12 zu Szene 13 wird. Ab der Sperre bekommen neue Szenen Buchstabennummern wie 78A, und entfernte Szenen werden zu OMITTED, statt zu verschwinden. Deine Seiten fließen weiter, und du kannst weiterschreiben. Nichts an der Sperre hält das Schreiben auf.
 
@@ -77,7 +77,7 @@ Ein falscher Tag ist nie eine Katastrophe. **Undo** (Rückgängig) und **Redo** 
 
 ## Wohin der Cast als Nächstes geht
 
-Cast, der im Drehbuchauszug getaggt ist, landet auf der Szene selbst, und alles Nachgelagerte liest aus der Szene. **Populate Shot List** (Einstellungsliste befüllen) in der Leiste des Drehbuchauszugs gibt deinen Szenen und Einstellungen ihren Cast mit. Dieselben Cast-Nummern füllen die Streifen im [Drehplan](/de/schedule), und wenn für einen Drehtag eine Disposition erzeugt wird, füllt sich ihr Abschnitt Talent mit dem Cast dieses Tages in der Reihenfolge der Cast-Nummern. Du taggst es einmal, und es taucht überall auf.
+Cast, der im Drehbuchauszug getaggt ist, landet auf der Szene selbst, und alles Nachgelagerte liest aus der Szene. **Populate Shot List** (Einstellungsliste befüllen) in der Leiste des Drehbuchauszugs gibt deinen Szenen und Einstellungen ihren Cast mit. Drehbuchszenen mit einer Buchstabennummer wie 78A bleiben vorerst außen vor, und der Dialog sagt das. Siehe [Einstellungsliste automatisch befüllen](/de/guides/shot-list/populate). Dieselben Cast-Nummern füllen die Streifen im [Drehplan](/de/schedule), und wenn für einen Drehtag eine Disposition erzeugt wird, füllt sich ihr Abschnitt Talent mit dem Cast dieses Tages in der Reihenfolge der Cast-Nummern. Du taggst es einmal, und es taucht überall auf.
 
 ## Exportiere die Blätter
 

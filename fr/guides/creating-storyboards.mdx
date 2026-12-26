@@ -1,6 +1,6 @@
 ---
 title: Storyboards
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "La planification visuelle de tout ton projet, regroupée par scène : images PreVis par plan, disposition linéaire ou en grille, export en PDF. Réordonner un storyboard réordonne les plans sous-jacents."
 ---
 
@@ -21,6 +21,14 @@ Deux modes d'affichage :
 
 Change de mode depuis l'entrée Storyboard de la barre latérale sur ordinateur (Linear est le mode par défaut, choisis "Grid View" pour changer). Sur téléphone, utilise la pastille Linear/Grid en bas de l'écran.
 
+## Lire le scénario à côté de la grille
+
+En disposition Grid, sur ordinateur et tablette, appuie sur **Script** (scénario) dans la barre pour ouvrir le scénario dans un volet à gauche des plans, et appuie de nouveau pour le fermer. Deux réglages de **Display** (affichage) commandent le volet : **Script Width** (largeur du scénario, de 30 % à 50 % de la fenêtre) et **Script Auto-scroll** (défilement automatique du scénario), qui garde le scénario sur la scène jusqu'à laquelle tu as fait défiler.
+
+## Ajouter un plan
+
+Appuie sur **New Shot** (nouveau plan) dans la barre, ou sur `Cmd / Ctrl + N`. Le plan va dans la scène nommée au milieu de la barre. Sur téléphone, touche l'icône **Add New Shot** (ajouter un nouveau plan) en haut. New Shot ne s'affiche que pour les personnes qui ont Edit sur le Découpage Technique.
+
 ## Ajouter des images PreVis
 
 Touche une cellule PreVis vide sur un plan. CineLog demande d'où vient l'image :
@@ -29,19 +37,26 @@ Touche une cellule PreVis vide sur un plan. CineLog demande d'où vient l'image 
 - **Upload from Computer** (téléverser depuis l'ordinateur, il indique Phone, Tablet ou Device selon l'appareil sur lequel tu es) ouvre le sélecteur de ton appareil. Les images sont téléversées sur ce plan et apparaissent dans l'[Explorateur de Médias](/fr/mediaexplorer) du projet.
 - **Find on /refs** (trouver sur /refs) cherche dans la bibliothèque d'images de films [/refs](https://therefs.org), et les images que tu ajoutes deviennent les PreVis du plan. Voir [Images de Référence](/fr/referenceframes).
 
+Une image TIFF ou BMP fonctionne aussi : CineLog la convertit sur ton appareil en JPEG, ou en PNG si elle a de la transparence, avant de la téléverser. Les photos HEIC sont converties en JPEG de la même façon sur iPhone, iPad, Android 9 ou version ultérieure, et dans Safari.
+
 Une image est un seul fichier dans ta bibliothèque, attaché aux plans qui l'utilisent. La même image peut se trouver sur deux plans, ou dans deux projets, sans deuxième téléversement, et la retirer d'un plan la laisse sur les autres. Pour ajouter, réordonner ou retirer des images sur un plan qui a déjà des PreVis, ouvre sa boîte de dialogue PreVis : **Manage PreVis Files** (gérer les fichiers PreVis) dans la superposition PreVis du découpage technique, ou **Manage PreVis** dans la vue agrandie du storyboard. Là, **Unassign Selected (N)** (désattribuer la sélection) retire des images du plan et les garde dans la bibliothèque. **Delete Selected (N)** (supprimer la sélection) demande s'il faut retirer les fichiers du projet ou les supprimer partout.
 
 ## Réordonner les images
 
 En disposition Grid, fais glisser les plans pour les réordonner. Linear et le carrousel du téléphone ne prennent pas en charge le réordonnancement par glissement. Le réordonnancement s'applique aux plans sous-jacents : il n'existe pas d'« ordre du storyboard » séparé qui s'écarterait de l'ordre des plans. Les lettres des plans se mettent à jour en conséquence.
 
-## Paramètres d'affichage (par storyboard)
+## Paramètres d'affichage
 
-Colonnes de la grille, espacement, format d'image (Flexible par défaut, c'est-à-dire les proportions d'origine de chaque image, ou un format fixe comme 16:9, 4:3 ou 2.35:1). Règle-les depuis la barre d'outils.
+Appuie sur **Display** dans la barre, ou sur `Shift + D`. Les réglages sont répartis en deux groupes :
+
+- **This Storyboard** (ce storyboard) : **Columns** (colonnes, de 1 à 10) en Grid ou **Size** (taille, de 200 à 800 px) en Linear, **Spacing** (espacement) et, en Grid, les deux réglages du scénario décrits plus haut.
+- **Across the Project** (dans tout le projet) : **PreVis Aspect Ratio** (format d'image des PreVis ; Flexible par défaut, c'est-à-dire les proportions d'origine de chaque image, ou un format fixe comme 16:9, 4:3 ou 2.35:1), **Shot Numbers** (numéros de plan) et **Date Format** (format de date). Ils sont partagés avec le Découpage Technique, le Script AV et les exports, donc un changement ici les change là-bas aussi.
+
+Les téléphones n'ont que les réglages Across the Project, dans un panneau partagé avec le Découpage Technique. Display, comme New Shot, demande Edit sur le Découpage Technique.
 
 ## Export
 
-**Export** dans la barre ouvre **Export Storyboard** (exporter le storyboard), qui enregistre le storyboard en PDF créé sur ton appareil. `Cmd / Ctrl + P` l'ouvre aussi.
+**Export** dans la barre ouvre **Export Storyboard** (exporter le storyboard), qui enregistre le storyboard en PDF créé sur ton appareil. `Cmd / Ctrl + P` l'ouvre aussi. Une image PreVis illisible est laissée de côté, et le reste du storyboard s'exporte quand même. Le logo CineLog s'imprime dans les en-têtes de page avec le forfait gratuit uniquement.
 
 ## Si ça ne marche pas
 

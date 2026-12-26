@@ -1,6 +1,6 @@
 ---
 title: Populate Shot List
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Build a first pass of the shot list from your script: scenes from the headings, and for each scene a master, the shots the script calls for, coverage for the characters who speak, and close-ups where someone looks. Choose how many with Shot Density, then merge or replace."
 ---
 
@@ -13,7 +13,7 @@ Populate Shot List reads your script and writes a first pass of the shot list fo
 Populate Shot List lives on the Breakdown page, because it reads the same script the Breakdown does.
 
 - **Desktop and tablet:** in the Script Editor, click **Breakdown** on the top bar. On the Breakdown's bar, click **Populate Shot List**, next to Export.
-- **Phone:** open Breakdown from the **More** sheet, or from the Breakdown icon in the Script Editor's app bar. **Populate Shot List** is an icon in the Breakdown's app bar.
+- **Phone:** open Breakdown from the bottom bar, or from the Breakdown icon in the Script Editor's app bar. **Populate Shot List** is an icon in the Breakdown's app bar.
 
 The first time you open the Breakdown, CineLog asks to lock your scene numbers. Locking keeps a scene's number from moving when scenes are added or cut, which is what lets the shot list, the Breakdown and the call sheets agree about "scene 12". The [Breakdown](/breakdown) page and [Script lock and revisions](/guides/script-lock-and-revisions) explain it.
 
@@ -49,7 +49,7 @@ Click **Populate** to build. When Replace would delete something, the button say
 
 ## Merge or replace
 
-**Merge With Existing** adds only the script's scenes that your shot list doesn't have yet, matched by scene number. Scenes you already have keep their shots. If one of them still has a blank location, or a default time of day or INT/EXT, the script's heading fills that in; anything you've set yourself stays. When every scene of the script is already in your list, Merge is greyed out: "Nothing to merge, the shot list already has 12 scenes".
+**Merge With Existing** adds only the script's scenes that your shot list doesn't have yet, matched by scene number, and puts each new scene where its number sorts in the list. Scenes you already have keep their shots. If one of them still has a blank location, or a default time of day or INT/EXT, the script's heading fills that in; anything you've set yourself stays. When every scene of the script is already in your list, Merge is greyed out: "Nothing to merge, the shot list already has 12 scenes".
 
 **Replace Existing** deletes every scene and shot in the shot list, including the ones you added by hand, and builds the list again from the script. If your shot list has scenes the script doesn't, a warning names them before you start, for example "Scene 14 is in the shot list but not in the script. Replace deletes it and its shots."
 
@@ -74,7 +74,14 @@ The finished shots are put in script order. Parentheticals and writer's notes ne
 
 ## Scenes with letter numbers
 
-On a script with locked scene numbers, a scene added later gets a letter number like 12A. The shot list numbers scenes with whole numbers only, so Populate skips those scenes and says so before you start: "Scene 12A has a letter number and will not be added." When it's done, a message names them again. Add their shots by hand with **New Shot**.
+On a script with locked scene numbers, a scene added later gets a letter number like 12A. The shot list numbers scenes with whole numbers only, so Populate skips those scenes and says so before you start: "Scene 12A has a letter number and will not be added. The shot list numbers scenes with whole numbers only." When it's done, a message names them again. Add their shots by hand with **New Shot**, under a whole number.
+
+The same notice names scenes left out for another reason:
+
+- The number isn't one the shot list can read.
+- It's longer than 8 characters.
+- It's above 999,999, the highest scene number.
+- It's the same as another scene's: "The shot list holds each scene number once."
 
 ## Undo
 

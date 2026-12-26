@@ -1,6 +1,6 @@
 ---
 title: Importare una lista delle inquadrature
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Porta in CineLog una lista delle inquadrature da un foglio di calcolo: Excel, CSV, TSV o JSON. Abbina le tue colonne, controlla come sono state lette scene e inquadrature, aggiungi alla tua lista o sostituiscila, e metti i fogli giornalieri di una cartella di lavoro nei loro giorni di riprese."
 ---
 
@@ -44,6 +44,8 @@ Alcuni file vengono rifiutati, ciascuno con un messaggio che dice cosa fare:
 - **5 MB** per un file CSV, TSV o JSON. Una cartella di lavoro può essere molto più grande, fino a 200 MB, perché le immagini al suo interno non vengono mai lette.
 - **2.000 caratteri** in una cella. Un valore più lungo viene tralasciato, e il Summary lo conta.
 - **15 nuove colonne** in una sola importazione (più avanti i dettagli sulle nuove colonne).
+- **50 nuove opzioni** per colonna in una sola importazione. I valori oltre questo limite restano vuoti, e il Summary li conta.
+- **80 caratteri** nel nome di una nuova opzione o colonna. Un valore più lungo resta vuoto e viene contato allo stesso modo, e un'intestazione più lunga non diventa una nuova colonna.
 
 ### La riga di intestazione
 
@@ -83,7 +85,7 @@ Se il progetto ha già una lista delle inquadrature, sopra le colonne c'è un se
 
 Questo passo mostra ogni riga del tuo file come l'importazione l'ha letta: una scena, un'inquadratura o una riga tralasciata. Ogni riga ha un piccolo menu con **Scene**, **Shot** e **Leave Out** (tralascia), così puoi cambiare il modo in cui viene letta qualsiasi riga. Cambiare una riga aggiorna subito le righe sotto di essa.
 
-- **Le righe di scena** sono le righe tra le inquadrature che avviano una scena, come `SCENE 5`, `5. INT. KITCHEN - DAY`, o un'intestazione da sola. Una riga di scena mostra il suo numero in un campo che puoi cambiare, l'intestazione che la scena riceverà (come "INT. KITCHEN · Day") e un'etichetta: **New** per una scena che l'importazione crea, **Exists** per una scena che la tua lista delle inquadrature ha già (le inquadrature vi si uniscono), oppure **No Shots** quando sotto non c'è nulla, e quindi non viene creato nulla.
+- **Le righe di scena** sono le righe tra le inquadrature che avviano una scena, come `SCENE 5`, `5. INT. KITCHEN - DAY`, o un'intestazione da sola. Una riga di scena mostra il suo numero in un campo che puoi cambiare, l'intestazione che la scena riceverà (come "INT. KITCHEN · Day") e un'etichetta: **New** per una scena che l'importazione crea, **Exists** per una scena che la tua lista delle inquadrature ha già (le inquadrature vi si uniscono), **No Shots** quando sotto non c'è nulla, e quindi non viene creato nulla, oppure **Left Out** quando la lista delle inquadrature non può accettare il suo numero, e quindi le sue inquadrature non vengono importate (vedi [Cosa non viene importato](#cosa-non-viene-importato)).
 - **Le righe di inquadratura** mostrano il nome che il file dà all'inquadratura, l'inizio della sua descrizione e, in un campo, il nome che avrà in CineLog, come `12A`. La lettera di un'inquadratura viene mantenuta (`12C` resta `12C`), un numero diventa la lettera in quella posizione (`3.2` diventa `3B`), e un'inquadratura senza un nome utilizzabile riceve la prossima lettera libera. Se il nome è già occupato, viene usata la prossima lettera libera e la riga lo dice, per esempio "3A is taken." Puoi digitare tu stesso qualsiasi nome.
 - **Le righe tralasciate** riportano il motivo: Empty, Header again (un'intestazione ripetuta da un'interruzione di pagina), Total, Day break (righe come `LUNCH` o `COMPANY MOVE`, o una riga di programma con un orario), oppure Note. Una riga tralasciata può essere trasformata in un'inquadratura o in una scena.
 
@@ -107,11 +109,11 @@ Le righe di programma nel foglio, come `CREW CALL` o `LUNCH`, restano tralasciat
 
 Questo passo compare solo quando alcuni valori non sono stati letti, per esempio un tipo di inquadratura scritto come `HERO` o un movimento scritto come `STATIC / WHIP PAN`. Ogni valore diverso ha una riga, raggruppata per colonna, con il numero di inquadrature che lo riportano.
 
-Per ogni valore, scegli una delle opzioni di CineLog, un suggerimento, **Skip** (la cella resta vuota e l'inquadratura viene comunque importata), oppure **Add** per crearlo come nuova opzione di quella colonna, come **Add "Tracking-ish"**. **Skip All** e **Add All as New** rispondono a tutte le righe insieme. Le nuove opzioni entrano nell'elenco della colonna come se le avessi digitate in una cella.
+Per ogni valore, scegli una delle opzioni di CineLog, un suggerimento, **Skip** (la cella resta vuota e l'inquadratura viene comunque importata), oppure **Add** per crearlo come nuova opzione di quella colonna, come **Add "Tracking-ish"**. **Skip All** e **Add All as New** rispondono a tutte le righe insieme. Un valore più lungo di 80 caratteri non può diventare un'opzione, quindi **Add All as New** lo salta. Le nuove opzioni entrano nell'elenco della colonna come se le avessi digitate in una cella.
 
 ## Passo 4: Summary
 
-Il Summary (riepilogo) dice in righe semplici cosa sta per fare l'importazione: quante inquadrature in quante scene, quali fogli, quali giorni di riprese, nuove opzioni e nuove colonne, valori lasciati vuoti e righe tralasciate. Con Replace, la prima riga dice cosa viene eliminato.
+Il Summary (riepilogo) dice in righe semplici cosa sta per fare l'importazione: quante inquadrature in quante scene, quali fogli, quali giorni di riprese, nuove opzioni e nuove colonne, valori lasciati vuoti, righe tralasciate e inquadrature tralasciate a causa del numero della loro scena. Con Replace, la prima riga dice cosa viene eliminato.
 
 Clicca su **Import** per scrivere. Con Replace il pulsante riporta **Replace and Import**, e CineLog chiede ancora una volta, **Replace Shot List?**, prima di cominciare. Una barra di avanzamento scorre mentre l'importazione scrive. Quando ha finito, la finestra si chiude, un messaggio dice quante inquadrature sono entrate, come "Imported 124 shots.", e la lista scorre fino alla prima.
 
@@ -136,6 +138,7 @@ Il piano gratuito include fino a 50 inquadrature e 25 scene per progetto, e l'im
 - Cast & Crew e immagini PreVis. Aggiungili dopo nella lista delle inquadrature.
 - I nomi delle inquadrature del tuo file. Le inquadrature ricevono nomi CineLog, come mostrato nel Passo 2.
 - Stacchi di giornata e righe di programma. Vengono tralasciati, non trasformati in banner.
+- Inquadrature il cui numero di scena non può essere accettato dalla lista delle inquadrature: un numero con lettera come la scena 12A ("the shot list numbers scenes with whole numbers only", la lista delle inquadrature numera le scene solo con numeri interi), la scena 0, un numero più lungo di 8 caratteri o uno oltre 999.999. Il Passo 2 indica il motivo sotto il nome di ogni inquadratura, e il Summary le conta.
 
 ## Se qualcosa non funziona
 
@@ -148,6 +151,8 @@ Il piano gratuito include fino a 50 inquadrature e 25 scene per progetto, e l'im
 *Next è disattivato in Match Columns.* Nessuna colonna è ancora abbinata. Abbinane almeno una, di solito Description o Scene and Shot.
 
 *Next è disattivato in Scenes and Shots.* Il nome di un'inquadratura va corretto ("2 names need fixing."), oppure nessuna riga è ancora un'inquadratura. Usa il filtro Renamed, poi digita un numero di scena e una lettera, come `3B`.
+
+*Alcune inquadrature riportano "Left out" sotto il nome.* La lista delle inquadrature non può accettare il numero della loro scena, e la riga dice perché. Digita un nome con un numero di scena intero, come `13A`, oppure cambia il numero sulla riga di scena.
 
 *È finito tutto nella scena 1.* Il tuo file non dice mai in quale scena si trova un'inquadratura. Imposta **Scene for Shots With No Scene**, contrassegna le righe di scena come Scene oppure, se il file ha le location, attiva **New Scene When Location Changes**.
 

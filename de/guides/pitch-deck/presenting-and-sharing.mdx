@@ -1,6 +1,6 @@
 ---
 title: Präsentieren & teilen
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Zeige ein Pitch Deck mit Present im Vollbild, exportiere es als PDF mit funktionierenden Links, verschicke einen Link, der sich in jedem Browser öffnet, mit Kommentaren und Zugangscode, beantworte Kommentare und blende Folien aus allen dreien aus."
 ---
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -48,51 +48,59 @@ Folienübergänge gibt es nicht. Ausgeblendete Folien werden übersprungen (sieh
 6. **Die Datei speichern.** Sie ist nach dem Deck benannt. Auf einem Computer wählst du, wo du sie speicherst, auf einem Smartphone öffnet sich das Teilen-Menü, und im Browser wird sie heruntergeladen.
 </Steps>
 
+Wenn die Folien, die du exportierst, einen Frame aus [/refs](/de/referenceframes) enthalten, zeigt der Dialog außerdem einen Hinweis: Die Frames sind nur für Referenz, Recherche, Studium und Bildung da. Teile das Deck also privat mit deiner Crew, deinem Kunden oder deiner Agentur, nie an einem öffentlichen Ort.
+
 Was im PDF steht:
 
 - Eine Seite pro Folie, im eigenen Format des Decks. Text bleibt echter Text, der sich auswählen und kopieren lässt.
 - **Links funktionieren.** Verlinkte Wörter und verlinkte Bilder öffnen ihre Links aus einem PDF-Viewer, und ein Video ist sein Posterbild mit einem Play-Button, der das Video öffnet.
 - Schriften kommen heraus wie auf der Folie, mit ein paar Ausnahmen, vor denen der Dialog dich vor dem Export warnt: Farbschriften verlieren ihre Farben, und Schriftsysteme wie Arabisch, Hebräisch, die indischen Schriften und Thai werden in einem PDF nicht korrekt gesetzt.
+- **Referenzbilder.** Wenn die exportierten Folien Frames aus /refs enthalten, endet das PDF mit einer zusätzlichen Seite **Reference frames** (Referenzbilder). Sie sagt, dass die Frames ihren Rechteinhabern gehören und nicht veröffentlicht oder weiterverbreitet werden dürfen, und nennt dann zu jedem die Quelle: die Folie, auf der er ist, Titel und Jahr, Regie und Kamera, soweit /refs sie hat.
 
 Wenn ein Bild nicht geladen werden konnte, bleibt es ein grauer Kasten, und eine Meldung nach dem Export sagt dir, wie viele es waren.
 
 ## Einen Link teilen
 
-Ein geteilter Link öffnet das Deck in jedem Browser. Die Personen, denen du ihn schickst, brauchen kein CineLog-Konto.
+Ein geteilter Link öffnet das Deck in jedem Browser. Die Personen, denen du ihn schickst, brauchen den Link und seinen Code, aber kein CineLog-Konto.
 
-![Der Dialog Share Deck mit dem Link des Decks, Allow Comments, Require a Code und Revoke Link.](../../../_images/deck-share.jpg)
+![Der Dialog Share Deck mit dem Link des Decks und Copy Link, seinem Code und Copy Code, Allow Comments und Revoke Link.](../../../_images/deck-share.jpg)
 
 <Steps>
 1. **Share drücken.** Es ist das Teilen-Symbol auf der Leiste, nach Export (auf einem Smartphone **⋯**, dann **Share**). Der Dialog **Share Deck** öffnet sich.
 2. **Create Link drücken.** Der Link erscheint mit **Copy Link** (Link kopieren) daneben. Auf iPhone, iPad und Android gibt es außerdem einen Teilen-Button für deine Messenger-Apps.
 3. **Über Kommentare entscheiden.** **Allow Comments** (Kommentare erlauben) ist zu Beginn eingeschaltet. Ist es an, können Personen mit dem Link die Kommentare des Decks lesen, die deines Teams eingeschlossen, und eigene hinzufügen. Schalte es aus für einen Link, der nur die Folien zeigt.
-4. **Über einen Code entscheiden.** Schalte **Require a Code** (Code verlangen) ein, und der Link fragt nach einem kurzen Code, bevor er das Deck öffnet. **Copy Code** kopiert ihn.
+4. **Den Code kopieren.** Jeder Link hat einen kurzen Code, der unter **Code** steht, und fragt danach, bevor er das Deck öffnet. **Copy Code** (Code kopieren) kopiert ihn.
 5. **Den Link verschicken.** Schicke den Code getrennt, in einer anderen Nachricht oder einer anderen App, damit der Link allein nicht reicht.
 6. **Done drücken.** Jede Änderung wird gespeichert, sobald du sie machst.
 </Steps>
 
-Wenn du Allow Comments oder Require a Code später änderst, bleibt der Link derselbe. Ein Link, den du schon verschickt hast, funktioniert also mit den neuen Einstellungen weiter. Der Dialog zeigt auch, wie oft der Link geöffnet wurde ("Opened 4 times", mit dem letzten Datum), oder "Not opened yet".
+Wenn du Allow Comments später änderst, bleiben Link und Code dieselben. Ein Link, den du schon verschickt hast, funktioniert also mit der neuen Einstellung weiter. Der Dialog zeigt auch, wie oft der Link geöffnet wurde ("Opened 4 times", mit dem letzten Datum), oder "Not opened yet".
 
-**Der Code** ändert sich 24 Stunden nachdem er zum ersten Mal benutzt wurde. Ein Browser merkt sich einen Code, den er akzeptiert hat, etwa eine Stunde lang. Ein Neuladen der Seite fragt also nicht erneut. Wenn jemand den neuen Code braucht, öffne **Share Deck** noch einmal: Der Dialog zeigt den aktuellen, bereit zum Kopieren.
+**Der Code** ändert sich 7 Tage, nachdem er zum ersten Mal benutzt wurde. Ein Browser merkt sich einen Code, den er akzeptiert hat, etwa eine Stunde lang. Ein Neuladen der Seite fragt also nicht erneut. Wenn jemand den neuen Code braucht, öffne **Share Deck** noch einmal: Der Dialog zeigt den aktuellen, bereit zum Kopieren.
 
-**Widerrufen.** **Revoke Link** (Link widerrufen) fragt zuerst nach und sorgt dann dafür, dass der Link für alle, die ihn haben, sofort nicht mehr funktioniert. Das lässt sich nicht rückgängig machen: **Create Link** erzeugt danach einen neuen Link mit einer anderen Adresse, den du erneut verschicken müsstest.
+**Widerrufen.** **Revoke Link** (Link widerrufen) fragt zuerst nach und sorgt dann dafür, dass der Link für alle, die ihn haben, sofort nicht mehr funktioniert. Das lässt sich nicht rückgängig machen: **Create Link** erzeugt danach einen neuen Link mit einer anderen Adresse und einem neuen Code, den du erneut verschicken müsstest.
 
 **Bearbeitungen nach dem Teilen.** Der Link öffnet das Deck immer so, wie es jetzt ist. Änderungen, die du nach dem Verschicken machst, erscheinen, wenn die Seite das nächste Mal geöffnet oder neu geladen wird.
+
+**Frames aus /refs.** Wenn die Folien des Links einen Frame aus [/refs](/de/referenceframes) enthalten, zeigt der Dialog denselben Hinweis wie Export PDF: Teile das Deck privat, nie an einem öffentlichen Ort.
 
 Den Link zu erstellen und zu ändern braucht eine Verbindung. Offline sagt der Dialog "Sharing needs a connection." mit **Try Again** (Erneut versuchen).
 
 ### Was Personen mit dem Link sehen
 
-Die Seite zeigt oben den Namen des Projekts und den Titel des Decks, mit dem Folienzähler, **Present** und **Comments**, wenn der Link Kommentare erlaubt. Darunter stehen die Folie mit Buttons für zurück und weiter und ein Streifen aus Miniaturen.
+Der Link öffnet zuerst einen Code-Bildschirm. Dort steht "This is a private page." und darunter "This deck was shared with a specific person. If the link and code were not sent to you, please do not enter the code and close this page." Die Personen, denen du ihn geschickt hast, tippen den Code ein und drücken **Open deck** (Deck öffnen).
+
+Die Seite des Decks zeigt oben den Namen des Projekts und den Titel des Decks, mit dem Folienzähler, **Present** und **Comments**, wenn der Link Kommentare erlaubt. Darunter stehen die Folie mit Buttons für zurück und weiter und ein Streifen aus Miniaturen.
 
 - **Blättern:** die Buttons, die Miniaturen oder die Pfeiltasten, `Page Up`, `Page Down`, `Home` und `End`. `#3` am Ende des Links öffnet ihn auf Folie 3.
 - **Präsentieren:** **Present** oder `F` zeigt das Deck im Vollbild mit denselben Tasten wie in der App. Auf einem hochkant gehaltenen Smartphone schlägt die Seite vor, es ins Querformat zu drehen.
 - **Videos** spielen bei einem Klick direkt auf der Seite. **Links** öffnen sich in einem neuen Tab.
 - **Kommentare,** wenn erlaubt: Die Personen mit dem Link lesen die Kommentare zu jeder Folie und zum Deck als Ganzem, schreiben einen neuen Kommentar zu der Folie, die sie gerade ansehen, und antworten auf jeden Kommentar. Sie können Kommentare nicht erledigen oder löschen, und sie können keinen Kommentar zum ganzen Deck beginnen. Deine Teammitglieder erscheinen mit Namen.
+- **Referenzbilder,** wenn die Folien Frames aus /refs enthalten: Auf dem Code-Bildschirm steht zusätzlich "This deck contains reference frames. Do not publish or redistribute.", und ein Abschnitt **Reference frames** unter dem Deck nennt zu jedem Frame die Quelle, wie die letzte Seite des PDFs.
 
 Personen mit dem Link können nichts ändern, und es gibt keinen Download: Wenn sie eine Datei brauchen, schick ihnen das PDF.
 
-Wenn der Link einen Code braucht, sehen sie zuerst "Enter the access code you were given to view this deck." Bei einem falschen Code steht dort "That code was not accepted. Check it and try again." Bei einem abgelaufenen "This code has expired. Ask the sender for a new one." Bei einem widerrufenen Link "This link is not available."
+Auf dem Code-Bildschirm steht bei einem falschen Code "That code was not accepted. Check it and try again." Bei einem abgelaufenen Code "This code has expired. Ask the sender for a new one." Bei einem widerrufenen Link "This link is not available."
 
 ## Kommentare lesen und beantworten
 
@@ -122,7 +130,7 @@ Hide Slide behält eine Folie im Deck und lässt sie aus allem heraus, was du ze
 
 - Drücke **Slide Settings** (der runde Button über der oberen rechten Ecke der Folie) und schalte **Hide Slide** (Folie ausblenden) ein. Die Zeile darunter lautet "Left out of the shared link, Present and PDF export".
 - Klicke die Folie in der Folienliste mit der rechten Maustaste an (drücke **Slides**, um sie zu öffnen) und wähle **Hide Slide**. Sind mehrere Folien ausgewählt, blendet es alle aus.
-- Öffne auf einem Smartphone **All Slides** über den Folienstreifen, dann das **⋯** der Folie, dann **Hide Slide**.
+- Öffne auf einem Smartphone **All Slides** über den Folienstreifen, dann das **⋯** der Folie, dann **Hide Slide**. Dort geht es nur Folie für Folie: **Select** (Auswählen) in All Slides bietet nur **Duplicate** (Duplizieren) und **Delete** (Löschen).
 
 **Woraus eine ausgeblendete Folie herausgelassen wird:**
 
@@ -140,7 +148,7 @@ Hide Slide behält eine Folie im Deck und lässt sie aus allem heraus, was du ze
 
 *"Mein Betrachter kann nicht kommentieren."* **Allow Comments** ist für den Link ausgeschaltet, oder der Kommentar stand auf einer Folie, die du inzwischen ausgeblendet hast.
 
-*"Der Code funktioniert nicht mehr."* Er ändert sich 24 Stunden nach seiner ersten Benutzung. Öffne Share Deck und kopiere den aktuellen.
+*"Der Code funktioniert nicht mehr."* Er ändert sich 7 Tage nach seiner ersten Benutzung. Öffne Share Deck und kopiere den aktuellen.
 
 *"In meinem PDF fehlt eine Folie."* Sie ist ausgeblendet. Hake **Include hidden slides** an oder blende die Folie wieder ein.
 

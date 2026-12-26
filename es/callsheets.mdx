@@ -1,7 +1,7 @@
 ---
 title: Órdenes de Rodaje
-lastUpdated: 2026-12-08
-description: "Genera y gestiona órdenes de rodaje para el elenco y el equipo, con horario, elenco rellenado automáticamente, datos de localización, envío por correo y confirmaciones."
+lastUpdated: 2026-12-26
+description: "Genera y gestiona órdenes de rodaje para el elenco y el equipo, con horario, elenco rellenado automáticamente, datos de localización, envío por correo en el momento o más tarde, y confirmaciones."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -27,7 +27,7 @@ Para el recorrido completo, consulta la [guía de Órdenes de Rodaje](/es/guides
 </Card>
 
 <Card title="Enviar y confirmar">
-  Envía la orden de rodaje por correo a las personas que figuran en ella. Antes de enviar, el diálogo muestra a quién se le puede escribir y quién no tiene dirección todavía. Cada persona confirma abriendo su enlace, y **Confirmations** (confirmaciones) muestra quién lo ha hecho.
+  Envía la orden de rodaje por correo a las personas que figuran en ella. Antes de enviar, el diálogo muestra a quién se le puede escribir y quién no tiene dirección todavía. Envíala ahora, o elige una hora con **Send Later** (enviar más tarde). Cada persona confirma abriendo su enlace, y **Confirmations** (confirmaciones) muestra quién lo ha hecho.
 </Card>
 
 <Card title="Deshacer y rehacer">
@@ -35,7 +35,7 @@ Para el recorrido completo, consulta la [guía de Órdenes de Rodaje](/es/guides
 </Card>
 
 <Card title="En tu teléfono">
-  Las acciones del día están en la barra superior: Undo, Redo, Export y Display Settings, con Send y Confirmations en el menú ⋯. Toca dos veces un bloque para editarlo en un panel que termina en **Cancel** (cancelar) y **Save** (guardar), y usa el botón flotante del día para saltar a otro día.
+  Las acciones del día están en la barra superior: Undo, Redo, Export y Display Settings, con Send y Confirmations en el menú ⋯. Mientras hay un envío programado, una etiqueta bajo la barra dice cuándo sale. Toca dos veces un bloque para editarlo en un panel que termina en **Cancel** (cancelar) y **Save** (guardar), y usa el botón flotante del día para saltar a otro día.
 </Card>
 </CardGrid>
 
@@ -66,14 +66,14 @@ Abre las secciones Talent o Crew para reducir la lista a exactamente quién hace
 
 **Exportación a PDF y envío por correo**
 
-Haz clic en **Export** (exportar) para obtener un PDF con el logo de tu empresa, o en **Send** (enviar) para mandar la hoja por correo. El diálogo Send marca a todos los que tienen una hora de convocatoria y un correo, señala a quien no tiene correo y te deja añadir un mensaje antes de **Send to N**.
+Haz clic en **Export** (exportar) para obtener un PDF con el logo de tu empresa, o en **Send** (enviar) para mandar la hoja por correo. El diálogo Send marca a todos los que tienen una hora de convocatoria y un correo, señala a quien no tiene correo y te deja añadir un mensaje antes de **Send to N**. **Send Later** fija en su lugar una fecha y una hora, según el reloj de la localización de rodaje, y la hoja sale tal como esté en ese momento. Consulta [Enviar más tarde](/es/guides/generating-call-sheets#enviar-más-tarde).
 
 </li>
 
 </ol>
 </Steps>
 
-En el plan gratuito, un proyecto puede enviar órdenes de rodaje tres veces y tener órdenes de rodaje para un máximo de cinco días. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
+En el plan gratuito, un proyecto puede enviar órdenes de rodaje tres veces y tener órdenes de rodaje para un máximo de cinco días. Enviar más tarde está en los planes de pago. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
 
 ## Ecosistema de datos integrado
 
@@ -82,7 +82,7 @@ El horario de las Órdenes de Rodaje se mantiene sincronizado con tu vista Produ
 </Aside>
 
 <Aside type="tip" title="De dónde vienen los datos">
--   **Elenco y Equipo**: Los nombres del elenco, los roles del equipo y los datos de contacto vienen de Elenco y Equipo de tu proyecto. Una hoja nueva rellena su sección Talent con el elenco de las escenas programadas ese día, en orden de número de elenco, el extremo final del recorrido que empieza al etiquetar el elenco en el [Desglose del Guion](/es/breakdown). El equipo habitual se arrastra del día anterior con sus horas de convocatoria.
+-   **Elenco y Equipo**: Los nombres del elenco, los roles del equipo y los datos de contacto vienen de Elenco y Equipo de tu proyecto. Una hoja nueva rellena su sección Talent con el elenco de las escenas programadas ese día, en orden de número de elenco, el extremo final del recorrido que empieza al etiquetar el elenco en el [Desglose del Guion](/es/breakdown). El equipo habitual se arrastra de tus órdenes de rodaje anteriores con sus horas de convocatoria.
 -   **Avisos del horario**: Una hora de inicio que se solapa con la fila anterior se pone en rojo, y una estimación de duración cero se pone en amarillo. Una estimación en rojo muestra lo que suman los planos de la escena cuando eso es más tiempo del que el horario deja antes de la siguiente hora de inicio fijada.
 -   **Confirmaciones**: Quien recibe un correo de orden de rodaje obtiene su propio enlace de confirmación. Abrirlo registra su confirmación, sin necesidad de cuenta y sin tener que tocar nada.
 </Aside>

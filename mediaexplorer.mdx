@@ -1,6 +1,6 @@
 ---
 title: Media Explorer
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Your workspace's media library: files belong to the workspace and each project uses what it needs. Folders, selecting, the viewer, where a file is used, deleting, restoring and sharing."
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -27,16 +27,18 @@ On a computer or a tablet the folders are a panel on the left. **Folders** on th
 **Upload** on the toolbar opens a menu:
 
 - **Upload Files** picks files from your device.
-- **Upload Folder** picks a folder and uploads every image, video, audio file and PDF in it, subfolders included. Anything else is skipped. It isn't offered in the browser.
-- **Find on /refs** searches the [/refs](https://therefs.org) library of film frames and adds the ones you pick. See [Reference frames](/referenceframes).
+- **Upload Folder** picks a folder and uploads every file of an accepted type in it, subfolders included. Anything else is skipped. It isn't offered in the browser.
+- **Find on /refs** searches the [/refs](https://therefs.org) library of film frames and adds the ones you pick. It shows when your role includes /refs. See [Reference frames](/referenceframes).
 
-On a phone, the upload button asks for **Files**, **Photo Library** or **Find on /refs**. **Photo Library** brings pictures in at the size the camera made them.
+The Media Explorer takes pictures (JPG, JPEG, PNG, GIF, WebP, HEIC), video (MP4, MOV, AVI, MKV), audio (WAV, MP3) and PDF.
 
-New files land in the folder you have open. If you can't add files to that folder, Upload is greyed out and its tooltip says why.
+On a phone, the upload button asks for **Files**, **Photo Library** or, if your role includes /refs, **Find on /refs**. **Photo Library** brings pictures in at the size the camera made them.
+
+New files land in the folder you have open. If you can't add files to that folder, Upload is greyed out and its tooltip says why. If you can upload to a project but not edit its media, you can add files to the project's folder but not to its subfolders.
 
 Uploads run in the background, so you can keep working while they go. A file whose upload was cut off by a lost connection goes up again the next time you're online or open the app. Each file carries two small marks in its corner: one is bright when the file is on this device (**Available offline**), the other when it's stored in the cloud (**Synced to cloud**).
 
-The **Storage** button on the toolbar shows how much the folder on screen holds, and for the workspace owner how much of the workspace's storage is used. Every file counts toward the workspace's storage, which is 50 MB on the free plan and 3 GB, 20 GB or 60 GB on the Filmmaker, Production Company and Studio plans, and once it's full new uploads are refused until you free space or upgrade (see [What the free plan includes](/guides/free-plan)).
+The **Storage** button on the toolbar shows how much the folder on screen holds, and for the workspace owner how much of the workspace's storage is used. Every file counts toward the workspace's storage, which is 50 MB on the free plan and 3 GB, 20 GB or 60 GB on the Filmmaker, Production Company and Studio plans, and once it's full new uploads are refused until you free space or upgrade (see [What the free plan includes](/guides/free-plan)). A single file over 5 GB is refused, and each upload has 10 minutes to finish, so a long video on a slow connection may need to be made smaller first.
 
 ## Folders
 
@@ -54,7 +56,7 @@ With a mouse or a trackpad, drag a file onto a folder tile or onto a folder in t
 
 On a touch screen, select the files and press **Move to folder** on the selection bar (**Move to Folder** on a phone). A list of folders opens; the ones that can't take the files are dimmed, with the reason on hover. Pick one and press **Move**. Folders move the same ways.
 
-Dropping a file on another project's folder adds it to that project and leaves it where it was: a file is never moved out of a project, only added to more of them. The workspace owner can do this for any project. Other members can do it for the project they have open.
+Dropping a file on another project's folder adds it to that project and leaves it where it was: a file is never moved out of a project, only added to more of them. The workspace owner can do this for any project. Other members can do it for the project they have open, if they can edit its media.
 
 ## Selecting
 
@@ -76,17 +78,17 @@ How a press behaves depends on what you press with, not on the device.
 
 **With the keyboard**, once you've clicked in the grid: the arrow keys select the next file or folder, `Shift` with an arrow grows the selection, `Cmd / Ctrl + A` selects everything in the folder, `Enter` or `Space` opens, and `Esc` clears. These keys can be changed: see [Changing keyboard shortcuts](/guides/keyboard-shortcuts).
 
-With something selected, the toolbar becomes the selection bar: **Delete Selected (N)**, **Remove from project (N)**, **Move to folder (N)**, **Share (1)** for one library file (the owner, in the Workspace view), **Download Selected (N)**, **Select All** and **Unselect All**. Each shows only where you're allowed to do it. Right-clicking a file opens the same actions as a menu: **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** and **Delete**.
+With something selected, the toolbar becomes the selection bar: **Delete Selected (N)**, **Remove from project (N)**, **Move to folder (N)**, **Share (1)** for one library file (the owner, in the Workspace view), **Download Selected (N)**, **Select All** and **Unselect All**. Each shows only where you're allowed to do it. On a phone the bar has **Move to Folder**, **Share**, **Download Selected** and Delete, without the counts and without Remove from project; press Delete there and choose **Remove from this project**. Right-clicking a file opens the same actions as a menu: **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** and **Delete**.
 
 **Download** saves the files on a computer and opens the share sheet on a phone or a tablet. In the browser, download one file at a time.
 
 ## The viewer
 
-Opening a file shows it full screen, with the rest of the folder around it. **Previous** and **Next** at the sides, or the arrow keys, step through. **Close**, `Esc` or a tap outside the picture leaves. Videos, audio files and PDFs show their type's icon and don't play here.
+Opening a file shows it full screen, with the rest of the folder around it. **Previous** and **Next** at the sides, or the arrow keys, step through. **Close**, `Esc` or a tap outside the picture leaves. Videos, audio files and PDFs show their type's icon with **No preview available** and don't open or play here.
 
 The buttons in the top-right corner act on the file on screen: **Info**, **Share**, **Download**, **Move to Folder**, then **Delete** set a little apart. Each shows only where you're allowed to use it.
 
-**Info** lists the file's name, **Type**, **Size**, when it was **Uploaded**, **Uploaded By**, and **Used In**: every project that uses the file and what in it uses the file, such as "Rooftop: 2 shots, 1 pitch deck". On a wide window it's a panel beside the picture that stays open as you step through. On a phone it's a sheet.
+**Info** lists the file's name, **Type**, **Size**, **Dimensions** for a picture, when it was **Uploaded**, **Uploaded By** (your own uploads show your name, or "You" if you're not in the workspace's contacts), and **Used In**: every project that uses the file and what in it uses the file, such as "Rooftop: 2 shots, 1 pitch deck". On a wide window it's a panel beside the picture that stays open as you step through. On a phone it's a sheet.
 
 ![A picture open in the Media Explorer's viewer, with the Info panel showing its Type, Size, Uploaded, Uploaded By and Used In.](./_images/media-explorer-info.jpg)
 
@@ -98,7 +100,7 @@ Before you clean up, check what a file is doing.
 - **Info** in the viewer lists each project and what uses the file there.
 - **Display**, then the **Used In** filter, narrows the grid: **This project only**, **Also elsewhere**, or **Unattached** for files that aren't on any shot, slide or other item in any project.
 
-**Display** also holds the sort (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), the **Type** and **Status** filters, **Include Subfolders**, the **Aspect Ratio** of the tiles and the **Date Format**. On a phone, Display is a button on the bar.
+**Display** also holds the sort (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), the **Type** and **Status** filters, **Include Subfolders**, the **Aspect Ratio** of the tiles and the **Date Format**. **Grid** sets how many tiles sit in a row, from 2 to 5, or up to 8 in a wide window. **My Files** shows your own personal files, such as your profile picture, in place of the folders. On a phone, Display is a button on the bar, without the Grid slider.
 
 ## Deleting
 
@@ -107,9 +109,11 @@ Select the files and press **Delete Selected (N)**, or press `Delete`. Inside a 
 - **Remove from this project** takes the files out of this project. They stay in the library and wherever else they're used.
 - **Delete file everywhere** (or **Delete files everywhere**) deletes them from every project, object and slide they're used in.
 
-For the workspace owner, and for anyone with edit access to the library, the dialog also lists under **Used In** where each file is used, so you can see what a delete would take away before you press it. **Remove from project (N)** on the selection bar opens the same dialog with Remove already chosen.
+The dialog opens on **Remove from this project** whenever you can remove the files, whichever button you pressed. To delete them, choose the second option.
 
-Other members can delete a file everywhere only while no other project uses it and it isn't filed in a workspace folder. Otherwise the choice is greyed out with the reason, such as "used in 1 other project", and **Remove from this project** is the way. In the Workspace view outside every project, there's no project to remove from, so a delete there is always a delete everywhere.
+For the workspace owner, and for anyone with edit access to the library, the dialog also lists under **Used In** where each file is used, so you can see what a delete would take away before you press it. **Remove from project (N)** on the selection bar opens the same dialog.
+
+Other members can delete a file everywhere only while no other project uses it and it isn't filed in a workspace folder. Otherwise the choice is greyed out with the reason ("used in 1 other project", "filed in the workspace library" or "you may not delete it"), and **Remove from this project** is the way. In the Workspace view outside every project, there's no project to remove from, so a delete there is always a delete everywhere.
 
 ### Bringing a file back
 

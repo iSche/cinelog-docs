@@ -1,6 +1,6 @@
 ---
 title: Roles and access
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Who can open a project and what they can change: app access per person, the View and Edit grid per role, what a view-only member sees, Change Role, the Workspace Access page and how seats are counted."
 ---
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -91,13 +91,13 @@ The slot keeps the person in it, its cast number and its link to the character i
 
 ## Workspace Access
 
-The workspace owner has one page that lists everyone with app access, in every project of the workspace. Open it from **More** → **Workspace Access**, or with **Access** on the Cast & Crew bar. On a phone it is in the More sheet, and **Access** is an icon in the Cast & Crew app bar. Anyone who isn't the workspace owner reads "Only the workspace owner can manage access" there.
+The workspace owner has one page that lists everyone with app access, in every project of the workspace. Open it from **More** → **Settings** → **Workspace Access**, or with **Access** on the Cast & Crew bar. On a phone, **Access** is an icon in the Cast & Crew app bar. Anyone who isn't the workspace owner reads "Only the workspace owner can manage access" there.
 
 The top of the page counts the seats in use, for example "2 of 2 seats used", with the rule under it: "One person takes one seat, in any number of projects. The owner takes none." When every seat is taken, **Upgrade** appears.
 
 Below, each project where someone has access gets a section, the open project first. Each person shows their email, their roles and a status line. Someone who works in several projects reads "Same seat in" and the other project, because they still take one seat. Projects where nobody has access are left out.
 
-Each person has one switch per project. Turning it off removes their access in that project, for all their roles there at once, and frees their seat if they hold none elsewhere. The row stays on the page, dimmed and marked "Access removed", until you leave, so you can turn it back on. Turning a person back on who had already accepted gives them access again without a new invitation email.
+Each person has one switch per project. Turning it off removes their access in that project, for all their roles there at once, and frees their seat if they hold none elsewhere. The row stays on the page, dimmed and marked "Access removed", until you leave, so you can turn it back on. If they still have access in another project, the line adds "Still holds a seat in" and that project. Turning a person back on who had already accepted gives them access again without a new invitation email.
 
 ### How seats are counted
 

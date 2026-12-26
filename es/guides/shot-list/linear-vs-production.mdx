@@ -1,6 +1,6 @@
 ---
 title: Vista Lineal vs vista Producción
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Dos vistas sobre los mismos planos: orden de guion y orden de día de rodaje. Cubre el cambio de vista, la regla de división de escena parcial, la selección limitada a una escena, los banners, cómo se actualizan las dos vistas entre sí, cómo difiere eliminar en cada una y la exportación a PDF."
 ---
 
@@ -26,7 +26,7 @@ En la vista Producción reorganizarás los planos por día de rodaje. La mayor p
 
 Así es como el calendario muestra "rodamos la primera mitad de la escena 14 por la mañana y el resto después de comer". Puede parecer un error la primera vez que ocurre, pero no lo es.
 
-Para rodar parte de una escena otro día, dales a esos planos el otro día en su campo Day. La escena aparece entonces en los dos días, con los planos que tiene cada día.
+Para rodar parte de una escena otro día, dales a esos planos el otro día en su campo Day. La escena aparece entonces en los dos días, con los planos que tiene cada día. Si la escena ya está dividida en partes ese día, los planos se unen a la última parte.
 
 ## Seleccionar en la vista Producción
 
@@ -51,12 +51,12 @@ En la vista Producción, selecciona el encabezado de escena: eso selecciona todo
 
 Los banners son filas que no son planos y que marcan pausas para comer, traslados de compañía, finales de jornada u otros hitos del horario. Cada banner tiene un tipo (Lunch, Crew Call, Company Move y otros), un título y un color. Solo existen en la vista Producción.
 
-- **Añadir un banner.** En escritorio y tablet, haz clic en **New Banner** (nuevo banner) en la barra: el banner cae en medio de las filas que hay en pantalla. `Cmd / Ctrl + N` añade uno al final del día. En el teléfono, toca `+` en la barra de la app para abrir **New Banner**, fija su tipo, título y color, y toca **Add Banner** (añadir banner). Va al principio del día. También puedes usar **Add Banner** (`+`) en el horario de la orden de rodaje, que añade un banner al principio del mismo día de producción.
+- **Añadir un banner.** En escritorio y tablet, haz clic en **New Banner** (nuevo banner) en la barra: el banner cae en medio de las filas que hay en pantalla, o encima del encabezado de escena si ese punto queda justo debajo de uno. `Cmd / Ctrl + N` añade uno al final del día. En el teléfono, toca `+` en la barra de la app para abrir **New Banner**, fija su tipo, título y color, y toca **Add Banner** (añadir banner). Va al principio del día, y un mensaje lo dice. También puedes usar **Add Banner** (`+`) en el horario de la orden de rodaje, que añade un banner al principio del mismo día de producción.
 - **Editar un banner.** En escritorio y tablet, haz clic en él para cambiar su tipo, título y color. En el teléfono, tócalo dos veces, o deslízalo hacia la izquierda y toca el lápiz. El panel **Banner** termina en **Cancel** (cancelar) y **Save** (guardar).
 - **Mover un banner.** El mismo mecanismo de arrastre que con los planos.
 - **Eliminar un banner.** En escritorio, haz clic en él y usa el botón **Delete Banner** (eliminar banner) de su editor. En escritorio y tablet también puedes seleccionarlo y pulsar `Delete` / `Backspace` (`Delete` / `Fwd Del` en un Mac). En el teléfono, deslízalo hacia la izquierda y toca la papelera, o usa el icono de papelera de la parte superior de su panel **Banner**.
 
-Insertar un banner en mitad de una escena divide la escena en el banner: los planos de arriba se quedan bajo el encabezado original, y los de abajo reciben un encabezado nuevo insertado encima. Eliminar un banner que está entre dos partes de la misma escena las vuelve a unir en una.
+Insertar un banner en mitad de una escena divide la escena en el banner: los planos de arriba se quedan bajo el encabezado original, y los de abajo reciben un encabezado nuevo insertado encima. Cuando un cambio deja dos partes de una escena una junto a la otra, se vuelven a unir en una. Eso ocurre cuando eliminas el banner que hay entre ellas, desde su editor o en una selección, y cuando mueves a otro sitio lo que las separaba.
 
 ## Sincronización entre vistas
 
@@ -71,7 +71,7 @@ Las ediciones aparecen al instante en las dos vistas, pero las dos vistas se act
 
 Esto despista a los usuarios nuevos:
 
-- **Eliminar en Lineal** quita el plano del proyecto por completo. Desaparece también de todos los días de Producción. La confirmación lo dice: "Delete this shot from every list and production day?" (¿eliminar este plano de todas las listas y días de producción?).
+- **Eliminar en Lineal** quita el plano del proyecto por completo. Desaparece también de todos los días de Producción. La confirmación, con un título como "Delete Shot 1A?" (¿eliminar el plano 1A?), dice que desaparece de todas las listas y días de producción.
 - **Eliminar en Producción** quita el plano solo del calendario de ese día. El plano sigue existiendo en Lineal y se puede volver a programar más tarde.
 
 Así que "eliminar en Lineal" significa *quitar*, y "eliminar en Producción" significa *desprogramar*.
@@ -97,4 +97,4 @@ Cada PDF de lista de planos, storyboard, Guion AV y plan de rodaje imprime en su
 
 *"Eliminé un plano en Producción pero volvió."* Lo estás viendo en Lineal, donde sigue existiendo. Eliminar en Producción significa desprogramar, no quitar.
 
-*"Mi banner eliminó un encabezado de escena cuando lo quité."* Cuando un banner está entre dos partes de la misma escena y eliminas el banner, las partes se vuelven a unir. El encabezado que veías era el de la segunda parte. Es lo esperado.
+*"Mi banner eliminó un encabezado de escena cuando lo quité."* Cuando un banner está entre dos partes de la misma escena y quitas el banner, las partes se vuelven a unir. El encabezado que veías era el de la segunda parte. Es lo esperado.

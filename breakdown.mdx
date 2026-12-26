@@ -1,6 +1,6 @@
 ---
 title: Script Breakdown
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Tag cast, props, wardrobe, and every other production element directly in the script. Elements roll up by category, flow into Cast & Crew and call sheets, and export as breakdown sheets."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -27,7 +27,7 @@ A breakdown is a list of everything the script asks you to bring to set. You rea
 
 ## Opening the breakdown
 
-The Breakdown lives inside the Script Editor. On a computer, click **Breakdown** in the editor's top menu bar. It also appears in the sidebar as a sub-entry under **Script Editor** while you're in the editor. On the phone, tap the Breakdown icon in the Script Editor's top bar, or open the **More** sheet, where **Breakdown** sits right under **Script Editor**. To get back to the script, press **Editor** on the breakdown's bar.
+The Breakdown lives inside the Script Editor. On a computer, click **Breakdown** in the editor's top menu bar. It also appears in the sidebar as a sub-entry under **Script Editor** while you're in the editor. On the phone, tap the Breakdown icon in the Script Editor's top bar, or **Breakdown** in the bottom bar, right after **Script Editor**; swipe the bar sideways if you don't see it. To get back to the script, press **Editor** on the breakdown's bar.
 
 The first time you open it, CineLog asks to lock your scene numbers. That's not busywork. A breakdown pins elements to scene numbers, so those numbers need to stop moving, because a breakdown that says "the revolver is in scene 12" is worthless the day scene 12 becomes scene 13. From the lock onward, new scenes get letter numbers like 78A and removed scenes become OMITTED instead of disappearing. Pages keep flowing freely, and you can carry on writing. The full story is in [Script lock & revisions](/guides/script-lock-and-revisions).
 
@@ -83,13 +83,19 @@ Press `Cmd / Ctrl + F` to open the same find bar the Script Editor has, and step
 
 **Undo** and **Redo** are the first two buttons on the breakdown's bar, or the first two icons in its top bar on the phone. `Cmd / Ctrl + Z` and `Cmd / Ctrl + Shift + Z` do the same. Tagging, untagging, and the element actions below each undo in one step. The exceptions are the steps that also change Cast & Crew: tagging a new character, merging or deleting a character, and linking one to a cast slot. Undo can't take those back, or go back past them. See [Undo, Redo and Updates](/undo).
 
+## Zoom and Display
+
+On a computer, the middle of the breakdown's bar holds the zoom: zoom out, the current percentage, and zoom in. Click the percentage to go back to the default size, which fits the page to the column and never goes above 100%. When the bar is narrow, only the percentage stays, and it opens a menu with **Zoom In**, **Zoom Out** and **Reset Zoom**.
+
+**Display**, at the right end of the bar, holds **Date Format**, the same setting the other tools share.
+
 ## The elements panel
 
-The right-hand panel (the **Tags** page on phones) is the project's element list, grouped by category. When the window is narrow, the panel hides and **Elements** on the bar brings it back. Each row shows the element, its quantity when it's above 1, how many scenes it appears in, and, on a computer, arrows to step through its occurrences. Clicking a row jumps the script to the next occurrence. Hovering a row highlights its text in the script, and hovering tagged text highlights its row.
+The right-hand panel (the **Tags** page on phones) is the project's element list, grouped by category. When the window is narrow, the panel hides and **Elements** on the bar brings it back. Each category header counts the elements in use, then any that no scene uses, like "4 · 1 unused". Each row shows the element, the most any one scene needs when that's above 1 ("Up to 3 in a scene"), how many scenes it appears in, and, on a computer, arrows to step through its occurrences. Clicking a row jumps the script to the next occurrence. Hovering a row highlights its text in the script, and hovering tagged text highlights its row.
 
 Rows can carry three warnings, each explained in its tooltip: tags awaiting review (auto-found cast, see below), tags sitting in a scene that no longer exists, and tagged text that could no longer be found after edits.
 
-Every category section ends with an **Add** row named for the category, like **Add Props**. It tags a whole scene without marking any text. That's for the things the script implies but never spells out, like the rain rig an EXT. STREET - NIGHT scene needs. Pick the scene and type the element, or pick one of the existing elements listed under the field.
+Every category section ends with an **Add** row named for the category, like **Add Props**. It tags a whole scene without marking any text. That's for the things the script implies but never spells out, like the rain rig an EXT. STREET - NIGHT scene needs. It opens a dialog, like **Add New Props**. There, pick the **Scene** and type the **Element**, or pick one of the existing elements listed under the field. The **Add** row is greyed out while the script has no locked scene to add to.
 
 Each element's `⋯` menu offers **Edit**, **Find Similar**, **Merge Into**, **Archive**, and **Delete**. Merge moves every tag onto the element you pick and deletes the merged one. Archive takes an element out of every scene but keeps it, which is the safer choice when you're not sure. Cast elements add **Link to Cast Slot** (**Change Cast Slot** once linked) so you can connect a character to a Talent slot by hand.
 
@@ -107,7 +113,7 @@ Each detected character also gets a vacant **Talent slot** in [Cast & Crew](/cas
 
 ## Where the cast goes next
 
-Cast tagged in the breakdown lands on the scene itself, and everything downstream reads from the scene. **Populate Shot List** on the breakdown's bar seeds scenes and shots with their cast. When a call sheet is generated for a shoot day, its Talent section fills with that day's cast in cast-number order. Tag it once, and it shows up everywhere. See [Call sheets](/callsheets) for the far end of that pipeline.
+Cast tagged in the breakdown lands on the scene itself, and everything downstream reads from the scene. **Populate Shot List** on the breakdown's bar seeds scenes and shots with their cast. Script scenes with a letter number, like 78A, are left out for now, and the dialog says so. See [Populate Shot List](/guides/shot-list/populate). When a call sheet is generated for a shoot day, its Talent section fills with that day's cast in cast-number order. Tag it once, and it shows up everywhere. See [Call sheets](/callsheets) for the far end of that pipeline.
 
 ## Exporting breakdown sheets
 

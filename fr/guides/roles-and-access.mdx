@@ -1,6 +1,6 @@
 ---
 title: Rôles et accès
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Qui peut ouvrir un projet et ce qu'il peut y changer : l'accès à l'application par personne, la grille View et Edit par rôle, ce que voit un membre en lecture seule, Change Role, la page Workspace Access et la façon dont les licences sont comptées."
 ---
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -91,13 +91,13 @@ L'emplacement garde la personne qui l'occupe, son numéro de casting et son lien
 
 ## Workspace Access
 
-Le propriétaire de l'espace de travail a une page qui liste toutes les personnes ayant accès à l'application, dans chaque projet de l'espace de travail. Ouvre-la depuis **More** → **Workspace Access**, ou avec **Access** dans la barre de Casting et Équipe. Sur téléphone, elle est dans le panneau More, et **Access** est une icône dans la barre de l'application de Casting et Équipe. Toute personne qui n'est pas le propriétaire de l'espace de travail y lit "Only the workspace owner can manage access".
+Le propriétaire de l'espace de travail a une page qui liste toutes les personnes ayant accès à l'application, dans chaque projet de l'espace de travail. Ouvre-la depuis **More** (plus) → **Settings** (paramètres) → **Workspace Access**, ou avec **Access** dans la barre de Casting et Équipe. Sur téléphone, **Access** est une icône dans la barre de l'application de Casting et Équipe. Toute personne qui n'est pas le propriétaire de l'espace de travail y lit "Only the workspace owner can manage access".
 
 Le haut de la page compte les licences utilisées, par exemple "2 of 2 seats used", avec la règle en dessous : "One person takes one seat, in any number of projects. The owner takes none." Quand toutes les licences sont prises, **Upgrade** (passer à un forfait supérieur) apparaît.
 
 En dessous, chaque projet où quelqu'un a accès a une section, le projet ouvert en premier. Chaque personne affiche son e-mail, ses rôles et une ligne de statut. Quelqu'un qui travaille dans plusieurs projets affiche "Same seat in" suivi de l'autre projet, parce qu'il n'occupe toujours qu'une licence. Les projets où personne n'a accès sont laissés de côté.
 
-Chaque personne a un interrupteur par projet. Le désactiver retire son accès dans ce projet, pour tous ses rôles là-bas d'un coup, et libère sa licence si elle n'en tient aucune ailleurs. La ligne reste sur la page, estompée et marquée "Access removed", jusqu'à ce que tu partes, donc tu peux la réactiver. Réactiver une personne qui avait déjà accepté lui redonne l'accès sans nouvel e-mail d'invitation.
+Chaque personne a un interrupteur par projet. Le désactiver retire son accès dans ce projet, pour tous ses rôles là-bas d'un coup, et libère sa licence si elle n'en tient aucune ailleurs. La ligne reste sur la page, estompée et marquée "Access removed", jusqu'à ce que tu partes, donc tu peux la réactiver. Si elle a encore accès dans un autre projet, la ligne ajoute "Still holds a seat in" suivi de ce projet. Réactiver une personne qui avait déjà accepté lui redonne l'accès sans nouvel e-mail d'invitation.
 
 ### Comment les licences sont comptées
 

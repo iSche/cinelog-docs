@@ -1,6 +1,6 @@
 ---
 title: Storyboards
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Ferramentas de planejamento visual para ajudar você a mapear cenas e visualizar a sua visão criativa."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
@@ -25,7 +25,7 @@ O recurso de Storyboard do CineLog é uma extensão visual da sua Decupagem Line
 </Card>
 
 <Card title="Apresentação personalizável">
-  Com as Display Settings (configurações de exibição), personalize a fundo como os painéis aparecem. No modo Grid, ajuste explicitamente o número de colunas (de 1 a 10). No modo Linear, defina a largura exata do painel. Você também pode ajustar o espaçamento entre os painéis de forma global.
+  Com as Display Settings (configurações de exibição), personalize a fundo como os painéis aparecem. No modo Grid, ajuste explicitamente o número de colunas (de 1 a 10). No modo Linear, defina a largura exata do painel, de 200 a 800 px. Você também pode ajustar o espaçamento entre os painéis.
 </Card>
 </CardGrid>
 
@@ -40,6 +40,8 @@ Toque na área de imagem de um painel vazio. O CineLog pergunta de onde vem a im
 - **Choose from Media Library** (escolher da biblioteca de mídia) abre o diálogo PreVis do plano na aba **Library** (biblioteca), com a biblioteca inteira do seu workspace. Escolha imagens de qualquer projeto ou pasta e pressione **Choose** (escolher).
 - **Upload from Computer** (enviar do computador) abre o seletor do seu dispositivo (ele diz Phone, Tablet ou Device conforme o aparelho em que você está). As imagens são enviadas para aquele plano e aparecem no [Explorador de Mídia](/pt/mediaexplorer) do projeto.
 - **Find on /refs** (buscar no /refs) busca na biblioteca [/refs](https://therefs.org) de frames de filmes, e os frames que você adiciona viram as imagens do plano. Veja [Frames de referência](/pt/referenceframes).
+
+Uma imagem TIFF ou BMP também funciona: o CineLog a converte no seu dispositivo para JPEG, ou para PNG se ela tem transparência, antes de enviar. As fotos HEIC são convertidas para JPEG do mesmo jeito no iPhone, no iPad, no Android 9 ou mais recente e no Safari.
 
 Uma imagem é um arquivo na sua biblioteca, então a mesma pode estar em vários planos, e em outros projetos, sem um segundo envio.
 
@@ -59,11 +61,28 @@ A primeira imagem na ordem de um painel é a capa mostrada na visualização Gri
 
 #### Visualização Linear (desktop/tablet)
 
-Uma linha do tempo horizontal. Você pode ajustar o zoom para ver cerca de 2 painéis grandes ou cerca de 4 painéis menores na tela. A Linear serve para revisar a sequência. A reordenação por arrasto é feita na visualização Grid, não aqui.
+Uma linha do tempo horizontal. **Size** (tamanho), em Display, define a largura de cada painel, então você pode encher a tela com alguns painéis grandes ou encaixar mais painéis pequenos. A Linear serve para revisar a sequência. A reordenação por arrasto é feita na visualização Grid, não aqui.
 
 #### Visualização Scene / Grid
 
 Abre uma grade vertical (de até 10 colunas) com os planos do projeto inteiro, agrupados por cena, com marcadores entre as cenas. Ela dá uma ótima visão geral da sua cobertura, e é onde a reordenação acontece: pressione e segure um cartão e arraste-o, soltando-o na seção de outra cena para movê-lo para lá. A reordenação vale para os planos de base, então as letras dos planos se atualizam de acordo.
+
+#### O roteiro ao lado da grade
+
+No computador ou no tablet, **Script** (roteiro) na barra da visualização Grid abre o roteiro em um painel à esquerda dos planos. Pressione de novo para fechar o painel. Com **Script Auto-scroll** (rolagem automática do roteiro) ligado, o roteiro acompanha a cena até a qual você rolou na grade. **Script Width** (largura do roteiro) define a parte da janela que o painel ocupa, de 30% a 50%. As duas configurações ficam em **Display** (exibição).
+
+### Adicionar um plano
+
+**New Shot** (novo plano) na barra, ou `Cmd / Ctrl + N`, adiciona um plano à cena indicada no meio da barra. No celular, é o ícone **Add New Shot** (adicionar novo plano) no topo. Você precisa de Edit na Decupagem, que o Storyboard compartilha. Sem isso, New Shot não aparece.
+
+### Configurações de exibição
+
+**Display** na barra, ou `Shift + D`, abre as configurações em dois grupos:
+
+- **This Storyboard** (este storyboard): **Columns** (colunas, de 1 a 10) na visualização Grid ou **Size** (de 200 a 800 px) na visualização Linear, **Spacing** (espaçamento) e, na visualização Grid, **Script Width** e **Script Auto-scroll**.
+- **Across the Project** (no projeto inteiro): **PreVis Aspect Ratio** (proporção do PreVis), **Shot Numbers** (números dos planos) e **Date Format** (formato de data). A [Decupagem](/pt/shotlist), o [Roteiro AV](/pt/avscript) e as exportações usam as mesmas três, então uma alteração aqui as muda lá também.
+
+O celular tem só as configurações de Across the Project, com as cores das linhas e a visibilidade das colunas da Decupagem no mesmo sheet. Assim como New Shot, Display é para quem tem Edit na Decupagem.
 
 ## Dicas e particularidades de cada plataforma
 
@@ -77,8 +96,8 @@ Nos celulares, todos os campos tocáveis exigem um **toque duplo** para editar, 
 
 ### Proporções do PreVis
 
-As visualizações de storyboard exibem automaticamente as suas imagens na proporção real escolhida por você, inclusive formatos verticais altos como 9:16, sem recorte.
+As visualizações de storyboard exibem automaticamente as suas imagens na proporção real escolhida por você, inclusive formatos verticais altos como 9:16, sem recorte. A proporção é definida uma vez para o projeto, não por storyboard.
 
 ### Exportação em PDF
 
-Gere folhas em PDF limpas e prontas para a produção diretamente das visualizações do seu storyboard. **Export** (exportar) na barra, ou `Cmd / Ctrl + P`, abre **Export Storyboard**, com controles de proporção, ajuste da imagem, colunas por página, orientação da página, intervalo de cenas e espaçamento. Cada painel sai com a imagem junto com os metadados do plano.
+Gere folhas em PDF limpas e prontas para a produção diretamente das visualizações do seu storyboard. **Export** (exportar) na barra, ou `Cmd / Ctrl + P`, abre **Export Storyboard**, com controles de proporção, ajuste da imagem, colunas por página, orientação da página, intervalo de cenas e espaçamento. Cada painel sai com a imagem junto com os metadados do plano. Uma imagem que não pode ser lida fica de fora, e o resto do storyboard é exportado mesmo assim. No plano gratuito, os cabeçalhos das páginas trazem o logo do CineLog. Em um plano pago, não.

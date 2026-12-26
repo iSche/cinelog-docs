@@ -1,6 +1,6 @@
 ---
 title: Deshacer y Actualizaciones
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Undo y Redo en cada página de producción, qué deshace un paso, y la página Updates, donde puedes revertir un único cambio anterior, restaurarlo o recuperar un archivo eliminado."
 ---
 import { Card, CardGrid } from '@astrojs/starlight/components';
@@ -74,9 +74,9 @@ Los pasos se llaman como la página llama a las cosas, como "Move Shot 3B", "Del
 
 Si un colaborador cambió algo después de tu paso, Undo conserva su cambio y devuelve el resto. Un paso que mueve, renumera, añade o elimina filas es la excepción: vuelve entero o no vuelve.
 
-La mayoría de las veces deshacer ocurre al instante y sin decir nada, porque el cambio en pantalla es la respuesta. Cuando parte de un paso se queda, un mensaje te lo dice, por ejemplo "Undid Move Shot 3B, except 2 fields changed later". Cuando nada de él puede volver, el mensaje dice "Couldn't undo Move Shot 3B because it was changed again".
+La mayoría de las veces deshacer ocurre al instante y sin decir nada, porque el cambio en pantalla es la respuesta. Cuando parte de un paso se queda, un mensaje te lo dice, por ejemplo "Undid Edit Banner, except 2 fields changed later". Cuando nada de él puede volver, el mensaje dice "Couldn't undo Change Lens because it was changed again". En un paso que vuelve entero o no vuelve, cuenta lo que lo impidió: "Couldn't undo Insert Scene 12 because 1 item in it was changed again".
 
-Un paso grande, o uno en el que algo cambió desde entonces, pregunta primero. El diálogo lleva por título el paso, como **Undo Move Shot 3B?**. Bajo **Will Change** (cambiará) lista lo que hará Undo, y bajo **Kept** (se conserva) lista lo que se queda como está ahora. Si tu paso creó algo que otros han editado desde entonces, una nota **Edited Since** (editado desde entonces) lo dice, porque deshacer lo quita junto con sus ediciones. Pulsa **Undo** para seguir adelante, o **Cancel** (cancelar) para dejarlo todo como está.
+Un paso grande, o uno en el que algo cambió desde entonces, pregunta primero. El diálogo lleva por título el paso, como **Undo Move Shot 3B?**. Bajo **Will Change** (cambiará) lista lo que hará Undo, y bajo **Kept** (se conserva) lista lo que se queda como está ahora. Si tu paso creó algo que otros han editado desde entonces, una nota **Edited Since** (editado desde entonces) lo dice, porque deshacer lo quita junto con sus ediciones. Pulsa **Undo** para seguir adelante, o **Cancel** (cancelar) para dejarlo todo como está. Si nada puede volver, el diálogo dice por qué, por ejemplo "Can't undo this change because 1 item in it was changed again".
 
 ### Lo que Undo no cubre
 
@@ -96,7 +96,7 @@ Los ajustes de visualización, como el formato de hora o los colores de las tira
 
 **Updates** es la primera entrada de la barra lateral. En un teléfono está en el panel **More** (más). El propietario del proyecto y todos los que se han unido al proyecto pueden abrirla.
 
-Lista lo que hizo la gente en el proyecto, lo más reciente primero, bajo encabezados por día. Cada fila muestra quién lo hizo, qué hizo y cuándo. Cuando una persona hace el mismo tipo de cambio varias veces seguidas, los cambios se pliegan en una fila con un recuento junto a la hora, como x3. Los chips **All Time** (todo el tiempo) y **All Users** (todos los usuarios) de arriba limitan la lista a un intervalo de fechas o a una persona.
+Lista lo que hizo la gente en el proyecto, lo más reciente primero, bajo encabezados por día. Cada fila muestra quién lo hizo, qué hizo y cuándo, en una frase corta como "Moved scene 72 to day 2 (2 shots)". Una acción suele ser una sola fila aunque haya cambiado varias cosas por el camino, y su **Revert** (revertir) las deshace todas juntas. Cuando una persona hace el mismo tipo de cambio varias veces seguidas, los cambios se pliegan en una fila con un recuento junto a la hora, como x3, y el Revert de esa fila deshace la serie entera. Los chips **All Time** (todo el tiempo) y **All Users** (todos los usuarios) de arriba limitan la lista a un intervalo de fechas o a una persona.
 
 ![La página Updates, con los cambios del proyecto bajo encabezados por día, lo más reciente primero, y los chips All Time y All Users arriba.](../_images/updates.jpg)
 
@@ -121,7 +121,7 @@ Revert deshace un único cambio de cualquier punto del historial del proyecto. L
 ![El menú More abierto al final de una fila de la página Updates, con Revert.](../_images/updates-revert.jpg)
 
 1. Abre **Updates** y busca el cambio.
-2. Abre el botón **More** del final de su fila y elige **Revert** (revertir).
+2. Abre el botón **More** del final de su fila y elige **Revert**.
 3. Se abre el diálogo **Revert Change?** (en un teléfono, como un panel desde abajo). Muestra el cambio, y después:
    - **Will Change**: lo que hará la reversión, como "12 shots restored", "1 scene removed" o "3 fields set back".
    - **Kept**: todo lo que se quedará como está ahora porque alguien lo cambió o lo eliminó después, con quién lo hizo y cuándo.
@@ -132,7 +132,7 @@ Revert deshace ese único cambio y nada más. Un campo que alguien cambió despu
 
 Un mensaje confirma el resultado: "Change reverted", o "Change reverted, except 2 fields changed later" cuando parte de él se conservó. Después la lista se recarga. La fila que revertiste lleva debajo una etiqueta **Reverted** (revertido), o **Partly Reverted** (revertido en parte) si algo se conservó. Pasa el cursor sobre la etiqueta para ver quién lo revirtió y cuándo. La reversión en sí es una fila nueva al principio de la lista, que empieza por "Reverted:".
 
-Cuando todo lo que había en un cambio se cambió de nuevo más tarde, no queda nada que revertir, y el diálogo dice "Everything in this change was changed again later, so there is nothing to revert".
+Cuando nada de un cambio se puede revertir, el diálogo lo dice y cuenta lo que se cambió desde entonces: "Can't revert this change because 2 fields in it were changed again". Si no puede nombrar lo que se cambió, dice "Everything in this change was changed again later, so there is nothing to revert".
 
 ### Restaurar
 

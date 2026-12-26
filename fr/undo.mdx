@@ -1,6 +1,6 @@
 ---
 title: Annuler et Mises à jour
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Undo et Redo sur chaque page de production, ce qu'une étape annule, et la page Updates, où tu peux revenir sur une seule modification plus ancienne, la restaurer ou récupérer un fichier supprimé."
 ---
 import { Card, CardGrid } from '@astrojs/starlight/components';
@@ -74,9 +74,9 @@ Les étapes sont nommées comme la page nomme les choses, par exemple "Move Shot
 
 Si un collaborateur a changé quelque chose après ton étape, Undo garde son changement et remet le reste. Une étape qui déplace, renumérote, ajoute ou supprime des lignes est l'exception : elle revient en entier ou pas du tout.
 
-La plupart des annulations se font tout de suite et ne disent rien, parce que le changement à l'écran est la réponse. Quand une partie d'une étape reste, un message te le dit, par exemple "Undid Move Shot 3B, except 2 fields changed later". Quand rien ne peut revenir, le message indique "Couldn't undo Move Shot 3B because it was changed again".
+La plupart des annulations se font tout de suite et ne disent rien, parce que le changement à l'écran est la réponse. Quand une partie d'une étape reste, un message te le dit, par exemple "Undid Edit Banner, except 2 fields changed later". Quand rien ne peut revenir, le message indique "Couldn't undo Change Lens because it was changed again". Pour une étape qui revient en entier ou pas du tout, il compte ce qui a bloqué : "Couldn't undo Insert Scene 12 because 1 item in it was changed again".
 
-Une grosse étape, ou une étape où quelque chose a été changé depuis, demande d'abord. La boîte de dialogue porte le nom de l'étape, par exemple **Undo Move Shot 3B?**. Sous **Will Change** (va changer), elle liste ce qu'Undo fera, et sous **Kept** (conservé), elle liste ce qui reste comme maintenant. Si ton étape a créé quelque chose que d'autres ont modifié depuis, une note **Edited Since** (modifié depuis) le dit, parce qu'annuler le retire avec leurs modifications. Appuie sur **Undo** pour continuer, ou sur **Cancel** pour tout laisser tel quel.
+Une grosse étape, ou une étape où quelque chose a été changé depuis, demande d'abord. La boîte de dialogue porte le nom de l'étape, par exemple **Undo Move Shot 3B?**. Sous **Will Change** (va changer), elle liste ce qu'Undo fera, et sous **Kept** (conservé), elle liste ce qui reste comme maintenant. Si ton étape a créé quelque chose que d'autres ont modifié depuis, une note **Edited Since** (modifié depuis) le dit, parce qu'annuler le retire avec leurs modifications. Appuie sur **Undo** pour continuer, ou sur **Cancel** pour tout laisser tel quel. Si rien ne peut revenir, la boîte de dialogue dit pourquoi, par exemple "Can't undo this change because 1 item in it was changed again".
 
 ### Ce qu'Undo ne couvre pas
 
@@ -96,7 +96,7 @@ Les paramètres d'affichage, comme le format de l'heure ou les couleurs des band
 
 **Updates** est la première entrée de la barre latérale. Sur un téléphone, elle est dans le panneau **More**. Le propriétaire du projet et tous ceux qui ont rejoint le projet peuvent l'ouvrir.
 
-Elle liste ce que les gens ont fait dans le projet, le plus récent d'abord, sous des en-têtes de jour. Chaque ligne indique qui l'a fait, ce qu'il a fait et quand. Quand une personne fait le même type de changement plusieurs fois de suite, les changements se replient en une seule ligne avec un compteur à côté de l'heure, comme x3. Les pastilles **All Time** (toute la période) et **All Users** (tous les utilisateurs) en haut réduisent la liste à une plage de dates ou à une personne.
+Elle liste ce que les gens ont fait dans le projet, le plus récent d'abord, sous des en-têtes de jour. Chaque ligne indique qui l'a fait, ce qu'il a fait et quand, sous forme de phrase courte comme "Moved scene 72 to day 2 (2 shots)". Une action tient en général sur une seule ligne, même quand elle a changé plusieurs choses au passage, et son Revert les annule toutes ensemble. Quand une personne fait le même type de changement plusieurs fois de suite, les changements se replient en une seule ligne avec un compteur à côté de l'heure, comme x3, et Revert sur cette ligne annule toute la série. Les pastilles **All Time** (toute la période) et **All Users** (tous les utilisateurs) en haut réduisent la liste à une plage de dates ou à une personne.
 
 ![La page Updates, avec les modifications du projet sous des en-têtes de jour, les plus récentes en premier, et les pastilles All Time et All Users en haut.](../_images/updates.jpg)
 
@@ -132,7 +132,7 @@ Revert revient sur ce seul changement et sur rien d'autre. Un champ que quelqu'u
 
 Un message confirme le résultat : "Change reverted", ou "Change reverted, except 2 fields changed later" quand une partie a été conservée. La liste se recharge ensuite. La ligne sur laquelle tu es revenu porte une étiquette **Reverted** en dessous, ou **Partly Reverted** (en partie) si une partie a été conservée. Survole l'étiquette pour voir qui est revenu dessus et quand. Le retour en arrière lui-même est une nouvelle ligne en haut de la liste, qui commence par "Reverted:".
 
-Quand tout ce que contient un changement a été changé à nouveau plus tard, il ne reste rien à reprendre, et la boîte de dialogue indique "Everything in this change was changed again later, so there is nothing to revert".
+Quand rien dans un changement ne peut être annulé, la boîte de dialogue le dit et compte ce qui a été changé depuis : "Can't revert this change because 2 fields in it were changed again". Si elle ne peut pas nommer ce qui a été changé, elle indique "Everything in this change was changed again later, so there is nothing to revert".
 
 ### Restaurer
 

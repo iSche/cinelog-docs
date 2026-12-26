@@ -1,6 +1,6 @@
 ---
 title: Rückgängig, Wiederholen und Updates
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Undo und Redo auf jeder Produktionsseite, was ein Schritt zurücknimmt, und die Seite Updates, auf der du eine einzelne ältere Änderung rückgängig machst, sie wiederherstellst oder eine gelöschte Datei zurückholst."
 ---
 import { Card, CardGrid } from '@astrojs/starlight/components';
@@ -74,9 +74,9 @@ Schritte heißen so, wie die Seite die Dinge nennt, etwa "Move Shot 3B", "Delete
 
 Wenn jemand aus dem Team nach deinem Schritt etwas geändert hat, behält Undo diese Änderung und setzt den Rest zurück. Ein Schritt, der Zeilen verschiebt, neu nummeriert, hinzufügt oder löscht, ist die Ausnahme: Er kommt ganz zurück oder gar nicht.
 
-Die meisten Undos passieren sofort und sagen nichts, weil die Änderung auf dem Bildschirm die Antwort ist. Wenn ein Teil eines Schritts bleibt, sagt dir das eine Meldung, zum Beispiel "Undid Move Shot 3B, except 2 fields changed later". Wenn nichts davon zurückkommen kann, lautet die Meldung "Couldn't undo Move Shot 3B because it was changed again".
+Die meisten Undos passieren sofort und sagen nichts, weil die Änderung auf dem Bildschirm die Antwort ist. Wenn ein Teil eines Schritts bleibt, sagt dir das eine Meldung, zum Beispiel "Undid Edit Banner, except 2 fields changed later". Wenn nichts davon zurückkommen kann, lautet die Meldung "Couldn't undo Change Lens because it was changed again". Bei einem Schritt, der ganz oder gar nicht zurückkommt, zählt sie, was im Weg war: "Couldn't undo Insert Scene 12 because 1 item in it was changed again".
 
-Ein großer Schritt oder einer, bei dem seitdem etwas geändert wurde, fragt zuerst nach. Der Dialog ist nach dem Schritt benannt, etwa **Undo Move Shot 3B?**. Unter **Will Change** (Wird geändert) listet er, was Undo tun wird, und unter **Kept** (Bleibt) listet er, was bleibt, wie es jetzt ist. Wenn dein Schritt etwas angelegt hat, das andere seitdem bearbeitet haben, sagt das ein Hinweis **Edited Since** (Seitdem bearbeitet), weil das Rückgängigmachen es zusammen mit ihren Bearbeitungen entfernt. Drücke **Undo**, um fortzufahren, oder **Cancel** (Abbrechen), um alles zu lassen, wie es ist.
+Ein großer Schritt oder einer, bei dem seitdem etwas geändert wurde, fragt zuerst nach. Der Dialog ist nach dem Schritt benannt, etwa **Undo Move Shot 3B?**. Unter **Will Change** (Wird geändert) listet er, was Undo tun wird, und unter **Kept** (Bleibt) listet er, was bleibt, wie es jetzt ist. Wenn dein Schritt etwas angelegt hat, das andere seitdem bearbeitet haben, sagt das ein Hinweis **Edited Since** (Seitdem bearbeitet), weil das Rückgängigmachen es zusammen mit ihren Bearbeitungen entfernt. Drücke **Undo**, um fortzufahren, oder **Cancel** (Abbrechen), um alles zu lassen, wie es ist. Wenn nichts zurückkommen kann, sagt der Dialog, warum, zum Beispiel "Can't undo this change because 1 item in it was changed again".
 
 ### Was Undo nicht abdeckt
 
@@ -96,7 +96,7 @@ Anzeigeeinstellungen wie das Zeitformat oder die Streifenfarben sind gar keine S
 
 **Updates** ist der erste Eintrag in der Seitenleiste. Auf einem Smartphone liegt es im **More**-Sheet. Der Projektinhaber und alle, die dem Projekt beigetreten sind, können es öffnen.
 
-Es listet, was Personen im Projekt getan haben, das Neueste zuerst, unter Tagesüberschriften. Jede Zeile zeigt, wer es getan hat, was getan wurde und wann. Wenn eine Person dieselbe Art von Änderung mehrmals hintereinander macht, werden die Änderungen zu einer Zeile zusammengefasst, mit einem Zähler neben der Zeit, etwa x3. Die Chips **All Time** und **All Users** oben grenzen die Liste auf einen Datumsbereich oder auf eine Person ein.
+Es listet, was Personen im Projekt getan haben, das Neueste zuerst, unter Tagesüberschriften. Jede Zeile zeigt, wer es getan hat, was getan wurde und wann, als kurzer Satz wie "Moved scene 72 to day 2 (2 shots)". Eine Aktion ist meist eine Zeile, auch wenn sie unterwegs mehrere Dinge geändert hat, und ihr Revert nimmt sie alle zusammen zurück. Wenn eine Person dieselbe Art von Änderung mehrmals hintereinander macht, werden die Änderungen zu einer Zeile zusammengefasst, mit einem Zähler neben der Zeit, etwa x3, und Revert in dieser Zeile nimmt die ganze Folge zurück. Die Chips **All Time** und **All Users** oben grenzen die Liste auf einen Datumsbereich oder auf eine Person ein.
 
 ![Die Seite Updates mit den Änderungen im Projekt unter Tagesüberschriften, die neuesten zuerst, und den Chips All Time und All Users oben.](../_images/updates.jpg)
 
@@ -132,7 +132,7 @@ Revert nimmt diese eine Änderung zurück und sonst nichts. Ein Feld, das jemand
 
 Eine Meldung bestätigt das Ergebnis: "Change reverted", oder "Change reverted, except 2 fields changed later", wenn ein Teil behalten wurde. Die Liste lädt dann neu. Die Zeile, die du zurückgenommen hast, trägt darunter ein Tag **Reverted**, oder **Partly Reverted**, wenn ein Teil behalten wurde. Fahre mit dem Zeiger über das Tag, um zu sehen, wer sie zurückgenommen hat und wann. Das Zurücknehmen selbst ist eine neue Zeile oben in der Liste, die mit "Reverted:" beginnt.
 
-Wenn alles in einer Änderung später noch einmal geändert wurde, gibt es nichts mehr zurückzunehmen, und der Dialog sagt "Everything in this change was changed again later, so there is nothing to revert".
+Wenn sich nichts an einer Änderung zurücknehmen lässt, sagt der Dialog das und zählt, was seitdem geändert wurde: "Can't revert this change because 2 fields in it were changed again". Kann er nicht benennen, was geändert wurde, sagt er "Everything in this change was changed again later, so there is nothing to revert".
 
 ### Restore
 

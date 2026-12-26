@@ -1,6 +1,6 @@
 ---
 title: Importing scripts
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Import FDX, Fountain, PDF, TXT, and RTF files through a review screen: see every change side by side, accept or reject each one, resolve conflicts with locked material, and adopt scene numbers. Fountain sections and title pages in six languages are read too."
 ---
 
@@ -10,7 +10,7 @@ CineLog never applies an import blind. It parses the file in memory, compares it
 
 ## Starting an import
 
-Click **Import** in the Script Editor's top menu bar, or press `Cmd / Ctrl + Shift + I`. The key works even while you're typing in the script. On the phone it's the import icon in the app bar. The supported formats are **FDX, Fountain, PDF, TXT, and RTF**. A PDF gets one extra step first, a small dialog for how the text is pulled in.
+Click **Import** in the Script Editor's top menu bar, or press `Cmd / Ctrl + Shift + I`. The key works even while you're typing in the script. On the phone it's the import icon in the app bar. The supported formats are **FDX, Fountain, PDF, TXT, and RTF**. A PDF gets one extra step first, a small dialog for how the text is pulled in. A script PDF exported from CineLog comes back in with its scenes and their numbers.
 
 Before 2.0.0 the key was `Cmd / Ctrl + I`. That key is Italic now.
 
@@ -18,7 +18,9 @@ Team members who can only view the script don't get the Import button or the key
 
 ## Importing into a fresh project
 
-If the project still holds the untouched starter script, CineLog skips the ceremony and shows one dialog with the file's title and size, like "46 scenes · 512 lines". **Import** replaces the starter script in one go. **Review First** takes you to the review screen anyway, where each scene collapses to one line with a **Skip / Include** choice, in case you want to leave some scenes behind.
+If the project still holds the untouched starter script, CineLog skips the ceremony and shows one dialog with the file's title, its size, like "46 scenes · 512 lines", and the line "Replaces the starter script." **Import** brings the file in, in one go. The **Review First** link in the dialog takes you to the review screen anyway, where each scene collapses to one line with a **Skip / Include** choice, in case you want to leave some scenes behind.
+
+If the file carries real production numbering (letters, gaps, holes rather than a plain 1, 2, 3), the dialog adds a hint: "This file already carries production scene numbers — lock scene numbers after import to adopt them." The review screen shows the same line as a banner while your scene numbers aren't locked.
 
 The moment you've typed a single character into the starter script, it stops counting as untouched and every import goes through the full review.
 
@@ -27,6 +29,7 @@ The moment you've typed a single character into the starter script, it stops cou
 Fountain files often carry more than the screenplay elements, and the import reads a few of those extras.
 
 - **Sections.** A section line (one that starts with `#`) that holds a scene heading becomes that scene heading, and a number in front of it becomes the scene number. So `# 66 INT. KITCHEN - DAY` comes in as scene 66, INT. KITCHEN - DAY. Any other section, like `# ACT TWO`, comes in as an action line without the `#`.
+- **Scene numbers.** A number between `#` marks at the end of a heading, like `INT. KITCHEN - DAY #12A#`, becomes the scene number. CineLog's own Fountain export of a script with locked scene numbers writes them this way.
 - **Title pages in six languages.** The title page keys are read in English, Italian, Spanish, French, German and Portuguese, in any case and with or without accents. `Titolo:`, `Título:`, `Titre:` and `Titel:` all fill the Title field, and the same goes for credit, author, source, contact, copyright, draft date and notes. A key CineLog doesn't know lands in Notes.
 - **Emphasis.** Bold, italic and underline marks come in as formatting.
 

@@ -1,7 +1,7 @@
 ---
 title: Gestionar elenco y equipo
-lastUpdated: 2026-12-08
-description: "Añade roles y departamentos, crea roles personalizados, cambia el rol de una plaza, numera tu elenco y enlázalo con los personajes, gestiona los contactos del espacio de trabajo y da acceso a la app a las personas. Los datos del equipo pasan directamente a las órdenes de rodaje de CineLog."
+lastUpdated: 2026-12-26
+description: "Añade roles y departamentos, crea roles personalizados, cambia el rol de una plaza, numera tu elenco y enlázalo con los personajes, gestiona los contactos del espacio de trabajo, expórtalos e impórtalos, y da acceso a la app a las personas. Los datos del equipo pasan directamente a las órdenes de rodaje de CineLog."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -28,6 +28,8 @@ Añades un rol y la persona que lo ocupa en un solo diálogo, o añades el rol s
 
 ¡Puedes asignar varios roles a una misma persona si hace de todo en tu producción!
 
+**Undo** (deshacer) y **Redo** (rehacer) son los dos primeros botones de la barra superior. En Cast & Crew cubren el orden del elenco, los números de elenco y los nombres de los personajes. Añadir o quitar plazas y personas no se puede deshacer. Consulta [Deshacer y Actualizaciones](/es/undo).
+
 ### Un contacto por dirección de correo
 
 Cada dirección de correo pertenece a un solo contacto de tu espacio de trabajo. Si el correo que escribes para una persona nueva ya pertenece a un contacto, CineLog pregunta **Assign Existing Contact?** (¿asignar el contacto existente?), nombra al contacto que lo tiene y ofrece **Assign Existing**, para que la misma persona no acabe dos veces en tu plantilla. El formulario **Add Contact** de Contacts hace lo mismo con **Open Existing Contact?** y **Open Existing** (abrir el existente).
@@ -38,12 +40,13 @@ La lista de roles sigue la forma en que las producciones se dotan de personal: g
 
 ### Roles personalizados
 
-Cuando tu producción tiene un puesto que la lista estándar no conoce, crea el tuyo. Escribe el nombre en el campo de búsqueda de roles y, cuando nada coincide, obtienes la opción **Create "Unit Medic" as a custom role** (con tu propio nombre entre las comillas). Algunas cosas que conviene saber:
+Cuando tu producción tiene un puesto que la lista estándar no conoce, crea el tuyo. Escribe el nombre en el campo de búsqueda de roles y, cuando nada coincide, obtienes la opción **Create "Unit Medic"** (con tu propio nombre entre las comillas). Algunas cosas que conviene saber:
 
 - Los roles personalizados pertenecen al **espacio de trabajo**, no al proyecto, así que todos los proyectos de tu espacio de trabajo pueden usarlos a partir de entonces.
-- Todos viven en un departamento llamado **Custom**, que se ordena después de los departamentos estándar en el tablero.
+- Desde **Add Role** en la barra superior, la opción abre **Create Role** (crear rol), donde eliges un departamento en **Department** (departamento) y pulsas **Create** (crear). Empieza en **Other** (otros), que se ordena después de los departamentos estándar en el tablero.
+- Desde el botón **+** propio de un departamento del equipo, el rol se crea directamente en ese departamento. Talent y Background no lo ofrecen: un rol personalizado no puede ser un rol de elenco.
+- Para mover un rol personalizado a otro departamento, abre el diálogo del rol de alguien que lo tenga y cambia **Department**. Eso mueve el rol en todos los proyectos del espacio de trabajo.
 - Los nombres tienen que ser únicos. Si el nombre ya existe como rol estándar o personalizado, CineLog te dice cuál, y eliges el existente.
-- La opción de crear aparece cuando añades desde **Add Role** en la barra superior. Añadir desde el botón **+** propio de un departamento concreto ofrece solo los roles de ese departamento, porque un rol personalizado no puede vivir ahí.
 - Todavía no se pueden renombrar ni eliminar los roles personalizados dentro de la app. Nómbralos como debe imprimirlos la orden de rodaje.
 
 ### Cambiar el rol de una plaza
@@ -58,9 +61,10 @@ Elige el rol nuevo y pulsa **Change Role**. Una plaza de Talent solo cambia a ot
 
 ### Números de elenco y personajes
 
-Las plazas del grupo Cast (Talent y Background) llevan dos cosas que las plazas del equipo no llevan: un **número de elenco** y un **personaje**.
+Las plazas del grupo Cast (Talent y Background) pueden llevar dos cosas que las plazas del equipo no llevan: un **número de elenco** y un **personaje**.
 
 - El número es lo que las órdenes de rodaje y el Day Out of Days imprimen junto al actor. Se muestra como una pequeña insignia al final de la tarjeta de la plaza.
+- Una plaza de Talent nueva toma el siguiente número libre. Una plaza de Background nueva no tiene ninguno, y su tarjeta no muestra insignia, hasta que reordenas el elenco o vinculas la plaza con un personaje.
 - El [Desglose del Guion](/es/breakdown) suele hacer la primera pasada por ti: crea una plaza de Talent vacante y numerada por cada personaje detectado, con un rol supuesto que puedes cambiar.
 - Para reordenar el elenco, mantén pulsada una fila de elenco y arrástrala. Todo el grupo Cast se renumera según el nuevo orden, primero Talent y luego Background, así que el tablero se lee siempre de 1 a N desde arriba.
 - **Link** (vincular), en la fila **Character** del diálogo del rol, conecta la plaza con un personaje del Desglose. La segunda línea de la tarjeta se lee entonces como una hoja de casting: "MARIA — Principal". Una vez vinculada, la fila ofrece **Change** y **Unlink** (desvincular). Si todavía no hay personajes que vincular, etiqueta primero el elenco en el desglose.
@@ -75,7 +79,7 @@ Para mantener a alguien solo como contacto, en tu plantilla y en las órdenes de
 
 ### El diálogo del rol
 
-Haz clic en una tarjeta ocupada para abrir su diálogo del rol. A la izquierda está la persona: **Role** con **Change**, **Character** en una plaza de elenco, **Email** con **Edit**, y **Phone**. A la derecha está su acceso. Al pie, **Unassign** (desasignar) quita a la persona del rol y **Remove Role** (quitar rol) quita la plaza. Los dos preguntan antes. En un teléfono las mismas partes se abren como un panel: primero la persona y luego su acceso, con **Unassign** y **Remove Role** como últimas filas.
+Haz clic en una tarjeta ocupada para abrir su diálogo del rol. A la izquierda está la persona: **Role** con **Change**, **Department** en un rol personalizado, **Character** en una plaza de elenco, **Email** con **Edit**, y **Phone**. A la derecha está su acceso. Al pie, **Unassign** (desasignar) quita a la persona del rol y **Remove Role** (quitar rol) quita la plaza. Los dos preguntan antes. En un teléfono las mismas partes se abren como un panel: primero la persona y luego su acceso, con **Unassign** y **Remove Role** como últimas filas.
 
 En la parte superior del lado del acceso está **App Access** (acceso a la app), con la situación de la persona en palabras y un interruptor:
 
@@ -98,3 +102,21 @@ El acceso viene del rol, no de la persona: dos personas con el mismo rol tienen 
 ### Quién tiene acceso en tu espacio de trabajo
 
 Como propietario del espacio de trabajo, **Access** en la barra superior de Cast & Crew (en un teléfono, un icono de la barra superior) abre **Workspace Access** (acceso al espacio de trabajo): todas las personas con acceso a la app en todos los proyectos de tu espacio de trabajo, con un interruptor por persona y proyecto y el número de licencias que usa tu plan. Una persona ocupa una licencia por muchos proyectos en los que esté, y tú no ocupas ninguna. En el plan gratuito pueden tener acceso a la app dos personas además de ti. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
+
+---
+
+## 4. Exportar e importar
+
+### Exportar la plantilla
+
+En un ordenador o una tablet, **Export** (exportar) en la barra superior de Cast & Crew abre **Export Cast & Crew**. Elige el formato en **Format** (formato), **PDF** o **CSV**, y marca en **Columns** (columnas) las que quieras: Role, Department, Name, Email, Phone y Status. Un PDF tiene además **Page Margins** (márgenes de página). Después pulsa **Export**.
+
+### Exportar e importar contactos
+
+En **Contacts**, **Export CSV** (exportar CSV) guarda a todas las personas de la agenda de tu espacio de trabajo. Está en un ordenador o una tablet, y quienes tienen acceso de lectura a Cast & Crew también lo tienen.
+
+**Import CSV** (importar CSV) necesita acceso de edición. En un teléfono es un icono de la barra superior. Elige el archivo e **Import Contacts** (importar contactos) te guía:
+
+1. **Column Mapping** (asignación de columnas): Elige qué campo del contacto rellena cada columna del CSV, o **Skip** (omitir). Hace falta una columna First Name o Full Name. Asigna también la columna del correo, porque los duplicados se encuentran por el correo.
+2. **Review & Resolve** (revisar y resolver): Mira cuántas personas son nuevas y cuántas están ya en tus contactos, emparejadas por el correo. Para cada duplicado, elige **Skip**, **Replace** (reemplazar) o **Merge** (fusionar).
+3. Pulsa **Import** (importar).

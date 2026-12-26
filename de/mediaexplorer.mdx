@@ -1,6 +1,6 @@
 ---
 title: Medien-Explorer
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Die Medienbibliothek deines Workspace: Dateien gehören dem Workspace, und jedes Projekt nutzt, was es braucht. Ordner, Auswählen, der Viewer, wo eine Datei verwendet wird, Löschen, Wiederherstellen und Teilen."
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -27,16 +27,18 @@ Auf einem Computer oder Tablet sind die Ordner ein Panel links. **Folders** (Ord
 **Upload** in der Werkzeugleiste öffnet ein Menü:
 
 - **Upload Files** (Dateien hochladen) wählt Dateien von deinem Gerät.
-- **Upload Folder** (Ordner hochladen) wählt einen Ordner und lädt jedes Bild, jedes Video, jede Audiodatei und jedes PDF darin hoch, Unterordner eingeschlossen. Alles andere wird übersprungen. Im Browser wird es nicht angeboten.
-- **Find on /refs** durchsucht die Filmbild-Bibliothek [/refs](https://therefs.org) und fügt die Frames hinzu, die du auswählst. Siehe [Referenzbilder](/de/referenceframes).
+- **Upload Folder** (Ordner hochladen) wählt einen Ordner und lädt jede Datei eines akzeptierten Typs darin hoch, Unterordner eingeschlossen. Alles andere wird übersprungen. Im Browser wird es nicht angeboten.
+- **Find on /refs** durchsucht die Filmbild-Bibliothek [/refs](https://therefs.org) und fügt die Frames hinzu, die du auswählst. Es erscheint, wenn deine Rolle /refs enthält. Siehe [Referenzbilder](/de/referenceframes).
 
-Auf einem Smartphone fragt der Upload-Button nach **Files**, **Photo Library** oder **Find on /refs**. **Photo Library** (Fotomediathek) holt Bilder in der Größe herein, in der die Kamera sie aufgenommen hat.
+Der Medien-Explorer nimmt Bilder (JPG, JPEG, PNG, GIF, WebP, HEIC), Video (MP4, MOV, AVI, MKV), Audio (WAV, MP3) und PDF an.
 
-Neue Dateien landen in dem Ordner, den du geöffnet hast. Wenn du diesem Ordner keine Dateien hinzufügen darfst, ist Upload ausgegraut, und sein Tooltip sagt, warum.
+Auf einem Smartphone fragt der Upload-Button nach **Files**, **Photo Library** oder, wenn deine Rolle /refs enthält, **Find on /refs**. **Photo Library** (Fotomediathek) holt Bilder in der Größe herein, in der die Kamera sie aufgenommen hat.
+
+Neue Dateien landen in dem Ordner, den du geöffnet hast. Wenn du diesem Ordner keine Dateien hinzufügen darfst, ist Upload ausgegraut, und sein Tooltip sagt, warum. Wenn du in ein Projekt hochladen, seine Medien aber nicht bearbeiten darfst, kannst du dem Ordner des Projekts Dateien hinzufügen, seinen Unterordnern aber nicht.
 
 Uploads laufen im Hintergrund. Du kannst also weiterarbeiten, während sie laufen. Eine Datei, deren Upload durch eine verlorene Verbindung abgebrochen wurde, wird erneut hochgeladen, wenn du das nächste Mal online bist oder die App öffnest. Jede Datei trägt zwei kleine Markierungen in ihrer Ecke: Die eine ist hell, wenn die Datei auf diesem Gerät liegt (**Available offline**), die andere, wenn sie in der Cloud gespeichert ist (**Synced to cloud**).
 
-Der Button **Storage** (Speicher) in der Werkzeugleiste zeigt, wie viel der Ordner auf dem Bildschirm enthält, und für den Workspace-Inhaber, wie viel vom Speicher des Workspace belegt ist. Jede Datei zählt zum Speicher des Workspace, der im kostenlosen Tarif 50 MB und in den Tarifen Filmmaker, Production Company und Studio 3 GB, 20 GB oder 60 GB beträgt, und sobald er voll ist, werden neue Uploads abgelehnt, bis du Platz schaffst oder upgradest (siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan)).
+Der Button **Storage** (Speicher) in der Werkzeugleiste zeigt, wie viel der Ordner auf dem Bildschirm enthält, und für den Workspace-Inhaber, wie viel vom Speicher des Workspace belegt ist. Jede Datei zählt zum Speicher des Workspace, der im kostenlosen Tarif 50 MB und in den Tarifen Filmmaker, Production Company und Studio 3 GB, 20 GB oder 60 GB beträgt, und sobald er voll ist, werden neue Uploads abgelehnt, bis du Platz schaffst oder upgradest (siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan)). Eine einzelne Datei über 5 GB wird abgelehnt, und jeder Upload hat 10 Minuten Zeit, um fertig zu werden. Ein langes Video musst du bei einer langsamen Verbindung also eventuell vorher verkleinern.
 
 ## Ordner
 
@@ -54,7 +56,7 @@ Ziehe mit einer Maus oder einem Trackpad eine Datei auf eine Ordnerkachel oder a
 
 Wähle auf einem Touchscreen die Dateien aus und drücke **Move to folder** in der Auswahlleiste (**Move to Folder** auf einem Smartphone). Eine Liste von Ordnern öffnet sich. Die, die die Dateien nicht aufnehmen können, sind abgedunkelt, mit dem Grund beim Darüberfahren. Wähle einen und drücke **Move**. Ordner verschiebst du auf dieselben Arten.
 
-Eine Datei auf dem Ordner eines anderen Projekts abzulegen fügt sie diesem Projekt hinzu und lässt sie, wo sie war: Eine Datei wird nie aus einem Projekt herausbewegt, nur weiteren hinzugefügt. Der Workspace-Inhaber kann das für jedes Projekt tun. Andere Mitglieder können es für das Projekt tun, das sie geöffnet haben.
+Eine Datei auf dem Ordner eines anderen Projekts abzulegen fügt sie diesem Projekt hinzu und lässt sie, wo sie war: Eine Datei wird nie aus einem Projekt herausbewegt, nur weiteren hinzugefügt. Der Workspace-Inhaber kann das für jedes Projekt tun. Andere Mitglieder können es für das Projekt tun, das sie geöffnet haben, wenn sie dessen Medien bearbeiten dürfen.
 
 ## Auswählen
 
@@ -76,17 +78,17 @@ Wie sich ein Drücken verhält, hängt davon ab, womit du drückst, nicht vom Ge
 
 **Mit der Tastatur**, sobald du in das Raster geklickt hast: Die Pfeiltasten wählen die nächste Datei oder den nächsten Ordner aus, `Shift` mit einem Pfeil erweitert die Auswahl, `Cmd / Ctrl + A` wählt alles im Ordner aus, `Enter` oder `Space` öffnet, und `Esc` hebt die Auswahl auf. Diese Tasten lassen sich ändern: Siehe [Tastenkürzel ändern](/de/guides/keyboard-shortcuts).
 
-Ist etwas ausgewählt, wird die Werkzeugleiste zur Auswahlleiste: **Delete Selected (N)**, **Remove from project (N)**, **Move to folder (N)**, **Share (1)** für eine Bibliotheksdatei (der Inhaber, in der Workspace-Ansicht), **Download Selected (N)**, **Select All** und **Unselect All**. Jedes erscheint nur dort, wo du es tun darfst. Ein Rechtsklick auf eine Datei öffnet dieselben Aktionen als Menü: **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** und **Delete**.
+Ist etwas ausgewählt, wird die Werkzeugleiste zur Auswahlleiste: **Delete Selected (N)**, **Remove from project (N)**, **Move to folder (N)**, **Share (1)** für eine Bibliotheksdatei (der Inhaber, in der Workspace-Ansicht), **Download Selected (N)**, **Select All** und **Unselect All**. Jedes erscheint nur dort, wo du es tun darfst. Auf einem Smartphone enthält die Leiste **Move to Folder**, **Share**, **Download Selected** und Delete, ohne die Anzahl und ohne Remove from project. Drücke dort Delete und wähle **Remove from this project** (Aus diesem Projekt entfernen). Ein Rechtsklick auf eine Datei öffnet dieselben Aktionen als Menü: **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** und **Delete**.
 
 **Download** speichert die Dateien auf einem Computer und öffnet auf einem Smartphone oder Tablet das Teilen-Menü. Lade im Browser eine Datei nach der anderen herunter.
 
 ## Der Viewer
 
-Das Öffnen einer Datei zeigt sie bildschirmfüllend, mit dem Rest des Ordners um sie herum. **Previous** und **Next** an den Seiten oder die Pfeiltasten gehen durch die Dateien. **Close**, `Esc` oder ein Tippen außerhalb des Bildes verlässt den Viewer. Videos, Audiodateien und PDFs zeigen das Symbol ihres Typs und werden hier nicht abgespielt.
+Das Öffnen einer Datei zeigt sie bildschirmfüllend, mit dem Rest des Ordners um sie herum. **Previous** und **Next** an den Seiten oder die Pfeiltasten gehen durch die Dateien. **Close**, `Esc` oder ein Tippen außerhalb des Bildes verlässt den Viewer. Videos, Audiodateien und PDFs zeigen das Symbol ihres Typs mit **No preview available** (Keine Vorschau verfügbar) und lassen sich hier weder öffnen noch abspielen.
 
 Die Buttons in der oberen rechten Ecke wirken auf die Datei auf dem Bildschirm: **Info**, **Share**, **Download**, **Move to Folder**, dann etwas abgesetzt **Delete**. Jeder erscheint nur dort, wo du ihn nutzen darfst.
 
-**Info** listet den Namen der Datei, **Type**, **Size**, wann sie hochgeladen wurde (**Uploaded**), **Uploaded By** und **Used In**: jedes Projekt, das die Datei verwendet, und was darin sie verwendet, etwa "Rooftop: 2 shots, 1 pitch deck". In einem breiten Fenster ist es ein Panel neben dem Bild, das offen bleibt, während du weitergehst. Auf einem Smartphone ist es ein Sheet.
+**Info** listet den Namen der Datei, **Type**, **Size**, bei einem Bild **Dimensions** (Abmessungen), wann sie hochgeladen wurde (**Uploaded**), **Uploaded By** (bei deinen eigenen Uploads steht dein Name oder "You", wenn du nicht in den Kontakten des Workspace bist) und **Used In**: jedes Projekt, das die Datei verwendet, und was darin sie verwendet, etwa "Rooftop: 2 shots, 1 pitch deck". In einem breiten Fenster ist es ein Panel neben dem Bild, das offen bleibt, während du weitergehst. Auf einem Smartphone ist es ein Sheet.
 
 ![Ein geöffnetes Bild im Viewer des Media Explorer, daneben der Bereich Info mit Type, Size, Uploaded, Uploaded By und Used In.](../_images/media-explorer-info.jpg)
 
@@ -98,18 +100,20 @@ Prüfe vor dem Aufräumen, was eine Datei tut.
 - **Info** im Viewer listet jedes Projekt und was die Datei dort verwendet.
 - **Display** (Anzeige), dann der Filter **Used In**, grenzt das Raster ein: **This project only**, **Also elsewhere** oder **Unattached** für Dateien, die an keiner Einstellung, Folie oder einem anderen Element in irgendeinem Projekt hängen.
 
-**Display** enthält außerdem die Sortierung (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), die Filter **Type** und **Status**, **Include Subfolders**, die **Aspect Ratio** der Kacheln und das **Date Format**. Auf einem Smartphone ist Display ein Button auf der Leiste.
+**Display** enthält außerdem die Sortierung (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), die Filter **Type** und **Status**, **Include Subfolders**, die **Aspect Ratio** der Kacheln und das **Date Format**. **Grid** (Raster) legt fest, wie viele Kacheln in einer Reihe stehen, von 2 bis 5 oder bis zu 8 in einem breiten Fenster. **My Files** (Meine Dateien) zeigt anstelle der Ordner deine eigenen persönlichen Dateien, etwa dein Profilbild. Auf einem Smartphone ist Display ein Button auf der Leiste, ohne den Grid-Regler.
 
 ## Löschen
 
 Wähle die Dateien aus und drücke **Delete Selected (N)**, oder drücke `Delete`. Innerhalb eines Projekts fragt CineLog, was du meinst:
 
-- **Remove from this project** (Aus diesem Projekt entfernen) nimmt die Dateien aus diesem Projekt heraus. Sie bleiben in der Bibliothek und überall sonst, wo sie verwendet werden.
+- **Remove from this project** nimmt die Dateien aus diesem Projekt heraus. Sie bleiben in der Bibliothek und überall sonst, wo sie verwendet werden.
 - **Delete file everywhere** (oder **Delete files everywhere**, überall löschen) löscht sie aus jedem Projekt, Objekt und jeder Folie, in denen sie verwendet werden.
 
-Für den Workspace-Inhaber und für alle mit Bearbeitungszugriff auf die Bibliothek listet der Dialog unter **Used In** außerdem, wo jede Datei verwendet wird. So siehst du, was ein Löschen wegnehmen würde, bevor du es drückst. **Remove from project (N)** in der Auswahlleiste öffnet denselben Dialog mit bereits gewähltem Remove.
+Der Dialog öffnet sich mit **Remove from this project**, wann immer du die Dateien entfernen darfst, egal welchen Button du gedrückt hast. Um sie zu löschen, wähle die zweite Möglichkeit.
 
-Andere Mitglieder können eine Datei nur dann überall löschen, wenn kein anderes Projekt sie verwendet und sie nicht in einem Workspace-Ordner abgelegt ist. Sonst ist die Möglichkeit ausgegraut, mit dem Grund, etwa "used in 1 other project", und **Remove from this project** ist der Weg. In der Workspace-Ansicht außerhalb jedes Projekts gibt es kein Projekt, aus dem entfernt werden könnte. Ein Löschen dort ist also immer ein Löschen überall.
+Für den Workspace-Inhaber und für alle mit Bearbeitungszugriff auf die Bibliothek listet der Dialog unter **Used In** außerdem, wo jede Datei verwendet wird. So siehst du, was ein Löschen wegnehmen würde, bevor du es drückst. **Remove from project (N)** in der Auswahlleiste öffnet denselben Dialog.
+
+Andere Mitglieder können eine Datei nur dann überall löschen, wenn kein anderes Projekt sie verwendet und sie nicht in einem Workspace-Ordner abgelegt ist. Sonst ist die Möglichkeit ausgegraut, mit dem Grund ("used in 1 other project", "filed in the workspace library" oder "you may not delete it"), und **Remove from this project** ist der Weg. In der Workspace-Ansicht außerhalb jedes Projekts gibt es kein Projekt, aus dem entfernt werden könnte. Ein Löschen dort ist also immer ein Löschen überall.
 
 ### Eine Datei zurückholen
 

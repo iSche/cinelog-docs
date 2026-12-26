@@ -1,6 +1,6 @@
 ---
 title: Schedule
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Lay out the shooting schedule as a board of scene strips: drag scenes between days, split scenes into parts, manage cast and locations per scene, and export the schedule as a PDF."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -25,13 +25,13 @@ The Schedule shows your whole shoot as a board of scene strips, one row per scen
 </Card>
 
 <Card title="Board-colored strips">
-  Strips take the classic board colors from INT/EXT and Day/Night automatically, so a glance tells you what kind of day you've built. If your production reads a different set, the Display menu lets you pick the color for each of those categories, and **Reset to default colors** puts all seven back at once.
+  Strips take the classic board colors from INT/EXT and Day/Night automatically, so a glance tells you what kind of day you've built. If your production reads a different set, the Display menu lets you pick your own colors, for the strips as well as the day breaks and company moves, and **Reset to default colors** puts all seven back at once.
 </Card>
 </CardGrid>
 
 ## The board
 
-**Schedule** sits in the left rail between Storyboard and Call Sheets. On the phone it's in the **More** sheet.
+**Schedule** sits in the left rail between Storyboard and Call Sheets. On the phone it's in the bottom bar, between the same two; swipe the bar sideways if you don't see it.
 
 The board is one continuous list. At the top sits **Unscheduled**, which holds every scene that isn't on a day yet. Below it come the shooting days, each opened by a header row showing the day number, its scene count, the estimated total, and the shoot date from that day's call sheet.
 
@@ -41,7 +41,7 @@ If the board is empty, it says "No days scheduled yet. Assign shots to a product
 
 ## The toolbar
 
-On desktop, the bar above the board starts with **Undo** and **Redo**, then **Script** and **Export**. **Add Banner**, **Add Day** and **Display** sit at the right end.
+On desktop, the bar above the board starts with **Undo** and **Redo**, then **Script** and **Export**. **Add Banner**, **Add Day** and **Display** sit at the right end. While a new day is open and still empty, **Add Day** leaves the bar; it comes back once the day has a strip or you dismiss it.
 
 On the phone, the top bar holds **Undo**, **Redo** and **Export**, then one + button that opens **Add** with **Add Day** and **Add Banner**, then **Display Settings**. While a new day is open and still empty, Add Day is greyed out with "A new day is already open". The Script panel isn't on the phone.
 
@@ -58,6 +58,8 @@ Press and hold a strip, then drag. Where you drop it is what it means:
 - Into Unscheduled, the scene comes off the calendar. Nothing is deleted. The scene, its shots, and all their data stay, so there's no confirmation to click through. To put it back, drag it onto a day, or press **[Undo](/undo)** (`Cmd / Ctrl + Z`) to return it to where it was.
 - An Unscheduled scene can also just be tapped: a **Schedule on Day** sheet lists the existing days plus a new one (like **New Day 4**), and you pick where it goes.
 
+A scene needs at least one shot before it can go on a day. If you drag an empty scene onto a day, or tap it in Unscheduled, CineLog says "Scene 5 has no shots. Add a shot to put it on a day."
+
 A day with no strips left on it disappears, and later days close the gap.
 
 ## Scene parts
@@ -68,27 +70,29 @@ Sometimes half a scene shoots Tuesday and the other half Thursday. When a scene 
 
 Tapping a strip's **cast** cell opens a panel with a switch per numbered cast member. Every toggle saves immediately. This panel is also the one place to take someone out of a scene, and the call sheet honors it: the Talent section of a day's call sheet is built from exactly this data, in cast-number order. Cast numbers come from [Cast & Crew](/castandcrew), usually seeded by the [Breakdown](/breakdown).
 
+If your role can edit Cast & Crew, the panel ends with **Add Person**, for someone who isn't in the cast yet. Pick a Talent role, then pick a person or create a new one and press **Add to Scene**. **Add Without a Person** makes the numbered slot and leaves it vacant. Either way, the new slot is switched on in this scene. Nobody gets an invite from here.
+
 Tapping the **location** cell opens the location panel: set name, address with autocomplete, note, parking, and nearest hospital. Below the fields, **Use an existing location** lists the sets you've already named, so ten scenes at the same house share one entry, and a correction to its address reaches all ten. The same fields feed the call sheet's Locations block.
 
 Tapping **START** or **EST** edits a scene's start time or estimated duration, the same values the call sheet schedule prints. Times normally cascade from the day's call time, so both show **Auto** until you pin one, and a pinned value has a **Reset to Auto** link. An **Auto** estimate is one hour, or the sum of the scene's shots for that day once they carry times in the Shot List's **Estimated Time** column, which is off by default and turned on from **Display**. When a start pinned below the scene leaves less room than its shots need, the estimate turns red and shows what the shots add up to; exports print the duration that fits. A start time you pin that lands before the row above it finishes turns red as well, as it does on the call sheet. The estimate editor prints what the shots add up to.
 
-On the phone, each strip editor opens as a sheet named after the scene and the field, like **Scene 3 · Estimate**. The start time, estimate and location sheets end in **Cancel** and **Save**, and nothing changes until you tap **Save**. The cast sheet saves each switch as you flip it.
+On the phone, each strip editor opens as a sheet named after the scene and the field, like **Scene 3 · Estimate**. The start time, estimate and location sheets end in **Cancel** and **Save**, and nothing changes until you tap **Save**. The cast sheet saves each switch as you flip it, and the **Int/Ext** and **Time of Day** sheets save and close as soon as you pick a value.
 
 ## Banners
 
 **Add Banner** puts a schedule event on a day, like lunch, a company move, or an equipment change. Banners are the same banners you know from the Production view and the call sheet, and tapping one opens the same editor. Banners live on shooting days, so they can't be dragged into Unscheduled.
 
-On the phone, **Add Banner** first asks which day. Tapping a banner opens a sheet with its type, title and color that ends in **Cancel** and **Save**, with **Delete Banner** beside its title. Its start time opens in a sheet of its own, named after the banner, like **Lunch · Start Time**.
+On the phone, **Add Banner** first asks which day. Tapping a banner opens a sheet with its type, title and color that ends in **Cancel** and **Save**, with **Delete Banner** beside its title. Its start time and estimate open in sheets of their own, named after the banner, like **Lunch · Start Time** and **Lunch · Estimate**, and wait for **Save** too.
 
 ## Exporting
 
-**Export** on the toolbar produces a PDF of the board: a title block with your company branding, then each day's strips with cast, pages, start, and estimate, exactly as the board shows them. The dialog offers page margins and a day range. Unscheduled scenes stay off the PDF, because unscheduled time is not a schedule fact.
+**Export** on the toolbar produces a PDF of the board: a title block with your company branding, then each day's strips with cast, pages, start, and estimate, exactly as the board shows them. The dialog offers **Page Margins** (**Compact**, **Normal** or **Wide**) and a range of **Days**. Unscheduled scenes stay off the PDF, because unscheduled time is not a schedule fact.
 
 ## Display
 
 The **Display** menu carries the time format (12h / 24h) and date format, shared with the rest of the app. The **Script** button opens the script side panel next to the board, the same panel the Shot List has.
 
-If your role can edit the Schedule, Display also holds **Strip Colors**, where you pick the color for each INT/EXT and Day/Night category, and **Reset to default colors** puts them back. On the phone, the same settings are under **Display Settings** in the top bar.
+If your role can edit the Schedule, Display also holds **Strip Colors**, with a color for each of seven rows: **INT Day**, **EXT Day**, **INT Night**, **EXT Night**, **Mixed**, **Day break** and **Company Move**. **Reset to default colors** puts them all back. On the phone, the same settings are under **Display Settings** in the top bar.
 
 ## If this isn't working
 
@@ -96,6 +100,8 @@ If your role can edit the Schedule, Display also holds **Strip Colors**, where y
 
 *I can see the board but can't drag anything.* Your role can view the Schedule but not edit it. Ask the project owner for the Schedule's edit right.
 
+*A scene won't go onto a day.* "Scene 5 has no shots. Add a shot to put it on a day." means just that. Give the scene a shot in the Shot List, then schedule it.
+
 *A scene won't split on the board.* That's by design. Strips are whole scenes or parts, so the split is made in the per-day Shot List by dragging a shot out of the scene block. The board picks it up immediately.
 
-*The cast cell shows a + but no people.* No numbered cast exists in the project yet. Add cast numbers in Cast & Crew, or run the Breakdown's cast pass to create numbered Talent slots.
+*The cast panel says "Nobody is cast in this project yet."* No numbered cast exists yet. Press **Add Person** in the panel if your role can edit Cast & Crew, add people in Cast & Crew, or run the Breakdown's cast pass to create numbered Talent slots.

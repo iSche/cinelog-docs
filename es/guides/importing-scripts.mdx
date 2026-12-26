@@ -1,6 +1,6 @@
 ---
 title: Importar guiones
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Importa archivos FDX, Fountain, PDF, TXT y RTF a través de una pantalla de revisión: ve cada cambio en paralelo, acepta o rechaza cada uno, resuelve conflictos con material bloqueado y adopta los números de escena. También se leen las secciones de Fountain y las portadas en seis idiomas."
 ---
 
@@ -10,7 +10,7 @@ CineLog nunca aplica una importación a ciegas. Analiza el archivo en memoria, l
 
 ## Iniciar una importación
 
-Haz clic en **Import** (importar) en la barra de menú superior del Editor de Guion, o pulsa `Cmd / Ctrl + Shift + I`. La tecla funciona incluso mientras escribes en el guion. En el teléfono es el icono de importar de la barra de la app. Los formatos admitidos son **FDX, Fountain, PDF, TXT y RTF**. Un PDF tiene antes un paso extra, un pequeño diálogo para elegir cómo se extrae el texto.
+Haz clic en **Import** (importar) en la barra de menú superior del Editor de Guion, o pulsa `Cmd / Ctrl + Shift + I`. La tecla funciona incluso mientras escribes en el guion. En el teléfono es el icono de importar de la barra de la app. Los formatos admitidos son **FDX, Fountain, PDF, TXT y RTF**. Un PDF tiene antes un paso extra, un pequeño diálogo para elegir cómo se extrae el texto. Un PDF de guion exportado desde CineLog vuelve a entrar con sus escenas y sus números.
 
 Antes de la 2.0.0 la tecla era `Cmd / Ctrl + I`. Esa tecla ahora es Italic (cursiva).
 
@@ -18,7 +18,9 @@ Los miembros del equipo que solo pueden ver el guion no tienen el botón Import 
 
 ## Importar a un proyecto nuevo
 
-Si el proyecto todavía contiene el guion inicial sin tocar, CineLog se salta la ceremonia y muestra un solo diálogo con el título y el tamaño del archivo, como "46 scenes · 512 lines". **Import** reemplaza el guion inicial de una vez. **Review First** (revisar primero) te lleva igualmente a la pantalla de revisión, donde cada escena se reduce a una línea con una opción **Skip / Include** (omitir / incluir), por si quieres dejar algunas escenas fuera.
+Si el proyecto todavía contiene el guion inicial sin tocar, CineLog se salta la ceremonia y muestra un solo diálogo con el título del archivo, su tamaño, como "46 scenes · 512 lines", y la línea "Replaces the starter script." (reemplaza el guion inicial). **Import** trae el archivo de una vez. El enlace **Review First** (revisar primero) del diálogo te lleva igualmente a la pantalla de revisión, donde cada escena se reduce a una línea con una opción **Skip / Include** (omitir / incluir), por si quieres dejar algunas escenas fuera.
+
+Si el archivo lleva una numeración de producción real (letras, saltos, huecos en lugar de un simple 1, 2, 3), el diálogo añade una indicación: "This file already carries production scene numbers — lock scene numbers after import to adopt them." (este archivo ya lleva números de escena de producción, bloquea los números de escena después de importar para adoptarlos). La pantalla de revisión muestra la misma línea como aviso mientras tus números de escena no estén bloqueados.
 
 En cuanto has escrito un solo carácter en el guion inicial, deja de contar como sin tocar y toda importación pasa por la revisión completa.
 
@@ -27,6 +29,7 @@ En cuanto has escrito un solo carácter en el guion inicial, deja de contar como
 Los archivos Fountain a menudo llevan más que los elementos del guion, y la importación lee algunos de esos extras.
 
 - **Secciones.** Una línea de sección (la que empieza por `#`) que contiene un encabezado de escena se convierte en ese encabezado de escena, y un número delante de él se convierte en el número de escena. Así, `# 66 INT. KITCHEN - DAY` entra como la escena 66, INT. KITCHEN - DAY. Cualquier otra sección, como `# ACT TWO`, entra como una línea de acción sin el `#`.
+- **Números de escena.** Un número entre marcas `#` al final de un encabezado, como `INT. KITCHEN - DAY #12A#`, se convierte en el número de escena. La propia exportación a Fountain de CineLog los escribe así cuando el guion tiene los números de escena bloqueados.
 - **Portadas en seis idiomas.** Las claves de la portada se leen en inglés, italiano, español, francés, alemán y portugués, en mayúsculas o minúsculas y con o sin acentos. `Titolo:`, `Título:`, `Titre:` y `Titel:` rellenan todas el campo Title, y lo mismo vale para el crédito, el autor, la fuente, el contacto, el copyright, la fecha del borrador y las notas. Una clave que CineLog no conoce acaba en Notes.
 - **Énfasis.** Las marcas de negrita, cursiva y subrayado entran como formato.
 

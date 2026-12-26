@@ -1,7 +1,7 @@
 ---
 title: Managing Cast & Crew
-lastUpdated: 2026-12-08
-description: "Add roles and departments, create custom roles, change a slot's role, number and link your cast to characters, manage workspace contacts, and give people app access. Crew data flows directly into CineLog call sheets."
+lastUpdated: 2026-12-26
+description: "Add roles and departments, create custom roles, change a slot's role, number and link your cast to characters, manage workspace contacts, export and import them, and give people app access. Crew data flows directly into CineLog call sheets."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -28,6 +28,8 @@ You add a role and the person who fills it in one dialog, or add the role on its
 
 You can assign multiple roles to a single person if they are wearing many hats on your production!
 
+**Undo** and **Redo** are the first two buttons in the top bar. In Cast & Crew they cover the order of the cast, cast numbers and character names; adding or removing slots and people can't be undone. See [Undo, Redo and Updates](/undo).
+
 ### One contact per email address
 
 Each email address belongs to one contact in your workspace. If the email you type for a new person already belongs to a contact, CineLog asks **Assign Existing Contact?**, names the contact who has it, and offers **Assign Existing**, so the same person doesn't end up on your roster twice. The **Add Contact** form in Contacts does the same with **Open Existing Contact?** and **Open Existing**.
@@ -38,12 +40,13 @@ The role list follows how productions staff: groups such as Production, Camera, 
 
 ### Custom roles
 
-When your production has a job the standard list doesn't know, make your own. Type the name into the role search field, and when nothing matches you get the option **Create "Unit Medic" as a custom role** (with your own name in the quotes). A few things to know:
+When your production has a job the standard list doesn't know, make your own. Type the name into the role search field, and when nothing matches you get the option **Create "Unit Medic"** (with your own name in the quotes). A few things to know:
 
 - Custom roles belong to the **workspace**, not the project, so every project in your workspace can use them from then on.
-- They all live in one department called **Custom**, which sorts after the standard departments on the board.
+- From **Add Role** in the top bar, the option opens **Create Role**, where you pick a **Department** and press **Create**. It starts on **Other**, which sorts after the standard departments on the board.
+- From a crew department's own **+** button, the role is made in that department straight away. Talent and Background don't offer it: a custom role can't be a cast role.
+- To move a custom role to another department, open the role dialog of someone who has it and change **Department**. That moves the role in every project of the workspace.
 - Names have to be unique. If the name already exists as a standard or custom role, CineLog tells you which, and you pick the existing one instead.
-- The create option appears when you add from **Add Role** in the top bar. Adding from a specific department's own **+** button offers only that department's roles, because a custom role can't live there.
 - There's no rename or delete for custom roles inside the app yet. Name them the way the call sheet should print them.
 
 ### Changing a slot's role
@@ -58,9 +61,10 @@ Pick the new role and press **Change Role**. A Talent slot changes only to anoth
 
 ### Cast numbers and characters
 
-Cast-group slots (Talent and Background) carry two things crew slots don't: a **cast number** and a **character**.
+Cast-group slots (Talent and Background) can carry two things crew slots don't: a **cast number** and a **character**.
 
 - The number is what call sheets and the Day Out of Days print next to the actor. It shows as a small badge at the end of the slot's card.
+- A new Talent slot takes the next free number. A new Background slot has none, and its card shows no badge, until you reorder the cast or link the slot to a character.
 - The [Script Breakdown](/breakdown) usually does the first pass for you: it creates a vacant, numbered Talent slot per detected character, with a guessed role you can change.
 - To reorder the cast, press and hold a cast row and drag it. The whole Cast group renumbers to the new order, Talent first, then Background, so the board always reads 1 to N from the top.
 - **Link** on the **Character** row of the role dialog connects the slot to a character from the Breakdown. The card's second line then reads like a casting sheet: "MARIA — Principal". Once linked, the row offers **Change** and **Unlink**. If there are no characters to link yet, tag the cast in the breakdown first.
@@ -75,7 +79,7 @@ To keep someone as a contact only, on your roster and call sheets but without ap
 
 ### The role dialog
 
-Click a filled card to open its role dialog. On the left is the person: **Role** with **Change**, **Character** for a cast slot, **Email** with **Edit**, and **Phone**. On the right is their access. At the bottom, **Unassign** takes the person off the role and **Remove Role** removes the slot; both ask first. On a phone the same parts open as a sheet: the person first, then their access, with **Unassign** and **Remove Role** as the last rows.
+Click a filled card to open its role dialog. On the left is the person: **Role** with **Change**, **Department** for a custom role, **Character** for a cast slot, **Email** with **Edit**, and **Phone**. On the right is their access. At the bottom, **Unassign** takes the person off the role and **Remove Role** removes the slot; both ask first. On a phone the same parts open as a sheet: the person first, then their access, with **Unassign** and **Remove Role** as the last rows.
 
 At the top of the access side is **App Access**, the person's status in words and a switch:
 
@@ -98,3 +102,21 @@ Access comes from the role, not the person: two people in the same role get the 
 ### Who has access across your workspace
 
 As the workspace owner, **Access** in the Cast & Crew top bar (on a phone, an icon in the top bar) opens **Workspace Access**: everyone with app access in every project of your workspace, with a switch per person per project and the number of seats your plan uses. One person takes one seat however many projects they are in, and you take none. On the free plan two people other than you can have app access; see [What the free plan includes](/guides/free-plan).
+
+---
+
+## 4. Exporting & Importing
+
+### Export the roster
+
+On a computer or tablet, **Export** in the Cast & Crew top bar opens **Export Cast & Crew**. Pick the **Format**, **PDF** or **CSV**, and tick the **Columns** you want: Role, Department, Name, Email, Phone and Status. A PDF also has **Page Margins**. Then press **Export**.
+
+### Export and import contacts
+
+In **Contacts**, **Export CSV** saves everyone in your workspace's address book. It's on a computer or tablet, and people with view access to Cast & Crew have it too.
+
+**Import CSV** needs edit access. On a phone it's an icon in the top bar. Pick the file and **Import Contacts** takes you through it:
+
+1. **Column Mapping:** Choose the contact field each CSV column fills, or **Skip**. A First Name or Full Name column is required. Map the email column too, since duplicates are found by email.
+2. **Review & Resolve:** See how many people are new and how many are already in your contacts, matched by email. For each duplicate, choose **Skip**, **Replace** or **Merge**.
+3. Press **Import**.

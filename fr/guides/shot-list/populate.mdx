@@ -1,6 +1,6 @@
 ---
 title: Remplissage automatique
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Construis une première passe du découpage technique à partir de ton scénario : les scènes depuis les en-têtes, et pour chaque scène un plan maître, les plans que le scénario demande, la couverture des personnages qui parlent et des gros plans là où quelqu'un regarde. Choisis la quantité avec Shot Density, puis fusionne ou remplace."
 ---
 
@@ -13,7 +13,7 @@ Populate Shot List (remplir le découpage technique) lit ton scénario et écrit
 Populate Shot List se trouve sur la page Dépouillement, parce qu'il lit le même scénario que le Dépouillement.
 
 - **Ordinateur et tablette :** dans le Logiciel de Scénario, clique sur **Breakdown** (dépouillement) dans la barre supérieure. Dans la barre du Dépouillement, clique sur **Populate Shot List**, à côté d'Export.
-- **Téléphone :** ouvre le Dépouillement depuis le panneau **More** (plus), ou depuis l'icône Breakdown dans la barre de l'application du Logiciel de Scénario. **Populate Shot List** est une icône dans la barre de l'application du Dépouillement.
+- **Téléphone :** ouvre le Dépouillement depuis la barre inférieure, ou depuis l'icône Breakdown dans la barre de l'application du Logiciel de Scénario. **Populate Shot List** est une icône dans la barre de l'application du Dépouillement.
 
 La première fois que tu ouvres le Dépouillement, CineLog demande de verrouiller tes numéros de scène. Le verrouillage empêche le numéro d'une scène de bouger quand des scènes sont ajoutées ou coupées, et c'est ce qui permet au découpage technique, au Dépouillement et aux feuilles de service de s'accorder sur « la scène 12 ». La page [Dépouillement du Scénario](/fr/breakdown) et [Verrouillage et révisions](/fr/guides/script-lock-and-revisions) l'expliquent.
 
@@ -49,7 +49,7 @@ Clique sur **Populate** pour construire. Quand Replace supprimerait quelque chos
 
 ## Fusionner ou remplacer
 
-**Merge With Existing** n'ajoute que les scènes du scénario que ton découpage technique n'a pas encore, associées par numéro de scène. Les scènes que tu as déjà gardent leurs plans. Si l'une d'elles a encore un décor vide, ou un moment de la journée ou un INT/EXT par défaut, l'en-tête du scénario le complète ; tout ce que tu as réglé toi-même reste. Quand toutes les scènes du scénario sont déjà dans ta liste, Merge est grisé : "Nothing to merge, the shot list already has 12 scenes".
+**Merge With Existing** n'ajoute que les scènes du scénario que ton découpage technique n'a pas encore, associées par numéro de scène, et place chaque nouvelle scène là où son numéro la classe dans la liste. Les scènes que tu as déjà gardent leurs plans. Si l'une d'elles a encore un décor vide, ou un moment de la journée ou un INT/EXT par défaut, l'en-tête du scénario le complète ; tout ce que tu as réglé toi-même reste. Quand toutes les scènes du scénario sont déjà dans ta liste, Merge est grisé : "Nothing to merge, the shot list already has 12 scenes".
 
 **Replace Existing** supprime toutes les scènes et tous les plans du découpage technique, y compris ceux que tu as ajoutés à la main, et reconstruit la liste à partir du scénario. Si ton découpage technique a des scènes que le scénario n'a pas, un avertissement les nomme avant que tu commences, par exemple "Scene 14 is in the shot list but not in the script. Replace deletes it and its shots."
 
@@ -74,7 +74,14 @@ Les plans terminés sont mis dans l'ordre du scénario. Les didascalies et les n
 
 ## Scènes à numéro avec lettre
 
-Dans un scénario aux numéros de scène verrouillés, une scène ajoutée plus tard reçoit un numéro avec lettre comme 12A. Le découpage technique numérote les scènes uniquement avec des nombres entiers, donc Populate saute ces scènes et le dit avant que tu commences : "Scene 12A has a letter number and will not be added." Quand c'est fini, un message les nomme à nouveau. Ajoute leurs plans à la main avec **New Shot** (nouveau plan).
+Dans un scénario aux numéros de scène verrouillés, une scène ajoutée plus tard reçoit un numéro avec lettre comme 12A. Le découpage technique numérote les scènes uniquement avec des nombres entiers, donc Populate saute ces scènes et le dit avant que tu commences : "Scene 12A has a letter number and will not be added. The shot list numbers scenes with whole numbers only." Quand c'est fini, un message les nomme à nouveau. Ajoute leurs plans à la main avec **New Shot** (nouveau plan), sous un nombre entier.
+
+Le même avis nomme les scènes laissées de côté pour une autre raison :
+
+- Le numéro n'est pas un numéro que le découpage technique peut lire.
+- Il fait plus de 8 caractères.
+- Il dépasse 999 999, le numéro de scène le plus élevé.
+- Il est identique à celui d'une autre scène : "The shot list holds each scene number once."
 
 ## Annuler
 

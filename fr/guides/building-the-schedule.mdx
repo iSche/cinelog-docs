@@ -1,6 +1,6 @@
 ---
 title: Construire le plan de travail
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Un guide de flux de travail pour le plan de travail à bandes : transforme tes scènes en bandes, construis tes jours de tournage par glissement, divise une scène en parties, place le casting et les décors sur les bandes, et fais passer chaque jour dans sa feuille de service."
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -17,9 +17,9 @@ Le Plan de Travail est déployé progressivement. Si tu ne le vois pas encore da
 
 Le tableau n'est pas un document séparé à entretenir. C'est une autre vue des mêmes jours de production que tu construis dans le [Découpage Technique](/fr/shotlist), donc une modification d'un côté est une modification des deux, instantanément et sur tous tes appareils.
 
-Autrement dit, pour mettre tes premières scènes sur le tableau, il faut leur donner des plans et des jours. Si tu arrives directement du [Dépouillement](/fr/guides/breaking-down-the-script), appuie d'abord sur **Populate Shot List** (remplir le découpage technique) dans la barre d'outils du dépouillement, parce que cela alimente tes scènes et tes plans avec leur casting, et les bandes arrivent en sachant déjà qui joue dedans.
+Autrement dit, pour mettre tes premières scènes sur le tableau, il faut leur donner des plans et des jours. Si tu arrives directement du [Dépouillement](/fr/guides/breaking-down-the-script), appuie d'abord sur **Populate Shot List** (remplir le découpage technique) dans la barre d'outils du dépouillement, parce que cela alimente tes scènes et tes plans avec leur casting, et les bandes arrivent en sachant déjà qui joue dedans. Les scènes du scénario dont le numéro porte une lettre, comme 78A, sont laissées de côté pour l'instant, et la boîte de dialogue le dit. Voir [Remplissage automatique](/fr/guides/shot-list/populate).
 
-Ouvre **Schedule** dans la barre latérale gauche, entre Storyboard et Call Sheets. Sur téléphone, c'est dans le panneau **More** (plus). En haut du tableau se trouve **Unscheduled** (non planifiées), qui contient toutes les scènes pas encore rattachées à un jour. En dessous viennent les jours de tournage. S'il te manque un endroit où déposer une bande, **Add Day** (ajouter un jour) dans la barre d'outils ouvre le jour vide suivant ; sur téléphone, il est dans le menu + de la barre supérieure, à côté de **Add Banner** (ajouter une bannière).
+Ouvre **Schedule** dans la barre latérale gauche, entre Storyboard et Call Sheets. Sur téléphone, c'est dans la barre inférieure, entre les deux mêmes ; fais glisser la barre sur le côté si tu ne le vois pas. En haut du tableau se trouve **Unscheduled** (non planifiées), qui contient toutes les scènes pas encore rattachées à un jour. En dessous viennent les jours de tournage. S'il te manque un endroit où déposer une bande, **Add Day** (ajouter un jour) dans la barre d'outils ouvre le jour vide suivant ; sur téléphone, il est dans le menu + de la barre supérieure, à côté de **Add Banner** (ajouter une bannière).
 
 Construire le tableau demande le droit de modification propre au Plan de Travail dans ton rôle de projet. Avec un accès en lecture seule, tu peux lire et exporter le tableau mais rien déplacer. Voir [Rôles et accès](/fr/guides/roles-and-access).
 
@@ -37,7 +37,7 @@ Maintiens l'appui sur une bande, puis fais-la glisser. L'endroit où tu la dépo
 - Au-delà d'un en-tête de jour, la scène passe à ce jour, et elle se place là où tu l'as déposée.
 - Dans Unscheduled, la scène sort du calendrier. Rien n'est supprimé, donc il n'y a aucune confirmation à valider. Pour la remettre, fais-la glisser sur un jour, ou appuie sur **Undo** (annuler, `Cmd / Ctrl + Z`) pour la renvoyer là où elle était.
 
-Une scène Unscheduled peut aussi simplement être touchée : un panneau **Schedule on Day** (planifier sur un jour) liste les jours existants plus un nouveau, et tu choisis où elle va. Un jour qui n'a plus aucune bande disparaît, et les jours suivants comblent le vide.
+Une scène Unscheduled peut aussi simplement être touchée : un panneau **Schedule on Day** (planifier sur un jour) liste les jours existants plus un nouveau, et tu choisis où elle va. Dans les deux cas, il faut d'abord au moins un plan dans la scène. Sans plan, CineLog indique "Scene 5 has no shots. Add a shot to put it on a day." Un jour qui n'a plus aucune bande disparaît, et les jours suivants comblent le vide.
 
 Essayer des versions est sans risque. **Undo** et **Redo** (rétablir) sont les deux premiers boutons de la barre du tableau : Undo remonte tes déplacements et tes modifications de bandes un par un, et Redo les remet. Voir [Annuler et Mises à jour](/fr/undo).
 
@@ -49,13 +49,13 @@ Parfois, la moitié d'une scène se tourne mardi et l'autre moitié jeudi, parce
 
 ## Place le casting et les lieux sur les bandes
 
-Touche la cellule **cast** d'une bande et tu obtiens un interrupteur par membre du casting numéroté. Chaque bascule est enregistrée immédiatement. Ce panneau est aussi le seul endroit où retirer quelqu'un d'une scène, et la feuille de service le respecte, parce que la section Talent de la feuille de service d'un jour est construite exactement à partir de ces données, dans l'ordre des numéros de casting.
+Touche la cellule **cast** d'une bande et tu obtiens un interrupteur par membre du casting numéroté. Chaque bascule est enregistrée immédiatement. Ce panneau est aussi le seul endroit où retirer quelqu'un d'une scène, et la feuille de service le respecte, parce que la section Talent de la feuille de service d'un jour est construite exactement à partir de ces données, dans l'ordre des numéros de casting. S'il manque quelqu'un dans la liste et que ton rôle peut modifier Casting et Équipe, **Add Person** (ajouter une personne) l'ajoute ici même : choisis un rôle Talent, puis une personne, ou **Add Without a Person** (ajouter sans personne) pour réserver le numéro d'un personnage que tu n'as pas encore distribué.
 
 Touche la cellule **location** et tu obtiens le panneau du lieu : nom du décor, adresse avec saisie automatique, note, stationnement et hôpital le plus proche. Sous les champs, **Use an existing location** (utiliser un lieu existant) liste les décors que tu as déjà nommés. Utilise-le, parce que dix scènes dans la même maison devraient partager une seule entrée, et une correction de son adresse atteint alors les dix. Les mêmes champs alimentent le bloc Locations de la feuille de service.
 
 Touche **START** ou **EST** pour modifier l'heure de début ou la durée estimée d'une scène. Les deux affichent normalement **Auto**, parce que les heures découlent en cascade de l'heure de convocation du jour, et une valeur que tu fixes reçoit un lien **Reset to Auto** (revenir à Auto) pour quand tu veux retrouver la cascade. Une estimation **Auto** vaut une heure, ou le total des plans de la scène pour ce jour une fois que tu leur as donné des durées dans la colonne **Estimated Time** (durée estimée) du Découpage Technique, désactivée par défaut et activée depuis **Display** (affichage). Si une heure de début que tu fixes sous la scène laisse moins de place que ces plans n'en demandent, l'estimation passe au rouge et montre le total des plans, tandis que les exports impriment la durée qui tient. Une heure de début que tu fixes et qui tombe avant la fin de la ligne du dessus passe au rouge aussi, comme sur la feuille de service. L'éditeur t'indique le total des plans.
 
-Sur téléphone, ces éditeurs s'ouvrent dans des panneaux qui portent le nom de la scène, comme **Scene 3 · Start Time**, et les panneaux de l'heure de début, de l'estimation et du lieu attendent **Save** (enregistrer).
+Sur téléphone, ces éditeurs s'ouvrent dans des panneaux qui portent le nom de la scène, comme **Scene 3 · Start Time**, et les panneaux de l'heure de début, de l'estimation et du lieu attendent **Save** (enregistrer). Cast, Int/Ext et Time of Day s'enregistrent dès que tu touches une valeur.
 
 ## Marque les événements qui ne sont pas des scènes
 
@@ -67,4 +67,4 @@ Maintenant qu'un jour contient ses scènes, son casting et son lieu, la feuille 
 
 ## Exporte le tableau
 
-**Export** (exporter) dans la barre d'outils produit un PDF du tableau : un bloc de titre avec l'identité visuelle de ta société, puis les bandes de chaque jour avec le casting, les pages, le début et l'estimation, exactement comme le tableau les montre. La boîte de dialogue propose les marges de page et une plage de jours. Les scènes Unscheduled restent hors du PDF, parce qu'un temps non planifié n'est pas un fait de plan de travail.
+**Export** (exporter) dans la barre d'outils produit un PDF du tableau : un bloc de titre avec l'identité visuelle de ta société, puis les bandes de chaque jour avec le casting, les pages, le début et l'estimation, exactement comme le tableau les montre. La boîte de dialogue propose **Page Margins** (marges de page : **Compact**, **Normal** ou **Wide**) et une plage de **Days** (jours). Les scènes Unscheduled restent hors du PDF, parce qu'un temps non planifié n'est pas un fait de plan de travail.

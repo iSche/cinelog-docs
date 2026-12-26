@@ -1,7 +1,7 @@
 ---
 title: Gérer casting et équipe
-lastUpdated: 2026-12-08
-description: "Ajoute des rôles et des départements, crée des rôles personnalisés, change le rôle d'un emplacement, numérote ton casting et relie-le aux personnages, gère les contacts de l'espace de travail et donne aux gens l'accès à l'application. Les données de l'équipe alimentent directement les feuilles de service de CineLog."
+lastUpdated: 2026-12-26
+description: "Ajoute des rôles et des départements, crée des rôles personnalisés, change le rôle d'un emplacement, numérote ton casting et relie-le aux personnages, gère les contacts de l'espace de travail, exporte-les et importe-les, et donne aux gens l'accès à l'application. Les données de l'équipe alimentent directement les feuilles de service de CineLog."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -28,6 +28,8 @@ Tu ajoutes un rôle et la personne qui l'occupe dans une seule boîte de dialogu
 
 Tu peux attribuer plusieurs rôles à une même personne si elle porte plusieurs casquettes sur ta production !
 
+**Undo** (annuler) et **Redo** (rétablir) sont les deux premiers boutons de la barre supérieure. Dans Cast & Crew, ils couvrent l'ordre du casting, les numéros de casting et les noms des personnages ; l'ajout ou le retrait d'emplacements et de personnes ne peut pas être annulé. Voir [Annuler et Mises à jour](/fr/undo).
+
 ### Un contact par adresse e-mail
 
 Chaque adresse e-mail appartient à un seul contact de ton espace de travail. Si l'e-mail que tu tapes pour une nouvelle personne appartient déjà à un contact, CineLog demande **Assign Existing Contact?**, nomme le contact qui l'a, et propose **Assign Existing** (attribuer l'existant), pour que la même personne ne se retrouve pas deux fois dans ta liste d'équipe. Le formulaire **Add Contact** de Contacts fait de même avec **Open Existing Contact?** et **Open Existing** (ouvrir l'existant).
@@ -38,12 +40,13 @@ La liste des rôles suit la façon dont les productions se constituent : des gro
 
 ### Rôles personnalisés
 
-Quand ta production a un poste que la liste standard ne connaît pas, crée le tien. Tape le nom dans le champ de recherche de rôle, et quand rien ne correspond tu obtiens l'option **Create "Unit Medic" as a custom role** (avec ton propre nom entre les guillemets). Quelques points à savoir :
+Quand ta production a un poste que la liste standard ne connaît pas, crée le tien. Tape le nom dans le champ de recherche de rôle, et quand rien ne correspond tu obtiens l'option **Create "Unit Medic"** (avec ton propre nom entre les guillemets). Quelques points à savoir :
 
 - Les rôles personnalisés appartiennent à l'**espace de travail**, pas au projet, donc tous les projets de ton espace de travail peuvent les utiliser à partir de là.
-- Ils vivent tous dans un seul département appelé **Custom**, qui se classe après les départements standard sur le tableau.
+- Depuis **Add Role** dans la barre supérieure, l'option ouvre **Create Role** (créer un rôle), où tu choisis un **Department** (département) et appuies sur **Create** (créer). Il est réglé au départ sur **Other** (autre), qui se classe après les départements standard sur le tableau.
+- Depuis le bouton **+** propre à un département d'équipe, le rôle est créé directement dans ce département. Talent et Background ne proposent pas l'option : un rôle personnalisé ne peut pas être un rôle de casting.
+- Pour déplacer un rôle personnalisé vers un autre département, ouvre la boîte de dialogue du rôle d'une personne qui l'a et change **Department**. Cela déplace le rôle dans tous les projets de l'espace de travail.
 - Les noms doivent être uniques. Si le nom existe déjà comme rôle standard ou personnalisé, CineLog te dit lequel, et tu choisis l'existant à la place.
-- L'option de création apparaît quand tu ajoutes depuis **Add Role** dans la barre supérieure. Ajouter depuis le bouton **+** propre à un département ne propose que les rôles de ce département, parce qu'un rôle personnalisé ne peut pas y vivre.
 - Il n'y a pas encore de renommage ni de suppression des rôles personnalisés dans l'application. Nomme-les comme la feuille de service doit les imprimer.
 
 ### Changer le rôle d'un emplacement
@@ -58,9 +61,10 @@ Choisis le nouveau rôle et appuie sur **Change Role** (changer de rôle). Un em
 
 ### Numéros de casting et personnages
 
-Les emplacements du groupe Cast (Talent et Background) portent deux choses que les emplacements de l'équipe n'ont pas : un **numéro de casting** et un **personnage**.
+Les emplacements du groupe Cast (Talent et Background) peuvent porter deux choses que les emplacements de l'équipe n'ont pas : un **numéro de casting** et un **personnage**.
 
 - Le numéro est ce que les feuilles de service et le Day Out of Days impriment à côté du comédien. Il s'affiche en petit badge au bout de la carte de l'emplacement.
+- Un nouvel emplacement Talent prend le prochain numéro libre. Un nouvel emplacement Background n'en a pas, et sa carte n'affiche aucun badge, tant que tu n'as pas réordonné le casting ou relié l'emplacement à un personnage.
 - Le [Dépouillement du Scénario](/fr/breakdown) fait en général la première passe pour toi : il crée un emplacement Talent vacant et numéroté par personnage détecté, avec un rôle supposé que tu peux changer.
 - Pour réordonner le casting, maintiens l'appui sur une ligne du casting et fais-la glisser. Tout le groupe Cast se renumérote selon le nouvel ordre, Talent d'abord, puis Background, donc le tableau se lit toujours de 1 à N depuis le haut.
 - **Link** (lier), sur la ligne **Character** de la boîte de dialogue du rôle, relie l'emplacement à un personnage du Dépouillement. La deuxième ligne de la carte se lit alors comme une feuille de casting : "MARIA — Principal". Une fois le lien fait, la ligne propose **Change** et **Unlink** (délier). S'il n'y a pas encore de personnages à lier, marque d'abord le casting dans le dépouillement.
@@ -75,7 +79,7 @@ Pour garder quelqu'un comme simple contact, dans ta liste d'équipe et sur les f
 
 ### La boîte de dialogue du rôle
 
-Clique sur une carte occupée pour ouvrir la boîte de dialogue de son rôle. À gauche se trouve la personne : **Role** avec **Change**, **Character** pour un emplacement de casting, **Email** avec **Edit** (modifier), et **Phone**. À droite se trouve son accès. En bas, **Unassign** (désattribuer) retire la personne du rôle et **Remove Role** (retirer le rôle) retire l'emplacement ; les deux demandent d'abord confirmation. Sur téléphone, les mêmes parties s'ouvrent dans un panneau : la personne d'abord, puis son accès, avec **Unassign** et **Remove Role** comme dernières lignes.
+Clique sur une carte occupée pour ouvrir la boîte de dialogue de son rôle. À gauche se trouve la personne : **Role** avec **Change**, **Department** pour un rôle personnalisé, **Character** pour un emplacement de casting, **Email** avec **Edit** (modifier), et **Phone**. À droite se trouve son accès. En bas, **Unassign** (désattribuer) retire la personne du rôle et **Remove Role** (retirer le rôle) retire l'emplacement ; les deux demandent d'abord confirmation. Sur téléphone, les mêmes parties s'ouvrent dans un panneau : la personne d'abord, puis son accès, avec **Unassign** et **Remove Role** comme dernières lignes.
 
 En haut du côté accès se trouve **App Access** (accès à l'application), le statut de la personne en toutes lettres et un interrupteur :
 
@@ -98,3 +102,21 @@ L'accès vient du rôle, pas de la personne : deux personnes dans le même rôle
 ### Qui a accès dans ton espace de travail
 
 En tant que propriétaire de l'espace de travail, **Access** dans la barre supérieure de Casting et Équipe (sur téléphone, une icône dans la barre supérieure) ouvre **Workspace Access** (accès à l'espace de travail) : toutes les personnes qui ont accès à l'application dans chaque projet de ton espace de travail, avec un interrupteur par personne et par projet et le nombre de licences que ton forfait utilise. Une personne occupe une licence quel que soit le nombre de projets où elle se trouve, et toi tu n'en occupes aucune. Avec le forfait gratuit, deux personnes en plus de toi peuvent avoir accès à l'application ; voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
+
+---
+
+## 4. Exporter et importer
+
+### Exporter la liste d'équipe
+
+Sur ordinateur ou tablette, **Export** (exporter) dans la barre supérieure de Casting et Équipe ouvre **Export Cast & Crew** (exporter casting et équipe). Choisis le **Format**, **PDF** ou **CSV**, et coche les **Columns** (colonnes) que tu veux : Role, Department, Name, Email, Phone et Status. Un PDF a aussi **Page Margins** (marges de page). Puis appuie sur **Export**.
+
+### Exporter et importer des contacts
+
+Dans **Contacts**, **Export CSV** (exporter en CSV) enregistre toutes les personnes du carnet d'adresses de ton espace de travail. Il est disponible sur ordinateur ou tablette, et les personnes qui ont un accès en lecture à Cast & Crew l'ont aussi.
+
+**Import CSV** (importer un CSV) demande un accès en modification. Sur téléphone, c'est une icône dans la barre supérieure. Choisis le fichier et **Import Contacts** (importer des contacts) te guide :
+
+1. **Column Mapping (correspondance des colonnes) :** choisis le champ de contact que remplit chaque colonne du CSV, ou **Skip** (ignorer). Une colonne First Name ou Full Name est obligatoire. Fais aussi correspondre la colonne des e-mails, puisque les doublons se repèrent par l'e-mail.
+2. **Review & Resolve (vérifier et résoudre) :** regarde combien de personnes sont nouvelles et combien sont déjà dans tes contacts, d'après l'e-mail. Pour chaque doublon, choisis **Skip**, **Replace** (remplacer) ou **Merge** (fusionner).
+3. Appuie sur **Import** (importer).

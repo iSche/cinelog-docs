@@ -1,6 +1,6 @@
 ---
 title: Undo, Redo and Updates
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Undo and Redo on every production page, what one step takes back, and the Updates page, where you can revert a single older change, restore it, or bring back a deleted file."
 ---
 import { Card, CardGrid } from '@astrojs/starlight/components';
@@ -74,9 +74,9 @@ Steps are named the way the page names things, such as "Move Shot 3B", "Delete 3
 
 If a collaborator changed something after your step, Undo keeps their change and puts back the rest. A step that moves, renumbers, adds or deletes rows is the exception: it comes back whole or not at all.
 
-Most undos happen at once and say nothing, because the change on screen is the answer. When part of a step stays, a message tells you, for example "Undid Move Shot 3B, except 2 fields changed later". When none of it can come back, the message reads "Couldn't undo Move Shot 3B because it was changed again".
+Most undos happen at once and say nothing, because the change on screen is the answer. When part of a step stays, a message tells you, for example "Undid Edit Banner, except 2 fields changed later". When none of it can come back, the message reads "Couldn't undo Change Lens because it was changed again". For a step that comes back whole or not at all, it counts what got in the way: "Couldn't undo Insert Scene 12 because 1 item in it was changed again".
 
-A large step, or one where something was changed since, asks first. The dialog is titled after the step, such as **Undo Move Shot 3B?**. Under **Will Change** it lists what Undo will do, and under **Kept** it lists what stays as it is now. If your step created something that others have edited since, an **Edited Since** note says so, because undoing removes it together with their edits. Press **Undo** to go ahead, or **Cancel** to leave everything as it is.
+A large step, or one where something was changed since, asks first. The dialog is titled after the step, such as **Undo Move Shot 3B?**. Under **Will Change** it lists what Undo will do, and under **Kept** it lists what stays as it is now. If your step created something that others have edited since, an **Edited Since** note says so, because undoing removes it together with their edits. Press **Undo** to go ahead, or **Cancel** to leave everything as it is. If nothing can come back, the dialog says why, for example "Can't undo this change because 1 item in it was changed again".
 
 ### What Undo doesn't cover
 
@@ -96,7 +96,7 @@ Display settings, such as the time format or strip colours, aren't steps at all.
 
 **Updates** is the first entry in the sidebar. On a phone it's in the **More** sheet. The project owner and everyone who has joined the project can open it.
 
-It lists what people did in the project, newest first, under day headings. Each row shows who did it, what they did and when. When one person makes the same kind of change several times in a row, the changes fold into one row with a count beside the time, like x3. The **All Time** and **All Users** chips at the top narrow the list to a date range or to one person.
+It lists what people did in the project, newest first, under day headings. Each row shows who did it, what they did and when, as a short sentence like "Moved scene 72 to day 2 (2 shots)". One action is usually one row even when it changed several things along the way, and its Revert takes all of them back together. When one person makes the same kind of change several times in a row, the changes fold into one row with a count beside the time, like x3, and Revert on that row takes back the whole run. The **All Time** and **All Users** chips at the top narrow the list to a date range or to one person.
 
 ![The Updates page, with the project's changes under day headings, newest first, and the All Time and All Users chips at the top.](./_images/updates.jpg)
 
@@ -132,7 +132,7 @@ Revert takes back that one change and nothing else. A field someone changed afte
 
 A message confirms the result: "Change reverted", or "Change reverted, except 2 fields changed later" when part of it was kept. The list then reloads. The row you reverted carries a **Reverted** tag under it, or **Partly Reverted** if some of it was kept; hover over the tag to see who reverted it and when. The revert itself is a new row at the top of the list, starting with "Reverted:".
 
-When everything in a change was changed again later, there's nothing left to take back, and the dialog says "Everything in this change was changed again later, so there is nothing to revert".
+When nothing in a change can be taken back, the dialog says so and counts what was changed since: "Can't revert this change because 2 fields in it were changed again". If it can't name what was changed, it says "Everything in this change was changed again later, so there is nothing to revert".
 
 ### Restore
 

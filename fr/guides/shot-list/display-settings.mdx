@@ -1,6 +1,6 @@
 ---
 title: Paramètres d'affichage
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Taille des lignes, disposition des colonnes, visibilité et ordre des colonnes, colonnes personnalisées, format de numérotation des plans, format d'image PreVis, largeur du volet du scénario, format de date et couleurs des lignes de scène : tout ce qui contrôle l'aspect du découpage technique à l'écran."
 ---
 
@@ -8,18 +8,22 @@ Les Paramètres d'affichage contrôlent l'aspect du découpage technique : quell
 
 ## Ouvrir les Paramètres d'affichage
 
-Sur ordinateur et tablette, clique sur **Display** (affichage) à l'extrémité droite de la barre du découpage technique, ou appuie sur `Shift + D`. Un panneau s'ouvre avec trois groupes côte à côte : les réglages généraux, **PreVis Aspect Ratio** (format d'image des PreVis) et **Column Visibility** (visibilité des colonnes). Clique en dehors, appuie sur `Esc` ou appuie à nouveau sur `Shift + D` pour le fermer.
+Sur ordinateur et tablette, clique sur **Display** (affichage) à l'extrémité droite de la barre du découpage technique, ou appuie sur `Shift + D`. Un panneau s'ouvre avec deux groupes, **This List** (cette liste) au-dessus de **Across the Project** (dans tout le projet), et **Column Visibility** (visibilité des colonnes) à côté. Dans une fenêtre étroite, ils s'empilent. Clique en dehors, appuie sur `Esc` ou appuie à nouveau sur `Shift + D` pour le fermer.
 
-![Le panneau Display de la Shot List, avec les réglages généraux, PreVis Aspect Ratio et Column Visibility côte à côte.](../../../_images/shot-list-display.jpg)
+![Le panneau Display de la Shot List, avec This List au-dessus de Across the Project, et Column Visibility à côté.](../../../_images/shot-list-display.jpg)
 
 Sur téléphone, touche l'icône Display Settings (les curseurs) dans la barre de l'application. Un panneau **Display** s'ouvre avec les réglages qui ont du sens sur un téléphone ; voir [Sur le téléphone](#sur-le-téléphone) plus bas.
 
 Les Paramètres d'affichage sont là pour les personnes qui peuvent modifier le découpage technique. Voir [Rôles et accès](/fr/guides/roles-and-access).
 
-## Taille des lignes et disposition des colonnes
+## This List
 
-- **Size** (taille) règle la hauteur des lignes, de 30 à 200 px.
+Ces réglages ne changent que le découpage technique :
+
+- **Row Size** (taille des lignes) règle la hauteur des lignes, de 30 à 200 px.
 - **Columns Layout** (disposition des colonnes) choisit entre **Fit**, qui ajuste les colonnes à la fenêtre, et **Scroll**, qui garde chaque colonne à sa largeur et te laisse faire défiler sur le côté pour en voir plus. `Shift + L` bascule entre les deux sans ouvrir les Paramètres d'affichage.
+- **Script Width** (largeur du scénario) : la part de la fenêtre que prend le volet du scénario quand il est ouvert, de 30 % à 50 %. Le volet s'ouvre avec **Script** dans la barre de la vue Linéaire ou `Shift + S`.
+- **Script Auto-scroll** (défilement automatique du scénario) : si le volet du scénario suit ou non quand tu te déplaces dans la liste.
 
 `Shift + M` fait passer les lignes de compactes à étendues. Il n'a pas de bouton dans le panneau.
 
@@ -41,7 +45,15 @@ Les colonnes personnalisées contiennent du texte libre. Une fois ajoutée, la c
 
 Pour supprimer une colonne personnalisée, fais un appui long sur sa ligne dans Column Visibility et confirme **Delete Column?**.
 
-## Format de numérotation des plans
+## Across the Project
+
+Les réglages de ce groupe sont partagés : le Storyboard, le Script AV et les exports les utilisent aussi.
+
+### Format d'image PreVis
+
+**PreVis Aspect Ratio** (format d'image des PreVis) règle la forme du cadre pour la colonne PreVis : **Flexible**, ou l'un des formats fixes comme `16:9`.
+
+### Format de numérotation des plans
 
 Trois formats sont proposés sous **Shot Numbers** (numéros de plan), chacun affiché avec un exemple :
 
@@ -51,23 +63,13 @@ Trois formats sont proposés sous **Shot Numbers** (numéros de plan), chacun af
 
 Ce sont les trois mêmes formats que proposent les paramètres d'affichage du Script AV et du Storyboard, sous les mêmes noms. Le format est une préférence d'affichage : il change la façon dont les numéros sont montrés sans modifier les plans eux-mêmes, donc tu peux passer librement d'un format à l'autre et revenir en arrière à tout moment.
 
-## Format d'image PreVis
+### Format de date
 
-**PreVis Aspect Ratio** règle la forme du cadre pour la colonne PreVis : **Flexible**, ou l'un des formats fixes comme `16:9`. Le Storyboard et le Script AV utilisent le même réglage.
+**Date Format** (format de date) est `M/D/Y`, `D/M/Y` ou `Y-M-D`. Celui-ci vaut pour toute l'application : le même réglage apparaît dans les menus Display partout dans CineLog, et le changer à un endroit le change partout, y compris dans les PDF exportés qui impriment des dates.
 
-## Volet du scénario, défilement automatique et dates
+### Couleur des lignes de scène
 
-Trois autres lignes se trouvent dans le panneau :
-
-- **Script Width** (largeur du scénario) : la part de la fenêtre que prend le volet du scénario quand il est ouvert, de 30 % à 50 %. Le volet s'ouvre avec **Script** dans la barre de la vue Linéaire ou `Shift + S`.
-- **Script Auto-scroll** (défilement automatique du scénario) : si le volet du scénario suit ou non quand tu te déplaces dans la liste.
-- **Date Format** (format de date) : `M/D/Y`, `D/M/Y` ou `Y-M-D`. Celui-ci vaut pour toute l'application : le même réglage apparaît dans les menus Display partout dans CineLog, et le changer à un endroit le change partout, y compris dans les PDF exportés qui impriment des dates.
-
-## Couleurs des lignes
-
-**Scene Rows** (lignes de scène), sous **Row Colors** (couleurs des lignes), règle la couleur avec laquelle le découpage technique peint les en-têtes de scène, et une scène qui porte sa propre couleur depuis la liste garde celle-là.
-
-### Intensités de couleur
+**Scene Rows Color** (couleur des lignes de scène) règle la couleur avec laquelle le découpage technique peint les en-têtes de scène, et une scène qui porte sa propre couleur depuis la liste garde celle-là.
 
 Chaque couleur du sélecteur existe en trois intensités, empilées en colonne : une vive en haut, la base au milieu, une douce en dessous. En descendant tout droit dans une colonne, tu obtiens la même couleur avec moins d'intensité, donc une ligne que tu veux faire crier et une ligne que tu veux faire chuchoter peuvent avoir la même couleur plutôt que deux couleurs différentes.
 
@@ -75,7 +77,7 @@ Il y a douze colonnes, une par teinte. Le neutre Charcoal que tu vois dans le Pl
 
 ## Sur le téléphone
 
-Le panneau **Display** du téléphone contient **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format**, **Row Colors** et **Column Visibility**. La ligne de chaque colonne personnalisée indique "Custom Column - Long press to delete", et un appui long la supprime après ta confirmation. La taille des lignes, la disposition des colonnes et le volet du scénario sont des réglages d'ordinateur et de tablette, et les nouvelles colonnes personnalisées s'ajoutent depuis le panneau de l'ordinateur ou de la tablette.
+Le panneau **Display** du téléphone contient **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format** et **Scene Rows Color** sous **Across the Project**, puis **Column Visibility**. La ligne de chaque colonne personnalisée indique "Custom Column - Long press to delete", et un appui long la supprime après ta confirmation. La taille des lignes, la disposition des colonnes et le volet du scénario sont des réglages d'ordinateur et de tablette, et les nouvelles colonnes personnalisées s'ajoutent depuis le panneau de l'ordinateur ou de la tablette.
 
 ## Synchronisation entre appareils
 

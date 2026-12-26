@@ -1,6 +1,6 @@
 ---
 title: Drehbücher importieren
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Importiere FDX-, Fountain-, PDF-, TXT- und RTF-Dateien über einen Prüfbildschirm: Sieh jede Änderung nebeneinander, nimm jede einzeln an oder lehne sie ab, löse Konflikte mit gesperrtem Material und übernimm Szenennummern. Auch Fountain-Abschnitte und Titelseiten in sechs Sprachen werden gelesen."
 ---
 
@@ -10,7 +10,7 @@ CineLog wendet einen Import nie blind an. Es liest die Datei im Speicher ein, ve
 
 ## Einen Import starten
 
-Klicke in der oberen Menüleiste des Drehbuch-Editors auf **Import** oder drücke `Cmd / Ctrl + Shift + I`. Die Taste funktioniert auch, während du im Drehbuch tippst. Auf dem Smartphone ist es das Import-Symbol in der App-Leiste. Die unterstützten Formate sind **FDX, Fountain, PDF, TXT, and RTF**. Ein PDF bekommt vorher einen zusätzlichen Schritt, einen kleinen Dialog dafür, wie der Text übernommen wird.
+Klicke in der oberen Menüleiste des Drehbuch-Editors auf **Import** oder drücke `Cmd / Ctrl + Shift + I`. Die Taste funktioniert auch, während du im Drehbuch tippst. Auf dem Smartphone ist es das Import-Symbol in der App-Leiste. Die unterstützten Formate sind **FDX, Fountain, PDF, TXT und RTF**. Ein PDF bekommt vorher einen zusätzlichen Schritt, einen kleinen Dialog dafür, wie der Text übernommen wird. Ein aus CineLog exportiertes Drehbuch-PDF kommt mit seinen Szenen und deren Nummern wieder herein.
 
 Vor 2.0.0 war die Taste `Cmd / Ctrl + I`. Diese Taste ist jetzt Italic (Kursiv).
 
@@ -18,7 +18,9 @@ Teammitglieder, die das Drehbuch nur ansehen können, bekommen weder den Import-
 
 ## Import in ein frisches Projekt
 
-Wenn das Projekt noch das unberührte Startdrehbuch enthält, spart sich CineLog die Zeremonie und zeigt einen einzigen Dialog mit Titel und Umfang der Datei, etwa "46 scenes · 512 lines". **Import** ersetzt das Startdrehbuch in einem Zug. **Review First** (Zuerst prüfen) bringt dich trotzdem zum Prüfbildschirm, wo jede Szene auf eine Zeile mit der Wahl **Skip / Include** (Überspringen / einschließen) zusammenklappt, falls du einige Szenen weglassen willst.
+Wenn das Projekt noch das unberührte Startdrehbuch enthält, spart sich CineLog die Zeremonie und zeigt einen einzigen Dialog mit dem Titel der Datei, ihrem Umfang, etwa "46 scenes · 512 lines", und der Zeile "Replaces the starter script." (Ersetzt das Startdrehbuch). **Import** holt die Datei in einem Zug herein. Der Link **Review First** (Zuerst prüfen) im Dialog bringt dich trotzdem zum Prüfbildschirm, wo jede Szene auf eine Zeile mit der Wahl **Skip / Include** (Überspringen / einschließen) zusammenklappt, falls du einige Szenen weglassen willst.
+
+Wenn die Datei eine echte Produktionsnummerierung mitbringt (Buchstaben, Sprünge, Lücken statt einer schlichten 1, 2, 3), ergänzt der Dialog einen Hinweis: "This file already carries production scene numbers — lock scene numbers after import to adopt them." (Diese Datei hat schon Produktionsszenennummern. Sperre die Szenennummern nach dem Import, um sie zu übernehmen.) Der Prüfbildschirm zeigt dieselbe Zeile als Banner, solange deine Szenennummern nicht gesperrt sind.
 
 Sobald du ein einziges Zeichen in das Startdrehbuch getippt hast, gilt es nicht mehr als unberührt, und jeder Import läuft durch die vollständige Prüfung.
 
@@ -27,6 +29,7 @@ Sobald du ein einziges Zeichen in das Startdrehbuch getippt hast, gilt es nicht 
 Fountain-Dateien enthalten oft mehr als die Drehbuchelemente, und der Import liest einige dieser Extras.
 
 - **Abschnitte.** Eine Abschnittszeile (eine, die mit `#` beginnt), die eine Szenenüberschrift enthält, wird zu dieser Szenenüberschrift, und eine Zahl davor wird zur Szenennummer. `# 66 INT. KITCHEN - DAY` kommt also als Szene 66, INT. KITCHEN - DAY, herein. Jeder andere Abschnitt, etwa `# ACT TWO`, kommt als Action-Zeile ohne das `#` herein.
+- **Szenennummern.** Eine Nummer zwischen `#`-Zeichen am Ende einer Überschrift, etwa `INT. KITCHEN - DAY #12A#`, wird zur Szenennummer. CineLogs eigener Fountain-Export eines Drehbuchs mit gesperrten Szenennummern schreibt sie so.
 - **Titelseiten in sechs Sprachen.** Die Schlüssel der Titelseite werden auf Englisch, Italienisch, Spanisch, Französisch, Deutsch und Portugiesisch gelesen, in jeder Schreibweise und mit oder ohne Akzente. `Titolo:`, `Título:`, `Titre:` und `Titel:` füllen alle das Feld Title, und dasselbe gilt für Credit, Autor, Quelle, Kontakt, Copyright, Fassungsdatum und Notizen. Ein Schlüssel, den CineLog nicht kennt, landet in Notes.
 - **Hervorhebung.** Zeichen für Fett, Kursiv und Unterstrichen kommen als Formatierung herein.
 

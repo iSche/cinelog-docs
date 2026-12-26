@@ -1,7 +1,7 @@
 ---
 title: Drehbücher schreiben und formatieren
-lastUpdated: 2026-12-08
-description: "Schreibe auf echten US-Letter-Seiten mit Live-Fountain-Formatierung: die Titelseite, wie dich die Return-Taste durch die Elemente führt, die Element-Tasten, Fett, Kursiv und Unterstrichen, Text finden, Rückgängig, Seitenumbrüche mit (MORE) und (CONT'D), Zoom, Statistik und Export."
+lastUpdated: 2026-12-26
+description: "Schreibe auf echten US-Letter-Seiten mit Live-Fountain-Formatierung: die Titelseite, wie dich die Return-Taste durch die Elemente führt, die Element-Tasten, Fett, Kursiv und Unterstrichen, Text finden, Go to Scene, Rückgängig, Seitenumbrüche mit (MORE) und (CONT'D), Zoom, Statistik und Export."
 ---
 
 Dieser Guide setzt [Die Grundlagen](/de/guides/introduction) voraus. Der Import hat einen eigenen Prüfbildschirm und einen eigenen Guide bekommen: [Drehbücher importieren](/de/guides/importing-scripts). Sperre und Revisionen stehen in [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
@@ -25,9 +25,12 @@ CineLog nutzt unter der Haube die **Fountain**-Konventionen, aber du musst Fount
 Die Return-Taste übernimmt den größten Teil des Wechsels zwischen den Elementen:
 
 - Nach einer Szenenüberschrift bringt dir Return Action.
-- Nach einem Figurennamen bringt dir Return Dialog.
+- Nach Action bringt dir Return weitere Action.
+- Nach einem Figurennamen oder einem Klammerzusatz bringt dir Return Dialog.
 - Nach Dialog bringt dir Return **weiteren Dialog**, sodass eine Rede Absatz für Absatz wächst. Um die Rede zu beenden, drücke in der leeren Zeile noch einmal Return, und sie wird an Ort und Stelle zu Action. Der Weg aus einer Rede heraus ist also Return, Return.
 - Nach einem Übergang bringt dir Return eine Szenenüberschrift.
+- Nach einer Songtextzeile bringt dir Return eine weitere Songtextzeile. Nach zentriertem Text bringt es dir Action.
+- Mitten in einem Element teilt Return es in zwei, und beide Hälften behalten ihren Typ.
 - `Shift + Return` bricht eine Zeile innerhalb desselben Elements um.
 
 ### Fountain-Elemente
@@ -47,7 +50,7 @@ Im Editor noch nicht unterstützt: Doppeldialog (`^`), Boneyards (`/* */`), Absc
 
 ### Das Element selbst festlegen
 
-Wenn die Erkennung danebenliegt, lege den Elementtyp selbst fest. Auf einem Computer oder Tablet steht links neben der Seite eine Spalte mit Buttons. Setze den Cursor in die Zeile und klicke auf **Scene Heading** (Szenenüberschrift), **Action**, **Character** (Figur), **Parenthetical** (Klammerzusatz), **Dialogue** (Dialog), **Transition** (Übergang), **Lyrics** (Songtext) oder **Centered** (Zentriert). In einem schmalen Fenster tragen die Buttons kürzere Namen.
+Wenn die Erkennung danebenliegt, lege den Elementtyp selbst fest. Auf einem Computer oder Tablet steht links neben der Seite eine Spalte mit Buttons. Setze den Cursor in die Zeile und klicke auf **Scene Heading** (Szenenüberschrift), **Action**, **Character** (Figur), **Parenthetical** (Klammerzusatz), **Dialogue** (Dialog), **Transition** (Übergang), **Lyrics** (Songtext) oder **Centered** (Zentriert). In einem schmalen Fenster tragen die Buttons kürzere Namen, und in einem, das so schmal ist wie ein Smartphone, sind sie ausgeblendet.
 
 Jeder Button hat eine Taste, bei gehaltenem `Cmd / Ctrl`, nummeriert in der Reihenfolge, in der die Buttons in der Spalte stehen, und das ist die Reihenfolge, in der ein Drehbuch abläuft:
 
@@ -78,13 +81,17 @@ Drücke `Cmd / Ctrl + F`, und über der Seite öffnet sich eine Suchleiste. Tipp
 
 Die Suche ignoriert Groß- und Kleinschreibung, Akzente, Satzzeichen und die Fountain-Zeichen für Fett und Kursiv, du musst eine Zeile also nicht exakt tippen. Titelseite und omittierte Szenen überspringt sie. Mehr dazu steht auf der Seite [Drehbuch-Editor](/de/scripteditor#text-finden).
 
+## Zu einer Szene springen
+
+Drücke `Cmd / Ctrl + J`, um **Go to Scene** (Zu Szene springen) zu öffnen. Tippe eine Szenennummer oder ein paar Wörter einer Überschrift, drücke dann `Enter` oder klicke auf eine Szene in der Liste, und der Cursor springt zu ihrer Überschrift. Einen Button dafür gibt es nicht, nur die Taste und die Liste [Keyboard Shortcuts](/de/guides/keyboard-shortcuts). Mehr dazu steht auf der Seite [Drehbuch-Editor](/de/scripteditor#zu-einer-szene-springen).
+
 ## Rückgängig und Wiederholen
 
 **Undo** (Rückgängig) und **Redo** (Wiederholen) sind die ersten beiden Buttons am linken Ende der oberen Menüleiste, und `Cmd / Ctrl + Z` und `Cmd / Ctrl + Shift + Z` tun dasselbe. Halte die Taste gedrückt, und es geht Schritt für Schritt weiter. Eine Änderung aus dem Drehbuch-Editor lässt sich auch später noch über Updates zurücknehmen. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
 
 ## Wie Seiten umbrechen
 
-Eine Seite fasst 54 Zeilen, die branchenübliche Zahl. Wenn ein Absatz nicht mehr passt, wird er nach dem letzten Satz geteilt, der noch passt, und der Rest geht auf der nächsten Seite weiter, statt dass der ganze Absatz auf die nächste Seite springt. Eine Rede, die über den Umbruch weiterläuft, druckt unten **(MORE)** und wiederholt oben den Figurennamen mit **(CONT'D)**, und CineLog hält auf jeder Seite einer Teilung mindestens zwei Zeilen, sodass nie eine einzelne Zeile allein stehen bleibt.
+Eine Seite fasst 54 Zeilen, die branchenübliche Zahl. Wenn ein Absatz Action oder Dialog nicht mehr passt, füllt er die Seite, und der Rest geht auf der nächsten Seite weiter, statt dass der ganze Absatz auf die nächste Seite springt. Endet in der letzten Zeile, die noch passt, ein Satz, liegt die Teilung dort. Sonst liegt sie am Ende dieser Zeile, mitten im Satz. Jedes andere Element wandert als Ganzes auf die nächste Seite. Eine Rede, die über den Umbruch weiterläuft, druckt unten **(MORE)** und wiederholt oben den Figurennamen mit **(CONT'D)**, und CineLog hält auf jeder Seite einer Teilung mindestens zwei Zeilen, sodass nie eine einzelne Zeile allein stehen bleibt.
 
 Der Editor, der Seitenzähler und das exportierte PDF laufen alle auf diesem einen Layout, sie können sich also nicht widersprechen.
 
@@ -94,7 +101,7 @@ Die Zoom-Gruppe sitzt in der Mitte der oberen Menüleiste: Minus, der aktuelle P
 
 ## Statistik
 
-Die Statistik-Seitenleiste führt beim Schreiben Live-Summen: die Seitenzahl in Drehbuch-Achteln (etwa 12 3/8), Szenen, Zeilen, Wörter und Zeichen. Wähle Text aus, und zwei weitere Zeilen erscheinen mit der Zeichenzahl der Auswahl und ihrem Umfang in Seitenachteln. Das ist der schnellste Weg zur Antwort auf "Wie lang ist diese Szene?", denn Seitenachtel sind die Einheit, in der der Drehplan rechnet.
+In einem breiten Fenster führt die Statistik-Seitenleiste beim Schreiben Live-Summen: die Seitenzahl in Drehbuch-Achteln (etwa 12 3/8), Szenen, Zeilen, Wörter und Zeichen. Wähle Text aus, und zwei weitere Zeilen erscheinen mit der Zeichenzahl der Auswahl und ihrem Umfang in Seitenachteln. Das ist der schnellste Weg zur Antwort auf "Wie lang ist diese Szene?", denn Seitenachtel sind die Einheit, in der der Drehplan rechnet.
 
 ## Schreiben auf dem Smartphone
 
@@ -105,7 +112,7 @@ Der Editor auf dem Smartphone ist ein vollwertiger Editor, kein Betrachter. Das 
 Klicke auf **Export** nahe dem linken Ende der oberen Menüleiste, nach Undo und Redo. Der Dialog **Export Script** (Drehbuch exportieren) öffnet sich. Wähle ein **Format**:
 
 - **PDF Document (.pdf)**: paginiert und branchenüblich formatiert, mit Umbrüchen genau dort, wo der Editor umbricht.
-- **Fountain Script (.fountain)**: Klartext-Markup für größtmögliche Kompatibilität.
+- **Fountain Script (.fountain)**: Klartext-Markup für größtmögliche Kompatibilität. Elemente, die du erzwungen hast, behalten ihre Zeichen. In einem Drehbuch mit gesperrten Szenennummern trägt jede Überschrift ihre Nummer, etwa `INT. KITCHEN - DAY #12A#`, und eine omittierte Szene wird als `.OMITTED #12#` geschrieben.
 - Das Format `.fdx`, um das Drehbuch in andere Drehbuch- und Produktionssoftware zu übernehmen.
 - **Plain Text (.txt)**: ein einfaches Leseexemplar.
 - **JSON Data (.json)**: strukturierte Daten für Integrationen und eigene Werkzeuge.

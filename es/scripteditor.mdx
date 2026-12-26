@@ -1,7 +1,7 @@
 ---
 title: Editor de Guion
-lastUpdated: 2026-12-08
-description: "Edición de guiones sobre páginas reales US Letter con formato Fountain en vivo, negrita, cursiva y subrayado que se exportan, búsqueda en el guion, Deshacer y Rehacer, importaciones revisadas, bloqueo del guion y revisiones de color, etiquetado del desglose, analíticas en vivo y relleno de la lista de planos."
+lastUpdated: 2026-12-26
+description: "Edición de guiones sobre páginas reales US Letter con formato Fountain en vivo, negrita, cursiva y subrayado que se exportan, búsqueda en el guion, Go to Scene, Deshacer y Rehacer, importaciones revisadas, bloqueo del guion y revisiones de color, etiquetado del desglose, analíticas en vivo y relleno de la lista de planos."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -28,6 +28,10 @@ El Editor de Guion de CineLog es donde se escribe el guion, y todo lo demás del
 
 <Card title="Buscar en el guion">
   `Cmd / Ctrl + F` abre una barra de búsqueda sobre la página. Escribe una palabra y recorre todas las coincidencias. Funciona igual en el [Desglose](/es/breakdown).
+</Card>
+
+<Card title="Ir a una escena">
+  `Cmd / Ctrl + J` salta a una escena por su número o por palabras de su encabezado.
 </Card>
 
 <Card title="Deshacer y Rehacer">
@@ -72,7 +76,7 @@ Los encabezados de escena (INT./EXT.), los nombres de personaje, el diálogo, la
 
 **Fijar el elemento a mano**
 
-En un ordenador o una tablet, hay una columna de botones a la izquierda de la página: **Scene Heading** (encabezado de escena), **Action** (acción), **Character** (personaje), **Parenthetical** (acotación), **Dialogue** (diálogo), **Transition** (transición) y **Lyrics** (letra de canción), y después **Bold** (negrita), **Italic** (cursiva), **Underline** (subrayado) y **Centered** (centrado). Haz clic en un botón de elemento para fijar la línea donde está el cursor, o en un botón de formato para dar formato a las palabras seleccionadas. Cada elemento tiene una tecla, en el mismo orden que la columna: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics y `Cmd / Ctrl + E` Centered. Deja el ratón sobre un botón para ver su tecla.
+En un ordenador o una tablet, hay una columna de botones a la izquierda de la página: **Scene Heading** (encabezado de escena), **Action** (acción), **Character** (personaje), **Parenthetical** (acotación), **Dialogue** (diálogo), **Transition** (transición) y **Lyrics** (letra de canción), y después **Bold** (negrita), **Italic** (cursiva), **Underline** (subrayado) y **Centered** (centrado). Haz clic en un botón de elemento para fijar la línea donde está el cursor, o en un botón de formato para dar formato a las palabras seleccionadas. Cada elemento tiene una tecla, en el mismo orden que la columna: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics y `Cmd / Ctrl + E` Centered. Deja el ratón sobre un botón para ver su tecla. En una ventana tan estrecha como un teléfono la columna se oculta.
 
 Estas teclas cambiaron en la 2.0.0 para seguir el orden en que avanza un guion. Si prefieres las antiguas, puedes recuperarlas: consulta [Cambiar los atajos de teclado](/es/guides/keyboard-shortcuts#volver-a-poner-las-teclas-antiguas-del-guion).
 
@@ -105,7 +109,15 @@ Mientras escribes, todas las coincidencias se resaltan y la barra las cuenta, co
 
 La búsqueda es tolerante con los detalles pequeños: ignora mayúsculas, acentos, puntuación, espacios de más, comillas tipográficas y las marcas de negrita y cursiva de Fountain, así que "dont" encuentra "DON'T". No adivina erratas, una coincidencia nunca pasa de una línea a la siguiente, y se salta la portada y las escenas omitidas. Solo lee el guion, así que funciona en un guion bloqueado y para los miembros del equipo que solo pueden verlo.
 
-En el teléfono no hay barra de búsqueda.
+No hay barra de búsqueda en el teléfono, ni en una ventana igual de estrecha.
+
+## Ir a una escena
+
+Pulsa `Cmd / Ctrl + J` y se abre el diálogo **Go to Scene** (ir a la escena). No tiene botón en la página: se entra con la tecla, o con **Go to Scene** en la lista [Keyboard Shortcuts](/es/guides/keyboard-shortcuts).
+
+El diálogo lista todas las escenas, como "12A · INT. KITCHEN - DAY", con una marca en la que está tu cursor. Las escenas omitidas también aparecen, marcadas como "Omitted" (omitida). Escribe un número de escena o unas palabras de un encabezado para acortar la lista, y luego haz clic en una fila, o elige una con las teclas de flecha y pulsa `Enter`. `Enter` o **Go** (ir) también te llevan a la escena cuyo número exacto escribiste. Si no existe, el diálogo lo dice, como "No scene 12B." (no hay escena 12B).
+
+El cursor cae en el encabezado de la escena, en la parte superior de la página. Go to Scene no cambia nada en el guion, así que funciona para los miembros del equipo que solo pueden verlo.
 
 ## Importación y analíticas
 
@@ -137,7 +149,7 @@ En el teléfono no hay barra de búsqueda.
 
 ### Analíticas de guion en tiempo real
 
-Una barra lateral de estadísticas en el editor de escritorio se actualiza en vivo mientras escribes. Muestra cinco métricas: Pages (páginas), Scenes (escenas), Lines (líneas), Words (palabras) y Characters (caracteres).
+En una ventana ancha, una barra lateral de estadísticas junto a la página se actualiza en vivo mientras escribes. Se oculta cuando la ventana es demasiado estrecha, o la página está demasiado ampliada, para dejarle sitio. Muestra cinco métricas: Pages (páginas), Scenes (escenas), Lines (líneas), Words (palabras) y Characters (caracteres).
 
 <CardGrid>
 <Card title="Número de páginas en octavos">

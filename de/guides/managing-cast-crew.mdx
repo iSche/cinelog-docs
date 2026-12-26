@@ -1,7 +1,7 @@
 ---
 title: Cast & Crew verwalten
-lastUpdated: 2026-12-08
-description: "Füge Rollen und Abteilungen hinzu, erstelle eigene Rollen, ändere die Rolle eines Slots, nummeriere deinen Cast und verknüpfe ihn mit Figuren, verwalte Workspace-Kontakte und gib Personen App-Zugriff. Crew-Daten fließen direkt in die Dispositionen von CineLog."
+lastUpdated: 2026-12-26
+description: "Füge Rollen und Abteilungen hinzu, erstelle eigene Rollen, ändere die Rolle eines Slots, nummeriere deinen Cast und verknüpfe ihn mit Figuren, verwalte, exportiere und importiere Workspace-Kontakte und gib Personen App-Zugriff. Crew-Daten fließen direkt in die Dispositionen von CineLog."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -28,6 +28,8 @@ Du fügst eine Rolle und die Person, die sie besetzt, in einem Dialog hinzu, ode
 
 Du kannst einer einzelnen Person mehrere Rollen zuweisen, wenn sie in deiner Produktion viele Aufgaben übernimmt!
 
+**Undo** (Rückgängig) und **Redo** (Wiederholen) sind die ersten beiden Buttons in der oberen Leiste. In Cast & Crew decken sie die Reihenfolge des Casts, Cast-Nummern und Figurennamen ab. Das Hinzufügen oder Entfernen von Slots und Personen lässt sich nicht rückgängig machen. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
+
 ### Ein Kontakt pro E-Mail-Adresse
 
 Jede E-Mail-Adresse gehört zu einem Kontakt in deinem Workspace. Gehört die E-Mail, die du für eine neue Person tippst, schon zu einem Kontakt, fragt CineLog **Assign Existing Contact?** (Bestehenden Kontakt zuweisen?), nennt den Kontakt, der sie hat, und bietet **Assign Existing** an, damit dieselbe Person nicht zweimal auf deiner Teamliste landet. Das Formular **Add Contact** in Contacts tut dasselbe mit **Open Existing Contact?** und **Open Existing**.
@@ -38,12 +40,13 @@ Die Rollenliste folgt der Art, wie Produktionen besetzen: Gruppen wie Production
 
 ### Eigene Rollen
 
-Hat deine Produktion eine Aufgabe, die die Standardliste nicht kennt, lege deine eigene an. Tippe den Namen ins Rollensuchfeld, und wenn nichts passt, bekommst du die Option **Create "Unit Medic" as a custom role** (Mit deinem eigenen Namen in den Anführungszeichen). Ein paar Dinge, die du wissen solltest:
+Hat deine Produktion eine Aufgabe, die die Standardliste nicht kennt, lege deine eigene an. Tippe den Namen ins Rollensuchfeld, und wenn nichts passt, bekommst du die Option **Create "Unit Medic"** (Mit deinem eigenen Namen in den Anführungszeichen). Ein paar Dinge, die du wissen solltest:
 
 - Eigene Rollen gehören zum **Workspace**, nicht zum Projekt. Jedes Projekt in deinem Workspace kann sie also von da an nutzen.
-- Sie stehen alle in einer Abteilung namens **Custom**, die auf dem Board hinter den Standardabteilungen einsortiert wird.
+- Über **Add Role** in der oberen Leiste öffnet die Option **Create Role** (Rolle erstellen), wo du unter **Department** eine Abteilung wählst und **Create** (Erstellen) drückst. Voreingestellt ist **Other** (Sonstige), das auf dem Board hinter den Standardabteilungen einsortiert wird.
+- Über den eigenen **+**-Button einer Crew-Abteilung wird die Rolle direkt in dieser Abteilung angelegt. Talent und Background bieten das nicht an: Eine eigene Rolle kann keine Cast-Rolle sein.
+- Um eine eigene Rolle in eine andere Abteilung zu verschieben, öffne den Rollendialog von jemandem, der sie hat, und ändere **Department**. Das verschiebt die Rolle in jedem Projekt des Workspace.
 - Namen müssen eindeutig sein. Gibt es den Namen schon als Standardrolle oder eigene Rolle, sagt dir CineLog, als welche, und du wählst stattdessen die bestehende.
-- Die Option zum Erstellen erscheint, wenn du über **Add Role** in der oberen Leiste hinzufügst. Fügst du über den eigenen **+**-Button einer bestimmten Abteilung hinzu, werden nur die Rollen dieser Abteilung angeboten, weil eine eigene Rolle dort nicht stehen kann.
 - Umbenennen oder Löschen eigener Rollen gibt es in der App noch nicht. Benenne sie so, wie die Disposition sie drucken soll.
 
 ### Die Rolle eines Slots ändern
@@ -58,9 +61,10 @@ Wähle die neue Rolle und drücke **Change Role**. Ein Talent-Slot wechselt nur 
 
 ### Cast-Nummern und Figuren
 
-Slots der Cast-Gruppe (Talent und Background) tragen zwei Dinge, die Crew-Slots nicht haben: eine **Cast-Nummer** und eine **Figur**.
+Slots der Cast-Gruppe (Talent und Background) können zwei Dinge tragen, die Crew-Slots nicht haben: eine **Cast-Nummer** und eine **Figur**.
 
 - Die Nummer ist das, was Dispositionen und der Day Out of Days neben den Schauspieler drucken. Sie erscheint als kleines Badge am Ende der Karte des Slots.
+- Ein neuer Talent-Slot bekommt die nächste freie Nummer. Ein neuer Background-Slot hat keine, und seine Karte zeigt kein Badge, bis du den Cast umordnest oder den Slot mit einer Figur verknüpfst.
 - Der [Drehbuchauszug](/de/breakdown) erledigt meist den ersten Durchgang für dich: Er legt pro erkannter Figur einen freien, nummerierten Talent-Slot an, mit einer geschätzten Rolle, die du ändern kannst.
 - Um den Cast umzuordnen, drücke lange auf eine Cast-Zeile und ziehe sie. Die ganze Cast-Gruppe wird nach der neuen Reihenfolge neu nummeriert, erst Talent, dann Background, sodass das Board von oben immer 1 bis N liest.
 - **Link** (Verknüpfen) in der Zeile **Character** des Rollendialogs verbindet den Slot mit einer Figur aus dem Drehbuchauszug. Die zweite Zeile der Karte liest sich dann wie eine Besetzungsliste: "MARIA — Principal". Nach dem Verknüpfen bietet die Zeile **Change** und **Unlink** (Verknüpfung lösen). Gibt es noch keine Figuren zum Verknüpfen, tagge zuerst den Cast im Drehbuchauszug.
@@ -75,7 +79,7 @@ Um jemanden nur als Kontakt zu führen, auf deiner Teamliste und den Disposition
 
 ### Der Rollendialog
 
-Klicke auf eine besetzte Karte, um ihren Rollendialog zu öffnen. Links steht die Person: **Role** mit **Change**, **Character** bei einem Cast-Slot, **Email** mit **Edit** und **Phone**. Rechts steht ihr Zugriff. Unten nimmt **Unassign** (Zuweisung aufheben) die Person aus der Rolle, und **Remove Role** (Rolle entfernen) entfernt den Slot. Beide fragen vorher nach. Auf dem Smartphone öffnen sich dieselben Teile als Sheet: zuerst die Person, dann ihr Zugriff, mit **Unassign** und **Remove Role** als letzten Zeilen.
+Klicke auf eine besetzte Karte, um ihren Rollendialog zu öffnen. Links steht die Person: **Role** mit **Change**, **Department** bei einer eigenen Rolle, **Character** bei einem Cast-Slot, **Email** mit **Edit** und **Phone**. Rechts steht ihr Zugriff. Unten nimmt **Unassign** (Zuweisung aufheben) die Person aus der Rolle, und **Remove Role** (Rolle entfernen) entfernt den Slot. Beide fragen vorher nach. Auf dem Smartphone öffnen sich dieselben Teile als Sheet: zuerst die Person, dann ihr Zugriff, mit **Unassign** und **Remove Role** als letzten Zeilen.
 
 Oben auf der Zugriffsseite steht **App Access** (App-Zugriff), der Status der Person in Worten und ein Schalter:
 
@@ -98,3 +102,21 @@ Der Zugriff kommt aus der Rolle, nicht von der Person: Zwei Personen in derselbe
 ### Wer in deinem Workspace Zugriff hat
 
 Als Workspace-Inhaber öffnest du mit **Access** in der oberen Leiste von Cast & Crew (auf dem Smartphone ein Symbol in der oberen Leiste) **Workspace Access**: alle mit App-Zugriff in jedem Projekt deines Workspace, mit einem Schalter pro Person pro Projekt und der Zahl der Plätze, die dein Tarif nutzt. Eine Person belegt einen Platz, egal in wie vielen Projekten sie ist, und du belegst keinen. Im kostenlosen Tarif können zwei Personen außer dir App-Zugriff haben. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
+
+---
+
+## 4. Exportieren & Importieren
+
+### Die Teamliste exportieren
+
+Auf Computer oder Tablet öffnet **Export** in der oberen Leiste von Cast & Crew **Export Cast & Crew**. Wähle unter **Format** **PDF** oder **CSV** und hake unter **Columns** (Spalten) an, was du brauchst: Role, Department, Name, Email, Phone und Status. Ein PDF hat außerdem **Page Margins** (Seitenränder). Drücke dann **Export**.
+
+### Kontakte exportieren und importieren
+
+In **Contacts** speichert **Export CSV** (CSV exportieren) alle Personen im Adressbuch deines Workspace. Das gibt es auf Computer oder Tablet, und auch Personen mit Ansichtszugriff auf Cast & Crew haben es.
+
+**Import CSV** (CSV importieren) braucht Bearbeitungszugriff. Auf dem Smartphone ist es ein Symbol in der oberen Leiste. Wähle die Datei, und **Import Contacts** (Kontakte importieren) führt dich hindurch:
+
+1. **Column Mapping** (Spaltenzuordnung): Wähle für jede CSV-Spalte das Kontaktfeld, das sie füllt, oder **Skip** (Überspringen). Eine Spalte First Name oder Full Name ist Pflicht. Ordne auch die E-Mail-Spalte zu, denn Duplikate werden über die E-Mail gefunden.
+2. **Review & Resolve** (Prüfen und klären): Sieh, wie viele Personen neu sind und wie viele schon in deinen Kontakten stehen, abgeglichen über die E-Mail. Wähle für jedes Duplikat **Skip**, **Replace** (Ersetzen) oder **Merge** (Zusammenführen).
+3. Drücke **Import**.

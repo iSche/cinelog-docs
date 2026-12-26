@@ -1,6 +1,6 @@
 ---
 title: Tastenkürzel ändern
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Öffne die Liste Keyboard Shortcuts, durchsuche sie, führe einen Befehl daraus aus, gib jedem Kürzel die Taste, die deine Hände schon kennen, und setze Tasten auf ihren Standard zurück. Deine Tasten werden in deinem Konto gespeichert."
 ---
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -14,13 +14,13 @@ Die vollständige Tabelle der Standardtasten steht auf der Seite [Tastenkürzel]
 Es gibt zwei Wege hinein, und beide zeigen dieselbe Liste.
 
 - Drücke `Cmd / Ctrl + K` auf einer beliebigen Seite. Ein Dialog namens **Keyboard Shortcuts** (Tastenkürzel) öffnet sich über der Seite. Drücke noch einmal `Cmd / Ctrl + K`, `Esc` oder **Close** (Schließen), um ihn zu verlassen.
-- Öffne das **More**-Menü (das Zahnrad unten in der Seitenleiste) und wähle **Keyboard Shortcuts**. Das öffnet die Liste als eigene Seite.
+- Öffne das **More**-Menü (das Zahnrad unten in der Seitenleiste) und wähle **Settings** (App-Einstellungen), dann **Keyboard Shortcuts**. Das zeigt die Liste als Abschnitt der Settings.
 
-Der Dialog hat oben einen Schalter. **This Page** (Diese Seite) zeigt die Kürzel der Seite, auf der du ihn geöffnet hast, dann die unter General, die überall funktionieren. **All Shortcuts** (Alle Kürzel) zeigt jedes Kürzel, nach Seite gruppiert. Die Seite Keyboard Shortcuts zeigt immer alle.
+Der Dialog hat oben einen Schalter. **This Page** (Diese Seite) zeigt die Kürzel der Seite, auf der du ihn geöffnet hast, dann die unter General, die überall funktionieren. **All Shortcuts** (Alle Kürzel) zeigt jedes Kürzel, nach Seite gruppiert. Die Liste in den Settings zeigt immer alle.
 
 Jede Zeile hat den Namen des Kürzels, eine Zeile dazu, was es tut, und am rechten Ende seine Tasten. Ein Kürzel ohne Taste zeigt **None**. Auf einem Mac werden Tasten mit den Mac-Symbolen geschrieben: ⌘ für Cmd, ⇧ für Shift, ⌥ für Option und ⌃ für Control.
 
-![Die Seite Keyboard Shortcuts mit dem Namen jedes Tastenkürzels, dem, was es tut, und seinen Tasten.](../../_images/keyboard-shortcuts.jpg)
+![Keyboard Shortcuts in den Settings mit dem Namen jedes Tastenkürzels, dem, was es tut, und seinen Tasten.](../../_images/keyboard-shortcuts.jpg)
 
 ## Ein Kürzel finden
 
@@ -44,7 +44,7 @@ Der Dialog funktioniert auch als Befehlsmenü. Das hilft, wenn du dich an eine T
 
 </Steps>
 
-Eine Zeile, die auf der Seite, auf der du gerade bist, nicht laufen kann, ist abgedunkelt, und `Enter` tut auf ihr nichts. Ihre Taste kannst du trotzdem ändern. Von der Seite Keyboard Shortcuts im More-Menü aus läuft nichts, weil keine Seite darunter liegt.
+Eine Zeile, die auf der Seite, auf der du gerade bist, nicht laufen kann, ist abgedunkelt, und `Enter` tut auf ihr nichts. Ihre Taste kannst du trotzdem ändern. Von der Liste in den Settings aus läuft nichts, weil keine Seite darunter liegt.
 
 ## Eine Taste ändern
 
@@ -70,7 +70,7 @@ Manche Tasten würden das Tippen oder das Navigieren stören. Die Zeile lehnt si
 
 - Eine Zusatztaste allein, etwa `Shift` oder `Cmd`.
 - Ein Buchstabe, eine Ziffer oder eine Satzzeichentaste allein, weil sie tippt.
-- Die Pfeile, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Home`, `End`, `Page Up` und `Page Down` ohne `Cmd / Ctrl` oder `Alt` (oder `Control` auf einem Mac).
+- Die Pfeile, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Insert`, `Home`, `End`, `Page Up` und `Page Down` ohne `Cmd / Ctrl` oder `Alt` (oder `Control` auf einem Mac).
 - Bei einem Kürzel, das auch funktioniert, während du tippst, wie denen des Drehbuchs: `Shift` mit einem Buchstaben oder einer Ziffer, weil das einen Großbuchstaben oder ein Symbol tippt. Auf einem Mac wird bei diesen auch `Option` mit einem Buchstaben abgelehnt, weil es ein Zeichen tippt.
 
 Die Funktionstasten, `F1` bis `F12`, gehen mit oder ohne Zusatztaste.
@@ -111,7 +111,7 @@ Die Element-Buttons neben der Seite behalten ihre Reihenfolge, aber jeder zeigt 
 ## Tasten zurücksetzen
 
 - **Ein Kürzel.** Eine Zeile, deren Tasten vom Standard abweichen, zeigt beim Darüberfahren einen zweiten Button neben dem Stift, **Reset to Default** (Auf Standard zurücksetzen). Klicke darauf, und das Kürzel hat wieder seine Standardtasten.
-- **Alles.** **Reset All to Defaults** (Alle auf Standard zurücksetzen) steht neben **Close** unten im Dialog und am Ende der Seite Keyboard Shortcuts. Es fragt zuerst nach ("Reset All Shortcuts?") und sagt, wie viele Kürzel sich ändern. Klicke zum Bestätigen auf **Reset All**. Der Button ist ausgegraut, solange jede Taste schon der Standard ist.
+- **Alles.** **Reset All to Defaults** (Alle auf Standard zurücksetzen) steht neben **Close** unten im Dialog und am Ende der Liste in den Settings. Es fragt zuerst nach ("Reset All Shortcuts?") und sagt, wie viele Kürzel sich ändern. Klicke zum Bestätigen auf **Reset All**. Der Button ist ausgegraut, solange jede Taste schon der Standard ist.
 
 <Aside type="tip">
 Wenn eine Taste etwas tut, das du nicht erwartet hast, suche in der Liste nach der Taste selbst. Die Zeile, die sie hält, sagt dir, was sie tut, und Reset to Default ist gleich daneben, falls du sie versehentlich geändert hast.
@@ -127,7 +127,7 @@ Ein Satz Tasten gilt für jede Plattform. Ein Kürzel, das du auf einem Mac auf 
 
 ## Die Taste eines Buttons sehen
 
-Du brauchst die Liste nicht, um eine Taste zu lernen. Lass die Maus auf einem Button ruhen, der ein Kürzel hat, etwa **Import** im Script Editor oder **Add row** im AV Script, und ein kleines Badge mit seiner Taste wächst aus dem Button heraus. Dasselbe passiert, wenn du mit `Tab` zu dem Button gehst. Menüzeilen zeigen ihre Taste am rechten Ende. Beide zeigen immer deine aktuellen Tasten. Eine Änderung erscheint also sofort.
+Du brauchst die Liste nicht, um eine Taste zu lernen. Lass die Maus auf einem Button ruhen, der ein Kürzel hat, etwa **Import** im Script Editor oder **Add row** im AV Script, und ein kleines Badge mit seiner Taste wächst aus dem Button heraus. Dasselbe passiert, wenn du mit `Tab` zu dem Button gehst. Auf den Seiten der Werkzeuge springt `Tab` von einem Bedienelement zum nächsten, und `Enter` oder `Space` drückt das, auf dem du bist. Während du tippst und auf der Arbeitsfläche des Pitch Deck behalten diese Tasten ihre eigenen Aufgaben. Menüzeilen zeigen ihre Taste am rechten Ende. Beide zeigen immer deine aktuellen Tasten. Eine Änderung erscheint also sofort.
 
 Badges erscheinen nicht auf Touchscreens, und ein deaktivierter Button zeigt keines.
 

@@ -1,6 +1,6 @@
 ---
 title: Einstellungsliste automatisch befüllen
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Baue einen ersten Entwurf der Einstellungsliste aus deinem Drehbuch: Szenen aus den Überschriften und für jede Szene einen Master, die Einstellungen, die das Drehbuch verlangt, Coverage für die Figuren, die sprechen, und Nahaufnahmen, wo jemand hinsieht. Wähle mit Shot Density, wie viele, und führe dann zusammen oder ersetze."
 ---
 
@@ -13,7 +13,7 @@ Populate Shot List liest dein Drehbuch und schreibt dir einen ersten Entwurf der
 Populate Shot List sitzt auf der Seite Drehbuchauszug, weil es dasselbe Drehbuch liest wie der Drehbuchauszug.
 
 - **Desktop und Tablet:** Klicke im Drehbuch-Editor auf **Breakdown** in der oberen Leiste. Klicke in der Leiste des Drehbuchauszugs auf **Populate Shot List** (Einstellungsliste befüllen), neben Export.
-- **Smartphone:** Öffne den Drehbuchauszug aus dem Sheet **More** oder über das Breakdown-Symbol in der App-Leiste des Drehbuch-Editors. **Populate Shot List** ist ein Symbol in der App-Leiste des Drehbuchauszugs.
+- **Smartphone:** Öffne den Drehbuchauszug über die untere Leiste oder über das Breakdown-Symbol in der App-Leiste des Drehbuch-Editors. **Populate Shot List** ist ein Symbol in der App-Leiste des Drehbuchauszugs.
 
 Wenn du den Drehbuchauszug zum ersten Mal öffnest, bittet CineLog darum, deine Szenennummern zu sperren. Die Sperre verhindert, dass sich die Nummer einer Szene verschiebt, wenn Szenen hinzukommen oder gestrichen werden. Erst dadurch meinen Einstellungsliste, Drehbuchauszug und Dispositionen dasselbe, wenn sie "Szene 12" sagen. Die Seite [Drehbuchauszug](/de/breakdown) und [Sperre & Revisionen](/de/guides/script-lock-and-revisions) erklären es.
 
@@ -49,7 +49,7 @@ Klicke auf **Populate**, um zu bauen. Würde Replace etwas löschen, sagt der Bu
 
 ## Zusammenführen oder ersetzen
 
-**Merge With Existing** fügt nur die Szenen des Drehbuchs hinzu, die deine Einstellungsliste noch nicht hat, abgeglichen nach Szenennummer. Szenen, die du schon hast, behalten ihre Einstellungen. Hat eine davon noch einen leeren Drehort oder eine voreingestellte Tageszeit oder INT/EXT, füllt die Überschrift des Drehbuchs das aus. Alles, was du selbst gesetzt hast, bleibt. Wenn jede Szene des Drehbuchs schon in deiner Liste ist, ist Merge ausgegraut: "Nothing to merge, the shot list already has 12 scenes".
+**Merge With Existing** fügt nur die Szenen des Drehbuchs hinzu, die deine Einstellungsliste noch nicht hat, abgeglichen nach Szenennummer, und setzt jede neue Szene dorthin, wo ihre Nummer in der Liste einsortiert wird. Szenen, die du schon hast, behalten ihre Einstellungen. Hat eine davon noch einen leeren Drehort oder eine voreingestellte Tageszeit oder INT/EXT, füllt die Überschrift des Drehbuchs das aus. Alles, was du selbst gesetzt hast, bleibt. Wenn jede Szene des Drehbuchs schon in deiner Liste ist, ist Merge ausgegraut: "Nothing to merge, the shot list already has 12 scenes".
 
 **Replace Existing** löscht jede Szene und Einstellung in der Einstellungsliste, auch die von Hand hinzugefügten, und baut die Liste aus dem Drehbuch neu. Hat deine Einstellungsliste Szenen, die das Drehbuch nicht hat, nennt eine Warnung sie, bevor du beginnst, zum Beispiel "Scene 14 is in the shot list but not in the script. Replace deletes it and its shots."
 
@@ -74,7 +74,14 @@ Die fertigen Einstellungen werden in Drehbuchreihenfolge gebracht. Klammerzusät
 
 ## Szenen mit Buchstabennummern
 
-In einem Drehbuch mit gesperrten Szenennummern bekommt eine später hinzugefügte Szene eine Buchstabennummer wie 12A. Die Einstellungsliste nummeriert Szenen nur mit ganzen Zahlen. Populate überspringt diese Szenen deshalb und sagt das, bevor du beginnst: "Scene 12A has a letter number and will not be added." Wenn es fertig ist, nennt eine Meldung sie noch einmal. Füge ihre Einstellungen von Hand mit **New Shot** hinzu.
+In einem Drehbuch mit gesperrten Szenennummern bekommt eine später hinzugefügte Szene eine Buchstabennummer wie 12A. Die Einstellungsliste nummeriert Szenen nur mit ganzen Zahlen. Populate überspringt diese Szenen deshalb und sagt das, bevor du beginnst: "Scene 12A has a letter number and will not be added. The shot list numbers scenes with whole numbers only." Wenn es fertig ist, nennt eine Meldung sie noch einmal. Füge ihre Einstellungen von Hand mit **New Shot** hinzu, unter einer ganzen Zahl.
+
+Derselbe Hinweis nennt Szenen, die aus einem anderen Grund ausgelassen werden:
+
+- Die Nummer ist keine, die die Einstellungsliste lesen kann.
+- Sie ist länger als 8 Zeichen.
+- Sie liegt über 999.999, der höchsten Szenennummer.
+- Sie ist dieselbe wie die einer anderen Szene: "The shot list holds each scene number once."
 
 ## Rückgängig
 

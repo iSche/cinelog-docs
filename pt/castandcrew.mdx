@@ -1,6 +1,6 @@
 ---
 title: "Elenco e Equipe"
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Gerencie sua equipe de produção com funções, departamentos, funções personalizadas, números de elenco, vínculos com personagens, contatos do workspace e acesso View e Edit por função. Integra-se diretamente às ordens do dia."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
@@ -46,7 +46,7 @@ Configure suas funções e contatos uma vez e o resto do CineLog os usa: as orde
 
 Você não precisa de nenhum contato na sua agenda para começar a montar a equipe. Adicione funções padrão da indústria (por exemplo, "Key Grip") para criar um **Vacant Slot**. Depois de contratar alguém, clique na vaga e atribua um contato existente ou novo. A função que você atribuiu fica então lembrada naquele contato para projetos futuros.
 
-Se a função de que você precisa não está na lista, digite-a no campo de busca de funções e escolha **Create "Unit Medic" as a custom role** (criar como função personalizada, com o seu nome entre as aspas). As funções personalizadas pertencem ao seu workspace, então todos os projetos dele podem usá-las, e elas se reúnem em um departamento próprio, **Custom**, no fim do quadro. Veja [Gerenciar elenco e equipe](/pt/guides/managing-cast-crew) para os detalhes.
+Se a função de que você precisa não está na lista, digite-a no campo de busca de funções e escolha **Create "Unit Medic"** (criar, com o seu nome entre as aspas). As funções personalizadas pertencem ao seu workspace, então todos os projetos dele podem usá-las. Você escolhe o departamento de equipe em que uma função nova entra, e **Other** (outros), no fim do quadro, é o padrão. Veja [Gerenciar elenco e equipe](/pt/guides/managing-cast-crew) para os detalhes.
 
 Se você adiciona um contato com um endereço de e-mail que seu workspace já tem, o CineLog oferece o contato existente em vez de criar um segundo.
 
@@ -70,6 +70,15 @@ As vagas de Talent têm um **número de elenco**, o número que a ordem do dia e
 **Duas visualizações dos contatos**
 
 A visualização **Cast & Crew** mostra seus departamentos como colunas de vagas de função, agrupadas como as produções as agrupam (por exemplo, Grip & Electric → Grip → Key Grip). **Display** (exibição) alterna o **Layout** entre colunas **Horizontal** e uma tabela **Vertical**. No celular, os departamentos descem em uma única lista, e o menu **⋯** de cada cartão traz **Change Role** e **Remove Role** (remover função). A visualização **Contacts** é uma lista simples dos seus contatos em todo o workspace. No computador ou no tablet, ela fica abaixo de Cast & Crew na barra lateral. No celular, alterne com a chave **Cast & Crew** | **Contacts** na parte de baixo da tela.
+
+**Undo** (desfazer) e **Redo** (refazer) são os dois primeiros botões da barra de Cast & Crew. Veja [Desfazer e Atualizações](/pt/undo) para o que eles cobrem.
+
+</li>
+<li>
+
+**Exportar**
+
+No computador ou no tablet, **Export** (exportar) na barra de Cast & Crew salva a lista do projeto em PDF ou CSV, com as colunas que você marcar. Em Contacts, **Export CSV** (exportar CSV) salva a sua agenda de contatos inteira, e **Import CSV** (importar CSV) adiciona pessoas a partir de uma planilha. Veja [Exportar e importar](/pt/guides/managing-cast-crew#4-exportar-e-importar).
 
 </li>
 <li>

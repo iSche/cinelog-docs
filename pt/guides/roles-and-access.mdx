@@ -1,6 +1,6 @@
 ---
 title: Funções e acesso
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Quem pode abrir um projeto e o que pode alterar: acesso ao app por pessoa, a grade View e Edit por função, o que um membro somente leitura vê, Change Role, a página Workspace Access e como os assentos são contados."
 ---
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -91,13 +91,13 @@ A vaga mantém a pessoa que está nela, seu número de elenco e seu vínculo com
 
 ## Workspace Access
 
-O proprietário do workspace tem uma página que lista todos com acesso ao app, em todos os projetos do workspace. Abra-a por **More** → **Workspace Access**, ou com **Access** (acesso) na barra de Cast & Crew. No celular, ela está no sheet More, e **Access** é um ícone na barra do app de Cast & Crew. Quem não é o proprietário do workspace lê ali "Only the workspace owner can manage access" (só o proprietário do workspace pode gerenciar o acesso).
+O proprietário do workspace tem uma página que lista todos com acesso ao app, em todos os projetos do workspace. Abra-a por **More** (mais) → **Settings** (configurações) → **Workspace Access**, ou com **Access** (acesso) na barra de Cast & Crew. No celular, **Access** é um ícone na barra do app de Cast & Crew. Quem não é o proprietário do workspace lê ali "Only the workspace owner can manage access" (só o proprietário do workspace pode gerenciar o acesso).
 
 O topo da página conta os assentos em uso, por exemplo "2 of 2 seats used", com a regra abaixo: "One person takes one seat, in any number of projects. The owner takes none." (uma pessoa ocupa um assento, em qualquer número de projetos, e o proprietário não ocupa nenhum). Quando todos os assentos estão ocupados, **Upgrade** aparece.
 
 Abaixo, cada projeto em que alguém tem acesso ganha uma seção, com o projeto aberto primeiro. Cada pessoa mostra seu e-mail, suas funções e uma linha de situação. Alguém que trabalha em vários projetos lê "Same seat in" (mesmo assento em) e o outro projeto, porque continua ocupando um único assento. Os projetos em que ninguém tem acesso ficam de fora.
 
-Cada pessoa tem uma chave por projeto. Desligá-la remove o acesso dela naquele projeto, para todas as funções dela ali de uma vez, e libera o assento se ela não tem nenhum em outro lugar. A linha fica na página, esmaecida e marcada como "Access removed" (acesso removido), até você sair, para que você possa ligá-la de novo. Religar uma pessoa que já tinha aceitado devolve o acesso a ela sem um novo e-mail de convite.
+Cada pessoa tem uma chave por projeto. Desligá-la remove o acesso dela naquele projeto, para todas as funções dela ali de uma vez, e libera o assento se ela não tem nenhum em outro lugar. A linha fica na página, esmaecida e marcada como "Access removed" (acesso removido), até você sair, para que você possa ligá-la de novo. Se a pessoa ainda tem acesso em outro projeto, a linha acrescenta "Still holds a seat in" (ainda ocupa um assento em) e esse projeto. Religar uma pessoa que já tinha aceitado devolve o acesso a ela sem um novo e-mail de convite.
 
 ### Como os assentos são contados
 

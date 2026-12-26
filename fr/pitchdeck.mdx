@@ -1,6 +1,6 @@
 ---
 title: Pitch Deck
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Construis des pitch decks dans un projet à partir des informations de son scénario, des vignettes du storyboard, des plans du Script AV et du plan de travail, puis présente-les en plein écran, exporte un PDF ou partage un lien qui s'ouvre dans n'importe quel navigateur."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -21,7 +21,7 @@ Le Pitch Deck est l'endroit où tu construis les diapositives que tu montres aux
 </Card>
 
 <Card title="Présenter, exporter, partager">
-  Present en plein écran, un PDF avec des liens qui fonctionnent, et un lien pour navigateur avec commentaires et code d'accès en option.
+  Present en plein écran, un PDF avec des liens qui fonctionnent, et un lien pour navigateur avec son propre code d'accès et des commentaires en option.
 </Card>
 </CardGrid>
 
@@ -30,7 +30,7 @@ Pour des pas-à-pas, voir [Créer un Pitch Deck](/fr/guides/pitch-deck/building-
 ## Où il se trouve
 
 - **Ordinateur et tablette :** **Pitch Deck** dans la barre latérale gauche, juste au-dessus de **Script Editor**. Tant qu'il est ouvert, les decks du projet sont listés en dessous par leur nom (par leur numéro quand la barre latérale est réduite). Clique sur l'un d'eux pour l'ouvrir. Fais un clic droit sur un deck à cet endroit (appui long sur écran tactile) pour **Rename** (renommer) et **Delete Deck** (supprimer le deck).
-- **Téléphone :** touche **More** dans la barre inférieure, puis **Pitch Deck**. Dans un deck, le nom du deck se trouve en haut de l'écran. Touche-le pour ouvrir **Decks**, où tu passes d'un deck à l'autre, démarres un **New Deck** (nouveau deck), ou fais **Rename** et **Delete Deck** sur celui qui est ouvert.
+- **Téléphone :** touche **Pitch Deck** dans la barre inférieure. C'est le premier outil de la barre. Balaie-la sur le côté si tu ne le vois pas. Dans un deck, le nom du deck se trouve en haut de l'écran. Touche-le pour ouvrir **Decks**, où tu passes d'un deck à l'autre, démarres un **New Deck** (nouveau deck), ou fais **Rename** et **Delete Deck** sur celui qui est ouvert.
 
 Tu ne vois Pitch Deck que si ton rôle y a accès. Voir [Qui peut l'utiliser](#qui-peut-lutiliser).
 
@@ -53,7 +53,7 @@ Un projet qui n'a pas encore de deck affiche une phrase : "No decks yet. Start b
 Chaque nouveau deck commence dans la boîte de dialogue **New Pitch Deck** :
 
 - **Slide Ratio** (format des diapositives), en haut, est en 16:9 au départ. Choisis l'un des quatorze formats de 9:16 à 2.76:1, ou **Custom** (personnalisé) pour n'importe quoi entre 1:4 et 4:1. Les cartes des modèles se redessinent au format que tu choisis.
-- **Workspace Templates** (modèles de l'espace de travail) sont des decks que ton espace de travail a enregistrés comme modèles. Tu en enregistres un depuis un deck terminé avec **Export**, puis **Save Template** (enregistrer le modèle). **Export Template** écrit la même chose dans un fichier que tu peux transmettre, et **Import Template**, à côté de Slide Ratio dans cette boîte de dialogue, importe un tel fichier. Un modèle enregistré ou exporté garde la mise en page, le texte et les styles mais aucune image : les cadres d'image arrivent vides, prêts à être remplis. Enregistrer, exporter et importer des modèles de l'espace de travail demande un forfait payant. Les modèles CineLog et Blank Canvas sont gratuits pour tout le monde.
+- **Workspace Templates** (modèles de l'espace de travail) sont des decks que ton espace de travail a enregistrés comme modèles. Tu en enregistres un depuis un deck terminé avec **Export**, puis **Save Template** (enregistrer le modèle). **Export Template** écrit la même chose dans un fichier que tu peux transmettre, et **Import Template**, à côté de Slide Ratio dans cette boîte de dialogue, importe un tel fichier. Un modèle enregistré ou exporté garde la mise en page, le texte et les styles mais aucune image : les cadres d'image arrivent vides, prêts à être remplis. Le **⋯** sur la carte d'un modèle enregistré contient **Rename**, **Export** et **Delete** (supprimer). Enregistrer, exporter, importer et renommer des modèles de l'espace de travail demande un forfait payant, tout comme démarrer un deck à partir de l'un d'eux. En supprimer un est gratuit, tout comme les modèles CineLog et Blank Canvas.
 - **CineLog Templates** (modèles CineLog) sont des decks prêts à l'emploi. Filtre-les avec **All**, **Film**, **Commercial** ou **Music Video**. **Blank Canvas** (une diapositive vide) est toujours dans la liste. La couverture d'un modèle prend le nom de ton projet. Quand un modèle CineLog contient des images, elles sont copiées dans la bibliothèque de médias du projet à la création du deck.
 
 Sélectionne une carte et appuie sur **Create** (créer), ou double-clique sur la carte.
@@ -64,7 +64,7 @@ Sur ordinateur et tablette, la barre du haut contient, en partant de la gauche :
 
 ![L'éditeur de deck avec la liste des diapositives à gauche, la diapositive au centre et la barre de l'éditeur en haut.](../_images/deck-editor.jpg)
 
-- **Slides** (diapositives) ouvre la liste des diapositives à gauche. Tant qu'elle est fermée, un petit indicateur en bas de la diapositive affiche "3 / 12" avec des flèches (`Page Up` et `Page Down` font la même chose). Dans la liste, maintiens une diapositive appuyée, puis fais-la glisser pour la déplacer. Fais un clic droit sur une diapositive pour **New Slide** (nouvelle diapositive), **Duplicate** (dupliquer), **Hide Slide** (masquer la diapositive) et **Delete** (supprimer). Cmd / Ctrl-clic et Shift-clic sélectionnent plusieurs diapositives, et le menu agit alors sur toutes. **+** à la fin de la liste ajoute une diapositive, tout comme `Cmd / Ctrl + N`.
+- **Slides** (diapositives) ouvre la liste des diapositives à gauche. Tant qu'elle est fermée, un petit indicateur en bas de la diapositive affiche "3 / 12" avec des flèches (`Page Up` et `Page Down` font la même chose). Dans la liste, maintiens une diapositive appuyée, puis fais-la glisser pour la déplacer. Fais un clic droit sur une diapositive pour **New Slide** (nouvelle diapositive), **Duplicate** (dupliquer), **Hide Slide** (masquer la diapositive) et **Delete**. Cmd / Ctrl-clic et Shift-clic sélectionnent plusieurs diapositives, et le menu agit alors sur toutes. **+** à la fin de la liste ajoute une diapositive, tout comme `Cmd / Ctrl + N`.
 - **Insert** (insérer) commence par **New Slide**, puis liste tout ce que tu peux mettre sur une diapositive (ci-dessous). Fais un clic droit sur une partie vide de la diapositive et choisis **Insert** pour placer quelque chose exactement là où tu as cliqué.
 - **Format** est le panneau où tu mets en forme ce qui est sélectionné. Il s'ouvre tout seul quand tu sélectionnes quelque chose et se ferme quand tu effaces la sélection. Les images sont l'exception : un clic sélectionne une image sans ouvrir le panneau, donc appuie sur **Format** (ou `Cmd + Option + I`, `Ctrl + Alt + I` sur Windows) quand tu le veux.
 - **Slide Settings** (réglages de la diapositive), le bouton rond juste au-dessus du coin supérieur droit de la diapositive, ouvre les réglages propres à la diapositive : sa couleur de fond, une image de fond (**Fill** ou **Fit**, remplir ou ajuster) et l'interrupteur **Hide Slide**.
@@ -108,7 +108,7 @@ L'affiche est enregistrée dans la bibliothèque de médias du projet quand tu i
 
 ### Forme
 
-**Shape** propose **Rectangle**, **Square** (carré), **Ellipse**, **Circle** (cercle), **Line** (ligne) et **Arrow** (flèche). Les formes prennent un **Fill** (remplissage), un **Outline** (contour) avec son épaisseur et son **Style** (plein, tirets ou pointillés sur les rectangles et les lignes), et des **Corners** (coins) sur les rectangles. Maintiens Shift en faisant glisser un coin pour obtenir un carré ou un cercle.
+**Shape** propose **Rectangle**, **Square** (carré), **Ellipse**, **Circle** (cercle), **Line** (ligne) et **Arrow** (flèche). Les formes prennent un **Fill** (remplissage), un **Outline** (contour) avec son épaisseur et son **Style** (plein, tirets ou pointillés sur les rectangles et les lignes), et des **Corners** (coins) sur les rectangles. **Kind** transforme un rectangle en ellipse et inversement. Maintiens Shift en faisant glisser un coin pour obtenir un carré ou un cercle.
 
 ### Tableau
 
@@ -163,8 +163,8 @@ Beaucoup de polices n'ont pas de gras ou pas d'italique. Dans celles-là, le bou
 ## Présenter, PDF, partage et commentaires
 
 - **Present** (présenter) joue le deck en plein écran, à partir de la diapositive sur laquelle tu es. Fais un Option-clic dessus (Alt-clic sur Windows) pour partir de la première diapositive.
-- **Export**, puis **PDF**, crée une page PDF par diapositive. Tu choisis la qualité des images et les diapositives à inclure, et les liens sur des mots, les images avec lien et les vidéos continuent de fonctionner dans le PDF.
-- **Share** (partager ; l'icône de partage sur la barre) ouvre **Share Deck**, où tu crées un lien qui ouvre le deck dans n'importe quel navigateur, sans compte nécessaire. Tu décides si les personnes qui ont le lien peuvent commenter et si elles ont besoin d'un code, et tu peux révoquer le lien à tout moment.
+- **Export**, puis **PDF**, crée une page PDF par diapositive, plus une page finale de crédits quand les diapositives contiennent des images de [/refs](/fr/referenceframes). Tu choisis la qualité des images et les diapositives à inclure, et les liens sur des mots, les images avec lien et les vidéos continuent de fonctionner dans le PDF.
+- **Share** (partager ; l'icône de partage sur la barre) ouvre **Share Deck**, où tu crées un lien qui ouvre le deck dans n'importe quel navigateur, sans compte nécessaire. Chaque lien a un code, que les personnes saisissent avant que le deck s'ouvre. Tu décides si elles peuvent commenter, et tu peux révoquer le lien à tout moment.
 - **Comments** (commentaires) ouvre les commentaires du deck. Ton équipe et, si tu l'autorises, les personnes qui ont le lien peuvent commenter les diapositives.
 
 Tout cela est expliqué pas à pas dans [Présenter et partager](/fr/guides/pitch-deck/presenting-and-sharing).
@@ -181,13 +181,17 @@ Les changements d'un deck apparaissent dans Updates comme n'importe quel autre c
 
 ## Téléphone et tablette
 
-Sur un **téléphone**, le deck a une barre en haut avec une flèche de retour vers la page des decks, le nom du deck, Undo et Redo, **+** pour Insert, et **⋯** (More) pour Export, Share, Present, Comments, Slide Background, Slide Ratio et le zoom. Les diapositives se trouvent dans une bande de miniatures le long du bas. Fais un appui long dessus, ou utilise son bouton grille, pour ouvrir **All Slides** (toutes les diapositives), où tu réordonnes les diapositives et utilises le **⋯** de chaque diapositive pour **Duplicate**, **Hide Slide** et **Delete**. Sélectionne un élément et une barre prend la place de la bande avec **Style** (la mise en forme, sous forme de panneau), **Duplicate**, **Delete** et **More**. Fais un appui long sur la diapositive pour la liste Insert et le menu de l'élément. Sur un téléphone, les tableaux ajoutent **Previous Cell** (cellule précédente) et **Next Cell** (cellule suivante) à la barre, puisqu'il n'y a pas de touche Tab. L'éditeur reste en mode portrait sur un téléphone. Present peut passer en mode paysage.
+Sur un **téléphone**, le deck a une barre en haut avec une flèche de retour vers la page des decks, le nom du deck, Undo et Redo, **+** pour Insert, et **⋯** (More) pour Export, Share, Present, Comments, Slide Background, Slide Ratio, le zoom et **Move Elements on Touch** (ci-dessous). Les diapositives se trouvent dans une bande de miniatures le long du bas. Fais un appui long dessus, ou utilise son bouton grille, pour ouvrir **All Slides** (toutes les diapositives), où tu réordonnes les diapositives et utilises le **⋯** de chaque diapositive pour **Duplicate**, **Hide Slide** et **Delete**. Pour agir sur plusieurs diapositives, touche **Select** (sélectionner) en haut de All Slides et coche-les, ou utilise **Select All** (tout sélectionner) et **Unselect All** (tout désélectionner) à côté du compteur ("2 of 12 selected"). **Duplicate** et **Delete** agissent alors sur les diapositives cochées, et **Done** (terminé) quitte ce mode. Un deck garde au moins une diapositive, donc sa dernière diapositive ne peut pas être supprimée.
+
+Sélectionne un élément et une barre prend la place de la bande avec **Style** (la mise en forme, sous forme de panneau), **Duplicate**, **Delete**, **More** et **Clear Selection** (effacer la sélection). Fais un appui long sur la diapositive pour la liste Insert et le menu de l'élément. Sur un téléphone, les tableaux ajoutent **Previous Cell** (cellule précédente) et **Next Cell** (cellule suivante) à la barre, puisqu'il n'y a pas de touche Tab. L'éditeur reste en mode portrait sur un téléphone. Present peut passer en mode paysage.
 
 ![Un deck ouvert sur un téléphone : la flèche de retour, le nom du deck, Undo, Redo, + et ⋯ dans la barre supérieure, la diapositive au centre et la bande de miniatures avec son bouton grille au-dessus de la barre inférieure.](../_images/phone-pitch-deck.jpg)
 
 ![Le panneau Insert qu'ouvre + dans la barre supérieure d'un deck sur un téléphone : Text, Image, Video Link, Gradient et Table, puis les groupes Shape et From This Project.](../_images/phone-add-menu.jpg)
 
-Sur une **tablette**, l'éditeur a la même apparence que sur un ordinateur. **Display** contient **Move Elements on Touch** (déplacer les éléments au toucher) avec deux choix : **Select, Then Drag** (par défaut : tape pour sélectionner, puis fais glisser pour déplacer) ou **Long-Press, Then Drag** (appui long, puis glisser). Le tactile n'a pas de touche Shift, donc utilise le bouton **1:1** dans Position pour un carré ou un cercle.
+Sur une **tablette**, l'éditeur a la même apparence que sur un ordinateur.
+
+**Move Elements on Touch** (déplacer les éléments au toucher), dans **Display** sur une tablette et dans **⋯** sur un téléphone, a deux choix : **Select, Then Drag** (par défaut : tape pour sélectionner, puis fais glisser pour déplacer) ou **Long-Press, Then Drag** (appui long, puis glisser). Pour sélectionner plusieurs éléments au toucher, ouvre le menu d'un élément et choisis **Select Multiple** (sélection multiple), touche les autres, et appuie sur **Done** quand tu as fini. Le tactile n'a pas de touche Shift, donc utilise le bouton **1:1** dans Position pour un carré ou un cercle.
 
 ## Qui peut l'utiliser
 

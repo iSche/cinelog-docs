@@ -1,6 +1,6 @@
 ---
 title: Cronograma
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Monte o cronograma de filmagem como um quadro de tiras de cena: arraste cenas entre os dias, divida cenas em partes, gerencie elenco e locações por cena e exporte o cronograma em PDF."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -25,13 +25,13 @@ O Cronograma mostra toda a sua filmagem como um quadro de tiras de cena, uma lin
 </Card>
 
 <Card title="Tiras com as cores do quadro">
-  As tiras assumem automaticamente as cores clássicas do quadro a partir de INT/EXT e Dia/Noite, então uma olhada já diz que tipo de dia você montou. Se a sua produção usa outro conjunto, o menu Display deixa você escolher a cor de cada uma dessas categorias, e **Reset to default colors** (restaurar cores padrão) devolve as sete de uma vez.
+  As tiras assumem automaticamente as cores clássicas do quadro a partir de INT/EXT e Dia/Noite, então uma olhada já diz que tipo de dia você montou. Se a sua produção usa outro conjunto, o menu Display deixa você escolher as suas próprias cores, tanto para as tiras quanto para as quebras de dia e as mudanças de locação, e **Reset to default colors** (restaurar cores padrão) devolve as sete de uma vez.
 </Card>
 </CardGrid>
 
 ## O quadro
 
-**Schedule** fica na barra lateral, entre Storyboard e Call Sheets. No celular, ele está no sheet **More** (mais).
+**Schedule** fica na barra lateral, entre Storyboard e Call Sheets. No celular, ele está na barra inferior, entre os mesmos dois. Deslize a barra para o lado se você não o vir.
 
 O quadro é uma única lista contínua. No topo fica **Unscheduled**, que reúne toda cena que ainda não está em um dia. Abaixo vêm os dias de filmagem, cada um aberto por uma linha de cabeçalho que mostra o número do dia, sua contagem de cenas, o total estimado e a data de filmagem vinda da ordem do dia daquele dia.
 
@@ -41,7 +41,7 @@ Se o quadro está vazio, ele diz "No days scheduled yet. Assign shots to a produ
 
 ## A barra de ferramentas
 
-No desktop, a barra acima do quadro começa com **Undo** (desfazer) e **Redo** (refazer), depois **Script** (roteiro) e **Export** (exportar). **Add Banner** (adicionar banner), **Add Day** e **Display** (exibição) ficam na ponta direita.
+No desktop, a barra acima do quadro começa com **Undo** (desfazer) e **Redo** (refazer), depois **Script** (roteiro) e **Export** (exportar). **Add Banner** (adicionar banner), **Add Day** e **Display** (exibição) ficam na ponta direita. Enquanto um dia novo está aberto e ainda vazio, **Add Day** sai da barra. Ele volta assim que o dia tem uma tira ou você o descarta.
 
 No celular, a barra superior traz **Undo**, **Redo** e **Export**, depois um botão + que abre **Add** com **Add Day** e **Add Banner**, depois **Display Settings**. Enquanto um dia novo está aberto e ainda vazio, Add Day fica acinzentado com "A new day is already open" (um novo dia já está aberto). O painel do roteiro não existe no celular.
 
@@ -58,6 +58,8 @@ Pressione e segure uma tira e arraste. Onde você a solta é o que define o sign
 - Em Unscheduled, a cena sai do calendário. Nada é excluído. A cena, seus planos e todos os dados deles permanecem, então não há confirmação para clicar. Para trazê-la de volta, arraste-a para um dia, ou pressione **[Undo](/pt/undo)** (`Cmd / Ctrl + Z`) para devolvê-la ao lugar onde estava.
 - Uma cena em Unscheduled também pode simplesmente ser tocada: um sheet **Schedule on Day** (agendar no dia) lista os dias existentes mais um novo (como **New Day 4**), e você escolhe para onde ela vai.
 
+Uma cena precisa de pelo menos um plano antes de poder ir para um dia. Se você arrasta uma cena vazia para um dia, ou toca nela em Unscheduled, o CineLog diz "Scene 5 has no shots. Add a shot to put it on a day." (a cena 5 não tem planos, adicione um plano para colocá-la em um dia).
+
 Um dia que fica sem nenhuma tira desaparece, e os dias seguintes fecham o espaço.
 
 ## Partes de cena
@@ -68,27 +70,29 @@ Um dia que fica sem nenhuma tira desaparece, e os dias seguintes fecham o espaç
 
 Tocar na célula de **elenco** de uma tira abre um painel com uma chave para cada integrante numerado do elenco. Cada alternância salva na hora. Esse painel também é o único lugar para tirar alguém de uma cena, e a ordem do dia respeita isso: a seção Talent da ordem do dia de um dia é montada exatamente a partir desses dados, em ordem de número de elenco. Os números de elenco vêm de [Elenco e Equipe](/pt/castandcrew), normalmente criados pela [Análise Técnica do Roteiro](/pt/breakdown).
 
+Se a sua função pode editar Elenco e Equipe, o painel termina com **Add Person** (adicionar pessoa), para alguém que ainda não está no elenco. Escolha uma função de Talent, depois escolha uma pessoa ou crie uma nova e pressione **Add to Scene** (adicionar à cena). **Add Without a Person** (adicionar sem uma pessoa) cria a vaga numerada e a deixa em aberto. Nos dois casos, a nova vaga já vem ligada nesta cena. Ninguém recebe convite a partir daqui.
+
 Tocar na célula de **locação** abre o painel de locação: nome do set, endereço com autocompletar, observação, estacionamento e hospital mais próximo. Abaixo dos campos, **Use an existing location** (usar uma locação existente) lista os sets que você já nomeou, então dez cenas na mesma casa compartilham uma única entrada, e uma correção no endereço chega às dez. Os mesmos campos alimentam o bloco Locations da ordem do dia.
 
 Tocar em **START** ou **EST** edita o horário de início ou a duração estimada de uma cena, os mesmos valores que o cronograma da ordem do dia imprime. Os horários normalmente descem em cascata a partir da hora de apresentação do dia, então ambos mostram **Auto** até você fixar um, e um valor fixado tem um link **Reset to Auto** (voltar para Auto). Uma estimativa em **Auto** é de uma hora, ou a soma dos planos da cena naquele dia assim que eles tiverem tempos na coluna **Estimated Time** (tempo estimado) da decupagem, que vem desligada e é ligada em **Display**. Quando um horário de início fixado abaixo da cena deixa menos espaço do que os planos precisam, a estimativa fica vermelha e mostra quanto os planos somam. As exportações imprimem a duração que cabe. Um horário de início que você fixa e que cai antes de a linha acima terminar também fica vermelho, como na ordem do dia. O editor da estimativa mostra quanto os planos somam.
 
-No celular, cada editor de tira abre como um sheet com o nome da cena e do campo, como **Scene 3 · Estimate**. Os sheets de horário de início, estimativa e locação terminam em **Cancel** (cancelar) e **Save** (salvar), e nada muda até você tocar em **Save**. O sheet de elenco salva cada chave assim que você a vira.
+No celular, cada editor de tira abre como um sheet com o nome da cena e do campo, como **Scene 3 · Estimate**. Os sheets de horário de início, estimativa e locação terminam em **Cancel** (cancelar) e **Save** (salvar), e nada muda até você tocar em **Save**. O sheet de elenco salva cada chave assim que você a vira, e os sheets **Int/Ext** e **Time of Day** (período do dia) salvam e fecham assim que você escolhe um valor.
 
 ## Banners
 
 **Add Banner** coloca um evento de cronograma em um dia, como almoço, uma mudança de locação ou uma troca de equipamento. Os banners são os mesmos que você conhece da visualização Produção e da ordem do dia, e tocar em um abre o mesmo editor. Os banners vivem nos dias de filmagem, então não podem ser arrastados para Unscheduled.
 
-No celular, **Add Banner** primeiro pergunta qual dia. Tocar em um banner abre um sheet com o tipo, o título e a cor dele, que termina em **Cancel** e **Save**, com **Delete Banner** (excluir banner) ao lado do título. O horário de início dele abre em um sheet próprio, com o nome do banner, como **Lunch · Start Time**.
+No celular, **Add Banner** primeiro pergunta qual dia. Tocar em um banner abre um sheet com o tipo, o título e a cor dele, que termina em **Cancel** e **Save**, com **Delete Banner** (excluir banner) ao lado do título. O horário de início e a estimativa dele abrem em sheets próprios, com o nome do banner, como **Lunch · Start Time** e **Lunch · Estimate**, e também esperam por **Save**.
 
 ## Exportação
 
-**Export** na barra de ferramentas gera um PDF do quadro: um bloco de título com a identidade visual da sua produtora, depois as tiras de cada dia com elenco, páginas, início e estimativa, exatamente como o quadro as mostra. O diálogo oferece margens de página e um intervalo de dias. As cenas não agendadas ficam fora do PDF, porque tempo não agendado não é um fato do cronograma.
+**Export** na barra de ferramentas gera um PDF do quadro: um bloco de título com a identidade visual da sua produtora, depois as tiras de cada dia com elenco, páginas, início e estimativa, exatamente como o quadro as mostra. O diálogo oferece **Page Margins** (margens da página: **Compact**, **Normal** ou **Wide**, compacta, normal ou larga) e um intervalo de dias em **Days** (dias). As cenas não agendadas ficam fora do PDF, porque tempo não agendado não é um fato do cronograma.
 
 ## Exibição
 
 O menu **Display** traz o formato de hora (12h / 24h) e o formato de data, compartilhados com o resto do app. O botão **Script** abre o painel lateral do roteiro ao lado do quadro, o mesmo painel que a decupagem tem.
 
-Se a sua função pode editar o Cronograma, Display também traz **Strip Colors** (cores das tiras), onde você escolhe a cor de cada categoria de INT/EXT e Dia/Noite, e **Reset to default colors** as devolve. No celular, as mesmas configurações ficam em **Display Settings** na barra superior.
+Se a sua função pode editar o Cronograma, Display também traz **Strip Colors** (cores das tiras), com uma cor para cada uma de sete linhas: **INT Day** (interior dia), **EXT Day** (exterior dia), **INT Night** (interior noite), **EXT Night** (exterior noite), **Mixed** (misto), **Day break** (quebra de dia) e **Company Move** (mudança de locação). **Reset to default colors** devolve todas. No celular, as mesmas configurações ficam em **Display Settings** na barra superior.
 
 ## Se isso não estiver funcionando
 
@@ -96,6 +100,8 @@ Se a sua função pode editar o Cronograma, Display também traz **Strip Colors*
 
 *Vejo o quadro, mas não consigo arrastar nada.* Sua função pode ver o Cronograma, mas não editá-lo. Peça ao proprietário do projeto o direito de edição do Cronograma.
 
+*Uma cena não vai para um dia.* "Scene 5 has no shots. Add a shot to put it on a day." significa exatamente isso. Dê um plano à cena na Decupagem e depois agende-a.
+
 *Uma cena não se divide no quadro.* Isso é intencional. As tiras são cenas inteiras ou partes, então a divisão é feita na decupagem de cada dia, arrastando um plano para fora do bloco da cena. O quadro reflete isso imediatamente.
 
-*A célula de elenco mostra um + mas nenhuma pessoa.* Ainda não existe elenco numerado no projeto. Adicione números de elenco em Elenco e Equipe, ou rode a passagem de elenco da Análise Técnica para criar vagas de Talent numeradas.
+*O painel de elenco diz "Nobody is cast in this project yet."* (ninguém foi escalado neste projeto ainda). Ainda não existe elenco numerado. Pressione **Add Person** no painel se a sua função pode editar Elenco e Equipe, adicione pessoas em Elenco e Equipe, ou rode a passagem de elenco da Análise Técnica para criar vagas de Talent numeradas.

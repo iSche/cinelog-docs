@@ -1,6 +1,6 @@
 ---
 title: Ajustes de visualización
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Tamaño de fila, disposición de columnas, visibilidad y orden de las columnas, columnas personalizadas, formato de numeración de planos, relación de aspecto de PreVis, ancho del panel del guion, formato de fecha y colores de las filas de escena: todo lo que controla cómo se ve la lista de planos en pantalla."
 ---
 
@@ -8,18 +8,22 @@ Display Settings (ajustes de visualización) controla cómo se ve la lista de pl
 
 ## Abrir Display Settings
 
-En escritorio y tablet, haz clic en **Display** en el extremo derecho de la barra de la lista de planos, o pulsa `Shift + D`. Se abre un panel con tres grupos uno al lado del otro: los ajustes generales, **PreVis Aspect Ratio** (relación de aspecto de PreVis) y **Column Visibility** (visibilidad de columnas). Haz clic fuera, pulsa `Esc` o pulsa `Shift + D` otra vez para cerrarlo.
+En escritorio y tablet, haz clic en **Display** en el extremo derecho de la barra de la lista de planos, o pulsa `Shift + D`. Se abre un panel con dos grupos, **This List** (esta lista) encima de **Across the Project** (en todo el proyecto), y **Column Visibility** (visibilidad de columnas) al lado. En una ventana estrecha se apilan. Haz clic fuera, pulsa `Esc` o pulsa `Shift + D` otra vez para cerrarlo.
 
-![El panel Display de la Shot List, con los ajustes generales, PreVis Aspect Ratio y Column Visibility uno al lado del otro.](../../../_images/shot-list-display.jpg)
+![El panel Display de la Shot List, con This List encima de Across the Project, y Column Visibility al lado.](../../../_images/shot-list-display.jpg)
 
 En el teléfono, toca el icono de Display Settings (los deslizadores) en la barra de la app. Se abre un panel **Display** con los ajustes que tienen sentido en un teléfono. Consulta [En el teléfono](#en-el-teléfono) más abajo.
 
 Display Settings está disponible para quienes pueden editar la lista de planos. Consulta [Roles y acceso](/es/guides/roles-and-access).
 
-## Tamaño de fila y disposición de columnas
+## This List
 
-- **Size** (tamaño) fija la altura de la fila, de 30 a 200 px.
+Estos ajustes cambian solo la lista de planos:
+
+- **Row Size** (tamaño de fila) fija la altura de la fila, de 30 a 200 px.
 - **Columns Layout** (disposición de columnas) elige entre **Fit**, que ajusta las columnas a la ventana, y **Scroll**, que mantiene cada columna con su ancho y te deja desplazarte en horizontal para ver más. `Shift + L` cambia entre las dos sin abrir Display Settings.
+- **Script Width** (ancho del guion): qué parte de la ventana ocupa el panel del guion cuando está abierto, del 30% al 50%. El panel se abre con **Script** en la barra de la vista Lineal o con `Shift + S`.
+- **Script Auto-scroll** (desplazamiento automático del guion): si el panel del guion te sigue mientras te mueves por la lista.
 
 `Shift + M` cambia las filas entre compactas y expandidas. No tiene botón en el panel.
 
@@ -41,7 +45,15 @@ Las columnas personalizadas contienen texto libre. Una vez añadida, la columna 
 
 Para eliminar una columna personalizada, mantén pulsada su fila en Column Visibility y confirma **Delete Column?** (¿eliminar columna?).
 
-## Formato de numeración de planos
+## Across the Project
+
+Los ajustes de este grupo son compartidos: también los usan el Storyboard, el Guion AV y las exportaciones.
+
+### Relación de aspecto de PreVis
+
+**PreVis Aspect Ratio** (relación de aspecto de PreVis) fija la forma del encuadre de la columna PreVis: **Flexible**, o una de las relaciones fijas, como `16:9`.
+
+### Formato de numeración de planos
 
 Hay tres formatos en **Shot Numbers** (números de plano), cada uno con una muestra:
 
@@ -51,23 +63,13 @@ Hay tres formatos en **Shot Numbers** (números de plano), cada uno con una mues
 
 Son los mismos tres formatos que ofrecen los ajustes de visualización del Guion AV y del Storyboard, con los mismos nombres. El formato es una preferencia de visualización: cambia cómo se muestran los números sin alterar los planos en sí, así que puedes cambiar de formato con libertad y volver atrás en cualquier momento.
 
-## Relación de aspecto de PreVis
+### Formato de fecha
 
-**PreVis Aspect Ratio** fija la forma del encuadre de la columna PreVis: **Flexible**, o una de las relaciones fijas, como `16:9`. El Storyboard y el Guion AV usan el mismo ajuste.
+**Date Format** (formato de fecha) es `M/D/Y`, `D/M/Y` o `Y-M-D`. Este vale para toda la app: el mismo ajuste aparece en los menús Display de todo CineLog, y cambiarlo en un sitio lo cambia en todos, incluidos los PDF exportados que imprimen fechas.
 
-## Panel del guion, desplazamiento automático y fechas
+### Color de las filas de escena
 
-Hay tres filas más en el panel:
-
-- **Script Width** (ancho del guion): qué parte de la ventana ocupa el panel del guion cuando está abierto, del 30% al 50%. El panel se abre con **Script** en la barra de la vista Lineal o con `Shift + S`.
-- **Script Auto-scroll**: si el panel del guion te sigue mientras te mueves por la lista.
-- **Date Format** (formato de fecha): `M/D/Y`, `D/M/Y` o `Y-M-D`. Este vale para toda la app: el mismo ajuste aparece en los menús Display de todo CineLog, y cambiarlo en un sitio lo cambia en todos, incluidos los PDF exportados que imprimen fechas.
-
-## Colores de fila
-
-**Scene Rows** (filas de escena), dentro de **Row Colors** (colores de fila), fija el color con el que la lista de planos pinta los encabezados de escena. Una escena que tiene su propio color asignado desde la lista conserva ese.
-
-### Intensidades de color
+**Scene Rows Color** (color de las filas de escena) fija el color con el que la lista de planos pinta los encabezados de escena. Una escena que tiene su propio color asignado desde la lista conserva ese.
 
 Cada color del selector viene en tres intensidades, apiladas en una columna: una viva arriba, la base en el medio y una suave debajo. Bajar tocando por una columna te da el mismo color con menos intensidad, de modo que una fila que quieres que grite y otra que quieres que susurre pueden ser del mismo color en lugar de dos distintos.
 
@@ -75,7 +77,7 @@ Hay doce columnas, una por tono. El neutro Charcoal que ves en el Plan de Rodaje
 
 ## En el teléfono
 
-El panel **Display** del teléfono tiene **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format**, **Row Colors** y **Column Visibility**. La fila de cada columna personalizada dice "Custom Column - Long press to delete" (columna personalizada, mantén pulsado para eliminar), y una pulsación larga la elimina después de que confirmes. El tamaño de fila, la disposición de columnas y el panel del guion son ajustes de escritorio y tablet, y las columnas personalizadas nuevas se añaden desde el panel de escritorio o tablet.
+El panel **Display** del teléfono tiene **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format** y **Scene Rows Color** bajo **Across the Project**, y después **Column Visibility**. La fila de cada columna personalizada dice "Custom Column - Long press to delete" (columna personalizada, mantén pulsado para eliminar), y una pulsación larga la elimina después de que confirmes. El tamaño de fila, la disposición de columnas y el panel del guion son ajustes de escritorio y tablet, y las columnas personalizadas nuevas se añaden desde el panel de escritorio o tablet.
 
 ## Sincronización entre dispositivos
 

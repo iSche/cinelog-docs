@@ -1,7 +1,7 @@
 ---
 title: Call sheets
-lastUpdated: 2026-12-08
-description: "Daily call sheets in CineLog: header and call time, locations, schedule with time cascade, weather, auto-populated talent with statuses, sending with a message, confirmation tracking, PDF export."
+lastUpdated: 2026-12-26
+description: "Daily call sheets in CineLog: header and call time, locations, schedule with time cascade, weather, auto-populated talent with statuses, sending with a message now or at a set time, confirmation tracking, PDF export."
 ---
 
 A call sheet in CineLog is the per-day production plan: the schedule, the location, the people, the weather, and the message that goes out with the email. It's tightly coupled to the rest of the project. The schedule is the same data as the Production view for that day, and the people come straight from Cast & Crew.
@@ -14,12 +14,14 @@ Call sheets are day-based: one per production day. Each day with a call sheet ap
 
 The **Call Sheets** page shows a card per day. A production day from the Shot List that has no call sheet yet shows a **+ Create** card. **New Call Sheet** on the page's bar asks for a **Production Day Number**; on phone, the + in the top bar lists the days that have no call sheet yet, plus the next new day.
 
-When you create a new call sheet, CineLog seeds it from your previous days rather than starting blank:
+When you create a new call sheet, CineLog fills it in rather than starting blank. The cast and the location names come from the scenes scheduled that day. The rest comes from the call sheets you already have:
 
-- If a previous day used **the same location**, your new call sheet starts with that location's crew and addresses already filled in.
-- Otherwise, if you have **three or more previous call sheets** that share the same crew, those crew assignments carry over.
-- Otherwise, the call sheet **clones from the immediately preceding day**.
-- If none of those apply (first day of the project), you get a blank call sheet.
+- If another day's scenes share **the same location** and that day has a call sheet, the new one copies its locations, with their addresses, parking and hospital, and its crew.
+- Otherwise, if you have **three or more call sheets**, the crew who are on most of them carry over.
+- Otherwise, the crew come from **your most recent call sheet**, the one with the highest day number.
+- The **first call sheet** of a project has nothing to copy, so it starts with an 8:00 AM general call and the people in your Production departments as Key Crew. The Crew section is yours to fill.
+
+Crew who carry over keep their call times. The general call time is copied from your most recent call sheet, and the date is set to the day after that sheet's date. If the day's scenes have no cast yet, the talent carry over too, from the same sheet as the crew.
 
 You can change anything that was seeded; it's just a starting point.
 
@@ -29,9 +31,9 @@ On the free plan, a project can have call sheets for up to five days; days you a
 
 On desktop, the bar above a call sheet holds **Undo** and **Redo**, then **Export**, **Send** and **Confirmations**, with **Display** at the right end.
 
-On phone, the top bar reads "Day 3" with a back arrow, then **Undo**, **Redo**, **Export** and **Display Settings** as icons. The ⋯ menu holds **Send** and **Confirmations**. A small floating button near the bottom of the screen names the day you're on; tap it to pick another day.
+On phone, the top bar reads "Day 3" with a back arrow, then **Undo**, **Redo**, **Export** and **Display Settings** as icons. The ⋯ menu holds **Send** and **Confirmations**. While a send is scheduled, the menu entry reads like the desktop button ("Scheduled at 6:00 PM"), and a chip with the same words sits under the top bar; tap it to open the scheduled sends. A small floating button near the bottom of the screen names the day you're on; tap it to pick another day.
 
-**Send**, **Display** and the Undo buttons appear only if your role lets you edit call sheets. With view access you can open a call sheet, export it and see Confirmations.
+**Send**, **Display** and the Undo buttons appear only if your role lets you edit call sheets. With view access you can open a call sheet, export it and see Confirmations. While a send is scheduled, being sent or has just failed, you also see the Send button, which opens the list of [scheduled sends](#send-later) to read, not to change.
 
 ### Undo
 
@@ -136,13 +138,13 @@ Five distinct sections, each with its own role and layout. People come from the 
 
 ### Key Crew (header row)
 
-A quick-reference list in the header's second row showing the day's key roles (Director, DP, 1st AD, Producer, etc.) with names and phone numbers. Up to about six slots. Click the edit button to pick which roles appear.
+A quick-reference list in the header's second row showing the day's key roles (Director, DP, 1st AD, Producer, etc.) with names and phone numbers. On desktop, click the list to switch people on or off.
 
 ### Talent
 
-Three-column table: **NAME**, **ROLE**, **CALL**. A new call sheet fills this section for you: it reads which cast are in the scenes scheduled that day, in cast-number order. That's the far end of the pipeline that starts in the [Script Breakdown](/breakdown): tag the cast once, and each day's sheet calls exactly the people its scenes need. Take someone off a scene and they come off that day's sheet.
+Three-column table: **NAME**, **ROLE**, **CALL**. A new call sheet fills this section for you: it reads which cast are in the scenes scheduled that day, in cast-number order. That's the far end of the pipeline that starts in the [Script Breakdown](/breakdown): tag the cast once, and each day's sheet calls exactly the people its scenes need. The list is read when the sheet is created; a later change to a scene's cast doesn't change a sheet you already have.
 
-Cast numbers come from the slot in [Cast & Crew](/castandcrew) and are read live, so renumbering the cast updates every sheet. A slot with no actor booked yet prints **TBD**, with the character it stands for carried on the role, like "PRINCIPAL - JOHN".
+Cast numbers come from the slot in [Cast & Crew](/castandcrew) and are read live, so renumbering the cast updates every sheet. A slot with no actor booked yet prints **TBD** as the name and its character as the role, like "JOHN". If the slot has no character either, the role is its tier, like "PRINCIPAL". In the Send dialog the same slot reads "TBD (JOHN)".
 
 You can still add people by hand, and once a sheet exists its order is yours. CineLog seeds new sheets in cast-number order but never rearranges a sheet you've touched. Click any row to add notes, set a call time, or set a status. Long-press a row to reorder.
 
@@ -176,6 +178,8 @@ Each person controls their own profile picture from their Account screen. The pr
 
 On your own Account screen, tapping your avatar gives you **Change photo**, **Reposition** and **Remove**. Reposition reopens the cropper on the original photo you uploaded rather than on the small version the app draws, so you can reframe the same picture as many times as you like without it getting softer each pass.
 
+Besides JPEG and PNG, a profile picture or company logo can be a TIFF, BMP or HEIC file: CineLog converts it on your device before it uploads. HEIC works on iPhone, iPad, Mac and Android, and in Safari; anywhere else, export it as JPEG or PNG first.
+
 For contacts who haven't joined CineLog yet (you've added them to Cast & Crew but they haven't accepted the invite), the initials avatar is the only option. Once they sign in and upload their own picture, it shows everywhere they're referenced, including past call sheets they were on.
 
 Turn **Profile Pictures** off in Display if you want all-initials avatars regardless.
@@ -197,11 +201,29 @@ When the call sheet is ready, **Send** on the bar (in the ⋯ menu on phone) ope
 1. **Recipients.** A list grouped into Talent, Crew, Extras and Clients & Agency, sorted by department and role. Each row shows the person's role and their time, like "Call 7:00 AM", or "General Call" for someone who comes at the general call time; the time follows your 12h / 24h setting. Everyone who has both a call time on the sheet and an email is ticked to start with. Above the list, "N of M selected" with **Select All** and **Unselect All**, and a tick box on each section header does the whole section.
 
    Before you send, the dialog tells you who can be emailed. Someone with no email in Cast & Crew is listed greyed out with "No email" and can't be ticked, and a line under the count says how many can be emailed, like "2 of 3 can be emailed." If nobody on the sheet has an email, the dialog says "Add an email in Cast & Crew to send them the call sheet." with a link to Cast & Crew. **Next** stays off until at least one person with an email is ticked.
-2. **Add a Message.** An optional message for this send, with **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** and **Clear Formatting**. Text Color offers eight swatches: White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage and Parchment. Insert Image takes a picture up to 1 MB, which shows in the email body. **Back** returns to the list, and **Send to N** sends.
+2. **Add a Message.** An optional message for this send, with **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** and **Clear Formatting**. Text Color offers eight swatches: White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage and Parchment. Insert Image takes a picture up to 1 MB, which shows in the email body. **Back** returns to the list, **Send to N** sends now, and **Send Later** sets a time for it (see [Send later](#send-later)).
 
 The message is the same for every recipient; for individual instructions use per-person notes above.
 
 On the free plan, a project can send call sheets three times; each press of **Send to N** counts once. See [What the free plan includes](/guides/free-plan).
+
+### Send later
+
+A call sheet can go out by itself at a time you pick, such as the evening before the shoot. Sending later is on paid plans, and the sheet needs a production date.
+
+In the second step of the Send dialog, press **Send Later** instead of **Send to N**. The **Send Later** page asks for:
+
+- **When**: a **Date** and a **Time**, at least 15 minutes from now and no later than the end of the production date. It suggests 6:00 PM the day before the shoot while that's still ahead.
+- **Time Zone**: the clock that time is on. It's filled in from the shoot location when you picked its address from the suggestions, and otherwise from your device. Tap it to search for another by city or region. If your own clock reads differently, a line under the time says so, like "6:00 PM in Los Angeles is 3:00 AM on Dec 19 for you."
+- **Send To**: **The N people you picked** (those of them still on the call sheet then), or **Everyone on the call sheet** (whoever is on it when it goes out, people added before then included).
+
+Press **Schedule Send** to set it. The call sheet goes out as it stands at that time, so edits you make before then are included. The message goes out as you wrote it. When it goes out, or if it can't, CineLog emails the person who set it.
+
+While a send is waiting, the **Send** button says when: "Scheduled at 6:00 PM" for today, "Scheduled Dec 26, 6:00 PM" for another day, with "+2" at the end if two more are waiting. It reads "Sending now" while the emails go out, and "Send failed" if one didn't, until you open it.
+
+Pressing the button then opens **Scheduled Sends**, the list of what's waiting and what went out or failed in the last day. Each waiting send has **Change Time**, **Send Now** and **Cancel Send**, and **Show Message** if you wrote one (**Hide Message** closes it). **New Send** takes you to the usual steps. A call sheet can have up to 10 sends waiting at once.
+
+Setting, changing or cancelling a scheduled send needs a connection. Once it's set, your device doesn't have to be on. If the workspace is on the free plan when the time comes, the send doesn't go out.
 
 ### What recipients receive
 
@@ -214,7 +236,7 @@ Each recipient gets:
 
 ### Confirmations page
 
-**Confirmations** on the bar (in the ⋯ menu on phone) opens the list of who's been sent the call sheet. Recipients are grouped by **send batch**: each send creates a new batch, so re-sending after edits keeps the full history. Each batch header shows an "N / M confirmed" tally.
+**Confirmations** on the bar (in the ⋯ menu on phone) opens the list of who's been sent the call sheet. Recipients are grouped by **send batch**: each send creates a new batch, so re-sending after edits keeps the full history. Each batch header shows an "N / M confirmed" tally, and a batch from a scheduled send carries a **Scheduled** tag.
 
 Each recipient row shows:
 
@@ -251,15 +273,15 @@ International scripts (Arabic, Hebrew, Devanagari, CJK, Thai) render correctly v
 
 ## Permissions
 
-What you can do with call sheets follows your role on the project. With view access you can open call sheets, export them and see Confirmations. With edit access you can also change the schedule, the people and the locations, change Display, and send. Picking a company is part of editing; creating or editing a company is the owner's. See [Roles and access](/guides/roles-and-access).
+What you can do with call sheets follows your role on the project. With view access you can open call sheets, export them, see Confirmations and read the list of scheduled sends. With edit access you can also change the schedule, the people and the locations, change Display, and send. Picking a company is part of editing; creating or editing a company is the owner's. See [Roles and access](/guides/roles-and-access).
 
 ## Offline behavior
 
-Editing call sheets works offline. Changes save on the device and sync when you reconnect, like everything else in CineLog. **Sending** needs a connection (it's an outbound email). **Export** works offline.
+Editing call sheets works offline. Changes save on the device and sync when you reconnect, like everything else in CineLog. **Sending** needs a connection (it's an outbound email), and so does setting or changing a scheduled send. **Export** works offline.
 
 ## If this isn't working
 
-*"My new call sheet pre-filled itself with stuff I didn't ask for."* That's the seeding. CineLog copies from a matching previous call sheet (same location → same crew + locations, otherwise the immediately preceding day) so you don't start from a blank sheet every day. Edit or clear whatever you don't want, or press **Undo**.
+*"My new call sheet pre-filled itself with stuff I didn't ask for."* That's the seeding. CineLog takes the cast from the day's scenes and copies the crew from your earlier call sheets (a day at the same location if there is one), so you don't start from a blank sheet every day. Edit or clear whatever you don't want, or press **Undo**.
 
 *"I can't add a sixth day."* The free plan allows call sheets for five days per project. See [What the free plan includes](/guides/free-plan).
 
@@ -273,10 +295,14 @@ Editing call sheets works offline. Changes save on the device and sync when you 
 
 *"Someone isn't ticked in Send Call Sheet."* People start ticked only if they have a call time on the sheet and an email. A greyed-out row with "No email" has no address in Cast & Crew; add one there and open Send again.
 
+*"I can't schedule a send."* The page or the **Schedule Send** button says why. The sheet needs a production date that hasn't passed, and the time must be at least 15 minutes away and no later than the end of that date. With 10 sends already waiting, cancel one first. Send Later is on paid plans; on the free plan it opens the upgrade window.
+
+*"The Send button says Send failed."* Press it: the entry in **Scheduled Sends** says why. The usual reasons are that the production date was removed or moved to before the send, the workspace is on the free plan, the person who set it can no longer edit call sheets, or nobody it was set for is still on the sheet with an email. Fix that, then send again with **New Send**.
+
 *"A crew member says they didn't get the call sheet."* Open Confirmations for that day and find their row. **Delivered** or **Opened** means it left CineLog and was accepted by their mail provider; the issue is on their side (spam folder, mailbox rules, deleted by accident). **Spam** means they or their mail app marked it as spam. **Bounced** or **Failed** means the email never reached them; check the address in Cast & Crew and re-send. **Queued** means it's still on the way; give it a minute.
 
 *"The confirmed count isn't going up."* Confirmation needs the recipient to open the link in the email. Delivery alone isn't enough.
 
 *"My message image didn't upload."* The picture must be 1 MB or smaller.
 
-*"Display isn't on my call sheet bar."* Display, Send and Undo show only to people who can edit call sheets.
+*"Display isn't on my call sheet bar."* Display, Send and Undo show only to people who can edit call sheets. With view access you see the Send button only while it has a scheduled send to report.

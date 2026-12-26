@@ -1,6 +1,6 @@
 ---
 title: Esplora Media
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "La libreria media del tuo workspace: i file appartengono al workspace e ogni progetto usa ciò che gli serve. Cartelle, selezione, il visualizzatore, dove viene usato un file, eliminazione, ripristino e condivisione."
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -27,16 +27,18 @@ Su un computer o un tablet le cartelle sono un pannello a sinistra. **Folders** 
 **Upload** (carica) sulla barra degli strumenti apre un menu:
 
 - **Upload Files** sceglie dei file dal tuo dispositivo.
-- **Upload Folder** sceglie una cartella e carica ogni immagine, video, file audio e PDF al suo interno, sottocartelle comprese. Tutto il resto viene saltato. Non è offerto nel browser.
-- **Find on /refs** cerca nella libreria di fotogrammi di film [/refs](https://therefs.org) e aggiunge quelli che scegli. Vedi [Frame di Riferimento](/it/referenceframes).
+- **Upload Folder** sceglie una cartella e carica ogni file di un tipo accettato al suo interno, sottocartelle comprese. Tutto il resto viene saltato. Non è offerto nel browser.
+- **Find on /refs** cerca nella libreria di fotogrammi di film [/refs](https://therefs.org) e aggiunge quelli che scegli. Compare quando il tuo ruolo include /refs. Vedi [Frame di Riferimento](/it/referenceframes).
 
-Su telefono, il pulsante di caricamento chiede **Files**, **Photo Library** (libreria foto) o **Find on /refs**. **Photo Library** importa le immagini alla dimensione con cui la fotocamera le ha create.
+Esplora Media accetta immagini (JPG, JPEG, PNG, GIF, WebP, HEIC), video (MP4, MOV, AVI, MKV), audio (WAV, MP3) e PDF.
 
-I nuovi file arrivano nella cartella che hai aperta. Se non puoi aggiungere file a quella cartella, Upload è in grigio e il suo tooltip dice perché.
+Su telefono, il pulsante di caricamento chiede **Files**, **Photo Library** (libreria foto) o, se il tuo ruolo include /refs, **Find on /refs**. **Photo Library** importa le immagini alla dimensione con cui la fotocamera le ha create.
+
+I nuovi file arrivano nella cartella che hai aperta. Se non puoi aggiungere file a quella cartella, Upload è in grigio e il suo tooltip dice perché. Se puoi caricare in un progetto ma non modificarne i media, puoi aggiungere file alla cartella del progetto ma non alle sue sottocartelle.
 
 I caricamenti girano in background, quindi puoi continuare a lavorare mentre procedono. Un file il cui caricamento è stato interrotto da una connessione persa viene caricato di nuovo la prossima volta che sei online o apri l'app. Ogni file porta due piccoli segni nell'angolo: uno è luminoso quando il file è su questo dispositivo (**Available offline**), l'altro quando è archiviato nel cloud (**Synced to cloud**).
 
-Il pulsante **Storage** (spazio di archiviazione) sulla barra degli strumenti mostra quanto contiene la cartella sullo schermo e, per il proprietario del workspace, quanto dello spazio di archiviazione del workspace è usato. Ogni file conta nello spazio di archiviazione del workspace, che è di 50 MB nel piano gratuito e di 3 GB, 20 GB o 60 GB nei piani Filmmaker, Production Company e Studio, e una volta pieno i nuovi caricamenti vengono rifiutati finché non liberi spazio o fai l'upgrade (vedi [Cosa include il piano gratuito](/it/guides/free-plan)).
+Il pulsante **Storage** (spazio di archiviazione) sulla barra degli strumenti mostra quanto contiene la cartella sullo schermo e, per il proprietario del workspace, quanto dello spazio di archiviazione del workspace è usato. Ogni file conta nello spazio di archiviazione del workspace, che è di 50 MB nel piano gratuito e di 3 GB, 20 GB o 60 GB nei piani Filmmaker, Production Company e Studio, e una volta pieno i nuovi caricamenti vengono rifiutati finché non liberi spazio o fai l'upgrade (vedi [Cosa include il piano gratuito](/it/guides/free-plan)). Un singolo file oltre i 5 GB viene rifiutato, e ogni caricamento ha 10 minuti per finire, quindi un video lungo su una connessione lenta potrebbe dover essere prima ridotto.
 
 ## Cartelle
 
@@ -54,7 +56,7 @@ Con un mouse o un trackpad, trascina un file su un riquadro di cartella o su una
 
 Su uno schermo touch, seleziona i file e premi **Move to folder** sulla barra di selezione (**Move to Folder** su telefono). Si apre un elenco di cartelle. Quelle che non possono accogliere i file sono attenuate, con il motivo al passaggio del puntatore. Scegline una e premi **Move**. Le cartelle si spostano negli stessi modi.
 
-Rilasciare un file sulla cartella di un altro progetto lo aggiunge a quel progetto e lo lascia dov'era: un file non viene mai spostato fuori da un progetto, solo aggiunto ad altri. Il proprietario del workspace può farlo per qualsiasi progetto. Gli altri membri possono farlo per il progetto che hanno aperto.
+Rilasciare un file sulla cartella di un altro progetto lo aggiunge a quel progetto e lo lascia dov'era: un file non viene mai spostato fuori da un progetto, solo aggiunto ad altri. Il proprietario del workspace può farlo per qualsiasi progetto. Gli altri membri possono farlo per il progetto che hanno aperto, se possono modificarne i media.
 
 ## Selezionare
 
@@ -76,17 +78,17 @@ Come si comporta una pressione dipende da ciò con cui premi, non dal dispositiv
 
 **Con la tastiera**, una volta che hai cliccato nella griglia: i tasti freccia selezionano il file o la cartella successivi, `Shift` con una freccia estende la selezione, `Cmd / Ctrl + A` seleziona tutto nella cartella, `Enter` o `Space` aprono, e `Esc` cancella. Questi tasti si possono cambiare: vedi [Modificare le scorciatoie da tastiera](/it/guides/keyboard-shortcuts).
 
-Con qualcosa di selezionato, la barra degli strumenti diventa la barra di selezione: **Delete Selected (N)**, **Remove from project (N)**, **Move to folder (N)**, **Share (1)** per un singolo file della libreria (il proprietario, nella vista Workspace), **Download Selected (N)**, **Select All** e **Unselect All**. Ognuno compare solo dove ti è permesso farlo. Il clic destro su un file apre le stesse azioni come menu: **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** e **Delete**.
+Con qualcosa di selezionato, la barra degli strumenti diventa la barra di selezione: **Delete Selected (N)**, **Remove from project (N)**, **Move to folder (N)**, **Share (1)** per un singolo file della libreria (il proprietario, nella vista Workspace), **Download Selected (N)**, **Select All** e **Unselect All**. Ognuno compare solo dove ti è permesso farlo. Su telefono la barra ha **Move to Folder**, **Share**, **Download Selected** e Delete, senza i conteggi e senza Remove from project: premi Delete lì e scegli **Remove from this project** (rimuovi da questo progetto). Il clic destro su un file apre le stesse azioni come menu: **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** e **Delete**.
 
 **Download** salva i file su un computer e apre il foglio di condivisione su telefono o tablet. Nel browser, scarica un file alla volta.
 
 ## Il visualizzatore
 
-Aprire un file lo mostra a schermo intero, con il resto della cartella intorno. **Previous** e **Next** ai lati, o i tasti freccia, passano da uno all'altro. **Close**, `Esc` o un tocco fuori dall'immagine fanno uscire. Video, file audio e PDF mostrano l'icona del loro tipo e qui non vengono riprodotti.
+Aprire un file lo mostra a schermo intero, con il resto della cartella intorno. **Previous** e **Next** ai lati, o i tasti freccia, passano da uno all'altro. **Close**, `Esc` o un tocco fuori dall'immagine fanno uscire. Video, file audio e PDF mostrano l'icona del loro tipo con **No preview available** (nessuna anteprima disponibile) e qui non si aprono né vengono riprodotti.
 
 I pulsanti nell'angolo in alto a destra agiscono sul file sullo schermo: **Info**, **Share**, **Download**, **Move to Folder**, poi **Delete** un po' in disparte. Ognuno compare solo dove ti è permesso usarlo.
 
-**Info** elenca il nome del file, **Type**, **Size**, quando è stato **Uploaded**, **Uploaded By** e **Used In** (usato in): ogni progetto che usa il file e cosa al suo interno lo usa, come "Rooftop: 2 shots, 1 pitch deck". In una finestra larga è un pannello accanto all'immagine che resta aperto mentre passi da un file all'altro. Su telefono è uno sheet.
+**Info** elenca il nome del file, **Type**, **Size**, **Dimensions** (dimensioni) per un'immagine, quando è stato **Uploaded**, **Uploaded By** (i tuoi caricamenti mostrano il tuo nome, o "You" se non sei nei contatti del workspace) e **Used In** (usato in): ogni progetto che usa il file e cosa al suo interno lo usa, come "Rooftop: 2 shots, 1 pitch deck". In una finestra larga è un pannello accanto all'immagine che resta aperto mentre passi da un file all'altro. Su telefono è uno sheet.
 
 ![Un'immagine aperta nel visualizzatore del Media Explorer, con il pannello Info che mostra Type, Size, Uploaded, Uploaded By e Used In.](../_images/media-explorer-info.jpg)
 
@@ -98,18 +100,20 @@ Prima di fare pulizia, controlla cosa sta facendo un file.
 - **Info** nel visualizzatore elenca ogni progetto e cosa usa lì il file.
 - **Display**, poi il filtro **Used In**, restringe la griglia: **This project only** (solo questo progetto), **Also elsewhere** (anche altrove) oppure **Unattached** (non collegati) per i file che non sono su nessuna inquadratura, slide o altro elemento in nessun progetto.
 
-**Display** contiene anche l'ordinamento (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), i filtri **Type** e **Status**, **Include Subfolders** (includi sottocartelle), l'**Aspect Ratio** dei riquadri e il **Date Format**. Su telefono, Display è un pulsante sulla barra.
+**Display** contiene anche l'ordinamento (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), i filtri **Type** e **Status**, **Include Subfolders** (includi sottocartelle), l'**Aspect Ratio** dei riquadri e il **Date Format**. **Grid** (griglia) imposta quanti riquadri stanno in una riga, da 2 a 5, o fino a 8 in una finestra larga. **My Files** (i miei file) mostra i tuoi file personali, come la tua foto del profilo, al posto delle cartelle. Su telefono, Display è un pulsante sulla barra, senza lo slider Grid.
 
 ## Eliminare
 
 Seleziona i file e premi **Delete Selected (N)**, oppure premi `Delete`. Dentro un progetto, CineLog chiede cosa intendi:
 
-- **Remove from this project** (rimuovi da questo progetto) toglie i file da questo progetto. Restano nella libreria e ovunque altro siano usati.
+- **Remove from this project** toglie i file da questo progetto. Restano nella libreria e ovunque altro siano usati.
 - **Delete file everywhere** (o **Delete files everywhere**, elimina ovunque) li elimina da ogni progetto, oggetto e slide in cui sono usati.
 
-Per il proprietario del workspace, e per chiunque abbia accesso in modifica alla libreria, la finestra elenca anche sotto **Used In** dove viene usato ogni file, così puoi vedere cosa porterebbe via un'eliminazione prima di premere. **Remove from project (N)** sulla barra di selezione apre la stessa finestra con Remove già scelto.
+La finestra si apre su **Remove from this project** ogni volta che puoi rimuovere i file, qualunque pulsante tu abbia premuto. Per eliminarli, scegli la seconda opzione.
 
-Gli altri membri possono eliminare un file ovunque solo finché nessun altro progetto lo usa e non è archiviato in una cartella del workspace. Altrimenti la scelta è in grigio con il motivo, come "used in 1 other project", e la strada è **Remove from this project**. Nella vista Workspace fuori da ogni progetto, non c'è un progetto da cui rimuovere, quindi lì un'eliminazione è sempre un'eliminazione ovunque.
+Per il proprietario del workspace, e per chiunque abbia accesso in modifica alla libreria, la finestra elenca anche sotto **Used In** dove viene usato ogni file, così puoi vedere cosa porterebbe via un'eliminazione prima di premere. **Remove from project (N)** sulla barra di selezione apre la stessa finestra.
+
+Gli altri membri possono eliminare un file ovunque solo finché nessun altro progetto lo usa e non è archiviato in una cartella del workspace. Altrimenti la scelta è in grigio con il motivo ("used in 1 other project", "filed in the workspace library" o "you may not delete it"), e la strada è **Remove from this project**. Nella vista Workspace fuori da ogni progetto, non c'è un progetto da cui rimuovere, quindi lì un'eliminazione è sempre un'eliminazione ovunque.
 
 ### Recuperare un file
 

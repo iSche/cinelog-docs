@@ -1,6 +1,6 @@
 ---
 title: Popolamento automatico (Populate Shot List)
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Costruisci una prima stesura della lista delle inquadrature dalla tua sceneggiatura: le scene dalle intestazioni e, per ogni scena, un master, le inquadrature che la sceneggiatura richiede, la copertura per i personaggi che parlano e primi piani dove qualcuno guarda qualcosa. Scegli quante con Shot Density, poi unisci o sostituisci."
 ---
 
@@ -13,7 +13,7 @@ Populate Shot List legge la tua sceneggiatura e scrive per te una prima stesura 
 Populate Shot List si trova nella pagina dello Spoglio, perché legge la stessa sceneggiatura dello Spoglio.
 
 - **Desktop e tablet:** nell'Editor di Sceneggiatura, clicca su **Breakdown** (spoglio) nella barra superiore. Nella barra dello Spoglio, clicca su **Populate Shot List** (popola la lista delle inquadrature), accanto a Export.
-- **Telefono:** apri lo Spoglio dallo sheet **More** (altro), oppure dall'icona Breakdown nella barra dell'app dell'Editor di Sceneggiatura. **Populate Shot List** è un'icona nella barra dell'app dello Spoglio.
+- **Telefono:** apri lo Spoglio dalla barra inferiore, oppure dall'icona Breakdown nella barra dell'app dell'Editor di Sceneggiatura. **Populate Shot List** è un'icona nella barra dell'app dello Spoglio.
 
 La prima volta che apri lo Spoglio, CineLog chiede di bloccare i tuoi numeri di scena. Il blocco impedisce al numero di una scena di spostarsi quando si aggiungono o si tagliano scene, ed è questo che permette alla lista delle inquadrature, allo Spoglio e agli ordini del giorno di essere d'accordo su "scena 12". La pagina [Spoglio](/it/breakdown) e [Blocco e revisioni](/it/guides/script-lock-and-revisions) lo spiegano.
 
@@ -49,7 +49,7 @@ Clicca su **Populate** per costruire. Quando Replace eliminerebbe qualcosa, il p
 
 ## Unire o sostituire
 
-**Merge With Existing** aggiunge solo le scene della sceneggiatura che la tua lista delle inquadrature non ha ancora, abbinate per numero di scena. Le scene che hai già mantengono le loro inquadrature. Se una di esse ha ancora la location vuota, oppure un momento della giornata o un INT/EXT predefiniti, l'intestazione della sceneggiatura li compila. Tutto ciò che hai impostato tu resta. Quando ogni scena della sceneggiatura è già nella tua lista, Merge è disattivato: "Nothing to merge, the shot list already has 12 scenes".
+**Merge With Existing** aggiunge solo le scene della sceneggiatura che la tua lista delle inquadrature non ha ancora, abbinate per numero di scena, e mette ogni nuova scena nel punto della lista che spetta al suo numero. Le scene che hai già mantengono le loro inquadrature. Se una di esse ha ancora la location vuota, oppure un momento della giornata o un INT/EXT predefiniti, l'intestazione della sceneggiatura li compila. Tutto ciò che hai impostato tu resta. Quando ogni scena della sceneggiatura è già nella tua lista, Merge è disattivato: "Nothing to merge, the shot list already has 12 scenes".
 
 **Replace Existing** elimina ogni scena e inquadratura della lista delle inquadrature, comprese quelle che hai aggiunto a mano, e ricostruisce la lista dalla sceneggiatura. Se la tua lista ha scene che la sceneggiatura non ha, un avviso le nomina prima che tu cominci, per esempio "Scene 14 is in the shot list but not in the script. Replace deletes it and its shots."
 
@@ -74,7 +74,14 @@ Le inquadrature finite vengono messe nell'ordine della sceneggiatura. Le parente
 
 ## Scene con numeri con lettera
 
-In una sceneggiatura con i numeri di scena bloccati, una scena aggiunta dopo riceve un numero con lettera come 12A. La lista delle inquadrature numera le scene solo con numeri interi, quindi Populate salta quelle scene e lo dice prima che tu cominci: "Scene 12A has a letter number and will not be added." Alla fine, un messaggio le nomina di nuovo. Aggiungi le loro inquadrature a mano con **New Shot**.
+In una sceneggiatura con i numeri di scena bloccati, una scena aggiunta dopo riceve un numero con lettera come 12A. La lista delle inquadrature numera le scene solo con numeri interi, quindi Populate salta quelle scene e lo dice prima che tu cominci: "Scene 12A has a letter number and will not be added. The shot list numbers scenes with whole numbers only." Alla fine, un messaggio le nomina di nuovo. Aggiungi le loro inquadrature a mano con **New Shot**, sotto un numero intero.
+
+Lo stesso avviso nomina le scene lasciate fuori per un altro motivo:
+
+- Il numero non è uno che la lista delle inquadrature sa leggere.
+- È più lungo di 8 caratteri.
+- È superiore a 999.999, il numero di scena più alto.
+- È uguale a quello di un'altra scena: "The shot list holds each scene number once." (la lista delle inquadrature contiene ogni numero di scena una volta sola).
 
 ## Annulla
 

@@ -1,6 +1,6 @@
 ---
 title: Visualização Linear vs Visualização Produção
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Duas visualizações dos mesmos planos: ordem do roteiro e ordem do dia de filmagem. Cobre a troca de visualização, a regra de divisão de cena parcial, a seleção com escopo de cena, os banners, como as duas visualizações se atualizam, como excluir difere entre elas e a exportação em PDF."
 ---
 
@@ -26,7 +26,7 @@ Na visualização Produção você reorganiza os planos por dia de filmagem. Na 
 
 É assim que o cronograma mostra "filmamos a primeira metade da cena 14 de manhã e o resto depois do almoço". Pode parecer um bug na primeira vez que acontece. Não é.
 
-Para filmar parte de uma cena em outro dia, dê a esses planos o outro dia no campo Day. A cena então aparece nos dois dias, com os planos que cada dia tem.
+Para filmar parte de uma cena em outro dia, dê a esses planos o outro dia no campo Day. A cena então aparece nos dois dias, com os planos que cada dia tem. Se a cena já está em partes naquele dia, os planos entram na última parte.
 
 ## Selecionar na visualização Produção
 
@@ -51,12 +51,12 @@ Na visualização Produção, selecione o cabeçalho da cena: isso seleciona o b
 
 Os banners são linhas que não são planos e que marcam intervalos de refeição, mudanças de locação, fins de diária ou outros marcos do cronograma. Cada banner tem um tipo (Lunch, Crew Call, Company Move e outros), um título e uma cor. Eles existem apenas na visualização Produção.
 
-- **Adicionar um banner.** No desktop e no tablet, clique em **New Banner** (novo banner) na barra: o banner cai no meio das linhas que estão na tela. `Cmd / Ctrl + N` adiciona um no fim do dia. No celular, toque em `+` na barra do app para abrir **New Banner**, defina o tipo, o título e a cor, e toque em **Add Banner** (adicionar banner). Ele vai para o topo do dia. Você também pode usar **Add Banner** (`+`) no cronograma da ordem do dia, que adiciona um banner ao topo do mesmo dia de produção.
+- **Adicionar um banner.** No desktop e no tablet, clique em **New Banner** (novo banner) na barra: o banner cai no meio das linhas que estão na tela, ou acima do cabeçalho de cena se esse ponto fica logo abaixo de um. `Cmd / Ctrl + N` adiciona um no fim do dia. No celular, toque em `+` na barra do app para abrir **New Banner**, defina o tipo, o título e a cor, e toque em **Add Banner** (adicionar banner). Ele vai para o topo do dia, e uma mensagem avisa isso. Você também pode usar **Add Banner** (`+`) no cronograma da ordem do dia, que adiciona um banner ao topo do mesmo dia de produção.
 - **Editar um banner.** No desktop e no tablet, clique nele para mudar o tipo, o título e a cor. No celular, dê um toque duplo nele, ou deslize-o para a esquerda e toque no lápis. O sheet **Banner** termina em **Cancel** (cancelar) e **Save** (salvar).
 - **Mover um banner.** A mesma mecânica de arrastar dos planos.
 - **Excluir um banner.** No desktop, clique nele e use o botão **Delete Banner** (excluir banner) no editor. No desktop e no tablet você também pode selecioná-lo e pressionar `Delete` / `Backspace` (`Delete` / `Fwd Del` no Mac). No celular, deslize-o para a esquerda e toque na lixeira, ou use o ícone de lixeira no topo do sheet **Banner**.
 
-Inserir um banner no meio de uma cena divide a cena no banner: os planos acima ficam sob o cabeçalho original, e os planos abaixo recebem um novo cabeçalho inserido acima deles. Excluir um banner que está entre duas partes da mesma cena junta as duas de volta em uma só.
+Inserir um banner no meio de uma cena divide a cena no banner: os planos acima ficam sob o cabeçalho original, e os planos abaixo recebem um novo cabeçalho inserido acima deles. Quando uma alteração deixa duas partes de uma cena uma ao lado da outra, elas se juntam de volta em uma só. Isso acontece quando você exclui o banner que está entre elas, pelo editor dele ou em uma seleção, e quando você tira dali o que quer que estivesse entre elas.
 
 ## Sincronização entre visualizações
 
@@ -71,7 +71,7 @@ As edições aparecem na hora nas duas visualizações, mas as duas se atualizam
 
 Isto confunde quem está começando:
 
-- **Excluir na Linear** remove o plano do projeto por completo. Ele some de todos os dias de Produção também. A confirmação diz isso: "Delete this shot from every list and production day?" (excluir este plano de todas as listas e dias de produção?).
+- **Excluir na Linear** remove o plano do projeto por completo. Ele some de todos os dias de Produção também. A confirmação, com um título como "Delete Shot 1A?" (excluir o plano 1A?), diz que ele sai de todas as listas e de todos os dias de produção.
 - **Excluir na Produção** remove o plano apenas do cronograma daquele dia. O plano continua existindo na Linear e pode ser reagendado depois.
 
 Então "excluir na Linear" significa *remover*, e "excluir na Produção" significa *desagendar*.
@@ -97,4 +97,4 @@ Todo PDF de decupagem, storyboard, Roteiro AV e cronograma imprime no cabeçalho
 
 *"Excluí um plano na Produção, mas ele voltou."* Você o está vendo na Linear, onde ele ainda existe. Excluir na Produção significa desagendar, não remover.
 
-*"Meu banner excluiu um cabeçalho de cena quando eu o removi."* Quando um banner está entre duas partes da mesma cena e você exclui o banner, as partes se juntam de volta. O cabeçalho que você via era o da segunda parte. Isso é esperado.
+*"Meu banner excluiu um cabeçalho de cena quando eu o removi."* Quando um banner está entre duas partes da mesma cena e você remove o banner, as partes se juntam de volta. O cabeçalho que você via era o da segunda parte. Isso é esperado.

@@ -1,6 +1,6 @@
 ---
 title: Presentar y compartir
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Muestra un pitch deck a pantalla completa con Present, expórtalo en PDF con enlaces que funcionan, envía un enlace que se abre en cualquier navegador con comentarios y un código de acceso, responde a los comentarios y oculta diapositivas de los tres."
 ---
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -48,51 +48,59 @@ No hay transiciones entre diapositivas. Las diapositivas ocultas se saltan (cons
 6. **Guarda el archivo.** Lleva el nombre del deck. En un ordenador eliges dónde guardarlo, en un teléfono se abre el panel de compartir, y en el navegador se descarga.
 </Steps>
 
+Cuando las diapositivas que exportas contienen un fotograma de [/refs](/es/referenceframes), el diálogo muestra además un aviso: los fotogramas son solo para referencia, investigación, estudio y educación, así que comparte el deck en privado con tu equipo, tu cliente o tu agencia, nunca en un sitio público.
+
 Qué hay en el PDF:
 
 - Una página por diapositiva, con la forma propia del deck. El texto sigue siendo texto real que se puede seleccionar y copiar.
 - **Los enlaces funcionan.** Las palabras con enlace y las imágenes con enlace abren sus enlaces desde un visor de PDF, y un vídeo es su póster con un botón de reproducción que abre el vídeo.
 - Las fuentes salen como en la diapositiva, con algunas excepciones de las que el diálogo te avisa antes de exportar: las fuentes de color pierden sus colores, y escrituras como la árabe, la hebrea, las índicas y la tailandesa no se componen correctamente en un PDF.
+- **Fotogramas de referencia.** Si las diapositivas exportadas contienen fotogramas de /refs, el PDF termina con una página adicional, **Reference frames** (fotogramas de referencia). Dice que los fotogramas pertenecen a los titulares de sus derechos y que no se deben publicar ni redistribuir, y después acredita cada uno: la diapositiva en la que está, el título y el año, el director y el director de fotografía, en la medida en que /refs tiene esos datos.
 
 Si una imagen no se pudo cargar, queda como una caja gris, y un mensaje tras la exportación te dice cuántas.
 
 ## Compartir un enlace
 
-Un enlace compartido abre el deck en cualquier navegador. Las personas a quienes lo envías no necesitan una cuenta de CineLog.
+Un enlace compartido abre el deck en cualquier navegador. Las personas a quienes lo envías necesitan el enlace y su código, pero no una cuenta de CineLog.
 
-![El diálogo Share Deck con el enlace del deck, Allow Comments, Require a Code y Revoke Link.](../../../_images/deck-share.jpg)
+![El diálogo Share Deck con el enlace del deck y Copy Link, su código y Copy Code, Allow Comments y Revoke Link.](../../../_images/deck-share.jpg)
 
 <Steps>
 1. **Pulsa Share.** Es el icono de compartir de la barra, después de Export (en un teléfono, **⋯** y después **Share**). Se abre el diálogo **Share Deck**.
 2. **Pulsa Create Link.** El enlace aparece con **Copy Link** (copiar enlace) al lado. En iPhone, iPad y Android hay además un botón de compartir para tus apps de mensajería.
 3. **Decide sobre los comentarios.** **Allow Comments** (permitir comentarios) empieza activado. Con él activado, las personas que tienen el enlace pueden leer los comentarios del deck, incluidos los de tu equipo, y añadir los suyos. Desactívalo para un enlace que solo muestre las diapositivas.
-4. **Decide sobre el código.** Activa **Require a Code** (exigir un código) y el enlace pide un código corto antes de abrir el deck. **Copy Code** (copiar código) lo copia.
+4. **Copia el código.** Cada enlace tiene un código corto, que aparece bajo **Code** (código), y lo pide antes de abrir el deck. **Copy Code** (copiar código) lo copia.
 5. **Envía el enlace.** Envía el código por separado, en otro mensaje o en otra app, para que el enlace solo no baste.
 6. **Pulsa Done.** Cada cambio se guarda en el momento en que lo haces.
 </Steps>
 
-Cambiar más tarde Allow Comments o Require a Code mantiene el mismo enlace, así que un enlace que ya has enviado sigue funcionando con los ajustes nuevos. El diálogo también muestra cuántas veces se ha abierto el enlace ("Opened 4 times", con la última fecha), o "Not opened yet".
+Cambiar más tarde Allow Comments mantiene el mismo enlace y el mismo código, así que un enlace que ya has enviado sigue funcionando con el ajuste nuevo. El diálogo también muestra cuántas veces se ha abierto el enlace ("Opened 4 times", con la última fecha), o "Not opened yet".
 
-**El código** cambia 24 horas después de su primer uso. Un navegador recuerda un código que ha aceptado durante aproximadamente una hora, así que recargar la página no lo pide otra vez. Cuando alguien necesite el código nuevo, abre **Share Deck** de nuevo: el diálogo muestra el actual, listo para copiar.
+**El código** cambia 7 días después de su primer uso. Un navegador recuerda un código que ha aceptado durante aproximadamente una hora, así que recargar la página no lo pide otra vez. Cuando alguien necesite el código nuevo, abre **Share Deck** de nuevo: el diálogo muestra el actual, listo para copiar.
 
-**Revocar.** **Revoke Link** (revocar enlace) pregunta primero, y después hace que el enlace deje de funcionar para todos los que lo tienen, de inmediato. Eso no se puede deshacer: **Create Link** (crear enlace) crea después un enlace nuevo con una dirección distinta, que tendrías que enviar otra vez.
+**Revocar.** **Revoke Link** (revocar enlace) pregunta primero, y después hace que el enlace deje de funcionar para todos los que lo tienen, de inmediato. Eso no se puede deshacer: **Create Link** (crear enlace) crea después un enlace nuevo con una dirección distinta y un código nuevo, que tendrías que enviar otra vez.
 
 **Ediciones después de compartir.** El enlace siempre abre el deck tal como está ahora. Los cambios que haces después de enviarlo aparecen la próxima vez que se abre o se recarga la página.
+
+**Fotogramas de /refs.** Cuando las diapositivas del enlace contienen un fotograma de [/refs](/es/referenceframes), el diálogo muestra el mismo aviso que Export PDF: comparte el deck en privado, nunca en un sitio público.
 
 Crear y cambiar el enlace necesita conexión. Sin conexión, el diálogo dice "Sharing needs a connection." con **Try Again** (intentar de nuevo).
 
 ### Qué ven las personas que tienen el enlace
 
-La página muestra arriba el nombre del proyecto y el título del deck, con el recuento de diapositivas, **Present**, y **Comments** (comentarios) cuando el enlace permite comentarios. Debajo están la diapositiva, con botones de anterior y siguiente, y una tira de miniaturas.
+El enlace se abre en una pantalla de código. Dice "This is a private page." y, debajo, "This deck was shared with a specific person. If the link and code were not sent to you, please do not enter the code and close this page." Las personas a quienes lo enviaste escriben el código y pulsan **Open deck** (abrir deck).
+
+La página del deck muestra arriba el nombre del proyecto y el título del deck, con el recuento de diapositivas, **Present**, y **Comments** (comentarios) cuando el enlace permite comentarios. Debajo están la diapositiva, con botones de anterior y siguiente, y una tira de miniaturas.
 
 - **Pasar las diapositivas:** los botones, las miniaturas, o las teclas de flecha, `Page Up`, `Page Down`, `Home` y `End`. Añadir `#3` al final del enlace lo abre en la diapositiva 3.
 - **Presentar:** **Present**, o `F`, muestra el deck a pantalla completa con las mismas teclas que en la app. En un teléfono sujeto en vertical, sugiere girarlo a horizontal.
 - **Los vídeos** se reproducen en la propia página al hacer clic. **Los enlaces** se abren en una pestaña nueva.
 - **Los comentarios,** cuando están permitidos: las personas que tienen el enlace leen los comentarios de cada diapositiva y los del deck en conjunto, escriben un comentario nuevo en la diapositiva que están viendo, y responden a cualquier comentario. No pueden resolver ni eliminar comentarios, y no pueden empezar un comentario sobre el deck entero. Los miembros de tu equipo aparecen con su nombre.
+- **Los fotogramas de referencia,** cuando las diapositivas contienen fotogramas de /refs: la pantalla de código añade "This deck contains reference frames. Do not publish or redistribute.", y una sección **Reference frames** bajo el deck acredita cada fotograma, como hace la última página del PDF.
 
 Las personas que tienen el enlace no pueden cambiar nada, y no hay descarga: si necesitan un archivo, envíales el PDF.
 
-Si el enlace necesita un código, primero ven "Enter the access code you were given to view this deck." Un código equivocado dice "That code was not accepted. Check it and try again." Uno caducado dice "This code has expired. Ask the sender for a new one." Un enlace revocado dice "This link is not available."
+En la pantalla de código, un código equivocado dice "That code was not accepted. Check it and try again." Un código caducado dice "This code has expired. Ask the sender for a new one." Un enlace revocado dice "This link is not available."
 
 ## Leer y responder comentarios
 
@@ -122,7 +130,7 @@ Hide Slide mantiene una diapositiva en el deck y la deja fuera de todo lo que en
 
 - Pulsa **Slide Settings** (ajustes de la diapositiva, el botón redondo sobre la esquina superior derecha de la diapositiva) y activa **Hide Slide** (ocultar diapositiva). La línea de debajo dice "Left out of the shared link, Present and PDF export".
 - Haz clic derecho en la diapositiva en la lista de diapositivas (pulsa **Slides** para abrirla) y elige **Hide Slide**. Con varias diapositivas seleccionadas, las oculta todas.
-- En un teléfono, abre **All Slides** desde la tira de diapositivas, después el **⋯** de la diapositiva y después **Hide Slide**.
+- En un teléfono, abre **All Slides** desde la tira de diapositivas, después el **⋯** de la diapositiva y después **Hide Slide**. Ahí se hace de una en una: **Select** (seleccionar) en All Slides solo ofrece **Duplicate** (duplicar) y **Delete** (eliminar).
 
 **De qué queda fuera una diapositiva oculta:**
 
@@ -140,7 +148,7 @@ Hide Slide mantiene una diapositiva en el deck y la deja fuera de todo lo que en
 
 *"Mi espectador no puede comentar."* **Allow Comments** está desactivado para el enlace, o el comentario estaba en una diapositiva que has ocultado después.
 
-*"El código ya no funciona."* Cambia 24 horas después de su primer uso. Abre Share Deck y copia el actual.
+*"El código ya no funciona."* Cambia 7 días después de su primer uso. Abre Share Deck y copia el actual.
 
 *"Falta una diapositiva en mi PDF."* Está oculta. Marca **Include hidden slides**, o muestra la diapositiva de nuevo.
 

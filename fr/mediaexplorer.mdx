@@ -1,6 +1,6 @@
 ---
 title: Explorateur de Médias
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "La bibliothèque de médias de ton espace de travail : les fichiers appartiennent à l'espace de travail et chaque projet utilise ce dont il a besoin. Dossiers, sélection, visionneuse, où un fichier est utilisé, suppression, restauration et partage."
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -27,16 +27,18 @@ Sur un ordinateur ou une tablette, les dossiers sont un panneau à gauche. **Fol
 **Upload** (téléverser) sur la barre d'outils ouvre un menu :
 
 - **Upload Files** choisit des fichiers sur ton appareil.
-- **Upload Folder** choisit un dossier et téléverse chaque image, vidéo, fichier audio et PDF qu'il contient, sous-dossiers compris. Tout le reste est ignoré. Il n'est pas proposé dans le navigateur.
-- **Find on /refs** cherche dans la bibliothèque d'images de films [/refs](https://therefs.org) et ajoute celles que tu choisis. Voir [Images de Référence](/fr/referenceframes).
+- **Upload Folder** choisit un dossier et téléverse chaque fichier d'un type accepté qu'il contient, sous-dossiers compris. Tout le reste est ignoré. Il n'est pas proposé dans le navigateur.
+- **Find on /refs** cherche dans la bibliothèque d'images de films [/refs](https://therefs.org) et ajoute celles que tu choisis. Il s'affiche quand ton rôle comprend /refs. Voir [Images de Référence](/fr/referenceframes).
 
-Sur un téléphone, le bouton de téléversement demande **Files**, **Photo Library** (photothèque) ou **Find on /refs**. **Photo Library** fait entrer les photos à la taille où l'appareil photo les a prises.
+L'Explorateur de Médias accepte les images (JPG, JPEG, PNG, GIF, WebP, HEIC), la vidéo (MP4, MOV, AVI, MKV), l'audio (WAV, MP3) et le PDF.
 
-Les nouveaux fichiers arrivent dans le dossier que tu as ouvert. Si tu ne peux pas ajouter de fichiers à ce dossier, Upload est grisé et son infobulle dit pourquoi.
+Sur un téléphone, le bouton de téléversement demande **Files**, **Photo Library** (photothèque) ou, si ton rôle comprend /refs, **Find on /refs**. **Photo Library** fait entrer les photos à la taille où l'appareil photo les a prises.
+
+Les nouveaux fichiers arrivent dans le dossier que tu as ouvert. Si tu ne peux pas ajouter de fichiers à ce dossier, Upload est grisé et son infobulle dit pourquoi. Si tu peux téléverser dans un projet sans pouvoir en modifier les médias, tu peux ajouter des fichiers au dossier du projet mais pas à ses sous-dossiers.
 
 Les téléversements tournent en arrière-plan, donc tu peux continuer à travailler pendant qu'ils se font. Un fichier dont le téléversement a été coupé par une perte de connexion repart la prochaine fois que tu es en ligne ou que tu ouvres l'application. Chaque fichier porte deux petites marques dans son coin : l'une est claire quand le fichier est sur cet appareil (**Available offline**), l'autre quand il est stocké dans le cloud (**Synced to cloud**).
 
-Le bouton **Storage** (stockage) de la barre d'outils montre combien contient le dossier à l'écran et, pour le propriétaire de l'espace de travail, quelle part du stockage de l'espace de travail est utilisée. Chaque fichier compte dans le stockage de l'espace de travail, qui est de 50 Mo avec le forfait gratuit et de 3 Go, 20 Go ou 60 Go avec les forfaits Filmmaker, Production Company et Studio, et une fois qu'il est plein les nouveaux téléversements sont refusés jusqu'à ce que tu libères de l'espace ou changes de forfait (voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan)).
+Le bouton **Storage** (stockage) de la barre d'outils montre combien contient le dossier à l'écran et, pour le propriétaire de l'espace de travail, quelle part du stockage de l'espace de travail est utilisée. Chaque fichier compte dans le stockage de l'espace de travail, qui est de 50 Mo avec le forfait gratuit et de 3 Go, 20 Go ou 60 Go avec les forfaits Filmmaker, Production Company et Studio, et une fois qu'il est plein les nouveaux téléversements sont refusés jusqu'à ce que tu libères de l'espace ou changes de forfait (voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan)). Un fichier de plus de 5 Go est refusé, et chaque téléversement a 10 minutes pour se terminer, donc une longue vidéo sur une connexion lente devra peut-être d'abord être allégée.
 
 ## Dossiers
 
@@ -54,7 +56,7 @@ Avec une souris ou un trackpad, fais glisser un fichier sur une tuile de dossier
 
 Sur un écran tactile, sélectionne les fichiers et appuie sur **Move to folder** (déplacer vers un dossier) dans la barre de sélection (**Move to Folder** sur un téléphone). Une liste de dossiers s'ouvre. Ceux qui ne peuvent pas recevoir les fichiers sont atténués, avec la raison au survol. Choisis-en un et appuie sur **Move** (déplacer). Les dossiers se déplacent de la même façon.
 
-Déposer un fichier sur le dossier d'un autre projet l'ajoute à ce projet et le laisse où il était : un fichier n'est jamais sorti d'un projet, seulement ajouté à d'autres. Le propriétaire de l'espace de travail peut le faire pour n'importe quel projet. Les autres membres peuvent le faire pour le projet qu'ils ont ouvert.
+Déposer un fichier sur le dossier d'un autre projet l'ajoute à ce projet et le laisse où il était : un fichier n'est jamais sorti d'un projet, seulement ajouté à d'autres. Le propriétaire de l'espace de travail peut le faire pour n'importe quel projet. Les autres membres peuvent le faire pour le projet qu'ils ont ouvert, s'ils peuvent en modifier les médias.
 
 ## Sélectionner
 
@@ -76,17 +78,17 @@ La façon dont un appui se comporte dépend de ce avec quoi tu appuies, pas de l
 
 **Avec le clavier**, une fois que tu as cliqué dans la grille : les touches fléchées sélectionnent le fichier ou le dossier suivant, `Shift` avec une flèche agrandit la sélection, `Cmd / Ctrl + A` sélectionne tout dans le dossier, `Enter` ou `Space` ouvre, et `Esc` efface. Ces touches peuvent être changées : voir [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts).
 
-Quand quelque chose est sélectionné, la barre d'outils devient la barre de sélection : **Delete Selected (N)** (supprimer la sélection), **Remove from project (N)** (retirer du projet), **Move to folder (N)**, **Share (1)** pour un fichier de la bibliothèque (le propriétaire, dans la vue Workspace), **Download Selected (N)** (télécharger la sélection), **Select All** et **Unselect All**. Chacun ne s'affiche que là où tu as le droit de le faire. Un clic droit sur un fichier ouvre les mêmes actions sous forme de menu : **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** et **Delete**.
+Quand quelque chose est sélectionné, la barre d'outils devient la barre de sélection : **Delete Selected (N)** (supprimer la sélection), **Remove from project (N)** (retirer du projet), **Move to folder (N)**, **Share (1)** pour un fichier de la bibliothèque (le propriétaire, dans la vue Workspace), **Download Selected (N)** (télécharger la sélection), **Select All** et **Unselect All**. Chacun ne s'affiche que là où tu as le droit de le faire. Sur un téléphone, la barre contient **Move to Folder**, **Share**, **Download Selected** et Delete, sans les décomptes et sans Remove from project ; appuies-y sur Delete et choisis **Remove from this project** (retirer de ce projet). Un clic droit sur un fichier ouvre les mêmes actions sous forme de menu : **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** et **Delete**.
 
 **Download** enregistre les fichiers sur un ordinateur et ouvre le panneau de partage sur un téléphone ou une tablette. Dans le navigateur, télécharge un fichier à la fois.
 
 ## La visionneuse
 
-Ouvrir un fichier l'affiche en plein écran, avec le reste du dossier autour. **Previous** et **Next** sur les côtés, ou les touches fléchées, passent de l'un à l'autre. **Close**, `Esc` ou un tap en dehors de l'image quitte. Les vidéos, les fichiers audio et les PDF affichent l'icône de leur type et ne sont pas lus ici.
+Ouvrir un fichier l'affiche en plein écran, avec le reste du dossier autour. **Previous** et **Next** sur les côtés, ou les touches fléchées, passent de l'un à l'autre. **Close**, `Esc` ou un tap en dehors de l'image quitte. Les vidéos, les fichiers audio et les PDF affichent l'icône de leur type avec **No preview available** (aucun aperçu disponible) et ne s'ouvrent pas et ne sont pas lus ici.
 
 Les boutons du coin supérieur droit agissent sur le fichier à l'écran : **Info**, **Share**, **Download**, **Move to Folder**, puis **Delete** un peu à l'écart. Chacun ne s'affiche que là où tu as le droit de t'en servir.
 
-**Info** liste le nom du fichier, **Type**, **Size** (taille), quand il a été **Uploaded** (téléversé), **Uploaded By** (téléversé par) et **Used In** (utilisé dans) : chaque projet qui utilise le fichier et ce qui l'y utilise, comme "Rooftop: 2 shots, 1 pitch deck". Sur une fenêtre large, c'est un panneau à côté de l'image qui reste ouvert quand tu passes d'un fichier à l'autre. Sur un téléphone, c'est un panneau du bas.
+**Info** liste le nom du fichier, **Type**, **Size** (taille), **Dimensions** pour une image, quand il a été **Uploaded** (téléversé), **Uploaded By** (téléversé par ; tes propres téléversements affichent ton nom, ou "You" si tu n'es pas dans les contacts de l'espace de travail) et **Used In** (utilisé dans) : chaque projet qui utilise le fichier et ce qui l'y utilise, comme "Rooftop: 2 shots, 1 pitch deck". Sur une fenêtre large, c'est un panneau à côté de l'image qui reste ouvert quand tu passes d'un fichier à l'autre. Sur un téléphone, c'est un panneau du bas.
 
 ![Une image ouverte dans la visionneuse du Media Explorer, avec le panneau Info qui affiche Type, Size, Uploaded, Uploaded By et Used In.](../_images/media-explorer-info.jpg)
 
@@ -98,7 +100,7 @@ Avant de faire le ménage, vérifie ce que fait un fichier.
 - **Info** dans la visionneuse liste chaque projet et ce qui y utilise le fichier.
 - **Display** (affichage), puis le filtre **Used In**, réduit la grille : **This project only** (ce projet seulement), **Also elsewhere** (aussi ailleurs), ou **Unattached** (non rattaché) pour les fichiers qui ne sont sur aucun plan, aucune diapositive ni aucun autre élément dans aucun projet.
 
-**Display** contient aussi le tri (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), les filtres **Type** et **Status**, **Include Subfolders** (inclure les sous-dossiers), l'**Aspect Ratio** des tuiles et le **Date Format**. Sur un téléphone, Display est un bouton sur la barre.
+**Display** contient aussi le tri (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), les filtres **Type** et **Status**, **Include Subfolders** (inclure les sous-dossiers), l'**Aspect Ratio** des tuiles et le **Date Format**. **Grid** (grille) règle le nombre de tuiles par rangée, de 2 à 5, ou jusqu'à 8 dans une fenêtre large. **My Files** (mes fichiers) affiche tes propres fichiers personnels, comme ta photo de profil, à la place des dossiers. Sur un téléphone, Display est un bouton sur la barre, sans le curseur Grid.
 
 ## Supprimer
 
@@ -107,9 +109,11 @@ Sélectionne les fichiers et appuie sur **Delete Selected (N)**, ou appuie sur `
 - **Remove from this project** (retirer de ce projet) sort les fichiers de ce projet. Ils restent dans la bibliothèque et partout ailleurs où ils sont utilisés.
 - **Delete file everywhere** (supprimer le fichier partout ; ou **Delete files everywhere**) les supprime de chaque projet, objet et diapositive où ils sont utilisés.
 
-Pour le propriétaire de l'espace de travail, et pour toute personne qui a l'accès en modification à la bibliothèque, la boîte de dialogue liste aussi sous **Used In** où chaque fichier est utilisé, pour que tu voies ce qu'une suppression enlèverait avant d'appuyer. **Remove from project (N)** dans la barre de sélection ouvre la même boîte de dialogue avec Remove déjà choisi.
+La boîte de dialogue s'ouvre sur **Remove from this project** dès que tu peux retirer les fichiers, quel que soit le bouton sur lequel tu as appuyé. Pour les supprimer, choisis la deuxième option.
 
-Les autres membres ne peuvent supprimer un fichier partout que tant qu'aucun autre projet ne l'utilise et qu'il n'est pas rangé dans un dossier de l'espace de travail. Sinon, le choix est grisé avec la raison, comme "used in 1 other project", et **Remove from this project** est la solution. Dans la vue Workspace, en dehors de tout projet, il n'y a pas de projet d'où retirer, donc une suppression y est toujours une suppression partout.
+Pour le propriétaire de l'espace de travail, et pour toute personne qui a l'accès en modification à la bibliothèque, la boîte de dialogue liste aussi sous **Used In** où chaque fichier est utilisé, pour que tu voies ce qu'une suppression enlèverait avant d'appuyer. **Remove from project (N)** dans la barre de sélection ouvre la même boîte de dialogue.
+
+Les autres membres ne peuvent supprimer un fichier partout que tant qu'aucun autre projet ne l'utilise et qu'il n'est pas rangé dans un dossier de l'espace de travail. Sinon, le choix est grisé avec la raison ("used in 1 other project", "filed in the workspace library" ou "you may not delete it"), et **Remove from this project** est la solution. Dans la vue Workspace, en dehors de tout projet, il n'y a pas de projet d'où retirer, donc une suppression y est toujours une suppression partout.
 
 ### Récupérer un fichier
 

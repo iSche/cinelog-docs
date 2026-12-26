@@ -1,6 +1,6 @@
 ---
 title: Storyboards
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Visual planning tools to help you map out scenes and visualize your creative vision."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
@@ -25,7 +25,7 @@ The CineLog Storyboard feature is a visual extension of your Linear Shot List. I
 </Card>
 
 <Card title="Customizable Presentation">
-  Using the Display Settings, deeply customize how panels render. In Grid mode, explicitly adjust the column count (1 to 10 up). In Linear mode, define the exact panel width. You can also adjust the spacing between panels globally.
+  Using the Display Settings, deeply customize how panels render. In Grid mode, explicitly adjust the column count (1 to 10 up). In Linear mode, define the exact panel width, from 200 to 800 px. You can also adjust the spacing between panels.
 </Card>
 </CardGrid>
 
@@ -40,6 +40,8 @@ Tap the image area of an empty panel. CineLog asks where the picture comes from,
 - **Choose from Media Library** opens the shot's PreVis dialog on its **Library** tab, with your whole workspace library. Pick pictures from any project or folder and press **Choose**.
 - **Upload from Computer** opens your device's picker (it says Phone, Tablet or Device to match what you're on). The pictures upload to that shot and appear in the project's [Media Explorer](/mediaexplorer).
 - **Find on /refs** searches the [/refs](https://therefs.org) library of film frames, and the frames you add become the shot's pictures. See [Reference frames](/referenceframes).
+
+A TIFF or BMP picture works too: CineLog converts it on your device to JPEG, or to PNG if it has transparency, before it uploads. HEIC photos are converted to JPEG the same way on iPhone, iPad, Android 9 or later, and in Safari.
 
 A picture is one file in your library, so the same one can be on several shots, and in other projects, without a second upload.
 
@@ -59,11 +61,28 @@ The first image in a panel's order is the cover shown in Grid view and included 
 
 #### Linear View (Desktop/Tablet)
 
-A horizontal timeline. You can adjust the zoom to see ~2 large panels or ~4 smaller panels on screen. Linear is for reviewing the sequence — drag reordering is done in Grid view, not here.
+A horizontal timeline. **Size** in Display sets how wide each panel is, so you can fill the screen with a couple of large panels or fit more small ones. Linear is for reviewing the sequence — drag reordering is done in Grid view, not here.
 
 #### Scene / Grid View
 
 Opens a vertical grid (up to 10 columns) of your whole project's shots, grouped by scene with markers between scenes. This provides an excellent high-level overview of your coverage, and it's where reordering happens — long-press a card and drag it, dropping it into another scene's section to move it there. The reorder applies to the underlying shots, so shot letters update to match.
+
+#### The script beside the grid
+
+On a computer or a tablet, **Script** on the Grid view's bar opens the script in a panel to the left of the shots. Press it again to close the panel. With **Script Auto-scroll** on, the script follows the scene you've scrolled to in the grid. **Script Width** sets the panel's share of the window, from 30% to 50%. Both settings are in **Display**.
+
+### Adding a Shot
+
+**New Shot** on the bar, or `Cmd / Ctrl + N`, adds a shot to the scene named in the middle of the bar. On a phone it's the **Add New Shot** icon at the top. You need Edit on the Shot List, which the Storyboard shares; without it, New Shot isn't shown.
+
+### Display Settings
+
+**Display** on the bar, or `Shift + D`, opens the settings in two groups:
+
+- **This Storyboard**: **Columns** (1 to 10) in Grid view or **Size** (200 to 800 px) in Linear view, **Spacing**, and in Grid view **Script Width** and **Script Auto-scroll**.
+- **Across the Project**: **PreVis Aspect Ratio**, **Shot Numbers** and **Date Format**. The [Shot List](/shotlist), the [AV Script](/avscript) and exports use the same three, so a change here changes them there too.
+
+A phone has the Across the Project settings only, with the Shot List's row colors and column visibility on the same sheet. Like New Shot, Display is for people with Edit on the Shot List.
 
 ## Pro-Tips & Platform Specifics
 
@@ -77,8 +96,8 @@ On phones, all tappable fields require a **double-tap** to edit to prevent accid
 
 ### PreVis Aspect Ratios
 
-Storyboard views automatically render your images in their true user-selected aspect ratio, including tall vertical formats like 9:16 without cropping.
+Storyboard views automatically render your images in their true user-selected aspect ratio, including tall vertical formats like 9:16 without cropping. The ratio is set once for the project, not per storyboard.
 
 ### Professional PDF Export
 
-Generate clean, production-ready PDF sheets directly from your storyboard views. **Export** on the bar, or `Cmd / Ctrl + P`, opens **Export Storyboard**, with controls for aspect ratio, image fit, columns per page, page orientation, scene range, and spacing. Every panel renders its image together with its shot metadata.
+Generate clean, production-ready PDF sheets directly from your storyboard views. **Export** on the bar, or `Cmd / Ctrl + P`, opens **Export Storyboard**, with controls for aspect ratio, image fit, columns per page, page orientation, scene range, and spacing. Every panel renders its image together with its shot metadata. A picture that can't be read is left out, and the rest of the storyboard still exports. On the Free plan, the page headers carry the CineLog logo; on a paid plan they don't.

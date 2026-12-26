@@ -1,6 +1,6 @@
 ---
 title: Impostazioni di visualizzazione
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Dimensione delle righe, layout delle colonne, visibilità e ordine delle colonne, colonne personalizzate, formato di numerazione delle inquadrature, proporzioni del PreVis, larghezza del riquadro della sceneggiatura, formato della data e colori delle righe di scena: tutto ciò che controlla l'aspetto della lista delle inquadrature sullo schermo."
 ---
 
@@ -8,18 +8,22 @@ Le Impostazioni di visualizzazione (Display Settings) controllano l'aspetto dell
 
 ## Aprire le Impostazioni di visualizzazione
 
-Su desktop e tablet, clicca su **Display** all'estremità destra della barra della lista delle inquadrature, oppure premi `Shift + D`. Si apre un pannello con tre gruppi affiancati: le impostazioni generali, **PreVis Aspect Ratio** (proporzioni del PreVis) e **Column Visibility** (visibilità delle colonne). Clicca all'esterno, premi `Esc` o premi di nuovo `Shift + D` per chiuderlo.
+Su desktop e tablet, clicca su **Display** all'estremità destra della barra della lista delle inquadrature, oppure premi `Shift + D`. Si apre un pannello con due gruppi, **This List** (questa lista) sopra **Across the Project** (in tutto il progetto), e **Column Visibility** (visibilità delle colonne) accanto. In una finestra stretta si impilano. Clicca all'esterno, premi `Esc` o premi di nuovo `Shift + D` per chiuderlo.
 
-![Il pannello Display della Shot List, con le impostazioni generali, PreVis Aspect Ratio e Column Visibility affiancati.](../../../_images/shot-list-display.jpg)
+![Il pannello Display della Shot List, con This List sopra Across the Project e Column Visibility accanto.](../../../_images/shot-list-display.jpg)
 
 Sul telefono, tocca l'icona Display Settings (i cursori) nella barra dell'app. Si apre uno sheet **Display** con le impostazioni che hanno senso su un telefono. Vedi [Sul telefono](#sul-telefono) più sotto.
 
 Le Impostazioni di visualizzazione ci sono per chi può modificare la lista delle inquadrature. Vedi [Ruoli e accesso](/it/guides/roles-and-access).
 
-## Dimensione delle righe e layout delle colonne
+## This List
 
-- **Size** imposta l'altezza delle righe, da 30 a 200 px.
+Queste impostazioni cambiano solo la lista delle inquadrature:
+
+- **Row Size** (dimensione delle righe) imposta l'altezza delle righe, da 30 a 200 px.
 - **Columns Layout** sceglie tra **Fit**, che adatta le colonne alla finestra, e **Scroll**, che mantiene ogni colonna alla sua larghezza e ti lascia scorrere in orizzontale per vederne altre. `Shift + L` passa dall'uno all'altro senza aprire le Impostazioni di visualizzazione.
+- **Script Width** (larghezza della sceneggiatura): quanta parte della finestra occupa il riquadro della sceneggiatura quando è aperto, dal 30% al 50%. Il riquadro si apre con **Script** nella barra della vista Lineare o con `Shift + S`.
+- **Script Auto-scroll** (scorrimento automatico): se il riquadro della sceneggiatura ti segue mentre ti sposti nella lista.
 
 `Shift + M` fa passare le righe da compatte a espanse. Non ha un pulsante nel pannello.
 
@@ -41,7 +45,15 @@ Le colonne personalizzate contengono testo libero. Una volta aggiunta, la colonn
 
 Per eliminare una colonna personalizzata, tieni premuta la sua riga in Column Visibility e conferma **Delete Column?**.
 
-## Formato di numerazione delle inquadrature
+## Across the Project
+
+Le impostazioni di questo gruppo sono condivise: le usano anche lo Storyboard, lo Script AV e le esportazioni.
+
+### Proporzioni del PreVis
+
+**PreVis Aspect Ratio** (proporzioni del PreVis) imposta la forma del riquadro per la colonna PreVis: **Flexible**, oppure una delle proporzioni fisse come `16:9`.
+
+### Formato di numerazione delle inquadrature
 
 Sotto **Shot Numbers** sono disponibili tre formati, ciascuno mostrato con un esempio:
 
@@ -51,23 +63,13 @@ Sotto **Shot Numbers** sono disponibili tre formati, ciascuno mostrato con un es
 
 Sono gli stessi tre formati che offrono le impostazioni di visualizzazione dello Script AV e dello Storyboard, con gli stessi nomi. Il formato è una preferenza di visualizzazione: cambia il modo in cui i numeri vengono mostrati senza alterare le inquadrature sottostanti, quindi puoi passare liberamente da un formato all'altro e tornare indietro in qualsiasi momento.
 
-## Proporzioni del PreVis
+### Formato della data
 
-**PreVis Aspect Ratio** imposta la forma del riquadro per la colonna PreVis: **Flexible**, oppure una delle proporzioni fisse come `16:9`. Lo Storyboard e lo Script AV usano la stessa impostazione.
+**Date Format** (formato della data) è `M/D/Y`, `D/M/Y` o `Y-M-D`. Questa impostazione vale per tutta l'app: la stessa impostazione compare nei menu Display di tutto CineLog, e cambiarla in un punto la cambia ovunque, compresi i PDF esportati che stampano date.
 
-## Riquadro della sceneggiatura, scorrimento automatico e date
+### Colore delle righe di scena
 
-Nel pannello ci sono altre tre righe:
-
-- **Script Width**: quanta parte della finestra occupa il riquadro della sceneggiatura quando è aperto, dal 30% al 50%. Il riquadro si apre con **Script** nella barra della vista Lineare o con `Shift + S`.
-- **Script Auto-scroll**: se il riquadro della sceneggiatura ti segue mentre ti sposti nella lista.
-- **Date Format**: `M/D/Y`, `D/M/Y` o `Y-M-D`. Questa vale per tutta l'app: la stessa impostazione compare nei menu Display di tutto CineLog, e cambiarla in un punto la cambia ovunque, compresi i PDF esportati che stampano date.
-
-## Colori delle righe
-
-**Scene Rows** (righe di scena), sotto **Row Colors** (colori delle righe), imposta il colore con cui la lista delle inquadrature dipinge le intestazioni di scena, mentre una scena che ha un colore proprio assegnato dalla lista mantiene quello.
-
-### Intensità dei colori
+**Scene Rows Color** (colore delle righe di scena) imposta il colore con cui la lista delle inquadrature dipinge le intestazioni di scena, mentre una scena che ha un colore proprio assegnato dalla lista mantiene quello.
 
 Ogni colore del selettore esiste in tre intensità, impilate in una colonna: una vivace in alto, quella di base al centro, una tenue sotto. Toccando lungo una colonna dall'alto in basso ottieni lo stesso colore con meno intensità, così una riga che deve gridare e una che deve sussurrare possono avere lo stesso colore invece di due diversi.
 
@@ -75,7 +77,7 @@ Ci sono dodici colonne, una per tonalità. Il neutro Charcoal che vedi nel Piano
 
 ## Sul telefono
 
-Lo sheet **Display** del telefono ha **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format**, **Row Colors** e **Column Visibility**. La riga di ogni colonna personalizzata riporta "Custom Column - Long press to delete" (tieni premuto per eliminare), e una pressione prolungata la elimina dopo la tua conferma. Dimensione delle righe, layout delle colonne e riquadro della sceneggiatura sono impostazioni per desktop e tablet, e le nuove colonne personalizzate si aggiungono dal pannello su desktop o tablet.
+Lo sheet **Display** del telefono ha **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format** e **Scene Rows Color** sotto **Across the Project**, poi **Column Visibility**. La riga di ogni colonna personalizzata riporta "Custom Column - Long press to delete" (tieni premuto per eliminare), e una pressione prolungata la elimina dopo la tua conferma. Dimensione delle righe, layout delle colonne e riquadro della sceneggiatura sono impostazioni per desktop e tablet, e le nuove colonne personalizzate si aggiungono dal pannello su desktop o tablet.
 
 ## Sincronizzazione tra dispositivi
 

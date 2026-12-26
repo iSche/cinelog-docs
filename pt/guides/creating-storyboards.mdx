@@ -1,6 +1,6 @@
 ---
 title: Storyboards
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Planejamento visual do projeto inteiro, agrupado por cena: quadros de PreVis por plano, layout linear ou em grade, exportação em PDF. Reordenar um storyboard reordena os planos de base."
 ---
 
@@ -21,6 +21,14 @@ Dois modos de exibição:
 
 Troque pela entrada Storyboard na barra lateral no desktop (Linear é o padrão, e você escolhe "Grid View" para trocar). No celular, use a pílula Linear/Grid na parte de baixo da tela.
 
+## Ler o roteiro ao lado da grade
+
+No layout Grid, no desktop e no tablet, pressione **Script** (roteiro) na barra para abrir o roteiro em um painel à esquerda dos planos, e pressione de novo para fechá-lo. Duas configurações em **Display** (exibição) controlam o painel: **Script Width** (largura do roteiro, de 30% a 50% da janela) e **Script Auto-scroll** (rolagem automática do roteiro), que mantém o roteiro na cena até a qual você rolou.
+
+## Adicionar um plano
+
+Pressione **New Shot** (novo plano) na barra, ou `Cmd / Ctrl + N`. O plano vai para a cena indicada no meio da barra. No celular, toque no ícone **Add New Shot** (adicionar novo plano) no topo. New Shot aparece apenas para quem tem Edit na Decupagem.
+
 ## Adicionar quadros de PreVis
 
 Toque em uma célula de PreVis vazia de um plano. O CineLog pergunta de onde vem a imagem:
@@ -29,19 +37,26 @@ Toque em uma célula de PreVis vazia de um plano. O CineLog pergunta de onde vem
 - **Upload from Computer** (enviar do computador, e ele diz Phone, Tablet ou Device conforme o aparelho em que você está) abre o seletor do seu dispositivo. As imagens são enviadas para aquele plano e aparecem no [Explorador de Mídia](/pt/mediaexplorer) do projeto.
 - **Find on /refs** (buscar no /refs) busca na biblioteca [/refs](https://therefs.org) de frames de filmes, e os frames que você adiciona viram o PreVis do plano. Veja [Frames de referência](/pt/referenceframes).
 
+Uma imagem TIFF ou BMP também funciona: o CineLog a converte no seu dispositivo para JPEG, ou para PNG se ela tem transparência, antes de enviar. As fotos HEIC são convertidas para JPEG do mesmo jeito no iPhone, no iPad, no Android 9 ou mais recente e no Safari.
+
 Um quadro é um arquivo na sua biblioteca, anexado aos planos que o usam. A mesma imagem pode estar em dois planos, ou em dois projetos, sem um segundo envio, e tirá-la de um plano a deixa nos outros. Para adicionar, reordenar ou tirar quadros de um plano que já tem PreVis, abra o diálogo PreVis dele: **Manage PreVis Files** (gerenciar arquivos de PreVis) na sobreposição de PreVis da decupagem, ou **Manage PreVis** na visualização expandida do storyboard. Ali, **Unassign Selected (N)** (desvincular selecionadas) tira quadros do plano e os mantém na biblioteca. **Delete Selected (N)** (excluir selecionados) pergunta se é para remover os arquivos do projeto ou excluí-los de todo lugar.
 
 ## Reordenar quadros
 
 No layout Grid, arraste os planos para reordenar. A Linear e o carrossel do celular não permitem reordenar arrastando. A reordenação vale para os planos de base, e não existe uma "ordem do storyboard" separada que se afaste da ordem dos planos. As letras dos planos se atualizam de acordo.
 
-## Configurações de exibição (por storyboard)
+## Configurações de exibição
 
-Colunas da grade, espaçamento, proporção (Flexible por padrão, ou seja, as proporções nativas de cada quadro, ou uma proporção fixa como 16:9, 4:3 ou 2.35:1). Ajuste pela barra de ferramentas.
+Pressione **Display** na barra, ou `Shift + D`. As configurações vêm em dois grupos:
+
+- **This Storyboard** (este storyboard): **Columns** (colunas, de 1 a 10) na Grid ou **Size** (tamanho, de 200 a 800 px) na Linear, **Spacing** (espaçamento) e, na Grid, as duas configurações do roteiro descritas acima.
+- **Across the Project** (no projeto inteiro): **PreVis Aspect Ratio** (proporção do PreVis, Flexible por padrão, ou seja, as proporções nativas de cada quadro, ou uma proporção fixa como 16:9, 4:3 ou 2.35:1), **Shot Numbers** (números dos planos) e **Date Format** (formato de data). Elas são compartilhadas com a Decupagem, o Roteiro AV e as exportações, então uma alteração aqui as muda lá também.
+
+Os celulares têm só as configurações de Across the Project, em um sheet compartilhado com a Decupagem. Display, assim como New Shot, precisa de Edit na Decupagem.
 
 ## Exportar
 
-**Export** (exportar) na barra abre **Export Storyboard**, que salva o storyboard como um PDF gerado no seu dispositivo. `Cmd / Ctrl + P` também o abre.
+**Export** (exportar) na barra abre **Export Storyboard**, que salva o storyboard como um PDF gerado no seu dispositivo. `Cmd / Ctrl + P` também o abre. Uma imagem de PreVis que não pode ser lida fica de fora, e o resto do storyboard é exportado mesmo assim. O logo do CineLog é impresso nos cabeçalhos das páginas só no plano gratuito.
 
 ## Se isto não estiver funcionando
 

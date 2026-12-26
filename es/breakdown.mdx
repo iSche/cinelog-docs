@@ -1,6 +1,6 @@
 ---
 title: Desglose del Guion
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Etiqueta elenco, atrezo, vestuario y cualquier otro elemento de producción directamente en el guion. Los elementos se agrupan por categoría, pasan a Elenco y Equipo y a las órdenes de rodaje, y se exportan como hojas de desglose."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -27,7 +27,7 @@ Un desglose es la lista de todo lo que el guion te pide llevar al rodaje. Lees e
 
 ## Abrir el desglose
 
-El Desglose está dentro del Editor de Guion. En un ordenador, haz clic en **Breakdown** (desglose) en la barra de menú superior del editor. También aparece en la barra lateral como subentrada bajo **Script Editor** mientras estás en el editor. En el teléfono, toca el icono de Breakdown en la barra superior del Editor de Guion, o abre el panel **More** (más), donde **Breakdown** está justo debajo de **Script Editor**. Para volver al guion, pulsa **Editor** en la barra del desglose.
+El Desglose está dentro del Editor de Guion. En un ordenador, haz clic en **Breakdown** (desglose) en la barra de menú superior del editor. También aparece en la barra lateral como subentrada bajo **Script Editor** mientras estás en el editor. En el teléfono, toca el icono de Breakdown en la barra superior del Editor de Guion, o **Breakdown** en la barra inferior, justo después de **Script Editor**. Desliza la barra de lado si no lo ves. Para volver al guion, pulsa **Editor** en la barra del desglose.
 
 La primera vez que lo abres, CineLog te pide bloquear los números de escena. No es burocracia. Un desglose fija los elementos a números de escena, así que esos números tienen que dejar de moverse, porque un desglose que dice "el revólver está en la escena 12" no vale nada el día en que la escena 12 pasa a ser la 13. A partir del bloqueo, las escenas nuevas reciben números con letra como 78A y las escenas eliminadas pasan a OMITTED en lugar de desaparecer. Las páginas siguen fluyendo libremente y puedes seguir escribiendo. Todo el detalle está en [Bloqueo y revisiones](/es/guides/script-lock-and-revisions).
 
@@ -83,13 +83,19 @@ Pulsa `Cmd / Ctrl + F` para abrir la misma barra de búsqueda que tiene el Edito
 
 **Undo** (deshacer) y **Redo** (rehacer) son los dos primeros botones de la barra del desglose, o los dos primeros iconos de su barra superior en el teléfono. `Cmd / Ctrl + Z` y `Cmd / Ctrl + Shift + Z` hacen lo mismo. Etiquetar, quitar etiquetas y las acciones de elemento de más abajo se deshacen cada una en un paso. Las excepciones son los pasos que también cambian Elenco y Equipo: etiquetar un personaje nuevo, fusionar o eliminar un personaje, y vincular uno a una plaza de elenco. Undo no puede deshacerlos, ni retroceder más allá de ellos. Consulta [Deshacer y Actualizaciones](/es/undo).
 
+## Zoom y visualización
+
+En un ordenador, el centro de la barra del desglose contiene el zoom: alejar, el porcentaje actual y acercar. Haz clic en el porcentaje para volver al tamaño por defecto, que ajusta la página a la columna y nunca pasa del 100%. Cuando la barra es estrecha, solo queda el porcentaje, que abre un menú con **Zoom In** (acercar), **Zoom Out** (alejar) y **Reset Zoom** (restablecer el zoom).
+
+**Display** (visualización), en el extremo derecho de la barra, contiene **Date Format** (formato de fecha), el mismo ajuste que comparten las demás herramientas.
+
 ## El panel de elementos
 
-El panel de la derecha (la página **Tags** en los teléfonos) es la lista de elementos del proyecto, agrupada por categoría. Cuando la ventana es estrecha, el panel se oculta y **Elements** en la barra lo recupera. Cada fila muestra el elemento, su cantidad cuando es mayor que 1, en cuántas escenas aparece y, en un ordenador, flechas para recorrer sus apariciones. Hacer clic en una fila lleva el guion a la siguiente aparición. Pasar el cursor por una fila resalta su texto en el guion, y pasar el cursor por un texto etiquetado resalta su fila.
+El panel de la derecha (la página **Tags** en los teléfonos) es la lista de elementos del proyecto, agrupada por categoría. Cuando la ventana es estrecha, el panel se oculta y **Elements** en la barra lo recupera. La cabecera de cada categoría cuenta los elementos en uso y después los que ninguna escena usa, como "4 · 1 unused" (1 sin usar). Cada fila muestra el elemento, lo máximo que necesita una sola escena cuando es más de 1 ("Up to 3 in a scene", hasta 3 en una escena), en cuántas escenas aparece y, en un ordenador, flechas para recorrer sus apariciones. Hacer clic en una fila lleva el guion a la siguiente aparición. Pasar el cursor por una fila resalta su texto en el guion, y pasar el cursor por un texto etiquetado resalta su fila.
 
 Las filas pueden llevar tres avisos, cada uno explicado en su tooltip: etiquetas pendientes de revisión (elenco encontrado automáticamente, ver más abajo), etiquetas situadas en una escena que ya no existe y texto etiquetado que ya no se pudo encontrar tras las ediciones.
 
-Cada sección de categoría termina con una fila **Add** que lleva el nombre de la categoría, como **Add Props**. Etiqueta una escena entera sin marcar ningún texto. Sirve para las cosas que el guion implica pero nunca escribe, como el equipo de lluvia que necesita una escena EXT. STREET - NIGHT. Elige la escena y escribe el elemento, o elige uno de los elementos existentes que aparecen bajo el campo.
+Cada sección de categoría termina con una fila **Add** que lleva el nombre de la categoría, como **Add Props**. Etiqueta una escena entera sin marcar ningún texto. Sirve para las cosas que el guion implica pero nunca escribe, como el equipo de lluvia que necesita una escena EXT. STREET - NIGHT. Abre un diálogo, como **Add New Props**. Ahí, elige la escena en **Scene** (escena) y escribe el elemento en **Element**, o elige uno de los elementos existentes que aparecen bajo el campo. La fila **Add** aparece atenuada mientras el guion no tiene ninguna escena bloqueada a la que añadir.
 
 El menú `⋯` de cada elemento ofrece **Edit** (editar), **Find Similar**, **Merge Into** (fusionar con), **Archive** (archivar) y **Delete** (eliminar). Merge mueve todas las etiquetas al elemento que elijas y elimina el fusionado. Archive saca un elemento de todas las escenas pero lo conserva, que es la opción más segura cuando no lo tienes claro. Los elementos de Cast añaden **Link to Cast Slot** (vincular a una plaza de elenco), o **Change Cast Slot** una vez vinculados, para que puedas conectar a mano un personaje con una plaza de Talent.
 
@@ -107,7 +113,7 @@ Cada personaje detectado recibe también una **plaza de Talent** vacante en [Ele
 
 ## Adónde va el elenco después
 
-El elenco etiquetado en el desglose queda en la propia escena, y todo lo que viene después lee de la escena. **Populate Shot List** (rellenar la lista de planos) en la barra del desglose crea escenas y planos con su elenco. Cuando se genera una orden de rodaje para un día de rodaje, su sección Talent se rellena con el elenco de ese día por orden de número de elenco. Lo etiquetas una vez y aparece en todas partes. Consulta [Órdenes de Rodaje](/es/callsheets) para ver el otro extremo de esa cadena.
+El elenco etiquetado en el desglose queda en la propia escena, y todo lo que viene después lee de la escena. **Populate Shot List** (rellenar la lista de planos) en la barra del desglose crea escenas y planos con su elenco. Las escenas del guion cuyo número lleva una letra, como 78A, se quedan fuera por ahora, y el diálogo lo dice. Consulta [Relleno automático](/es/guides/shot-list/populate). Cuando se genera una orden de rodaje para un día de rodaje, su sección Talent se rellena con el elenco de ese día por orden de número de elenco. Lo etiquetas una vez y aparece en todas partes. Consulta [Órdenes de Rodaje](/es/callsheets) para ver el otro extremo de esa cadena.
 
 ## Exportar hojas de desglose
 

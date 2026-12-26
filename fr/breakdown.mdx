@@ -1,6 +1,6 @@
 ---
 title: Dépouillement du Scénario
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Étiquette le casting, les accessoires, les costumes et tous les autres éléments de production directement dans le scénario. Les éléments se regroupent par catégorie, alimentent Casting et Équipe ainsi que les feuilles de service, et s'exportent en fiches de dépouillement."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -27,7 +27,7 @@ Un dépouillement est la liste de tout ce que le scénario te demande d'amener s
 
 ## Ouvrir le dépouillement
 
-Le Dépouillement vit à l'intérieur du Logiciel de Scénario. Sur un ordinateur, clique sur **Breakdown** (dépouillement) dans la barre de menu supérieure de l'éditeur. Il apparaît aussi dans la barre latérale, en sous-entrée de **Script Editor** (le Logiciel de Scénario), tant que tu es dans l'éditeur. Sur le téléphone, touche l'icône Breakdown dans la barre supérieure du Logiciel de Scénario, ou ouvre le panneau **More** (plus), où **Breakdown** se trouve juste sous **Script Editor**. Pour revenir au scénario, appuie sur **Editor** (éditeur) dans la barre du dépouillement.
+Le Dépouillement vit à l'intérieur du Logiciel de Scénario. Sur un ordinateur, clique sur **Breakdown** (dépouillement) dans la barre de menu supérieure de l'éditeur. Il apparaît aussi dans la barre latérale, en sous-entrée de **Script Editor** (le Logiciel de Scénario), tant que tu es dans l'éditeur. Sur le téléphone, touche l'icône Breakdown dans la barre supérieure du Logiciel de Scénario, ou **Breakdown** dans la barre inférieure, juste après **Script Editor** ; fais glisser la barre sur le côté si tu ne le vois pas. Pour revenir au scénario, appuie sur **Editor** (éditeur) dans la barre du dépouillement.
 
 La première fois que tu l'ouvres, CineLog te demande de verrouiller tes numéros de scène. Ce n'est pas une formalité. Un dépouillement épingle les éléments à des numéros de scène, donc ces numéros doivent cesser de bouger, parce qu'un dépouillement qui dit « le revolver est dans la scène 12 » ne vaut plus rien le jour où la scène 12 devient la scène 13. À partir du verrouillage, les nouvelles scènes reçoivent des numéros à lettre comme 78A et les scènes retirées deviennent OMITTED au lieu de disparaître. Les pages continuent de couler librement, et tu peux continuer d'écrire. Toute l'histoire est dans [Verrouillage et révisions](/fr/guides/script-lock-and-revisions).
 
@@ -83,13 +83,19 @@ Appuie sur `Cmd / Ctrl + F` pour ouvrir la même barre de recherche que celle du
 
 **Undo** (annuler) et **Redo** (rétablir) sont les deux premiers boutons de la barre du dépouillement, ou les deux premières icônes de sa barre supérieure sur le téléphone. `Cmd / Ctrl + Z` et `Cmd / Ctrl + Shift + Z` font la même chose. L'étiquetage, le retrait d'une étiquette et les actions sur les éléments décrites plus bas s'annulent chacun en une étape. Les exceptions sont les étapes qui modifient aussi Casting et Équipe : étiqueter un nouveau personnage, fusionner ou supprimer un personnage, et en relier un à un emplacement de casting. Undo ne peut pas les annuler, ni remonter au-delà. Voir [Annuler et Mises à jour](/fr/undo).
 
+## Zoom et affichage
+
+Sur un ordinateur, le milieu de la barre du dépouillement contient le zoom : zoom arrière, le pourcentage actuel et zoom avant. Clique sur le pourcentage pour revenir à la taille par défaut, qui ajuste la page à la colonne et ne dépasse jamais 100 %. Quand la barre est étroite, seul le pourcentage reste, et il ouvre un menu avec **Zoom In** (zoom avant), **Zoom Out** (zoom arrière) et **Reset Zoom** (réinitialiser le zoom).
+
+**Display** (affichage), à l'extrémité droite de la barre, contient **Date Format** (format de date), le même réglage que partagent les autres outils.
+
 ## Le panneau des éléments
 
-Le panneau de droite (la page **Tags** sur les téléphones) est la liste des éléments du projet, regroupés par catégorie. Quand la fenêtre est étroite, le panneau se masque et **Elements** dans la barre le ramène. Chaque ligne affiche l'élément, sa quantité quand elle dépasse 1, le nombre de scènes où il apparaît et, sur un ordinateur, des flèches pour parcourir ses occurrences. Un clic sur une ligne fait sauter le scénario à l'occurrence suivante. Survoler une ligne surligne son texte dans le scénario, et survoler un texte étiqueté surligne sa ligne.
+Le panneau de droite (la page **Tags** sur les téléphones) est la liste des éléments du projet, regroupés par catégorie. Quand la fenêtre est étroite, le panneau se masque et **Elements** dans la barre le ramène. L'en-tête de chaque catégorie compte les éléments utilisés, puis ceux qu'aucune scène n'utilise, comme "4 · 1 unused". Chaque ligne affiche l'élément, la quantité maximale dont une même scène a besoin quand elle dépasse 1 ("Up to 3 in a scene", jusqu'à 3 dans une scène), le nombre de scènes où il apparaît et, sur un ordinateur, des flèches pour parcourir ses occurrences. Un clic sur une ligne fait sauter le scénario à l'occurrence suivante. Survoler une ligne surligne son texte dans le scénario, et survoler un texte étiqueté surligne sa ligne.
 
 Les lignes peuvent porter trois avertissements, chacun expliqué dans son infobulle : des étiquettes en attente de vérification (casting trouvé automatiquement, voir plus bas), des étiquettes placées dans une scène qui n'existe plus, et du texte étiqueté qui n'a plus pu être retrouvé après des modifications.
 
-Chaque section de catégorie se termine par une ligne **Add** (ajouter) qui porte le nom de la catégorie, par exemple **Add Props**. Elle étiquette une scène entière sans marquer aucun texte. C'est pour les choses que le scénario sous-entend sans jamais les écrire, comme la rampe à pluie dont une scène EXT. STREET - NIGHT a besoin. Choisis la scène et tape l'élément, ou choisis l'un des éléments existants listés sous le champ.
+Chaque section de catégorie se termine par une ligne **Add** (ajouter) qui porte le nom de la catégorie, par exemple **Add Props**. Elle étiquette une scène entière sans marquer aucun texte. C'est pour les choses que le scénario sous-entend sans jamais les écrire, comme la rampe à pluie dont une scène EXT. STREET - NIGHT a besoin. Elle ouvre une boîte de dialogue, comme **Add New Props**. Là, choisis la **Scene** (scène) et tape l'**Element**, ou choisis l'un des éléments existants listés sous le champ. La ligne **Add** est grisée tant que le scénario n'a aucune scène verrouillée où ajouter quelque chose.
 
 Le menu `⋯` de chaque élément propose **Edit**, **Find Similar**, **Merge Into**, **Archive** et **Delete** (modifier, trouver les similaires, fusionner dans, archiver et supprimer). La fusion déplace chaque étiquette sur l'élément que tu choisis et supprime celui qui a été fusionné. L'archivage retire un élément de toutes les scènes mais le conserve, ce qui est le choix le plus sûr quand tu n'es pas certain. Les éléments Cast ajoutent **Link to Cast Slot** (relier à un emplacement de casting), qui devient **Change Cast Slot** une fois le lien fait, pour que tu puisses relier à la main un personnage à un emplacement Talent.
 
@@ -107,7 +113,7 @@ Chaque personnage détecté reçoit aussi un **emplacement Talent** vacant dans 
 
 ## Où va le casting ensuite
 
-Le casting étiqueté dans le dépouillement arrive sur la scène elle-même, et tout ce qui se trouve en aval lit la scène. **Populate Shot List** (remplir le découpage technique) dans la barre du dépouillement crée les scènes et les plans avec leur casting. Quand une feuille de service est générée pour un jour de tournage, sa section Talent se remplit avec le casting de ce jour, dans l'ordre des numéros de casting. Étiquette une fois, et cela apparaît partout. Voir [Feuilles de Service](/fr/callsheets) pour l'autre bout de cette chaîne.
+Le casting étiqueté dans le dépouillement arrive sur la scène elle-même, et tout ce qui se trouve en aval lit la scène. **Populate Shot List** (remplir le découpage technique) dans la barre du dépouillement crée les scènes et les plans avec leur casting. Les scènes du scénario dont le numéro porte une lettre, comme 78A, sont laissées de côté pour l'instant, et la boîte de dialogue le dit. Voir [Remplissage automatique](/fr/guides/shot-list/populate). Quand une feuille de service est générée pour un jour de tournage, sa section Talent se remplit avec le casting de ce jour, dans l'ordre des numéros de casting. Étiquette une fois, et cela apparaît partout. Voir [Feuilles de Service](/fr/callsheets) pour l'autre bout de cette chaîne.
 
 ## Exporter les fiches de dépouillement
 

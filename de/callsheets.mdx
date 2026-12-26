@@ -1,7 +1,7 @@
 ---
 title: Dispositionen
-lastUpdated: 2026-12-08
-description: "Erstelle und verwalte Dispositionen für Cast und Crew mit Zeitplanung, automatisch befülltem Talent, Drehort-Details, E-Mail-Versand und Bestätigungen."
+lastUpdated: 2026-12-26
+description: "Erstelle und verwalte Dispositionen für Cast und Crew mit Zeitplanung, automatisch befülltem Talent, Drehort-Details, E-Mail-Versand sofort oder später und Bestätigungen."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -27,7 +27,7 @@ Die vollständige Schritt-für-Schritt-Erklärung steht in der [Anleitung zu Dis
 </Card>
 
 <Card title="Senden und bestätigen">
-  Schicke die Disposition per E-Mail an die Personen darauf. Vor dem Senden zeigt der Dialog, wer eine E-Mail bekommen kann und wer noch keine Adresse hat. Jede Person bestätigt, indem sie ihren Link öffnet, und **Confirmations** (Bestätigungen) zeigt, wer das getan hat.
+  Schicke die Disposition per E-Mail an die Personen darauf. Vor dem Senden zeigt der Dialog, wer eine E-Mail bekommen kann und wer noch keine Adresse hat. Sende sie sofort oder wähle mit **Send Later** (Später senden) einen Zeitpunkt. Jede Person bestätigt, indem sie ihren Link öffnet, und **Confirmations** (Bestätigungen) zeigt, wer das getan hat.
 </Card>
 
 <Card title="Rückgängig und Wiederholen">
@@ -35,7 +35,7 @@ Die vollständige Schritt-für-Schritt-Erklärung steht in der [Anleitung zu Dis
 </Card>
 
 <Card title="Auf deinem Smartphone">
-  Die Aktionen des Tages sitzen in der oberen Leiste: Undo, Redo, Export und Display Settings, mit Send und Confirmations im Menü ⋯. Tippe doppelt auf einen Block, um ihn in einem Sheet zu bearbeiten, das mit **Cancel** (Abbrechen) und **Save** (Speichern) endet, und nutze den schwebenden Tag-Button, um zu einem anderen Tag zu springen.
+  Die Aktionen des Tages sitzen in der oberen Leiste: Undo, Redo, Export und Display Settings, mit Send und Confirmations im Menü ⋯. Solange ein Versand geplant ist, sagt ein Chip unter der Leiste, wann er hinausgeht. Tippe doppelt auf einen Block, um ihn in einem Sheet zu bearbeiten, das mit **Cancel** (Abbrechen) und **Save** (Speichern) endet, und nutze den schwebenden Tag-Button, um zu einem anderen Tag zu springen.
 </Card>
 </CardGrid>
 
@@ -66,14 +66,14 @@ Statt jede Startzeit von Hand zu tippen, lass CineLog rechnen. Lege die allgemei
 
 **PDF-Export und E-Mail-Versand**
 
-Klicke auf **Export** für ein PDF mit dem Logo deiner Firma oder auf **Send**, um das Blatt per E-Mail zu schicken. Der Send-Dialog hakt alle an, die eine Call-Time und eine E-Mail haben, markiert alle ohne E-Mail und lässt dich vor **Send to N** eine Nachricht hinzufügen.
+Klicke auf **Export** für ein PDF mit dem Logo deiner Firma oder auf **Send**, um das Blatt per E-Mail zu schicken. Der Send-Dialog hakt alle an, die eine Call-Time und eine E-Mail haben, markiert alle ohne E-Mail und lässt dich vor **Send to N** eine Nachricht hinzufügen. **Send Later** legt stattdessen Datum und Uhrzeit fest, nach der Uhr am Drehort, und das Blatt geht so hinaus, wie es dann aussieht. Siehe [Später senden](/de/guides/generating-call-sheets#später-senden).
 
 </li>
 
 </ol>
 </Steps>
 
-Im kostenlosen Tarif kann ein Projekt dreimal Dispositionen senden und Dispositionen für bis zu fünf Tage haben. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
+Im kostenlosen Tarif kann ein Projekt dreimal Dispositionen senden und Dispositionen für bis zu fünf Tage haben. Später zu senden gibt es in den bezahlten Tarifen. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
 
 ## Integriertes Daten-Ökosystem
 
@@ -82,7 +82,7 @@ Der Zeitplan der Dispositionen bleibt mit deiner Produktionsansicht synchron. Ei
 </Aside>
 
 <Aside type="tip" title="Woher die Daten kommen">
--   **Cast und Crew**: Talent-Namen, Crew-Rollen und Kontaktdaten kommen aus Cast & Crew deines Projekts. Ein neues Blatt füllt seinen Talent-Bereich aus dem Cast der Szenen, die für diesen Tag geplant sind, in der Reihenfolge der Cast-Nummern. Das ist das hintere Ende der Pipeline, die mit dem Taggen des Casts im [Drehbuchauszug](/de/breakdown) beginnt. Wiederkehrende Crew wird mit ihren Call-Times vom Vortag übernommen.
+-   **Cast und Crew**: Talent-Namen, Crew-Rollen und Kontaktdaten kommen aus Cast & Crew deines Projekts. Ein neues Blatt füllt seinen Talent-Bereich aus dem Cast der Szenen, die für diesen Tag geplant sind, in der Reihenfolge der Cast-Nummern. Das ist das hintere Ende der Pipeline, die mit dem Taggen des Casts im [Drehbuchauszug](/de/breakdown) beginnt. Wiederkehrende Crew wird mit ihren Call-Times aus deinen früheren Dispositionen übernommen.
 -   **Zeitplan-Warnungen**: Eine Startzeit, die sich mit der Zeile davor überschneidet, wird rot, und eine Schätzung mit der Länge null wird gelb. Eine rote Schätzung zeigt, worauf sich die Einstellungen der Szene summieren, wenn das mehr Zeit ist, als der Zeitplan vor der nächsten festgelegten Startzeit lässt.
 -   **Bestätigungen**: Wer eine Dispositions-E-Mail bekommt, erhält einen eigenen Bestätigungslink. Das Öffnen hält die Bestätigung fest, ohne Konto und ohne etwas antippen zu müssen.
 </Aside>

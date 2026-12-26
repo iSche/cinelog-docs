@@ -1,6 +1,6 @@
 ---
 title: Den Drehplan erstellen
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Eine Workflow-Anleitung zum Stripboard des Drehplans: Mache aus Szenen Streifen, baue Drehtage durch Ziehen, teile Szenen in Teile auf, bringe Cast und Drehorte auf die Streifen und führe jeden Tag in seine Disposition über."
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -17,9 +17,9 @@ Der Drehplan wird schrittweise ausgerollt. Wenn du ihn noch nicht in deiner Navi
 
 Das Board ist kein separates Dokument, das du pflegst. Es ist eine weitere Ansicht derselben Drehtage, die du in der [Einstellungsliste](/de/shotlist) aufbaust. Eine Änderung an einer Stelle ist also eine Änderung an beiden, sofort und auf jedem Gerät.
 
-Deine ersten Szenen bringst du also aufs Board, indem du ihnen Einstellungen und Tage gibst. Kommst du direkt vom [Drehbuchauszug](/de/guides/breaking-down-the-script), drücke zuerst **Populate Shot List** (Einstellungsliste befüllen) in der Werkzeugleiste des Drehbuchauszugs. Das legt deine Szenen und Einstellungen mit ihrem Cast an, und die Streifen wissen schon bei der Ankunft, wer in ihnen ist.
+Deine ersten Szenen bringst du also aufs Board, indem du ihnen Einstellungen und Tage gibst. Kommst du direkt vom [Drehbuchauszug](/de/guides/breaking-down-the-script), drücke zuerst **Populate Shot List** (Einstellungsliste befüllen) in der Werkzeugleiste des Drehbuchauszugs. Das legt deine Szenen und Einstellungen mit ihrem Cast an, und die Streifen wissen schon bei der Ankunft, wer in ihnen ist. Drehbuchszenen mit einer Buchstabennummer wie 78A bleiben vorerst außen vor, und der Dialog sagt das. Siehe [Einstellungsliste automatisch befüllen](/de/guides/shot-list/populate).
 
-Öffne **Schedule** in der linken Leiste, zwischen Storyboard und Call Sheets. Auf dem Smartphone liegt es im Sheet **More**. Ganz oben auf dem Board sitzt **Unscheduled** (Nicht geplant) mit jeder Szene, die noch auf keinem Tag liegt. Darunter kommen die Drehtage. Brauchst du ein Ziel zum Ziehen, öffnet **Add Day** (Tag hinzufügen) in der Werkzeugleiste den nächsten leeren Tag. Auf dem Smartphone steht es im +-Menü der oberen Leiste, neben **Add Banner**.
+Öffne **Schedule** in der linken Leiste, zwischen Storyboard und Call Sheets. Auf dem Smartphone liegt es in der unteren Leiste, zwischen denselben beiden. Wische die Leiste seitwärts, wenn du es nicht siehst. Ganz oben auf dem Board sitzt **Unscheduled** (Nicht geplant) mit jeder Szene, die noch auf keinem Tag liegt. Darunter kommen die Drehtage. Brauchst du ein Ziel zum Ziehen, öffnet **Add Day** (Tag hinzufügen) in der Werkzeugleiste den nächsten leeren Tag. Auf dem Smartphone steht es im +-Menü der oberen Leiste, neben **Add Banner**.
 
 Das Board zu bauen braucht den eigenen Bearbeitungszugriff des Drehplans in deiner Projektrolle. Mit reinem Ansichtszugriff kannst du das Board lesen und exportieren, aber nichts verschieben. Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
 
@@ -37,7 +37,7 @@ Drücke lange auf einen Streifen und ziehe ihn. Wo du ihn ablegst, bestimmt die 
 - Über einen Tages-Header hinaus wandert die Szene auf diesen Tag und landet dort, wo du sie abgelegt hast.
 - Nach Unscheduled fällt die Szene aus dem Kalender. Nichts wird gelöscht, es gibt also keine Bestätigung wegzuklicken. Um sie zurückzuholen, ziehe sie auf einen Tag oder drücke **Undo** (`Cmd / Ctrl + Z`), um sie dorthin zurückzusetzen, wo sie war.
 
-Eine Szene in Unscheduled kannst du auch einfach antippen: Ein Sheet **Schedule on Day** listet die bestehenden Tage plus einen neuen auf, und du wählst, wohin sie geht. Ein Tag, auf dem kein Streifen mehr liegt, verschwindet, und die späteren Tage schließen die Lücke.
+Eine Szene in Unscheduled kannst du auch einfach antippen: Ein Sheet **Schedule on Day** listet die bestehenden Tage plus einen neuen auf, und du wählst, wohin sie geht. So oder so braucht die Szene zuerst mindestens eine Einstellung. Ohne sagt CineLog "Scene 5 has no shots. Add a shot to put it on a day." Ein Tag, auf dem kein Streifen mehr liegt, verschwindet, und die späteren Tage schließen die Lücke.
 
 Versionen auszuprobieren ist sicher. **Undo** und **Redo** sind die ersten beiden Buttons in der Leiste des Boards: Undo geht Schritt für Schritt durch deine Verschiebungen und Streifenänderungen zurück, und Redo stellt sie wieder her. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
 
@@ -49,13 +49,13 @@ Manchmal wird die eine Hälfte einer Szene am Dienstag gedreht und die andere am
 
 ## Cast und Drehorte auf die Streifen bringen
 
-Tippe auf die **Cast**-Zelle eines Streifens, und du bekommst einen Schalter pro nummeriertem Cast-Mitglied. Jedes Umschalten speichert sofort. Dieses Panel ist auch die einzige Stelle, an der du jemanden aus einer Szene herausnimmst, und die Disposition hält sich daran, weil der Talent-Bereich der Disposition eines Tages aus genau diesen Daten gebaut wird, in der Reihenfolge der Cast-Nummern.
+Tippe auf die **Cast**-Zelle eines Streifens, und du bekommst einen Schalter pro nummeriertem Cast-Mitglied. Jedes Umschalten speichert sofort. Dieses Panel ist auch die einzige Stelle, an der du jemanden aus einer Szene herausnimmst, und die Disposition hält sich daran, weil der Talent-Bereich der Disposition eines Tages aus genau diesen Daten gebaut wird, in der Reihenfolge der Cast-Nummern. Fehlt jemand in der Liste und deine Rolle kann Cast & Crew bearbeiten, fügt **Add Person** (Person hinzufügen) ihn direkt hier hinzu: Wähle eine Talent-Rolle, dann eine Person oder **Add Without a Person** (Ohne Person hinzufügen), um die Nummer für eine Rolle freizuhalten, die du noch nicht besetzt hast.
 
 Tippe auf die **Drehort**-Zelle, und du bekommst das Drehort-Panel: Set-Name, Adresse mit Autovervollständigung, Notiz, Parken und nächstes Krankenhaus. Unter den Feldern listet **Use an existing location** (Bestehenden Drehort verwenden) die Sets auf, die du schon benannt hast. Nutze es, denn zehn Szenen am selben Haus sollten sich einen Eintrag teilen, und dann erreicht eine Korrektur an seiner Adresse alle zehn. Dieselben Felder speisen den Locations-Block der Disposition.
 
 Tippe auf **START** oder **EST**, um die Startzeit oder die geschätzte Dauer einer Szene zu bearbeiten. Beide zeigen normalerweise **Auto**, weil Zeiten von der Call-Time des Tages abwärts durchlaufen, und ein Wert, den du festlegst, bekommt einen Link **Reset to Auto**, wenn du die Kaskade zurückhaben willst. Eine **Auto**-Schätzung ist eine Stunde oder die Summe der Einstellungen der Szene an diesem Tag, sobald du ihnen Zeiten in der Spalte **Estimated Time** (Geschätzte Zeit) der Einstellungsliste gegeben hast. Die Spalte ist standardmäßig aus und wird über **Display** eingeschaltet. Lässt eine Startzeit, die du unter der Szene festlegst, weniger Platz, als diese Einstellungen brauchen, wird die Schätzung rot und zeigt, worauf sich die Einstellungen summieren, während Exporte die Dauer drucken, die passt. Eine Startzeit, die du festlegst und die vor dem Ende der Zeile darüber liegt, wird ebenfalls rot, genau wie auf der Disposition. Der Editor sagt dir, worauf sich die Einstellungen summieren.
 
-Auf dem Smartphone öffnen sich diese Editoren als Sheets, die nach der Szene benannt sind, wie **Scene 3 · Start Time**, und die Sheets für Startzeit, Schätzung und Drehort warten auf **Save** (Speichern).
+Auf dem Smartphone öffnen sich diese Editoren als Sheets, die nach der Szene benannt sind, wie **Scene 3 · Start Time**, und die Sheets für Startzeit, Schätzung und Drehort warten auf **Save** (Speichern). Cast, Int/Ext und Time of Day (Tageszeit) speichern beim Antippen.
 
 ## Ereignisse markieren, die keine Szenen sind
 
@@ -67,4 +67,4 @@ Sobald ein Tag seine Szenen, seinen Cast und seinen Drehort hat, schreibt sich d
 
 ## Das Board exportieren
 
-**Export** in der Werkzeugleiste erzeugt ein PDF des Boards: einen Titelblock mit deinem Firmen-Branding, dann die Streifen jedes Tages mit Cast, Seiten, Start und Schätzung, genau so, wie das Board sie zeigt. Der Dialog bietet Seitenränder und einen Tagesbereich an. Szenen in Unscheduled bleiben aus dem PDF heraus, denn ungeplante Zeit ist keine Drehplan-Tatsache.
+**Export** in der Werkzeugleiste erzeugt ein PDF des Boards: einen Titelblock mit deinem Firmen-Branding, dann die Streifen jedes Tages mit Cast, Seiten, Start und Schätzung, genau so, wie das Board sie zeigt. Der Dialog bietet **Page Margins** (Seitenränder: **Compact**, **Normal** oder **Wide**) und unter **Days** einen Tagesbereich an. Szenen in Unscheduled bleiben aus dem PDF heraus, denn ungeplante Zeit ist keine Drehplan-Tatsache.

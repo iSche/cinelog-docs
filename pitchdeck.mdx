@@ -1,6 +1,6 @@
 ---
 title: Pitch Deck
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Build pitch decks inside a project from its script facts, storyboard frames, AV Script shots and schedule, then present them full screen, export a PDF, or share a link that opens in any browser."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -21,7 +21,7 @@ The Pitch Deck is where you build the slides you show people about your film. It
 </Card>
 
 <Card title="Present, export, share">
-  Full-screen Present, a PDF with working links, and a browser link with optional comments and an access code.
+  Full-screen Present, a PDF with working links, and a browser link with its own access code and optional comments.
 </Card>
 </CardGrid>
 
@@ -30,7 +30,7 @@ For step-by-step walk-throughs, see [Building a pitch deck](/guides/pitch-deck/b
 ## Where it is
 
 - **Desktop and tablet:** **Pitch Deck** in the left sidebar, just above **Script Editor**. While it's open, the project's decks are listed under it by name (by number when the sidebar is collapsed). Click one to open it. Right-click a deck there (long-press on touch) for **Rename** and **Delete Deck**.
-- **Phone:** tap **More** in the bottom bar, then **Pitch Deck**. Inside a deck, the deck's name sits at the top of the screen. Tap it to open **Decks**, where you switch between decks, start a **New Deck**, or **Rename** and **Delete Deck** the open one.
+- **Phone:** tap **Pitch Deck** in the bottom bar. It is the first tool there; swipe the bar sideways if you don't see it. Inside a deck, the deck's name sits at the top of the screen. Tap it to open **Decks**, where you switch between decks, start a **New Deck**, or **Rename** and **Delete Deck** the open one.
 
 You only see Pitch Deck when your role has access to it. See [Who can use it](#who-can-use-it).
 
@@ -53,7 +53,7 @@ A project with no deck yet shows one sentence: "No decks yet. Start by building 
 Every new deck starts in the **New Pitch Deck** dialog:
 
 - **Slide Ratio**, at the top, is 16:9 to start. Pick any of fourteen ratios from 9:16 to 2.76:1, or **Custom** for anything from 1:4 to 4:1. The template cards redraw in the ratio you pick.
-- **Workspace Templates** are decks your workspace saved as templates. You save one from a finished deck with **Export**, then **Save Template**. **Export Template** writes the same thing as a file you can pass on, and **Import Template**, beside Slide Ratio in this dialog, brings such a file in. A saved or exported template keeps the layout, text and styles but no pictures: image frames arrive empty, ready to fill. Saving, exporting and importing workspace templates needs a paid plan; the CineLog templates and Blank Canvas are free for everyone.
+- **Workspace Templates** are decks your workspace saved as templates. You save one from a finished deck with **Export**, then **Save Template**. **Export Template** writes the same thing as a file you can pass on, and **Import Template**, beside Slide Ratio in this dialog, brings such a file in. A saved or exported template keeps the layout, text and styles but no pictures: image frames arrive empty, ready to fill. The **⋯** on a saved template's card has **Rename**, **Export** and **Delete**. Saving, exporting, importing and renaming workspace templates needs a paid plan, and so does starting a deck from one. Deleting one is free, and so are the CineLog templates and Blank Canvas.
 - **CineLog Templates** are ready-made decks. Narrow them with **All**, **Film**, **Commercial** or **Music Video**. **Blank Canvas** (one empty slide) is always in the list. A template's cover takes your project's name. When a CineLog template comes with pictures, they're copied into the project's media library as the deck is created.
 
 Select a card and press **Create**, or double-click the card.
@@ -108,7 +108,7 @@ The poster is saved to the project's media library when you insert the video. If
 
 ### Shape
 
-**Shape** has **Rectangle**, **Square**, **Ellipse**, **Circle**, **Line** and **Arrow**. Shapes take a **Fill**, an **Outline** with its width and **Style** (solid, dashed or dotted on rectangles and lines), and **Corners** on rectangles. Hold Shift while dragging a corner to make a square or a circle.
+**Shape** has **Rectangle**, **Square**, **Ellipse**, **Circle**, **Line** and **Arrow**. Shapes take a **Fill**, an **Outline** with its width and **Style** (solid, dashed or dotted on rectangles and lines), and **Corners** on rectangles. **Kind** turns a rectangle into an ellipse and back. Hold Shift while dragging a corner to make a square or a circle.
 
 ### Table
 
@@ -163,8 +163,8 @@ Many fonts have no bold or no italic. In those, the bold or italic button is gre
 ## Present, PDF, sharing and comments
 
 - **Present** plays the deck full screen, starting from the slide you're on. Option-click it (Alt-click on Windows) to start from the first slide.
-- **Export**, then **PDF**, makes one PDF page per slide. You choose the picture quality and which slides go in, and links on words, linked pictures and videos keep working in the PDF.
-- **Share** (the share icon on the bar) opens **Share Deck**, where you create a link that opens the deck in any browser, with no account needed. You decide whether people with the link can comment and whether they need a code, and you can revoke the link at any time.
+- **Export**, then **PDF**, makes one PDF page per slide, plus a closing page of credits when the slides hold frames from [/refs](/referenceframes). You choose the picture quality and which slides go in, and links on words, linked pictures and videos keep working in the PDF.
+- **Share** (the share icon on the bar) opens **Share Deck**, where you create a link that opens the deck in any browser, with no account needed. Every link has a code, which people enter before the deck opens. You decide whether they can comment, and you can revoke the link at any time.
 - **Comments** opens the deck's comments. Your team and, if you allow it, people with the link can comment on slides.
 
 All of this is covered step by step in [Presenting and sharing a deck](/guides/pitch-deck/presenting-and-sharing).
@@ -181,13 +181,17 @@ Deck changes show up in Updates like any other change, but they aren't reverted 
 
 ## Phone and tablet
 
-On a **phone** the deck has a bar at the top with a back arrow to the decks page, the deck's name, Undo and Redo, **+** for Insert, and **⋯** (More) for Export, Share, Present, Comments, Slide Background, Slide Ratio and the zoom. Slides sit in a strip of thumbnails along the bottom; long-press it, or use its grid button, to open **All Slides**, where you reorder slides and use each slide's **⋯** for **Duplicate**, **Hide Slide** and **Delete**. Select an element and a bar takes the strip's place with **Style** (the formatting, as a sheet), **Duplicate**, **Delete** and **More**. Long-press the slide for the Insert list and the element menu. Tables on a phone add **Previous Cell** and **Next Cell** to the bar, since there's no Tab key. The editor stays upright on a phone; Present can turn sideways.
+On a **phone** the deck has a bar at the top with a back arrow to the decks page, the deck's name, Undo and Redo, **+** for Insert, and **⋯** (More) for Export, Share, Present, Comments, Slide Background, Slide Ratio, the zoom and **Move Elements on Touch** (below). Slides sit in a strip of thumbnails along the bottom; long-press it, or use its grid button, to open **All Slides**, where you reorder slides and use each slide's **⋯** for **Duplicate**, **Hide Slide** and **Delete**. To act on several slides, tap **Select** at the top of All Slides and tick them, or use **Select All** and **Unselect All** beside the count ("2 of 12 selected"); **Duplicate** and **Delete** then act on the ticked slides, and **Done** leaves the mode. A deck keeps at least one slide, so its last slide can't be deleted.
+
+Select an element and a bar takes the strip's place with **Style** (the formatting, as a sheet), **Duplicate**, **Delete**, **More** and **Clear Selection**. Long-press the slide for the Insert list and the element menu. Tables on a phone add **Previous Cell** and **Next Cell** to the bar, since there's no Tab key. The editor stays upright on a phone; Present can turn sideways.
 
 ![A deck open on a phone: the back arrow, the deck's name, Undo, Redo, + and ⋯ in the top bar, the slide in the middle, and the strip of slide thumbnails with its grid button above the bottom bar.](./_images/phone-pitch-deck.jpg)
 
 ![The Insert sheet that + in a deck's top bar opens on a phone: Text, Image, Video Link, Gradient and Table, then the Shape and From This Project groups.](./_images/phone-add-menu.jpg)
 
-On a **tablet** the editor looks as it does on a computer. **Display** has **Move Elements on Touch** with two choices: **Select, Then Drag** (the default: tap to select, then drag to move) or **Long-Press, Then Drag**. Touch has no Shift key, so use the **1:1** button in Position for a square or circle.
+On a **tablet** the editor looks as it does on a computer.
+
+**Move Elements on Touch**, in **Display** on a tablet and in **⋯** on a phone, has two choices: **Select, Then Drag** (the default: tap to select, then drag to move) or **Long-Press, Then Drag**. To select several elements by touch, open an element's menu and choose **Select Multiple**, tap the others, and press **Done** when you've finished. Touch has no Shift key, so use the **1:1** button in Position for a square or circle.
 
 ## Who can use it
 

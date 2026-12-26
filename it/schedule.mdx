@@ -1,6 +1,6 @@
 ---
 title: Piano di Lavorazione
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Disponi il piano di lavorazione come un tabellone di strisce di scena: trascina le scene tra i giorni, dividi le scene in parti, gestisci cast e location scena per scena ed esporta il piano in PDF."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -25,13 +25,13 @@ Il Piano di Lavorazione mostra l'intera lavorazione come un tabellone di strisce
 </Card>
 
 <Card title="Strisce con i colori del tabellone">
-  Le strisce prendono automaticamente i classici colori del tabellone da INT/EXT e Giorno/Notte, così un colpo d'occhio ti dice che tipo di giornata hai costruito. Se la tua produzione usa un altro insieme di colori, il menu Display ti lascia scegliere il colore per ciascuna di quelle categorie, e **Reset to default colors** (ripristina i colori predefiniti) li rimette tutti e sette in una volta.
+  Le strisce prendono automaticamente i classici colori del tabellone da INT/EXT e Giorno/Notte, così un colpo d'occhio ti dice che tipo di giornata hai costruito. Se la tua produzione usa un altro insieme di colori, il menu Display ti lascia scegliere i tuoi colori, per le strisce come per le interruzioni di giornata e gli spostamenti di location, e **Reset to default colors** (ripristina i colori predefiniti) li rimette tutti e sette in una volta.
 </Card>
 </CardGrid>
 
 ## Il tabellone
 
-**Schedule** si trova nella sidebar tra Storyboard e Call Sheets. Sul telefono è nello sheet **More** (altro).
+**Schedule** si trova nella sidebar tra Storyboard e Call Sheets. Sul telefono è nella barra inferiore, tra le stesse due voci. Se non lo vedi, scorri la barra di lato.
 
 Il tabellone è un'unica lista continua. In cima c'è **Unscheduled** (non pianificate), che raccoglie ogni scena non ancora assegnata a un giorno. Sotto vengono i giorni di riprese, ciascuno aperto da una riga di intestazione che mostra il numero del giorno, il suo conteggio di scene, il totale stimato e la data di ripresa presa dall'ordine del giorno di quella giornata.
 
@@ -41,7 +41,7 @@ Se il tabellone è vuoto, dice "No days scheduled yet. Assign shots to a product
 
 ## La barra degli strumenti
 
-Su desktop, la barra sopra il tabellone inizia con **Undo** (annulla) e **Redo** (ripeti), poi **Script** ed **Export**. **Add Banner**, **Add Day** e **Display** stanno all'estremità destra.
+Su desktop, la barra sopra il tabellone inizia con **Undo** (annulla) e **Redo** (ripeti), poi **Script** ed **Export**. **Add Banner**, **Add Day** e **Display** stanno all'estremità destra. Mentre un nuovo giorno è aperto e ancora vuoto, **Add Day** esce dalla barra. Torna quando il giorno ha una striscia o quando lo scarti.
 
 Sul telefono, la barra superiore contiene **Undo**, **Redo** ed **Export**, poi un pulsante + che apre **Add** con **Add Day** e **Add Banner**, poi **Display Settings**. Mentre un nuovo giorno è aperto e ancora vuoto, Add Day è disattivato con "A new day is already open" (un nuovo giorno è già aperto). Il pannello Script non c'è sul telefono.
 
@@ -58,6 +58,8 @@ Tieni premuta una striscia, poi trascina. Il punto in cui la rilasci è il signi
 - Dentro Unscheduled, la scena esce dal calendario. Non viene eliminato nulla. La scena, le sue inquadrature e tutti i loro dati restano, quindi non c'è alcuna conferma da cliccare. Per rimetterla, trascinala su un giorno, oppure premi **[Undo](/it/undo)** (`Cmd / Ctrl + Z`) per riportarla dov'era.
 - Una scena in Unscheduled si può anche semplicemente toccare: uno sheet **Schedule on Day** (pianifica nel giorno) elenca i giorni esistenti più uno nuovo (come **New Day 4**), e scegli dove metterla.
 
+Una scena ha bisogno di almeno un'inquadratura prima di poter andare in un giorno. Se trascini una scena vuota su un giorno, o la tocchi in Unscheduled, CineLog dice "Scene 5 has no shots. Add a shot to put it on a day." (la scena 5 non ha inquadrature: aggiungine una per metterla in un giorno).
+
 Un giorno rimasto senza strisce sparisce, e i giorni successivi chiudono il buco.
 
 ## Parti di scena
@@ -68,27 +70,29 @@ A volte metà scena si gira martedì e l'altra metà giovedì. Quando una scena 
 
 Toccare la cella **cast** di una striscia apre un pannello con un interruttore per ogni membro del cast numerato. Ogni cambio si salva immediatamente. Questo pannello è anche l'unico posto in cui togliere qualcuno da una scena, e l'ordine del giorno lo rispetta: la sezione Talent dell'ordine del giorno di una giornata è costruita esattamente su questi dati, in ordine di numero di cast. I numeri di cast vengono da [Cast & Troupe](/it/castandcrew), di solito creati dallo [Spoglio](/it/breakdown).
 
+Se il tuo ruolo può modificare Cast & Troupe, il pannello termina con **Add Person** (aggiungi persona), per chi non è ancora nel cast. Scegli un ruolo Talent, poi scegli una persona o creane una nuova e premi **Add to Scene** (aggiungi alla scena). **Add Without a Person** (aggiungi senza persona) crea lo slot numerato e lo lascia vacante. In entrambi i casi, il nuovo slot è attivo in questa scena. Da qui nessuno riceve un invito.
+
 Toccare la cella **location** apre il pannello della location: nome del set, indirizzo con completamento automatico, nota, parcheggio e ospedale più vicino. Sotto i campi, **Use an existing location** (usa una location esistente) elenca i set a cui hai già dato un nome, così dieci scene nella stessa casa condividono una sola voce, e una correzione al suo indirizzo le raggiunge tutte e dieci. Gli stessi campi alimentano il blocco Locations dell'ordine del giorno.
 
 Toccare **START** o **EST** modifica l'orario di inizio o la durata stimata di una scena, gli stessi valori che stampa il programma dell'ordine del giorno. Gli orari normalmente scendono a cascata dall'orario di convocazione della giornata, quindi entrambi mostrano **Auto** finché non ne fissi uno, e un valore fissato ha un link **Reset to Auto**. Una stima **Auto** è di un'ora, oppure la somma delle inquadrature della scena per quel giorno quando riportano tempi nella colonna **Estimated Time** (tempo stimato) della Lista delle Inquadrature, che è disattivata per impostazione predefinita e si attiva da **Display**. Quando un inizio fissato sotto la scena lascia meno spazio di quello che serve alle sue inquadrature, la stima diventa rossa e mostra la somma delle inquadrature. Le esportazioni stampano la durata che ci sta. Anche un orario di inizio fissato che cade prima che la riga sopra finisca diventa rosso, come nell'ordine del giorno. L'editor della stima riporta la somma delle inquadrature.
 
-Sul telefono, ogni editor di striscia si apre come uno sheet che prende il nome dalla scena e dal campo, come **Scene 3 · Estimate**. Gli sheet dell'orario di inizio, della stima e della location terminano con **Cancel** e **Save**, e non cambia nulla finché non tocchi **Save**. Lo sheet del cast salva ogni interruttore nel momento in cui lo sposti.
+Sul telefono, ogni editor di striscia si apre come uno sheet che prende il nome dalla scena e dal campo, come **Scene 3 · Estimate**. Gli sheet dell'orario di inizio, della stima e della location terminano con **Cancel** e **Save**, e non cambia nulla finché non tocchi **Save**. Lo sheet del cast salva ogni interruttore nel momento in cui lo sposti, e gli sheet **Int/Ext** e **Time of Day** (momento della giornata) salvano e si chiudono appena scegli un valore.
 
 ## Banner
 
 **Add Banner** mette in un giorno un evento del programma, come il pranzo, uno spostamento di location o un cambio di attrezzatura. I banner sono gli stessi che conosci dalla vista Produzione e dall'ordine del giorno, e toccarne uno apre lo stesso editor. I banner vivono nei giorni di riprese, quindi non si possono trascinare in Unscheduled.
 
-Sul telefono, **Add Banner** chiede prima in quale giorno. Toccare un banner apre uno sheet con tipo, titolo e colore che termina con **Cancel** e **Save**, con **Delete Banner** accanto al titolo. Il suo orario di inizio si apre in uno sheet a parte, che prende il nome dal banner, come **Lunch · Start Time**.
+Sul telefono, **Add Banner** chiede prima in quale giorno. Toccare un banner apre uno sheet con tipo, titolo e colore che termina con **Cancel** e **Save**, con **Delete Banner** accanto al titolo. Il suo orario di inizio e la sua stima si aprono in sheet a parte, che prendono il nome dal banner, come **Lunch · Start Time** e **Lunch · Estimate**, e anche questi aspettano **Save**.
 
 ## Esportare
 
-**Export** nella barra degli strumenti produce un PDF del tabellone: un blocco titolo con il marchio della tua società, poi le strisce di ogni giorno con cast, pagine, inizio e stima, esattamente come le mostra il tabellone. La finestra di dialogo offre i margini di pagina e un intervallo di giorni. Le scene in Unscheduled restano fuori dal PDF, perché il tempo non pianificato non è un dato del piano.
+**Export** nella barra degli strumenti produce un PDF del tabellone: un blocco titolo con il marchio della tua società, poi le strisce di ogni giorno con cast, pagine, inizio e stima, esattamente come le mostra il tabellone. La finestra di dialogo offre **Page Margins** (margini di pagina: **Compact**, **Normal** o **Wide**) e un intervallo di giorni in **Days**. Le scene in Unscheduled restano fuori dal PDF, perché il tempo non pianificato non è un dato del piano.
 
 ## Visualizzazione
 
 Il menu **Display** contiene il formato dell'ora (12h / 24h) e il formato della data, condivisi con il resto dell'app. Il pulsante **Script** apre il pannello laterale della sceneggiatura accanto al tabellone, lo stesso pannello che ha la Lista delle Inquadrature.
 
-Se il tuo ruolo può modificare il Piano di Lavorazione, Display contiene anche **Strip Colors** (colori delle strisce), dove scegli il colore per ogni categoria INT/EXT e Giorno/Notte, e **Reset to default colors** li ripristina. Sul telefono, le stesse impostazioni sono sotto **Display Settings** nella barra superiore.
+Se il tuo ruolo può modificare il Piano di Lavorazione, Display contiene anche **Strip Colors** (colori delle strisce), con un colore per ciascuna di sette righe: **INT Day**, **EXT Day**, **INT Night**, **EXT Night**, **Mixed** (misto), **Day break** (interruzione di giornata) e **Company Move** (spostamento di location). **Reset to default colors** li ripristina tutti. Sul telefono, le stesse impostazioni sono sotto **Display Settings** nella barra superiore.
 
 ## Se qualcosa non funziona
 
@@ -96,6 +100,8 @@ Se il tuo ruolo può modificare il Piano di Lavorazione, Display contiene anche 
 
 *Vedo il tabellone ma non riesco a trascinare nulla.* Il tuo ruolo può vedere il Piano di Lavorazione ma non modificarlo. Chiedi al proprietario del progetto il diritto di modifica del Piano di Lavorazione.
 
+*Una scena non va in un giorno.* "Scene 5 has no shots. Add a shot to put it on a day." significa proprio questo. Dai un'inquadratura alla scena nella Lista delle Inquadrature, poi pianificala.
+
 *Una scena non si divide sul tabellone.* È voluto. Le strisce sono scene intere o parti, quindi la divisione si fa nella Lista delle Inquadrature del singolo giorno trascinando un'inquadratura fuori dal blocco di scena. Il tabellone la recepisce subito.
 
-*La cella cast mostra un + ma nessuna persona.* Nel progetto non esiste ancora un cast numerato. Aggiungi i numeri di cast in Cast & Troupe, oppure esegui il passaggio sul cast dello Spoglio per creare slot Talent numerati.
+*Il pannello del cast dice "Nobody is cast in this project yet."* (nessuno è ancora nel cast di questo progetto). Non esiste ancora un cast numerato. Premi **Add Person** nel pannello se il tuo ruolo può modificare Cast & Troupe, aggiungi persone in Cast & Troupe, oppure esegui il passaggio sul cast dello Spoglio per creare slot Talent numerati.

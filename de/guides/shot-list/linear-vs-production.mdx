@@ -1,6 +1,6 @@
 ---
 title: Lineare Ansicht vs Produktionsansicht
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Zwei Ansichten derselben Einstellungen: Drehbuchreihenfolge und Drehtag-Reihenfolge. Behandelt den Wechsel der Ansichten, die Teilszenen-Split-Regel, die auf eine Szene begrenzte Auswahl, Banner, wie die beiden Ansichten einander aktualisieren, wie sich das Löschen zwischen ihnen unterscheidet, und den PDF-Export."
 ---
 
@@ -26,7 +26,7 @@ In der Produktionsansicht ordnest du Einstellungen nach Drehtag neu. Meistens ve
 
 So zeigt der Plan: "Wir drehen die erste Hälfte von Szene 14 am Vormittag und den Rest nach dem Mittagessen." Beim ersten Mal kann das wie ein Fehler aussehen. Es ist keiner.
 
-Um einen Teil einer Szene an einem anderen Tag zu drehen, gib diesen Einstellungen im Feld Day den anderen Tag. Die Szene erscheint dann an beiden Tagen, mit den Einstellungen, die jeder Tag hat.
+Um einen Teil einer Szene an einem anderen Tag zu drehen, gib diesen Einstellungen im Feld Day den anderen Tag. Die Szene erscheint dann an beiden Tagen, mit den Einstellungen, die jeder Tag hat. Ist die Szene an diesem Tag schon in Teilen, kommen die Einstellungen zum letzten Teil.
 
 ## Auswählen in der Produktionsansicht
 
@@ -51,12 +51,12 @@ In der Produktionsansicht wählst du den Szenen-Header: Das wählt seinen ganzen
 
 Banner sind Zeilen ohne Einstellung, die Essenspausen, Motivwechsel, Drehschluss oder andere Planmarken kennzeichnen. Jedes Banner hat einen Typ (Lunch, Crew Call, Company Move und andere), einen Titel und eine Farbe. Es gibt sie nur in der Produktionsansicht.
 
-- **Ein Banner hinzufügen.** Auf Desktop und Tablet klickst du in der Leiste auf **New Banner**: Das Banner landet in der Mitte der Zeilen auf dem Bildschirm. `Cmd / Ctrl + N` fügt eines am Ende des Tages hinzu. Auf dem Smartphone tippst du in der App-Leiste auf `+`, um **New Banner** zu öffnen, legst Typ, Titel und Farbe fest und tippst auf **Add Banner**. Es kommt an den Anfang des Tages. Du kannst auch **Add Banner** (`+`) im Zeitplan der Disposition nutzen, das ein Banner an den Anfang desselben Drehtags setzt.
+- **Ein Banner hinzufügen.** Auf Desktop und Tablet klickst du in der Leiste auf **New Banner**: Das Banner landet in der Mitte der Zeilen auf dem Bildschirm oder über dem Szenen-Header, wenn diese Stelle direkt unter einem liegt. `Cmd / Ctrl + N` fügt eines am Ende des Tages hinzu. Auf dem Smartphone tippst du in der App-Leiste auf `+`, um **New Banner** zu öffnen, legst Typ, Titel und Farbe fest und tippst auf **Add Banner**. Es kommt an den Anfang des Tages, und eine Meldung sagt das. Du kannst auch **Add Banner** (`+`) im Zeitplan der Disposition nutzen, das ein Banner an den Anfang desselben Drehtags setzt.
 - **Ein Banner bearbeiten.** Auf Desktop und Tablet klickst du darauf, um Typ, Titel und Farbe zu ändern. Auf dem Smartphone tippst du doppelt darauf oder wischst es nach links und tippst auf den Stift. Das Sheet **Banner** endet mit **Cancel** (Abbrechen) und **Save** (Speichern).
 - **Ein Banner verschieben.** Dieselbe Ziehmechanik wie bei Einstellungen.
 - **Ein Banner löschen.** Auf dem Desktop klickst du darauf und nutzt den Button **Delete Banner** in seinem Editor. Auf Desktop und Tablet kannst du es auch auswählen und `Delete` / `Backspace` (`Delete` / `Fwd Del` auf einem Mac) drücken. Auf dem Smartphone wischst du es nach links und tippst auf den Papierkorb, oder du nutzt das Papierkorb-Symbol oben in seinem Sheet **Banner**.
 
-Ein Banner mitten in einer Szene teilt die umgebende Szene am Banner: Die Einstellungen darüber bleiben unter dem ursprünglichen Header, die Einstellungen darunter bekommen einen neuen Header über sich. Löschst du ein Banner, das zwischen zwei Teilen derselben Szene sitzt, werden sie wieder zu einer zusammengeführt.
+Ein Banner mitten in einer Szene teilt die umgebende Szene am Banner: Die Einstellungen darüber bleiben unter dem ursprünglichen Header, die Einstellungen darunter bekommen einen neuen Header über sich. Wenn nach einer Änderung zwei Teile einer Szene direkt nebeneinander liegen, werden sie wieder zu einer zusammengeführt. Das passiert, wenn du das Banner zwischen ihnen löschst, in seinem Editor oder in einer Auswahl, und wenn du wegziehst, was zwischen ihnen stand.
 
 ## Abgleich zwischen den Ansichten
 
@@ -71,7 +71,7 @@ Ein Banner mitten in einer Szene teilt die umgebende Szene am Banner: Die Einste
 
 Darüber stolpern neue Nutzer:
 
-- **Löschen in Linear** entfernt die Einstellung ganz aus dem Projekt. Sie verschwindet auch aus jedem Production-Tag. Die Bestätigung sagt es: "Delete this shot from every list and production day?"
+- **Löschen in Linear** entfernt die Einstellung ganz aus dem Projekt. Sie verschwindet auch aus jedem Production-Tag. Die Bestätigung, mit einem Titel wie "Delete Shot 1A?", sagt, dass sie aus jeder Liste und jedem Drehtag verschwindet.
 - **Löschen in Production** entfernt die Einstellung nur aus dem Plan dieses Tages. Die Einstellung existiert weiter in Linear und kann später neu eingeplant werden.
 
 "Löschen in Linear" heißt also *entfernen*. "Löschen in Production" heißt *ausplanen*.
@@ -97,4 +97,4 @@ Jedes PDF von Einstellungsliste, Storyboard, AV-Skript und Drehplan druckt in se
 
 *"Ich habe eine Einstellung in Production gelöscht, aber sie ist wieder da."* Du siehst sie in Linear, wo sie weiter existiert. Löschen in Production heißt ausplanen, nicht entfernen.
 
-*"Mein Banner hat beim Entfernen einen Szenen-Header gelöscht."* Wenn ein Banner zwischen zwei Teilen derselben Szene sitzt und du das Banner löschst, werden die Teile wieder zusammengeführt. Der Header, den du gesehen hast, war der des zweiten Teils. Das ist erwartet.
+*"Mein Banner hat beim Entfernen einen Szenen-Header gelöscht."* Wenn ein Banner zwischen zwei Teilen derselben Szene sitzt und du das Banner entfernst, werden die Teile wieder zusammengeführt. Der Header, den du gesehen hast, war der des zweiten Teils. Das ist erwartet.

@@ -1,6 +1,6 @@
 ---
 title: Explorador de Mídia
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "A biblioteca de mídia do seu workspace: os arquivos pertencem ao workspace e cada projeto usa o que precisa. Pastas, seleção, o visualizador, onde um arquivo é usado, exclusão, restauração e compartilhamento."
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -27,16 +27,18 @@ No computador ou no tablet as pastas são um painel à esquerda. **Folders** (pa
 **Upload** (enviar) na barra de ferramentas abre um menu:
 
 - **Upload Files** (enviar arquivos) escolhe arquivos do seu dispositivo.
-- **Upload Folder** (enviar pasta) escolhe uma pasta e envia todas as imagens, vídeos, arquivos de áudio e PDFs dela, incluindo as subpastas. Todo o resto é pulado. Não é oferecido no navegador.
-- **Find on /refs** (buscar no /refs) pesquisa a biblioteca de frames de filmes [/refs](https://therefs.org) e adiciona os que você escolher. Veja [Frames de referência](/pt/referenceframes).
+- **Upload Folder** (enviar pasta) escolhe uma pasta e envia todos os arquivos de um tipo aceito que estão nela, incluindo as subpastas. Todo o resto é pulado. Não é oferecido no navegador.
+- **Find on /refs** (buscar no /refs) pesquisa a biblioteca de frames de filmes [/refs](https://therefs.org) e adiciona os que você escolher. Aparece quando a sua função inclui o /refs. Veja [Frames de referência](/pt/referenceframes).
 
-No celular, o botão de envio pergunta por **Files**, **Photo Library** (biblioteca de fotos) ou **Find on /refs**. **Photo Library** traz as imagens no tamanho em que a câmera as fez.
+O Explorador de Mídia aceita imagens (JPG, JPEG, PNG, GIF, WebP, HEIC), vídeo (MP4, MOV, AVI, MKV), áudio (WAV, MP3) e PDF.
 
-Os novos arquivos chegam à pasta que você tem aberta. Se você não pode adicionar arquivos a essa pasta, Upload fica acinzentado e a dica dele diz por quê.
+No celular, o botão de envio pergunta por **Files** (arquivos), **Photo Library** (biblioteca de fotos) ou, se a sua função inclui o /refs, **Find on /refs**. **Photo Library** traz as imagens no tamanho em que a câmera as fez.
+
+Os novos arquivos chegam à pasta que você tem aberta. Se você não pode adicionar arquivos a essa pasta, Upload fica acinzentado e a dica dele diz por quê. Se você pode enviar arquivos para um projeto mas não editar a mídia dele, pode adicionar arquivos à pasta do projeto, mas não às subpastas dela.
 
 Os envios rodam em segundo plano, então você pode continuar trabalhando enquanto eles acontecem. Um arquivo cujo envio foi cortado por uma queda de conexão sobe de novo na próxima vez que você estiver online ou abrir o app. Cada arquivo leva duas pequenas marcas no canto: uma fica brilhante quando o arquivo está neste dispositivo (**Available offline**), a outra quando ele está guardado na nuvem (**Synced to cloud**).
 
-O botão **Storage** (armazenamento) na barra de ferramentas mostra quanto a pasta na tela ocupa e, para o proprietário do workspace, quanto do armazenamento do workspace está em uso. Todo arquivo conta para o armazenamento do workspace, que é de 50 MB no plano gratuito e de 3 GB, 20 GB ou 60 GB nos planos Filmmaker, Production Company e Studio, e quando ele enche os novos envios são recusados até você liberar espaço ou fazer upgrade (veja [O que o plano gratuito inclui](/pt/guides/free-plan)).
+O botão **Storage** (armazenamento) na barra de ferramentas mostra quanto a pasta na tela ocupa e, para o proprietário do workspace, quanto do armazenamento do workspace está em uso. Todo arquivo conta para o armazenamento do workspace, que é de 50 MB no plano gratuito e de 3 GB, 20 GB ou 60 GB nos planos Filmmaker, Production Company e Studio, e quando ele enche os novos envios são recusados até você liberar espaço ou fazer upgrade (veja [O que o plano gratuito inclui](/pt/guides/free-plan)). Um único arquivo com mais de 5 GB é recusado, e cada envio tem 10 minutos para terminar, então um vídeo longo em uma conexão lenta talvez precise ser reduzido antes.
 
 ## Pastas
 
@@ -54,7 +56,7 @@ Com um mouse ou um trackpad, arraste um arquivo para um bloco de pasta ou para u
 
 Em uma tela de toque, selecione os arquivos e pressione **Move to folder** (mover para a pasta) na barra de seleção (**Move to Folder** no celular). Uma lista de pastas abre; as que não podem receber os arquivos ficam esmaecidas, com o motivo ao passar o mouse. Escolha uma e pressione **Move**. As pastas se movem das mesmas formas.
 
-Soltar um arquivo na pasta de outro projeto o adiciona a esse projeto e o deixa onde estava: um arquivo nunca é movido para fora de um projeto, só adicionado a mais projetos. O proprietário do workspace pode fazer isso para qualquer projeto. Os outros membros podem fazer para o projeto que têm aberto.
+Soltar um arquivo na pasta de outro projeto o adiciona a esse projeto e o deixa onde estava: um arquivo nunca é movido para fora de um projeto, só adicionado a mais projetos. O proprietário do workspace pode fazer isso para qualquer projeto. Os outros membros podem fazer para o projeto que têm aberto, se puderem editar a mídia dele.
 
 ## Seleção
 
@@ -76,17 +78,17 @@ Como um toque ou clique se comporta depende do que você usa para pressionar, n�
 
 **Com o teclado**, depois de clicar na grade: as teclas de seta selecionam o próximo arquivo ou pasta, `Shift` com uma seta aumenta a seleção, `Cmd / Ctrl + A` seleciona tudo na pasta, `Enter` ou `Space` abre, e `Esc` limpa. Essas teclas podem ser alteradas: veja [Alterar atalhos de teclado](/pt/guides/keyboard-shortcuts).
 
-Com algo selecionado, a barra de ferramentas vira a barra de seleção: **Delete Selected (N)**, **Remove from project (N)**, **Move to folder (N)**, **Share (1)** para um arquivo da biblioteca (o proprietário, na visualização Workspace), **Download Selected (N)**, **Select All** e **Unselect All**. Cada uma aparece só onde você pode usá-la. Clicar com o botão direito em um arquivo abre as mesmas ações como um menu: **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** e **Delete**.
+Com algo selecionado, a barra de ferramentas vira a barra de seleção: **Delete Selected (N)**, **Remove from project (N)**, **Move to folder (N)**, **Share (1)** para um arquivo da biblioteca (o proprietário, na visualização Workspace), **Download Selected (N)**, **Select All** e **Unselect All**. Cada uma aparece só onde você pode usá-la. No celular, a barra tem **Move to Folder**, **Share**, **Download Selected** e Delete, sem as contagens e sem Remove from project; pressione Delete ali e escolha **Remove from this project** (remover deste projeto). Clicar com o botão direito em um arquivo abre as mesmas ações como um menu: **Open**, **Share**, **Download**, **Move to Folder**, **Remove from Project** e **Delete**.
 
 **Download** salva os arquivos no computador e abre a folha de compartilhamento no celular ou no tablet. No navegador, baixe um arquivo de cada vez.
 
 ## O visualizador
 
-Abrir um arquivo o mostra em tela cheia, com o resto da pasta em volta. **Previous** e **Next** (anterior e próximo) nas laterais, ou as teclas de seta, passam de um para outro. **Close** (fechar), `Esc` ou um toque fora da imagem sai. Vídeos, arquivos de áudio e PDFs mostram o ícone do seu tipo e não tocam aqui.
+Abrir um arquivo o mostra em tela cheia, com o resto da pasta em volta. **Previous** e **Next** (anterior e próximo) nas laterais, ou as teclas de seta, passam de um para outro. **Close** (fechar), `Esc` ou um toque fora da imagem sai. Vídeos, arquivos de áudio e PDFs mostram o ícone do seu tipo com **No preview available** (visualização não disponível) e não abrem nem tocam aqui.
 
 Os botões no canto superior direito agem no arquivo que está na tela: **Info**, **Share**, **Download**, **Move to Folder**, depois **Delete** um pouco afastado. Cada um aparece só onde você pode usá-lo.
 
-**Info** lista o nome do arquivo, **Type** (tipo), **Size** (tamanho), quando foi **Uploaded** (enviado), **Uploaded By** (enviado por) e **Used In** (usado em): cada projeto que usa o arquivo e o que nele usa o arquivo, como "Rooftop: 2 shots, 1 pitch deck". Em uma janela larga é um painel ao lado da imagem que fica aberto enquanto você passa pelos arquivos. No celular é um sheet.
+**Info** lista o nome do arquivo, **Type** (tipo), **Size** (tamanho), **Dimensions** (dimensões) no caso de uma imagem, quando foi **Uploaded** (enviado), **Uploaded By** (enviado por; os seus próprios envios mostram o seu nome, ou "You" se você não está nos contatos do workspace) e **Used In** (usado em): cada projeto que usa o arquivo e o que nele usa o arquivo, como "Rooftop: 2 shots, 1 pitch deck". Em uma janela larga é um painel ao lado da imagem que fica aberto enquanto você passa pelos arquivos. No celular é um sheet.
 
 ![Uma imagem aberta no visualizador do Media Explorer, com o painel Info mostrando Type, Size, Uploaded, Uploaded By e Used In.](../_images/media-explorer-info.jpg)
 
@@ -98,18 +100,20 @@ Antes de fazer uma limpeza, confira o que um arquivo está fazendo.
 - **Info** no visualizador lista cada projeto e o que usa o arquivo ali.
 - **Display** (exibição), depois o filtro **Used In**, restringe a grade: **This project only** (só este projeto), **Also elsewhere** (também em outros lugares), ou **Unattached** (sem vínculo) para arquivos que não estão em nenhum plano, slide ou outro item de nenhum projeto.
 
-**Display** também tem a ordenação (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), os filtros **Type** e **Status**, **Include Subfolders** (incluir subpastas), o **Aspect Ratio** (proporção) dos blocos e o **Date Format** (formato de data). No celular, Display é um botão na barra.
+**Display** também tem a ordenação (**Name**, **Date Uploaded**, **Size**, **Type**, **Status**, **Uploader**), os filtros **Type** e **Status**, **Include Subfolders** (incluir subpastas), o **Aspect Ratio** (proporção) dos blocos e o **Date Format** (formato de data). **Grid** (grade) define quantos blocos cabem em uma linha, de 2 a 5, ou até 8 em uma janela larga. **My Files** (meus arquivos) mostra os seus próprios arquivos pessoais, como a sua foto de perfil, no lugar das pastas. No celular, Display é um botão na barra, sem o controle deslizante Grid.
 
 ## Exclusão
 
 Selecione os arquivos e pressione **Delete Selected (N)**, ou pressione `Delete`. Dentro de um projeto, o CineLog pergunta o que você quer dizer:
 
-- **Remove from this project** (remover deste projeto) tira os arquivos deste projeto. Eles ficam na biblioteca e onde mais forem usados.
+- **Remove from this project** tira os arquivos deste projeto. Eles ficam na biblioteca e onde mais forem usados.
 - **Delete file everywhere** (ou **Delete files everywhere**, excluir de todos os lugares) os exclui de todos os projetos, objetos e slides em que são usados.
 
-Para o proprietário do workspace, e para qualquer pessoa com acesso de edição à biblioteca, o diálogo também lista em **Used In** onde cada arquivo é usado, para você ver o que uma exclusão levaria embora antes de pressionar. **Remove from project (N)** na barra de seleção abre o mesmo diálogo com Remove já escolhido.
+O diálogo abre em **Remove from this project** sempre que você pode remover os arquivos, não importa qual botão pressionou. Para excluí-los, escolha a segunda opção.
 
-Os outros membros só podem excluir um arquivo de todos os lugares enquanto nenhum outro projeto o usa e ele não está guardado em uma pasta do workspace. Caso contrário a opção fica acinzentada com o motivo, como "used in 1 other project", e **Remove from this project** é o caminho. Na visualização Workspace, fora de todos os projetos, não há projeto do qual remover, então uma exclusão ali é sempre uma exclusão de todos os lugares.
+Para o proprietário do workspace, e para qualquer pessoa com acesso de edição à biblioteca, o diálogo também lista em **Used In** onde cada arquivo é usado, para você ver o que uma exclusão levaria embora antes de pressionar. **Remove from project (N)** na barra de seleção abre o mesmo diálogo.
+
+Os outros membros só podem excluir um arquivo de todos os lugares enquanto nenhum outro projeto o usa e ele não está guardado em uma pasta do workspace. Caso contrário a opção fica acinzentada com o motivo ("used in 1 other project", usado em 1 outro projeto, "filed in the workspace library", guardado na biblioteca do workspace, ou "you may not delete it", você não pode excluí-lo), e **Remove from this project** é o caminho. Na visualização Workspace, fora de todos os projetos, não há projeto do qual remover, então uma exclusão ali é sempre uma exclusão de todos os lugares.
 
 ### Recuperar um arquivo
 

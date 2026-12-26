@@ -1,7 +1,7 @@
 ---
 title: Logiciel de Scénario
-lastUpdated: 2026-12-08
-description: "Édition de scénarios sur de vraies pages US Letter, avec formatage Fountain en direct, gras, italique et souligné qui s'exportent, recherche dans le scénario, Undo et Redo, imports vérifiés, verrouillage du scénario et révisions couleur, étiquetage du dépouillement, analyses en direct et remplissage du découpage technique."
+lastUpdated: 2026-12-26
+description: "Édition de scénarios sur de vraies pages US Letter, avec formatage Fountain en direct, gras, italique et souligné qui s'exportent, recherche dans le scénario, Go to Scene, Undo et Redo, imports vérifiés, verrouillage du scénario et révisions couleur, étiquetage du dépouillement, analyses en direct et remplissage du découpage technique."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -28,6 +28,10 @@ Le Logiciel de Scénario de CineLog est l'endroit où le scénario s'écrit, et 
 
 <Card title="Rechercher dans le scénario">
   `Cmd / Ctrl + F` ouvre une barre de recherche au-dessus de la page. Tape un mot et passe d'une occurrence à l'autre. Elle fonctionne de la même façon dans le [Dépouillement](/fr/breakdown).
+</Card>
+
+<Card title="Go to Scene">
+  `Cmd / Ctrl + J` saute à une scène par son numéro ou par des mots de son en-tête.
 </Card>
 
 <Card title="Undo et Redo">
@@ -72,7 +76,7 @@ Les en-têtes de scène (INT./EXT.), les noms de personnages, les dialogues, l'a
 
 **Définir l'élément toi-même**
 
-Sur un ordinateur ou une tablette, une colonne de boutons se trouve à gauche de la page : **Scene Heading** (en-tête de scène), **Action**, **Character** (personnage), **Parenthetical** (parenthèse), **Dialogue**, **Transition** et **Lyrics** (paroles), puis **Bold** (gras), **Italic** (italique), **Underline** (souligné) et **Centered** (centré). Clique sur un bouton d'élément pour définir la ligne où se trouve le curseur, ou sur un bouton de mise en forme pour formater les mots sélectionnés. Chaque élément a une touche, dans le même ordre que la colonne : `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics, et `Cmd / Ctrl + E` Centered. Laisse la souris sur un bouton pour voir sa touche.
+Sur un ordinateur ou une tablette, une colonne de boutons se trouve à gauche de la page : **Scene Heading** (en-tête de scène), **Action**, **Character** (personnage), **Parenthetical** (parenthèse), **Dialogue**, **Transition** et **Lyrics** (paroles), puis **Bold** (gras), **Italic** (italique), **Underline** (souligné) et **Centered** (centré). Clique sur un bouton d'élément pour définir la ligne où se trouve le curseur, ou sur un bouton de mise en forme pour formater les mots sélectionnés. Chaque élément a une touche, dans le même ordre que la colonne : `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics, et `Cmd / Ctrl + E` Centered. Laisse la souris sur un bouton pour voir sa touche. Dans une fenêtre aussi étroite qu'un téléphone, la colonne est masquée.
 
 Ces touches ont changé dans la version 2.0.0 pour suivre l'ordre dans lequel un scénario se déroule. Si tu préfères les anciennes, tu peux les remettre : voir [Modifier les raccourcis clavier](/fr/guides/keyboard-shortcuts#remettre-les-anciennes-touches-du-scénario).
 
@@ -105,7 +109,15 @@ Pendant que tu tapes, chaque occurrence est surlignée et la barre les compte, p
 
 La recherche est tolérante sur les petites choses : elle ignore la casse, les accents, la ponctuation, les espaces en trop, les guillemets typographiques et les marques Fountain de gras et d'italique, donc "dont" trouve "DON'T". Elle ne devine pas les fautes de frappe, une occurrence ne court jamais d'une ligne à la suivante, et elle saute la page de titre et les scènes omises. Elle ne fait que lire le scénario, donc elle fonctionne sur un scénario verrouillé et pour les membres de l'équipe qui peuvent seulement le consulter.
 
-Il n'y a pas de barre de recherche sur le téléphone.
+Il n'y a pas de barre de recherche sur le téléphone, ni dans une fenêtre aussi étroite qu'un téléphone.
+
+## Aller à une scène
+
+Appuie sur `Cmd / Ctrl + J` et la boîte de dialogue **Go to Scene** (aller à une scène) s'ouvre. Elle n'a pas de bouton sur la page : on y accède par la touche, ou par **Go to Scene** dans la liste [Keyboard Shortcuts](/fr/guides/keyboard-shortcuts) (raccourcis clavier).
+
+La boîte de dialogue liste chaque scène, comme "12A · INT. KITCHEN - DAY", avec une coche sur celle où se trouve ton curseur. Les scènes omises sont listées aussi, avec la mention "Omitted" (omise). Tape un numéro de scène ou quelques mots d'un en-tête pour réduire la liste, puis clique sur une ligne, ou choisis-en une avec les touches fléchées et appuie sur `Enter`. `Enter` ou **Go** (aller) t'emmène aussi à la scène dont tu as tapé le numéro exact. S'il n'y en a pas, la boîte de dialogue le dit, par exemple "No scene 12B."
+
+Le curseur arrive sur l'en-tête de la scène, en haut de la page. Go to Scene ne change rien dans le scénario, donc il fonctionne pour les membres de l'équipe qui peuvent seulement le consulter.
 
 ## Import et analyses
 
@@ -137,7 +149,7 @@ Besoin d'apporter un texte écrit dans une autre application ? Clique sur le bou
 
 ### Analyses de scénario en temps réel
 
-Une barre latérale de statistiques dans l'éditeur sur ordinateur se met à jour en direct pendant que tu écris. Elle affiche cinq mesures : Pages, Scenes, Lines, Words et Characters (pages, scènes, lignes, mots et caractères).
+Dans une fenêtre large, une barre latérale de statistiques à côté de la page se met à jour en direct pendant que tu écris. Elle se masque quand la fenêtre est trop étroite, ou la page trop agrandie par le zoom, pour lui laisser de la place. Elle affiche cinq mesures : Pages, Scenes, Lines, Words et Characters (pages, scènes, lignes, mots et caractères).
 
 <CardGrid>
 <Card title="Nombre de pages en huitièmes">

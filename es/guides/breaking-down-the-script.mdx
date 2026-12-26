@@ -1,6 +1,6 @@
 ---
 title: Desglose del guion
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Guía de flujo de trabajo del Desglose del Guion: bloquea los números de escena, etiqueta elementos sobre la página, deja que CineLog encuentre tu elenco, rastrea los requisitos no escritos y entrega a cada departamento su lista."
 ---
 import { Aside } from '@astrojs/starlight/components';
@@ -11,7 +11,7 @@ Esta guía recorre el flujo de trabajo desde un guion terminado hasta las hojas 
 
 ## Empieza con un guion bloqueado
 
-Abre tu guion y pulsa **Breakdown** (desglose) en la barra de menú superior del editor. En el teléfono, toca el icono de Breakdown en la barra superior del editor, o busca **Breakdown** en el panel **More** (más), justo debajo de **Script Editor**. El desglose necesita tu guion real: un proyecto que todavía contiene solo su guion de ejemplo te devuelve con "Write or import your script before starting a breakdown."
+Abre tu guion y pulsa **Breakdown** (desglose) en la barra de menú superior del editor. En el teléfono, toca el icono de Breakdown en la barra superior del editor, o **Breakdown** en la barra inferior, justo después de **Script Editor**. Desliza la barra de lado si no lo ves. El desglose necesita tu guion real: un proyecto que todavía contiene solo su guion de ejemplo te devuelve con "Write or import your script before starting a breakdown."
 
 La primera vez que lo abres, CineLog te pide bloquear los números de escena. Di que sí, porque un desglose fija cada elemento a un número de escena, y esos números tienen que dejar de moverse. Un desglose que dice "el revólver está en la escena 12" no vale nada el día en que la escena 12 pasa a ser la 13. A partir del bloqueo, las escenas nuevas reciben números con letra como 78A y las escenas eliminadas pasan a OMITTED en lugar de desaparecer. Tus páginas siguen fluyendo y puedes seguir escribiendo. Nada del bloqueo detiene la escritura.
 
@@ -77,7 +77,7 @@ Una etiqueta equivocada nunca es un desastre. **Undo** (deshacer) y **Redo** (re
 
 ## Adónde va el elenco después
 
-El elenco etiquetado en el desglose queda en la propia escena, y todo lo que viene después lee de la escena. **Populate Shot List** (rellenar la lista de planos) en la barra del desglose crea tus escenas y planos con su elenco. Esos mismos números de elenco rellenan las tiras del [Plan de Rodaje](/es/schedule), y cuando se genera una orden de rodaje para un día de rodaje, su sección Talent se rellena con el elenco de ese día por orden de número de elenco. Lo etiquetas una vez y aparece en todas partes.
+El elenco etiquetado en el desglose queda en la propia escena, y todo lo que viene después lee de la escena. **Populate Shot List** (rellenar la lista de planos) en la barra del desglose crea tus escenas y planos con su elenco. Las escenas del guion cuyo número lleva una letra, como 78A, se quedan fuera por ahora, y el diálogo lo dice. Consulta [Relleno automático](/es/guides/shot-list/populate). Esos mismos números de elenco rellenan las tiras del [Plan de Rodaje](/es/schedule), y cuando se genera una orden de rodaje para un día de rodaje, su sección Talent se rellena con el elenco de ese día por orden de número de elenco. Lo etiquetas una vez y aparece en todas partes.
 
 ## Exporta las hojas
 

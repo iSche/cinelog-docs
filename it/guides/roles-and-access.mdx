@@ -1,6 +1,6 @@
 ---
 title: Ruoli e accesso
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Chi può aprire un progetto e cosa può modificare: l'accesso all'app per persona, la griglia View ed Edit per ruolo, cosa vede un membro in sola visualizzazione, Change Role, la pagina Workspace Access e come si contano i posti."
 ---
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -91,13 +91,13 @@ Lo slot mantiene la persona che contiene, il suo numero di cast e il suo collega
 
 ## Workspace Access
 
-Il proprietario del workspace ha una pagina che elenca tutte le persone con accesso all'app, in ogni progetto del workspace. Aprila da **More** → **Workspace Access**, oppure con **Access** nella barra di Cast & Crew. Su un telefono è nello sheet More, e **Access** è un'icona nella barra dell'app di Cast & Crew. Chi non è il proprietario del workspace lì legge "Only the workspace owner can manage access" (solo il proprietario del workspace può gestire l'accesso).
+Il proprietario del workspace ha una pagina che elenca tutte le persone con accesso all'app, in ogni progetto del workspace. Aprila da **More** → **Settings** → **Workspace Access**, oppure con **Access** nella barra di Cast & Crew. Su un telefono, **Access** è un'icona nella barra dell'app di Cast & Crew. Chi non è il proprietario del workspace lì legge "Only the workspace owner can manage access" (solo il proprietario del workspace può gestire l'accesso).
 
 La parte alta della pagina conta i posti in uso, per esempio "2 of 2 seats used", con sotto la regola: "One person takes one seat, in any number of projects. The owner takes none." Quando tutti i posti sono occupati, compare **Upgrade**.
 
 Sotto, ogni progetto in cui qualcuno ha accesso ha una sezione, con il progetto aperto per primo. Ogni persona mostra la sua email, i suoi ruoli e una riga di stato. Chi lavora in più progetti riporta "Same seat in" e l'altro progetto, perché occupa comunque un solo posto. I progetti in cui nessuno ha accesso sono lasciati fuori.
 
-Ogni persona ha un interruttore per progetto. Disattivarlo rimuove il suo accesso in quel progetto, per tutti i suoi ruoli lì in una volta, e libera il suo posto se non ne ha altrove. La riga resta nella pagina, attenuata e contrassegnata "Access removed", finché non esci, così puoi riattivarla. Riattivare una persona che aveva già accettato le ridà l'accesso senza una nuova email di invito.
+Ogni persona ha un interruttore per progetto. Disattivarlo rimuove il suo accesso in quel progetto, per tutti i suoi ruoli lì in una volta, e libera il suo posto se non ne ha altrove. La riga resta nella pagina, attenuata e contrassegnata "Access removed", finché non esci, così puoi riattivarla. Se ha ancora accesso in un altro progetto, la riga aggiunge "Still holds a seat in" (occupa ancora un posto in) e quel progetto. Riattivare una persona che aveva già accettato le ridà l'accesso senza una nuova email di invito.
 
 ### Come si contano i posti
 

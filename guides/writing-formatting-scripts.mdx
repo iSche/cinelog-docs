@@ -1,7 +1,7 @@
 ---
 title: Writing & Formatting Scripts
-lastUpdated: 2026-12-08
-description: "Write on real US Letter pages with live Fountain formatting: the title page, how the Return key moves you through elements, the element keys, bold, italic and underline, finding text, Undo, page breaks with (MORE) and (CONT'D), zoom, analytics, and export."
+lastUpdated: 2026-12-26
+description: "Write on real US Letter pages with live Fountain formatting: the title page, how the Return key moves you through elements, the element keys, bold, italic and underline, finding text, Go to Scene, Undo, page breaks with (MORE) and (CONT'D), zoom, analytics, and export."
 ---
 
 This guide assumes [The basics](/guides/introduction). Importing has grown its own review screen and its own guide: [Importing scripts](/guides/importing-scripts). Locking and revisions live in [Script lock & revisions](/guides/script-lock-and-revisions).
@@ -25,9 +25,12 @@ CineLog uses the **Fountain** conventions under the hood, but you don't need to 
 The Return key does most of the moving between elements:
 
 - After a scene heading, Return gives you action.
-- After a character name, Return gives you dialogue.
+- After action, Return gives you more action.
+- After a character name or a parenthetical, Return gives you dialogue.
 - After dialogue, Return gives you **more dialogue**, so a speech grows paragraph by paragraph. To end the speech, press Return again on the empty line, and it becomes action in place. So the way out of a speech is Return, Return.
 - After a transition, Return gives you a scene heading.
+- After a lyric, Return gives you another lyric. After centered text, it gives you action.
+- In the middle of an element, Return splits it in two and both halves keep their type.
 - `Shift + Return` breaks a line inside the same element.
 
 ### Fountain elements
@@ -47,7 +50,7 @@ Not supported in the editor yet: dual dialogue (`^`), boneyards (`/* */`), secti
 
 ### Setting the element yourself
 
-When the detection guesses wrong, set the element type yourself. On a computer or a tablet, a column of buttons sits to the left of the page. Put the caret on the line and click **Scene Heading**, **Action**, **Character**, **Parenthetical**, **Dialogue**, **Transition**, **Lyrics** or **Centered**. On a narrow window the buttons use shorter names.
+When the detection guesses wrong, set the element type yourself. On a computer or a tablet, a column of buttons sits to the left of the page. Put the caret on the line and click **Scene Heading**, **Action**, **Character**, **Parenthetical**, **Dialogue**, **Transition**, **Lyrics** or **Centered**. In a narrow window the buttons use shorter names, and in one as narrow as a phone they're hidden.
 
 Each button has a key, with `Cmd / Ctrl` held, numbered in the order the buttons run down the column, which is the order a script runs in:
 
@@ -78,13 +81,17 @@ Press `Cmd / Ctrl + F` and a find bar opens over the page. Type a word or a phra
 
 Find ignores case, accents, punctuation and the Fountain bold and italic marks, so you don't need to type a line exactly. It skips the title page and omitted scenes. More detail is on the [Script Editor](/scripteditor#finding-text) page.
 
+## Going to a scene
+
+Press `Cmd / Ctrl + J` to open **Go to Scene**. Type a scene number or a few words of a heading, then press `Enter` or click a scene in the list, and the caret jumps to its heading. There's no button for it, only the key and the [Keyboard Shortcuts](/guides/keyboard-shortcuts) list. More detail is on the [Script Editor](/scripteditor#going-to-a-scene) page.
+
 ## Undo and Redo
 
 **Undo** and **Redo** are the first two buttons at the left end of the top menu bar, and `Cmd / Ctrl + Z` and `Cmd / Ctrl + Shift + Z` do the same. Hold the key and it keeps stepping. A change made in the Script Editor can also be taken back later from Updates. See [Undo, Redo and Updates](/undo).
 
 ## How pages break
 
-A page holds 54 lines, the industry-standard count. When a paragraph doesn't fit, it splits at the last sentence that fits and the rest continues overleaf, instead of the whole paragraph jumping to the next page. A speech that continues across the break prints **(MORE)** at the bottom and repeats the character name with **(CONT'D)** at the top, and CineLog keeps at least two lines on each side of a split so you never get a stranded line.
+A page holds 54 lines, the industry-standard count. When a paragraph of action or dialogue doesn't fit, it fills the page and the rest continues overleaf, instead of the whole paragraph jumping to the next page. If a sentence ends in the last line that fits, the split falls there. Otherwise it falls at the end of that line, mid-sentence. Every other element moves to the next page whole. A speech that continues across the break prints **(MORE)** at the bottom and repeats the character name with **(CONT'D)** at the top, and CineLog keeps at least two lines on each side of a split so you never get a stranded line.
 
 The editor, the page counter, and the exported PDF all run on this one layout, so they can't disagree.
 
@@ -94,7 +101,7 @@ The zoom cluster sits in the middle of the top menu bar: minus, the current perc
 
 ## Analytics
 
-The analytics sidebar keeps live totals while you write: the page count in screenplay eighths (like 12 3/8), scenes, lines, words, and characters. Select some text and two more rows appear, showing the selection's character count and its size in page eighths. That's the fastest way to answer "how long is this scene", because eighths of a page is the unit the schedule speaks.
+In a wide window, the analytics sidebar keeps live totals while you write: the page count in screenplay eighths (like 12 3/8), scenes, lines, words, and characters. Select some text and two more rows appear, showing the selection's character count and its size in page eighths. That's the fastest way to answer "how long is this scene", because eighths of a page is the unit the schedule speaks.
 
 ## Writing on a phone
 
@@ -105,7 +112,7 @@ The phone editor is a full editor, not a viewer. The script reflows to the scree
 Click **Export** near the left end of the top menu bar, after Undo and Redo. The **Export Script** dialog opens. Pick a **Format**:
 
 - **PDF Document (.pdf)**: paginated and industry-formatted, breaking exactly where the editor breaks.
-- **Fountain Script (.fountain)**: plain-text markup for maximum compatibility.
+- **Fountain Script (.fountain)**: plain-text markup for maximum compatibility. Elements you forced keep their marks. On a script with locked scene numbers, each heading carries its number, like `INT. KITCHEN - DAY #12A#`, and an omitted scene is written as `.OMITTED #12#`.
 - The `.fdx` format, for moving the script into other screenwriting and production software.
 - **Plain Text (.txt)**: a simple reading copy.
 - **JSON Data (.json)**: structured data for integrations and custom tooling.

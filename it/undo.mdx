@@ -1,6 +1,6 @@
 ---
 title: Annulla e Aggiornamenti
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Undo e Redo in ogni pagina di produzione, cosa annulla un singolo passaggio, e la pagina Updates, dove puoi annullare una singola modifica più vecchia, ripristinarla o recuperare un file eliminato."
 ---
 import { Card, CardGrid } from '@astrojs/starlight/components';
@@ -74,9 +74,9 @@ I passaggi prendono il nome nel modo in cui la pagina nomina le cose, come "Move
 
 Se un collaboratore ha cambiato qualcosa dopo il tuo passaggio, Undo conserva la sua modifica e rimette a posto il resto. Un passaggio che sposta, rinumera, aggiunge o elimina righe è l'eccezione: torna indietro tutto intero o per niente.
 
-La maggior parte degli annullamenti avviene subito e non dice nulla, perché la modifica sullo schermo è la risposta. Quando una parte di un passaggio resta, un messaggio te lo dice, per esempio "Undid Move Shot 3B, except 2 fields changed later". Quando nulla può tornare indietro, il messaggio dice "Couldn't undo Move Shot 3B because it was changed again".
+La maggior parte degli annullamenti avviene subito e non dice nulla, perché la modifica sullo schermo è la risposta. Quando una parte di un passaggio resta, un messaggio te lo dice, per esempio "Undid Edit Banner, except 2 fields changed later". Quando nulla può tornare indietro, il messaggio dice "Couldn't undo Change Lens because it was changed again". Per un passaggio che torna indietro tutto intero o per niente, conta ciò che lo ha impedito: "Couldn't undo Insert Scene 12 because 1 item in it was changed again".
 
-Un passaggio grande, o uno in cui qualcosa è stato cambiato nel frattempo, chiede prima conferma. La finestra prende il titolo dal passaggio, come **Undo Move Shot 3B?**. Sotto **Will Change** (cambierà) elenca ciò che Undo farà, e sotto **Kept** (conservato) elenca ciò che resta com'è adesso. Se il tuo passaggio ha creato qualcosa che altri hanno modificato in seguito, una nota **Edited Since** (modificato da allora) lo dice, perché annullare lo rimuove insieme alle loro modifiche. Premi **Undo** per procedere, o **Cancel** per lasciare tutto com'è.
+Un passaggio grande, o uno in cui qualcosa è stato cambiato nel frattempo, chiede prima conferma. La finestra prende il titolo dal passaggio, come **Undo Move Shot 3B?**. Sotto **Will Change** (cambierà) elenca ciò che Undo farà, e sotto **Kept** (conservato) elenca ciò che resta com'è adesso. Se il tuo passaggio ha creato qualcosa che altri hanno modificato in seguito, una nota **Edited Since** (modificato da allora) lo dice, perché annullare lo rimuove insieme alle loro modifiche. Premi **Undo** per procedere, o **Cancel** per lasciare tutto com'è. Se nulla può tornare indietro, la finestra dice perché, per esempio "Can't undo this change because 1 item in it was changed again".
 
 ### Cosa Undo non copre
 
@@ -96,7 +96,7 @@ Le impostazioni di visualizzazione, come il formato dell'ora o i colori delle st
 
 **Updates** è la prima voce nella sidebar. Su telefono è nello sheet **More**. Il proprietario del progetto e chiunque sia entrato nel progetto possono aprirla.
 
-Elenca ciò che le persone hanno fatto nel progetto, dalla più recente, sotto intestazioni per giorno. Ogni riga mostra chi l'ha fatto, cosa ha fatto e quando. Quando una persona fa lo stesso tipo di modifica più volte di seguito, le modifiche si raggruppano in una riga con un conteggio accanto all'ora, come x3. I chip **All Time** e **All Users** in alto restringono l'elenco a un intervallo di date o a una persona.
+Elenca ciò che le persone hanno fatto nel progetto, dalla più recente, sotto intestazioni per giorno. Ogni riga mostra chi l'ha fatto, cosa ha fatto e quando, in una frase breve come "Moved scene 72 to day 2 (2 shots)". Un'azione di solito è una sola riga, anche quando ha cambiato più cose lungo il percorso, e il suo Revert le annulla tutte insieme. Quando una persona fa lo stesso tipo di modifica più volte di seguito, le modifiche si raggruppano in una riga con un conteggio accanto all'ora, come x3, e Revert su quella riga annulla l'intera serie. I chip **All Time** e **All Users** in alto restringono l'elenco a un intervallo di date o a una persona.
 
 ![La pagina Updates, con le modifiche del progetto sotto intestazioni per giorno, dalla più recente, e i chip All Time e All Users in alto.](../_images/updates.jpg)
 
@@ -132,7 +132,7 @@ Revert annulla quella sola modifica e nient'altro. Un campo che qualcuno ha camb
 
 Un messaggio conferma il risultato: "Change reverted", oppure "Change reverted, except 2 fields changed later" quando una parte è stata conservata. L'elenco poi si ricarica. La riga che hai annullato porta sotto un tag **Reverted**, o **Partly Reverted** se una parte è stata conservata. Passa il puntatore sul tag per vedere chi l'ha annullata e quando. Il revert stesso è una nuova riga in cima all'elenco, che inizia con "Reverted:".
 
-Quando tutto ciò che una modifica conteneva è stato cambiato di nuovo in seguito, non resta nulla da annullare, e la finestra dice "Everything in this change was changed again later, so there is nothing to revert".
+Quando nulla di una modifica si può annullare, la finestra lo dice e conta ciò che è stato cambiato nel frattempo: "Can't revert this change because 2 fields in it were changed again". Se non può indicare cosa è stato cambiato, dice "Everything in this change was changed again later, so there is nothing to revert".
 
 ### Restore
 

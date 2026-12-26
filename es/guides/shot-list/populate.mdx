@@ -1,6 +1,6 @@
 ---
 title: Relleno automático (Populate Shot List)
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Construye una primera versión de la lista de planos a partir de tu guion: las escenas salen de los encabezados y, para cada escena, un máster, los planos que el guion pide, la cobertura de los personajes que hablan y primeros planos donde alguien mira algo. Elige cuántos con Shot Density, y luego fusiona o reemplaza."
 ---
 
@@ -13,7 +13,7 @@ Populate Shot List (rellenar la lista de planos) lee tu guion y escribe por ti u
 Populate Shot List está en la página del Desglose, porque lee el mismo guion que el Desglose.
 
 - **Escritorio y tablet:** en el Editor de Guion, haz clic en **Breakdown** (desglose) en la barra superior. En la barra del Desglose, haz clic en **Populate Shot List**, junto a Export.
-- **Teléfono:** abre el Desglose desde el panel **More** (más), o desde el icono de Breakdown de la barra de la app del Editor de Guion. **Populate Shot List** es un icono en la barra de la app del Desglose.
+- **Teléfono:** abre el Desglose desde la barra inferior, o desde el icono de Breakdown de la barra de la app del Editor de Guion. **Populate Shot List** es un icono en la barra de la app del Desglose.
 
 La primera vez que abres el Desglose, CineLog te pide bloquear los números de escena. El bloqueo impide que el número de una escena se mueva cuando se añaden o se cortan escenas, que es lo que permite que la lista de planos, el Desglose y las órdenes de rodaje coincidan sobre la "escena 12". La página del [Desglose del Guion](/es/breakdown) y [Bloqueo y revisiones](/es/guides/script-lock-and-revisions) lo explican.
 
@@ -49,7 +49,7 @@ Haz clic en **Populate** para construir. Cuando Replace eliminaría algo, el bot
 
 ## Fusionar o reemplazar
 
-**Merge With Existing** añade solo las escenas del guion que tu lista de planos todavía no tiene, emparejadas por número de escena. Las escenas que ya tienes conservan sus planos. Si alguna todavía tiene la localización en blanco, o una hora del día o un INT/EXT por defecto, el encabezado del guion lo rellena. Lo que hayas fijado tú se queda. Cuando todas las escenas del guion ya están en tu lista, Merge aparece atenuado: "Nothing to merge, the shot list already has 12 scenes".
+**Merge With Existing** añade solo las escenas del guion que tu lista de planos todavía no tiene, emparejadas por número de escena, y pone cada escena nueva en el lugar de la lista que le corresponde por su número. Las escenas que ya tienes conservan sus planos. Si alguna todavía tiene la localización en blanco, o una hora del día o un INT/EXT por defecto, el encabezado del guion lo rellena. Lo que hayas fijado tú se queda. Cuando todas las escenas del guion ya están en tu lista, Merge aparece atenuado: "Nothing to merge, the shot list already has 12 scenes".
 
 **Replace Existing** elimina todas las escenas y planos de la lista de planos, incluidos los que añadiste a mano, y construye la lista de nuevo a partir del guion. Si tu lista de planos tiene escenas que el guion no tiene, un aviso las nombra antes de que empieces, por ejemplo "Scene 14 is in the shot list but not in the script. Replace deletes it and its shots."
 
@@ -74,7 +74,14 @@ Los planos terminados se ponen en orden de guion. Las acotaciones y las notas de
 
 ## Escenas con número con letra
 
-En un guion con los números de escena bloqueados, una escena añadida más tarde recibe un número con letra, como 12A. La lista de planos numera las escenas solo con números enteros, así que Populate se salta esas escenas y lo dice antes de que empieces: "Scene 12A has a letter number and will not be added." Cuando termina, un mensaje las vuelve a nombrar. Añade sus planos a mano con **New Shot** (nuevo plano).
+En un guion con los números de escena bloqueados, una escena añadida más tarde recibe un número con letra, como 12A. La lista de planos numera las escenas solo con números enteros, así que Populate se salta esas escenas y lo dice antes de que empieces: "Scene 12A has a letter number and will not be added. The shot list numbers scenes with whole numbers only." Cuando termina, un mensaje las vuelve a nombrar. Añade sus planos a mano con **New Shot** (nuevo plano), bajo un número entero.
+
+El mismo aviso nombra las escenas que se dejan fuera por otro motivo:
+
+- El número no es uno que la lista de planos pueda leer.
+- Tiene más de 8 caracteres.
+- Es superior a 999.999, el número de escena más alto.
+- Es el mismo que el de otra escena: "The shot list holds each scene number once."
 
 ## Deshacer
 

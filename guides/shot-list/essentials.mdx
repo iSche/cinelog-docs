@@ -1,6 +1,6 @@
 ---
 title: Shot list essentials
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Build a shot list: add shots by hand, import a spreadsheet or populate from the script; how numbering works, how to reorder and edit, what gets deleted when you remove a shot or a scene, and Undo."
 ---
 
@@ -12,7 +12,7 @@ This guide assumes [The basics](/guides/introduction). The click-tap-drag vocabu
 
 A new project gives you an empty shot list. There are three ways to fill it:
 
-- **By hand, one shot at a time.** In the Linear view, click **New Shot** on the right of the top bar (desktop and tablet), or the `+` (**Add New Shot**) in the app bar (phone). Both open **Add New Shot**, which asks for the **Scene Number**, filled in with your highest scene number to start with. Type a number that doesn't exist yet to start a new scene. Turn on **Shift Scenes** to insert a new scene at that number and renumber the scenes after it. Then click **Add Shot**. The keyboard shortcut is `Cmd / Ctrl + N`. On an empty list it skips the dialog and creates the first shot in scene 1.
+- **By hand, one shot at a time.** In the Linear view, click **New Shot** on the right of the top bar (desktop and tablet), or the `+` (**Add New Shot**) in the app bar (phone). Both open **Add New Shot**, which asks for the **Scene Number**, filled in with your highest scene number to start with. Type a number that doesn't exist yet to start a new scene. When the number is already a scene, **Shift Scenes** appears: turn it on to insert a new scene at that number and renumber the scenes after it. Then click **Add Shot**. Text that isn't a scene number is refused, with a sentence under the field that says why. The keyboard shortcut is `Cmd / Ctrl + N`. On an empty list it skips the dialog and creates the first shot in scene 1.
 - **Import a spreadsheet.** **Import** on the same bar reads an Excel, CSV, TSV or JSON shot list. See [Importing a shot list](/guides/shot-list/importing).
 - **Populate from the script.** **Populate Shot List**, on the Breakdown page, builds a first pass from your script's scenes: a master, the shots the script calls for, coverage for the characters who speak. See [Populate Shot List](/guides/shot-list/populate). Its shortcut, `Cmd / Ctrl + Shift + P`, works in the Script Editor.
 
@@ -48,10 +48,12 @@ Production view adds a scene-scope rule for multi-selections; see [Linear vs Pro
 
 **Desktop and tablet.** Click a cell and its editor opens beside it. The editor fits the field:
 
-- Day and scene number are number fields with a **Confirm** button. In the Day editor, `Return` confirms too, 0 takes the shot off its day, and when the scene has more than one shot, **Apply to All Shots in Scene** gives them all the same day.
+- Day and scene number are fields with a **Confirm** button. The scene field refuses text that isn't a scene number and says why under the field. In the Day editor, `Return` confirms too, 0 takes the shot off its day, and when the scene has more than one shot, **Apply to All Shots in Scene** gives them all the same day.
 - Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate and Aspect Ratio open a list you can search. Type in **Search or add** to filter it, or to add what you typed as a new option. Your own options are listed under **Custom**, each with a delete button. Click the checked option again to clear the cell.
 - Description, Notes and custom columns are text. In the Description editor, `Esc` closes it and puts back the text it opened with.
-- Cast & Crew lists the project's people as checkboxes, grouped by department.
+- Estimated Time takes the shot's minutes under **Estimate**. Left empty, it reads **Auto**.
+- PreVis shows the shot's pictures, with **Manage PreVis Files** under them. When the shot has none, clicking the cell asks where to get them: your media library, your device or /refs.
+- Cast & Crew lists the project's people as checkboxes, grouped by department. Inside a department, numbered cast comes first, in number order, like "1 · ANNA" with the actor's name under it.
 - Status, Sound and VFX switch on and off with a click.
 
 The other editors save as you go; there's no Save button. On desktop, under every cell editor there's a strip of colors for the cell and a delete button for the shot.

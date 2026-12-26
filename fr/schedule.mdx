@@ -1,6 +1,6 @@
 ---
 title: Plan de Travail
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Construis ton plan de travail sous forme de tableau de bandes de scènes : fais glisser les scènes d'un jour à l'autre, divise les scènes en parties, gère le casting et les lieux scène par scène, et exporte le plan de travail en PDF."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -25,13 +25,13 @@ Le Plan de Travail affiche tout ton tournage sous forme de tableau de bandes de 
 </Card>
 
 <Card title="Des bandes aux couleurs du tableau">
-  Les bandes prennent automatiquement les couleurs classiques du plan de travail selon INT/EXT et Jour/Nuit : un coup d'œil suffit pour voir quel type de journée tu as construit. Si ta production utilise un autre jeu de couleurs, le menu Display te laisse choisir la couleur de chacune de ces catégories, et **Reset to default colors** (rétablir les couleurs par défaut) remet les sept d'un coup.
+  Les bandes prennent automatiquement les couleurs classiques du plan de travail selon INT/EXT et Jour/Nuit : un coup d'œil suffit pour voir quel type de journée tu as construit. Si ta production utilise un autre jeu de couleurs, le menu Display te laisse choisir tes propres couleurs, pour les bandes comme pour les fins de journée et les changements de décor, et **Reset to default colors** (rétablir les couleurs par défaut) remet les sept d'un coup.
 </Card>
 </CardGrid>
 
 ## Le tableau
 
-**Schedule** se trouve dans la barre latérale gauche, entre Storyboard et Call Sheets. Sur téléphone, c'est dans le panneau **More** (plus).
+**Schedule** se trouve dans la barre latérale gauche, entre Storyboard et Call Sheets. Sur téléphone, c'est dans la barre inférieure, entre les deux mêmes ; fais glisser la barre sur le côté si tu ne le vois pas.
 
 Le tableau est une seule liste continue. En haut se trouve **Unscheduled** (non planifiées), qui regroupe toutes les scènes pas encore rattachées à un jour. En dessous viennent les jours de tournage, chacun ouvert par une ligne d'en-tête indiquant le numéro du jour, son nombre de scènes, le total estimé et la date de tournage issue de la feuille de service de ce jour-là.
 
@@ -41,7 +41,7 @@ Si le tableau est vide, il indique "No days scheduled yet. Assign shots to a pro
 
 ## La barre d'outils
 
-Sur ordinateur, la barre au-dessus du tableau commence par **Undo** (annuler) et **Redo** (rétablir), puis **Script** (scénario) et **Export** (exporter). **Add Banner** (ajouter une bannière), **Add Day** et **Display** (affichage) sont à l'extrémité droite.
+Sur ordinateur, la barre au-dessus du tableau commence par **Undo** (annuler) et **Redo** (rétablir), puis **Script** (scénario) et **Export** (exporter). **Add Banner** (ajouter une bannière), **Add Day** et **Display** (affichage) sont à l'extrémité droite. Tant qu'un nouveau jour est ouvert et encore vide, **Add Day** quitte la barre ; il revient dès que le jour a une bande ou que tu le fermes.
 
 Sur téléphone, la barre supérieure contient **Undo**, **Redo** et **Export**, puis un bouton + qui ouvre **Add** avec **Add Day** et **Add Banner**, puis **Display Settings**. Tant qu'un nouveau jour est ouvert et encore vide, Add Day est grisé avec "A new day is already open". Le panneau Script n'existe pas sur téléphone.
 
@@ -58,6 +58,8 @@ Maintiens l'appui sur une bande, puis fais-la glisser. L'endroit où tu la dépo
 - Dans Unscheduled, la scène sort du calendrier. Rien n'est supprimé. La scène, ses plans et toutes leurs données restent, donc il n'y a aucune confirmation à valider. Pour la remettre, fais-la glisser sur un jour, ou appuie sur **[Undo](/fr/undo)** (`Cmd / Ctrl + Z`) pour la renvoyer là où elle était.
 - Une scène Unscheduled peut aussi simplement être touchée : un panneau **Schedule on Day** (planifier sur un jour) liste les jours existants plus un nouveau (comme **New Day 4**), et tu choisis où elle va.
 
+Une scène a besoin d'au moins un plan avant de pouvoir aller sur un jour. Si tu fais glisser une scène vide sur un jour, ou si tu la touches dans Unscheduled, CineLog indique "Scene 5 has no shots. Add a shot to put it on a day."
+
 Un jour qui n'a plus aucune bande disparaît, et les jours suivants comblent le vide.
 
 ## Parties de scène
@@ -68,27 +70,29 @@ Parfois, la moitié d'une scène se tourne mardi et l'autre moitié jeudi. Quand
 
 Toucher la cellule **cast** d'une bande ouvre un panneau avec un interrupteur par membre du casting numéroté. Chaque bascule est enregistrée immédiatement. Ce panneau est aussi le seul endroit où retirer quelqu'un d'une scène, et la feuille de service le respecte : la section Talent de la feuille de service d'un jour est construite exactement à partir de ces données, dans l'ordre des numéros de casting. Les numéros de casting viennent de [Casting et Équipe](/fr/castandcrew), en général alimentés par le [Dépouillement](/fr/breakdown).
 
+Si ton rôle peut modifier Casting et Équipe, le panneau se termine par **Add Person** (ajouter une personne), pour quelqu'un qui n'est pas encore dans le casting. Choisis un rôle Talent, puis choisis une personne ou crées-en une nouvelle, et appuie sur **Add to Scene** (ajouter à la scène). **Add Without a Person** (ajouter sans personne) crée l'emplacement numéroté et le laisse vacant. Dans les deux cas, le nouvel emplacement est activé dans cette scène. Personne ne reçoit d'invitation depuis ce panneau.
+
 Toucher la cellule **location** ouvre le panneau du lieu : nom du décor, adresse avec saisie automatique, note, stationnement et hôpital le plus proche. Sous les champs, **Use an existing location** (utiliser un lieu existant) liste les décors que tu as déjà nommés, pour que dix scènes dans la même maison partagent une seule entrée et qu'une correction de son adresse atteigne les dix. Les mêmes champs alimentent le bloc Locations de la feuille de service.
 
 Toucher **START** ou **EST** modifie l'heure de début ou la durée estimée d'une scène, les mêmes valeurs que celles qu'imprime le planning de la feuille de service. Les heures découlent normalement en cascade de l'heure de convocation du jour, donc les deux affichent **Auto** tant que tu n'en fixes pas une, et une valeur fixée a un lien **Reset to Auto** (revenir à Auto). Une estimation **Auto** vaut une heure, ou la somme des plans de la scène pour ce jour une fois qu'ils portent des durées dans la colonne **Estimated Time** (durée estimée) du Découpage Technique, désactivée par défaut et activée depuis **Display**. Quand une heure de début fixée sous la scène laisse moins de place que ses plans n'en demandent, l'estimation passe au rouge et montre le total des plans ; les exports impriment la durée qui tient. Une heure de début que tu fixes et qui tombe avant la fin de la ligne du dessus passe aussi au rouge, comme sur la feuille de service. L'éditeur de l'estimation affiche le total des plans.
 
-Sur téléphone, chaque éditeur de bande s'ouvre dans un panneau qui porte le nom de la scène et du champ, comme **Scene 3 · Estimate**. Les panneaux de l'heure de début, de l'estimation et du lieu se terminent par **Cancel** (annuler) et **Save** (enregistrer), et rien ne change tant que tu n'as pas touché **Save**. Le panneau du casting enregistre chaque interrupteur dès que tu le bascules.
+Sur téléphone, chaque éditeur de bande s'ouvre dans un panneau qui porte le nom de la scène et du champ, comme **Scene 3 · Estimate**. Les panneaux de l'heure de début, de l'estimation et du lieu se terminent par **Cancel** (annuler) et **Save** (enregistrer), et rien ne change tant que tu n'as pas touché **Save**. Le panneau du casting enregistre chaque interrupteur dès que tu le bascules, et les panneaux **Int/Ext** et **Time of Day** (moment de la journée) s'enregistrent et se ferment dès que tu choisis une valeur.
 
 ## Bannières
 
 **Add Banner** place un événement de planning sur un jour, comme le déjeuner, un changement de décor ou un changement de matériel. Les bannières sont les mêmes que celles que tu connais de la vue Production et de la feuille de service, et en toucher une ouvre le même éditeur. Les bannières vivent sur les jours de tournage, donc elles ne peuvent pas être glissées dans Unscheduled.
 
-Sur téléphone, **Add Banner** demande d'abord quel jour. Toucher une bannière ouvre un panneau avec son type, son titre et sa couleur, qui se termine par **Cancel** et **Save**, avec **Delete Banner** (supprimer la bannière) à côté de son titre. Son heure de début s'ouvre dans un panneau à part, qui porte le nom de la bannière, comme **Lunch · Start Time**.
+Sur téléphone, **Add Banner** demande d'abord quel jour. Toucher une bannière ouvre un panneau avec son type, son titre et sa couleur, qui se termine par **Cancel** et **Save**, avec **Delete Banner** (supprimer la bannière) à côté de son titre. Son heure de début et son estimation s'ouvrent dans des panneaux à part, qui portent le nom de la bannière, comme **Lunch · Start Time** et **Lunch · Estimate**, et attendent eux aussi **Save**.
 
 ## Exporter
 
-**Export** dans la barre d'outils produit un PDF du tableau : un bloc de titre avec l'identité visuelle de ta société, puis les bandes de chaque jour avec le casting, les pages, le début et l'estimation, exactement comme le tableau les montre. La boîte de dialogue propose les marges de page et une plage de jours. Les scènes Unscheduled restent hors du PDF, parce qu'un temps non planifié n'est pas un fait de plan de travail.
+**Export** dans la barre d'outils produit un PDF du tableau : un bloc de titre avec l'identité visuelle de ta société, puis les bandes de chaque jour avec le casting, les pages, le début et l'estimation, exactement comme le tableau les montre. La boîte de dialogue propose **Page Margins** (marges de page : **Compact**, **Normal** ou **Wide**) et une plage de **Days** (jours). Les scènes Unscheduled restent hors du PDF, parce qu'un temps non planifié n'est pas un fait de plan de travail.
 
 ## Affichage
 
 Le menu **Display** contient le format d'heure (12h / 24h) et le format de date, partagés avec le reste de l'application. Le bouton **Script** ouvre le panneau latéral du scénario à côté du tableau, le même panneau que celui du Découpage Technique.
 
-Si ton rôle peut modifier le Plan de Travail, Display contient aussi **Strip Colors** (couleurs des bandes), où tu choisis la couleur de chaque catégorie INT/EXT et Jour/Nuit, et **Reset to default colors** les remet. Sur téléphone, les mêmes réglages sont sous **Display Settings** dans la barre supérieure.
+Si ton rôle peut modifier le Plan de Travail, Display contient aussi **Strip Colors** (couleurs des bandes), avec une couleur pour chacune de ses sept lignes : **INT Day** (intérieur jour), **EXT Day** (extérieur jour), **INT Night** (intérieur nuit), **EXT Night** (extérieur nuit), **Mixed** (mixte), **Day break** (fin de journée) et **Company Move** (changement de décor). **Reset to default colors** les remet toutes. Sur téléphone, les mêmes réglages sont sous **Display Settings** dans la barre supérieure.
 
 ## Si ça ne marche pas
 
@@ -96,6 +100,8 @@ Si ton rôle peut modifier le Plan de Travail, Display contient aussi **Strip Co
 
 *Je vois le tableau mais je ne peux rien faire glisser.* Ton rôle peut consulter le Plan de Travail mais pas le modifier. Demande au propriétaire du projet le droit de modification du Plan de Travail.
 
+*Une scène refuse d'aller sur un jour.* "Scene 5 has no shots. Add a shot to put it on a day." veut dire exactement cela. Donne un plan à la scène dans le Découpage Technique, puis planifie-la.
+
 *Une scène refuse de se diviser sur le tableau.* C'est voulu. Les bandes sont des scènes entières ou des parties, donc la division se fait dans le Découpage Technique du jour, en faisant glisser un plan hors du bloc de scène. Le tableau la reprend immédiatement.
 
-*La cellule cast affiche un + mais personne.* Il n'existe pas encore de casting numéroté dans le projet. Ajoute des numéros de casting dans Casting et Équipe, ou lance la passe casting du Dépouillement pour créer des emplacements Talent numérotés.
+*Le panneau cast indique "Nobody is cast in this project yet."* Il n'existe pas encore de casting numéroté. Appuie sur **Add Person** dans le panneau si ton rôle peut modifier Casting et Équipe, ajoute des personnes dans Casting et Équipe, ou lance la passe casting du Dépouillement pour créer des emplacements Talent numérotés.

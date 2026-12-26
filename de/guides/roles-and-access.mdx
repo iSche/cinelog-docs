@@ -1,6 +1,6 @@
 ---
 title: Rollen & Zugriff
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Wer ein Projekt öffnen kann und was er ändern kann: App-Zugriff pro Person, das View- und Edit-Raster pro Rolle, was ein Mitglied mit reinem Ansichtszugriff sieht, Change Role, die Seite Workspace Access und wie Plätze gezählt werden."
 ---
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -91,13 +91,13 @@ Der Slot behält die Person darin, seine Cast-Nummer und seine Verknüpfung mit 
 
 ## Workspace Access
 
-Der Workspace-Inhaber hat eine Seite, die alle mit App-Zugriff auflistet, in jedem Projekt des Workspace. Öffne sie über **More** → **Workspace Access** oder mit **Access** in der Leiste von Cast & Crew. Auf dem Smartphone steht sie im Sheet More, und **Access** ist ein Symbol in der App-Leiste von Cast & Crew. Wer nicht der Workspace-Inhaber ist, liest dort "Only the workspace owner can manage access".
+Der Workspace-Inhaber hat eine Seite, die alle mit App-Zugriff auflistet, in jedem Projekt des Workspace. Öffne sie über **More** → **Settings** (App-Einstellungen) → **Workspace Access** oder mit **Access** in der Leiste von Cast & Crew. Auf dem Smartphone ist **Access** ein Symbol in der App-Leiste von Cast & Crew. Wer nicht der Workspace-Inhaber ist, liest dort "Only the workspace owner can manage access".
 
 Oben zählt die Seite die belegten Plätze, zum Beispiel "2 of 2 seats used", mit der Regel darunter: "One person takes one seat, in any number of projects. The owner takes none." Ist jeder Platz belegt, erscheint **Upgrade**.
 
 Darunter bekommt jedes Projekt, in dem jemand Zugriff hat, einen Abschnitt, das offene Projekt zuerst. Jede Person zeigt ihre E-Mail, ihre Rollen und eine Statuszeile. Bei jemandem, der in mehreren Projekten arbeitet, steht "Same seat in" und das andere Projekt, weil er weiterhin einen Platz belegt. Projekte, in denen niemand Zugriff hat, werden ausgelassen.
 
-Jede Person hat einen Schalter pro Projekt. Schaltest du ihn aus, verliert sie ihren Zugriff in diesem Projekt, für alle ihre Rollen dort auf einmal, und ihr Platz wird frei, wenn sie anderswo keinen hält. Die Zeile bleibt auf der Seite, abgedunkelt und mit "Access removed" markiert, bis du die Seite verlässt, sodass du ihn wieder einschalten kannst. Schaltest du eine Person wieder ein, die schon angenommen hatte, bekommt sie wieder Zugriff, ohne neue Einladungs-E-Mail.
+Jede Person hat einen Schalter pro Projekt. Schaltest du ihn aus, verliert sie ihren Zugriff in diesem Projekt, für alle ihre Rollen dort auf einmal, und ihr Platz wird frei, wenn sie anderswo keinen hält. Die Zeile bleibt auf der Seite, abgedunkelt und mit "Access removed" markiert, bis du die Seite verlässt, sodass du ihn wieder einschalten kannst. Hat die Person noch in einem anderen Projekt Zugriff, ergänzt die Zeile "Still holds a seat in" und dieses Projekt. Schaltest du eine Person wieder ein, die schon angenommen hatte, bekommt sie wieder Zugriff, ohne neue Einladungs-E-Mail.
 
 ### Wie Plätze gezählt werden
 

@@ -1,6 +1,6 @@
 ---
 title: Drehbuchauszug
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Tagge Cast, Requisiten, Kostüm und jedes andere Produktionselement direkt im Drehbuch. Elemente sammeln sich nach Kategorie, fließen in Cast & Crew und Dispositionen und lassen sich als Auszugsblätter exportieren."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -27,7 +27,7 @@ Ein Drehbuchauszug ist eine Liste von allem, was du laut Drehbuch ans Set bringe
 
 ## Den Drehbuchauszug öffnen
 
-Der Drehbuchauszug sitzt im Drehbuch-Editor. Auf einem Computer klickst du in der oberen Menüleiste des Editors auf **Breakdown**. Solange du im Editor bist, erscheint er auch in der Seitenleiste als Untereintrag unter **Script Editor**. Auf dem Smartphone tippst du auf das Breakdown-Symbol in der oberen Leiste des Drehbuch-Editors oder öffnest das Sheet **More**, wo **Breakdown** direkt unter **Script Editor** steht. Zurück zum Drehbuch kommst du mit **Editor** in der Leiste des Drehbuchauszugs.
+Der Drehbuchauszug sitzt im Drehbuch-Editor. Auf einem Computer klickst du in der oberen Menüleiste des Editors auf **Breakdown**. Solange du im Editor bist, erscheint er auch in der Seitenleiste als Untereintrag unter **Script Editor**. Auf dem Smartphone tippst du auf das Breakdown-Symbol in der oberen Leiste des Drehbuch-Editors oder auf **Breakdown** in der unteren Leiste, direkt nach **Script Editor**. Wische die Leiste seitwärts, wenn du es nicht siehst. Zurück zum Drehbuch kommst du mit **Editor** in der Leiste des Drehbuchauszugs.
 
 Wenn du ihn zum ersten Mal öffnest, bittet CineLog dich, deine Szenennummern zu sperren. Das ist keine Schikane. Ein Drehbuchauszug heftet Elemente an Szenennummern, also dürfen sich diese Nummern nicht mehr bewegen, denn ein Auszug, der sagt "der Revolver ist in Szene 12", ist an dem Tag wertlos, an dem Szene 12 zu Szene 13 wird. Ab der Sperre bekommen neue Szenen Buchstabennummern wie 78A, und entfernte Szenen werden zu OMITTED, statt zu verschwinden. Die Seiten fließen weiter frei, und du kannst weiterschreiben. Alles dazu steht in [Sperre & Revisionen](/de/guides/script-lock-and-revisions).
 
@@ -83,13 +83,19 @@ Drücke `Cmd / Ctrl + F`, um dieselbe Suchleiste zu öffnen, die der Drehbuch-Ed
 
 **Undo** (Rückgängig) und **Redo** (Wiederholen) sind die ersten beiden Buttons in der Leiste des Drehbuchauszugs oder auf dem Smartphone die ersten beiden Symbole in seiner oberen Leiste. `Cmd / Ctrl + Z` und `Cmd / Ctrl + Shift + Z` tun dasselbe. Taggen, Enttaggen und die Element-Aktionen weiter unten lassen sich jeweils in einem Schritt zurücknehmen. Die Ausnahmen sind die Schritte, die auch Cast & Crew ändern: eine neue Figur taggen, eine Figur zusammenführen oder löschen und eine Figur mit einem Cast-Slot verknüpfen. Undo kann diese nicht zurücknehmen und auch nicht hinter sie zurückgehen. Siehe [Rückgängig, Wiederholen und Updates](/de/undo).
 
+## Zoom und Anzeige
+
+Auf einem Computer sitzt in der Mitte der Leiste des Drehbuchauszugs der Zoom: verkleinern, der aktuelle Prozentwert und vergrößern. Klicke auf den Prozentwert, um zur Standardgröße zurückzukehren, die die Seite in die Spalte einpasst und nie über 100 % geht. Wenn die Leiste schmal ist, bleibt nur der Prozentwert, und er öffnet ein Menü mit **Zoom In** (Vergrößern), **Zoom Out** (Verkleinern) und **Reset Zoom** (Zoom zurücksetzen).
+
+**Display** (Anzeige) am rechten Ende der Leiste enthält **Date Format** (Datumsformat), dieselbe Einstellung, die sich auch die anderen Werkzeuge teilen.
+
 ## Das Elemente-Panel
 
-Das Panel rechts (auf Smartphones die Seite **Tags**) ist die Elementliste des Projekts, gruppiert nach Kategorie. Wenn das Fenster schmal ist, wird das Panel ausgeblendet, und **Elements** in der Leiste holt es zurück. Jede Zeile zeigt das Element, seine Menge, wenn sie über 1 liegt, die Zahl der Szenen, in denen es vorkommt, und auf einem Computer Pfeile, mit denen du seine Vorkommen durchgehst. Ein Klick auf eine Zeile lässt das Drehbuch zum nächsten Vorkommen springen. Wenn du die Maus über eine Zeile hältst, wird ihr Text im Drehbuch hervorgehoben, und über getaggtem Text wird seine Zeile hervorgehoben.
+Das Panel rechts (auf Smartphones die Seite **Tags**) ist die Elementliste des Projekts, gruppiert nach Kategorie. Wenn das Fenster schmal ist, wird das Panel ausgeblendet, und **Elements** in der Leiste holt es zurück. Jede Kategorie-Überschrift zählt die verwendeten Elemente und dann die, die keine Szene nutzt, etwa "4 · 1 unused". Jede Zeile zeigt das Element, die größte Menge, die eine einzelne Szene braucht, wenn sie über 1 liegt ("Up to 3 in a scene"), die Zahl der Szenen, in denen es vorkommt, und auf einem Computer Pfeile, mit denen du seine Vorkommen durchgehst. Ein Klick auf eine Zeile lässt das Drehbuch zum nächsten Vorkommen springen. Wenn du die Maus über eine Zeile hältst, wird ihr Text im Drehbuch hervorgehoben, und über getaggtem Text wird seine Zeile hervorgehoben.
 
 Zeilen können drei Warnungen tragen, jede in ihrem Tooltip erklärt: Tags, die auf Prüfung warten (automatisch gefundener Cast, siehe unten), Tags in einer Szene, die es nicht mehr gibt, und getaggter Text, der nach Bearbeitungen nicht mehr gefunden wurde.
 
-Jeder Kategorie-Abschnitt endet mit einer **Add**-Zeile, die nach der Kategorie benannt ist, etwa **Add Props**. Sie taggt eine ganze Szene, ohne Text zu markieren. Das ist für die Dinge, die das Drehbuch voraussetzt, aber nie ausschreibt, etwa die Regenanlage, die eine Szene EXT. STREET - NIGHT braucht. Wähle die Szene und tippe das Element, oder nimm eines der bestehenden Elemente, die unter dem Feld aufgelistet sind.
+Jeder Kategorie-Abschnitt endet mit einer **Add**-Zeile, die nach der Kategorie benannt ist, etwa **Add Props**. Sie taggt eine ganze Szene, ohne Text zu markieren. Das ist für die Dinge, die das Drehbuch voraussetzt, aber nie ausschreibt, etwa die Regenanlage, die eine Szene EXT. STREET - NIGHT braucht. Sie öffnet einen Dialog, etwa **Add New Props**. Wähle dort die **Scene** (Szene) und tippe das **Element**, oder nimm eines der bestehenden Elemente, die unter dem Feld aufgelistet sind. Die **Add**-Zeile ist ausgegraut, solange das Drehbuch keine gesperrte Szene hat, zu der etwas hinzugefügt werden kann.
 
 Das Menü `⋯` jedes Elements bietet **Edit** (Bearbeiten), **Find Similar**, **Merge Into** (Zusammenführen in), **Archive** (Archivieren) und **Delete** (Löschen). Merge verschiebt jeden Tag auf das Element, das du wählst, und löscht das zusammengeführte. Archive nimmt ein Element aus jeder Szene, behält es aber, und das ist die sicherere Wahl, wenn du dir nicht sicher bist. Cast-Elemente haben zusätzlich **Link to Cast Slot** (nach dem Verknüpfen **Change Cast Slot**), damit du eine Figur von Hand mit einem Talent-Slot verbinden kannst.
 
@@ -107,7 +113,7 @@ Jede erkannte Figur bekommt außerdem einen freien **Talent slot** in [Cast & Cr
 
 ## Wohin der Cast als Nächstes geht
 
-Cast, der im Drehbuchauszug getaggt ist, landet auf der Szene selbst, und alles Nachgelagerte liest aus der Szene. **Populate Shot List** (Einstellungsliste befüllen) in der Leiste des Drehbuchauszugs gibt Szenen und Einstellungen ihren Cast mit. Wenn für einen Drehtag eine Disposition erzeugt wird, füllt sich ihr Abschnitt Talent mit dem Cast dieses Tages in der Reihenfolge der Cast-Nummern. Einmal taggen, und es taucht überall auf. Siehe [Dispositionen](/de/callsheets) für das andere Ende dieser Kette.
+Cast, der im Drehbuchauszug getaggt ist, landet auf der Szene selbst, und alles Nachgelagerte liest aus der Szene. **Populate Shot List** (Einstellungsliste befüllen) in der Leiste des Drehbuchauszugs gibt Szenen und Einstellungen ihren Cast mit. Drehbuchszenen mit einer Buchstabennummer wie 78A bleiben vorerst außen vor, und der Dialog sagt das. Siehe [Einstellungsliste automatisch befüllen](/de/guides/shot-list/populate). Wenn für einen Drehtag eine Disposition erzeugt wird, füllt sich ihr Abschnitt Talent mit dem Cast dieses Tages in der Reihenfolge der Cast-Nummern. Einmal taggen, und es taucht überall auf. Siehe [Dispositionen](/de/callsheets) für das andere Ende dieser Kette.
 
 ## Auszugsblätter exportieren
 

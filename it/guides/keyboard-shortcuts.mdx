@@ -1,6 +1,6 @@
 ---
 title: Modificare le scorciatoie da tastiera
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Apri l'elenco Keyboard Shortcuts, cerca al suo interno, esegui un comando da lì, dai a qualsiasi scorciatoia il tasto che le tue mani conoscono già, e riporta i tasti ai valori predefiniti. I tuoi tasti vengono salvati nel tuo account."
 ---
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -14,13 +14,13 @@ La tabella completa dei tasti predefiniti è nella pagina [Scorciatoie da tastie
 Ci sono due modi per entrare, ed entrambi mostrano lo stesso elenco.
 
 - Premi `Cmd / Ctrl + K` in qualsiasi pagina. Una finestra chiamata **Keyboard Shortcuts** (scorciatoie da tastiera) si apre sopra la pagina. Premi di nuovo `Cmd / Ctrl + K`, `Esc` o **Close** per uscirne.
-- Apri il menu **More** (l'ingranaggio in fondo alla sidebar) e scegli **Keyboard Shortcuts**. Questo apre l'elenco come pagina a sé.
+- Apri il menu **More** (l'ingranaggio in fondo alla sidebar), scegli **Settings** (impostazioni), poi **Keyboard Shortcuts**. Questo mostra l'elenco come sezione di Settings.
 
-La finestra ha un interruttore in alto. **This Page** (questa pagina) mostra le scorciatoie della pagina da cui l'hai aperta, poi quelle General che funzionano ovunque. **All Shortcuts** (tutte le scorciatoie) mostra ogni scorciatoia, raggruppata per pagina. La pagina Keyboard Shortcuts le mostra sempre tutte.
+La finestra ha un interruttore in alto. **This Page** (questa pagina) mostra le scorciatoie della pagina da cui l'hai aperta, poi quelle General che funzionano ovunque. **All Shortcuts** (tutte le scorciatoie) mostra ogni scorciatoia, raggruppata per pagina. L'elenco in Settings le mostra sempre tutte.
 
 Ogni riga ha il nome della scorciatoia, una riga su ciò che fa, e i suoi tasti all'estremità destra. Una scorciatoia senza tasto mostra **None**. Su Mac, i tasti sono scritti con i simboli del Mac: ⌘ per Cmd, ⇧ per Shift, ⌥ per Option e ⌃ per Control.
 
-![La pagina Keyboard Shortcuts, con il nome di ogni scorciatoia, cosa fa e i suoi tasti.](../../_images/keyboard-shortcuts.jpg)
+![Keyboard Shortcuts in Settings, con il nome di ogni scorciatoia, cosa fa e i suoi tasti.](../../_images/keyboard-shortcuts.jpg)
 
 ## Trovare una scorciatoia
 
@@ -44,7 +44,7 @@ La finestra funziona anche come menu dei comandi, cosa utile quando non ricordi 
 
 </Steps>
 
-Una riga che in questo momento non può essere eseguita nella pagina in cui ti trovi è attenuata, e su di essa `Enter` non fa nulla. Puoi comunque cambiarne il tasto. Dalla pagina Keyboard Shortcuts del menu More non si esegue nulla, perché sotto non c'è nessuna pagina.
+Una riga che in questo momento non può essere eseguita nella pagina in cui ti trovi è attenuata, e su di essa `Enter` non fa nulla. Puoi comunque cambiarne il tasto. Dall'elenco in Settings non si esegue nulla, perché sotto non c'è nessuna pagina.
 
 ## Cambiare un tasto
 
@@ -70,7 +70,7 @@ Alcuni tasti romperebbero la scrittura o gli spostamenti, quindi la riga li rifi
 
 - Un modificatore da solo, come `Shift` o `Cmd`.
 - Una lettera, una cifra o un tasto di punteggiatura da solo, perché scrive.
-- Le frecce, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Home`, `End`, `Page Up` e `Page Down` senza `Cmd / Ctrl` o `Alt` (o `Control` su Mac).
+- Le frecce, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Insert`, `Home`, `End`, `Page Up` e `Page Down` senza `Cmd / Ctrl` o `Alt` (o `Control` su Mac).
 - Per una scorciatoia che funziona anche mentre scrivi, come quelle della sceneggiatura: `Shift` con una lettera o una cifra, dato che scrive una maiuscola o un simbolo. Su Mac, anche `Option` con una lettera viene rifiutato per queste, perché scrive un carattere.
 
 I tasti funzione, da `F1` a `F12`, vanno bene con o senza un modificatore.
@@ -111,7 +111,7 @@ I pulsanti degli elementi accanto alla pagina mantengono il loro ordine, ma ognu
 ## Ripristinare i tasti
 
 - **Una scorciatoia.** Una riga i cui tasti differiscono da quelli predefiniti mostra, quando ci passi sopra, un secondo pulsante accanto alla matita, **Reset to Default** (ripristina il predefinito). Cliccalo e la scorciatoia ha di nuovo i suoi tasti predefiniti.
-- **Tutto.** **Reset All to Defaults** (ripristina tutti i predefiniti) sta accanto a **Close** in fondo alla finestra, e alla fine della pagina Keyboard Shortcuts. Chiede prima conferma ("Reset All Shortcuts?") e dice quante scorciatoie cambieranno. Clicca **Reset All** per confermare. Il pulsante è in grigio finché ogni tasto è già quello predefinito.
+- **Tutto.** **Reset All to Defaults** (ripristina tutti i predefiniti) sta accanto a **Close** in fondo alla finestra, e alla fine dell'elenco in Settings. Chiede prima conferma ("Reset All Shortcuts?") e dice quante scorciatoie cambieranno. Clicca **Reset All** per confermare. Il pulsante è in grigio finché ogni tasto è già quello predefinito.
 
 <Aside type="tip">
 Se un tasto fa qualcosa che non ti aspettavi, cerca nell'elenco il tasto stesso. La riga che lo detiene ti dice cosa fa, e Reset to Default è proprio lì se l'hai cambiato per sbaglio.
@@ -127,7 +127,7 @@ Un solo insieme di tasti serve ogni piattaforma. Una scorciatoia che sposti su `
 
 ## Vedere il tasto di un pulsante
 
-Non ti serve l'elenco per imparare un tasto. Ferma il mouse su un pulsante che ha una scorciatoia, come **Import** nell'Editor di Sceneggiatura o **Add row** nello Script AV, e dal pulsante spunta un piccolo badge con il suo tasto. Lo stesso succede quando arrivi al pulsante con `Tab`. Le righe dei menu mostrano il loro tasto all'estremità destra. Entrambi mostrano sempre i tuoi tasti correnti, quindi una modifica si vede subito.
+Non ti serve l'elenco per imparare un tasto. Ferma il mouse su un pulsante che ha una scorciatoia, come **Import** nell'Editor di Sceneggiatura o **Add row** nello Script AV, e dal pulsante spunta un piccolo badge con il suo tasto. Lo stesso succede quando arrivi al pulsante con `Tab`. Nelle pagine degli strumenti `Tab` passa da un controllo al successivo, ed `Enter` o `Space` premono quello su cui ti trovi. Mentre scrivi, e sul canvas del Pitch Deck, quei tasti mantengono la loro funzione. Le righe dei menu mostrano il loro tasto all'estremità destra. Entrambi mostrano sempre i tuoi tasti correnti, quindi una modifica si vede subito.
 
 I badge non compaiono sugli schermi touch, e un pulsante disattivato non ne mostra.
 

@@ -1,6 +1,6 @@
 ---
 title: Storyboard
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Pianificazione visiva per l'intero progetto, raggruppata per scena: frame PreVis per ogni inquadratura, layout lineare o a griglia, esportazione in PDF. Riordinare uno storyboard riordina le inquadrature sottostanti."
 ---
 
@@ -21,6 +21,14 @@ Due modalità di visualizzazione:
 
 Cambia dalla voce Storyboard nella sidebar su desktop (Linear è la modalità predefinita, scegli "Grid View" per cambiare). Su telefono, usa la pillola Linear/Grid in fondo allo schermo.
 
+## Leggere la sceneggiatura accanto alla griglia
+
+Nel layout Grid su desktop e tablet, premi **Script** (sceneggiatura) sulla barra per aprire la sceneggiatura in un pannello a sinistra delle inquadrature, e premilo di nuovo per chiuderlo. Due impostazioni in **Display** controllano il pannello: **Script Width** (larghezza della sceneggiatura, dal 30% al 50% della finestra) e **Script Auto-scroll** (scorrimento automatico della sceneggiatura), che tiene la sceneggiatura sulla scena a cui sei arrivato scorrendo.
+
+## Aggiungere un'inquadratura
+
+Premi **New Shot** (nuova inquadratura) sulla barra, o `Cmd / Ctrl + N`. L'inquadratura va nella scena indicata al centro della barra. Su telefono, tocca l'icona **Add New Shot** in alto. New Shot compare solo a chi ha Edit sulla Lista delle Inquadrature.
+
 ## Aggiungere frame PreVis
 
 Tocca una cella PreVis vuota di un'inquadratura. CineLog chiede da dove viene l'immagine:
@@ -29,19 +37,26 @@ Tocca una cella PreVis vuota di un'inquadratura. CineLog chiede da dove viene l'
 - **Upload from Computer** (carica dal computer, dice Phone, Tablet o Device in base a ciò che stai usando) apre il selettore del tuo dispositivo. Le immagini vengono caricate su quell'inquadratura e compaiono in [Esplora Media](/it/mediaexplorer) del progetto.
 - **Find on /refs** (trova su /refs) cerca nella libreria di fotogrammi di film [/refs](https://therefs.org), e i fotogrammi che aggiungi diventano il PreVis dell'inquadratura. Vedi [Frame di Riferimento](/it/referenceframes).
 
+Funziona anche un'immagine TIFF o BMP: CineLog la converte sul tuo dispositivo in JPEG, o in PNG se ha trasparenze, prima di caricarla. Le foto HEIC vengono convertite in JPEG allo stesso modo su iPhone, iPad, Android 9 o successivo, e in Safari.
+
 Un frame è un solo file nella tua libreria, allegato alle inquadrature che lo usano. La stessa immagine può stare su due inquadrature, o in due progetti, senza un secondo caricamento, e toglierla da un'inquadratura la lascia sulle altre. Per aggiungere, riordinare o togliere frame da un'inquadratura che ha già un PreVis, apri la sua finestra di dialogo PreVis: **Manage PreVis Files** nell'overlay PreVis della lista delle inquadrature, o **Manage PreVis** nella vista espansa dello storyboard. Lì, **Unassign Selected (N)** toglie i frame dall'inquadratura e li conserva nella libreria. **Delete Selected (N)** chiede se rimuovere i file dal progetto o eliminarli ovunque.
 
 ## Riordinare i frame
 
 Nel layout Grid, trascina le inquadrature per riordinarle. Linear e il carosello su telefono non supportano il riordino con trascinamento. Il riordino si applica alle inquadrature sottostanti: non esiste un "ordine dello storyboard" separato che diverge dall'ordine delle inquadrature. Le lettere delle inquadrature si aggiornano di conseguenza.
 
-## Impostazioni di visualizzazione (per storyboard)
+## Impostazioni di visualizzazione
 
-Colonne della griglia, spaziatura, formato (Flexible per impostazione predefinita, cioè le proporzioni native di ogni frame, oppure un rapporto fisso come 16:9, 4:3 o 2.35:1). Regolale dalla barra degli strumenti.
+Premi **Display** sulla barra, o `Shift + D`. Le impostazioni sono in due gruppi:
+
+- **This Storyboard** (questo storyboard): **Columns** (colonne, da 1 a 10) in Grid o **Size** (dimensione, da 200 a 800 px) in Linear, **Spacing** (spaziatura), e in Grid le due impostazioni della sceneggiatura descritte sopra.
+- **Across the Project** (in tutto il progetto): **PreVis Aspect Ratio** (proporzioni del PreVis: Flexible per impostazione predefinita, cioè le proporzioni native di ogni frame, oppure un rapporto fisso come 16:9, 4:3 o 2.35:1), **Shot Numbers** (numeri delle inquadrature) e **Date Format** (formato data). Sono condivise con la Lista delle Inquadrature, lo Script AV e le esportazioni, quindi una modifica qui le cambia anche lì.
+
+I telefoni hanno solo le impostazioni di Across the Project, in uno sheet condiviso con la Lista delle Inquadrature. Display, come New Shot, richiede Edit sulla Lista delle Inquadrature.
 
 ## Esportazione
 
-**Export** (esporta) sulla barra apre **Export Storyboard**, che salva lo storyboard come PDF creato sul tuo dispositivo. Lo apre anche `Cmd / Ctrl + P`.
+**Export** (esporta) sulla barra apre **Export Storyboard**, che salva lo storyboard come PDF creato sul tuo dispositivo. Lo apre anche `Cmd / Ctrl + P`. Un'immagine PreVis che non si riesce a leggere viene lasciata fuori, e il resto dello storyboard si esporta comunque. Il logo di CineLog viene stampato nelle intestazioni di pagina solo nel piano gratuito.
 
 ## Se non funziona
 

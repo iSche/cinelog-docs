@@ -1,7 +1,7 @@
 ---
 title: Gerenciar elenco e equipe
-lastUpdated: 2026-12-08
-description: "Adicione funções e departamentos, crie funções personalizadas, mude a função de uma vaga, numere seu elenco e vincule-o a personagens, gerencie os contatos do workspace e dê às pessoas acesso ao app. Os dados da equipe seguem direto para as ordens do dia do CineLog."
+lastUpdated: 2026-12-26
+description: "Adicione funções e departamentos, crie funções personalizadas, mude a função de uma vaga, numere seu elenco e vincule-o a personagens, gerencie os contatos do workspace, exporte-os e importe-os, e dê às pessoas acesso ao app. Os dados da equipe seguem direto para as ordens do dia do CineLog."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -28,6 +28,8 @@ Você adiciona uma função e a pessoa que a ocupa em um único diálogo, ou adi
 
 Você pode atribuir várias funções a uma única pessoa se ela acumula muitos papéis na sua produção!
 
+**Undo** (desfazer) e **Redo** (refazer) são os dois primeiros botões da barra superior. Em Elenco e Equipe, eles cobrem a ordem do elenco, os números de elenco e os nomes dos personagens. Adicionar ou remover vagas e pessoas não pode ser desfeito. Veja [Desfazer e Atualizações](/pt/undo).
+
 ### Um contato por endereço de e-mail
 
 Cada endereço de e-mail pertence a um único contato no seu workspace. Se o e-mail que você digita para uma pessoa nova já pertence a um contato, o CineLog pergunta **Assign Existing Contact?** (atribuir contato existente?), diz qual contato o tem e oferece **Assign Existing**, para que a mesma pessoa não acabe duas vezes na sua lista. O formulário **Add Contact** em Contacts faz o mesmo com **Open Existing Contact?** (abrir contato existente?) e **Open Existing**.
@@ -38,12 +40,13 @@ A lista de funções segue o modo como as produções montam a equipe: grupos co
 
 ### Funções personalizadas
 
-Quando a sua produção tem um trabalho que a lista padrão não conhece, crie o seu. Digite o nome no campo de busca de funções e, quando nada corresponde, você recebe a opção **Create "Unit Medic" as a custom role** (criar como função personalizada, com o seu nome entre as aspas). Algumas coisas a saber:
+Quando a sua produção tem um trabalho que a lista padrão não conhece, crie o seu. Digite o nome no campo de busca de funções e, quando nada corresponde, você recebe a opção **Create "Unit Medic"** (criar, com o seu nome entre as aspas). Algumas coisas a saber:
 
 - As funções personalizadas pertencem ao **workspace**, não ao projeto, então todos os projetos do seu workspace podem usá-las dali em diante.
-- Todas ficam em um departamento chamado **Custom**, que vem depois dos departamentos padrão no quadro.
+- Por **Add Role** na barra superior, a opção abre **Create Role** (criar função), onde você escolhe um **Department** (departamento) e pressiona **Create** (criar). Ele começa em **Other** (outros), que vem depois dos departamentos padrão no quadro.
+- Pelo botão **+** do próprio departamento de equipe, a função é criada naquele departamento na hora. Talent e Background não oferecem isso: uma função personalizada não pode ser uma função de elenco.
+- Para mover uma função personalizada para outro departamento, abra o diálogo da função de alguém que a tenha e mude **Department**. Isso move a função em todos os projetos do workspace.
 - Os nomes precisam ser únicos. Se o nome já existe como função padrão ou personalizada, o CineLog diz qual, e você escolhe a existente.
-- A opção de criar aparece quando você adiciona por **Add Role** na barra superior. Adicionar pelo botão **+** de um departamento específico oferece apenas as funções daquele departamento, porque uma função personalizada não pode ficar ali.
 - Ainda não há como renomear ou excluir funções personalizadas dentro do app. Dê a elas o nome que a ordem do dia deve imprimir.
 
 ### Mudar a função de uma vaga
@@ -58,9 +61,10 @@ Escolha a nova função e pressione **Change Role**. Uma vaga de Talent só muda
 
 ### Números de elenco e personagens
 
-As vagas do grupo Cast (Talent e Background) têm duas coisas que as vagas de equipe não têm: um **número de elenco** e um **personagem**.
+As vagas do grupo Cast (Talent e Background) podem ter duas coisas que as vagas de equipe não têm: um **número de elenco** e um **personagem**.
 
 - O número é o que as ordens do dia e o Day Out of Days imprimem ao lado do ator. Ele aparece como um pequeno selo no fim do cartão da vaga.
+- Uma vaga nova de Talent recebe o próximo número livre. Uma vaga nova de Background não tem número, e o cartão dela não mostra selo, até você reordenar o elenco ou vincular a vaga a um personagem.
 - A [Análise Técnica do Roteiro](/pt/breakdown) normalmente faz a primeira passagem para você: ela cria uma vaga de Talent em aberto e numerada para cada personagem detectado, com uma função estimada que você pode mudar.
 - Para reordenar o elenco, pressione e segure uma linha do elenco e arraste-a. O grupo Cast inteiro é renumerado na nova ordem, Talent primeiro, depois Background, então o quadro sempre vai de 1 a N a partir do topo.
 - **Link** (vincular), na linha **Character** do diálogo da função, conecta a vaga a um personagem do Breakdown. A segunda linha do cartão passa a ser lida como uma ficha de elenco: "MARIA — Principal". Depois de vinculada, a linha oferece **Change** e **Unlink** (desvincular). Se ainda não há personagens para vincular, marque o elenco na análise técnica primeiro.
@@ -75,7 +79,7 @@ Para manter alguém apenas como contato, na sua lista e nas ordens do dia mas se
 
 ### O diálogo da função
 
-Clique em um cartão preenchido para abrir o diálogo da função. À esquerda fica a pessoa: **Role** com **Change**, **Character** para uma vaga de elenco, **Email** com **Edit** (editar) e **Phone**. À direita fica o acesso dela. Na parte de baixo, **Unassign** (desatribuir) tira a pessoa da função e **Remove Role** (remover função) remove a vaga. Os dois perguntam antes. No celular, as mesmas partes abrem como um sheet: primeiro a pessoa, depois o acesso dela, com **Unassign** e **Remove Role** como as últimas linhas.
+Clique em um cartão preenchido para abrir o diálogo da função. À esquerda fica a pessoa: **Role** com **Change**, **Department** para uma função personalizada, **Character** para uma vaga de elenco, **Email** com **Edit** (editar) e **Phone**. À direita fica o acesso dela. Na parte de baixo, **Unassign** (desatribuir) tira a pessoa da função e **Remove Role** (remover função) remove a vaga. Os dois perguntam antes. No celular, as mesmas partes abrem como um sheet: primeiro a pessoa, depois o acesso dela, com **Unassign** e **Remove Role** como as últimas linhas.
 
 No topo do lado do acesso fica **App Access** (acesso ao app), a situação da pessoa em palavras e uma chave:
 
@@ -98,3 +102,21 @@ O acesso vem da função, não da pessoa: duas pessoas na mesma função recebem
 ### Quem tem acesso em todo o seu workspace
 
 Como proprietário do workspace, **Access** (acesso) na barra superior de Cast & Crew (no celular, um ícone na barra superior) abre **Workspace Access**: todos com acesso ao app em todos os projetos do seu workspace, com uma chave por pessoa por projeto e o número de assentos que seu plano usa. Uma pessoa ocupa um assento, não importa em quantos projetos esteja, e você não ocupa nenhum. No plano gratuito, duas pessoas além de você podem ter acesso ao app. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
+
+---
+
+## 4. Exportar e importar
+
+### Exportar a lista
+
+No computador ou no tablet, **Export** (exportar) na barra superior de Cast & Crew abre **Export Cast & Crew**. Escolha o **Format** (formato), **PDF** ou **CSV**, e marque as **Columns** (colunas) que você quer: Role, Department, Name, Email, Phone e Status. Um PDF também tem **Page Margins** (margens da página). Depois pressione **Export**.
+
+### Exportar e importar contatos
+
+Em **Contacts**, **Export CSV** (exportar CSV) salva todos os contatos da agenda do seu workspace. Ele fica no computador ou no tablet, e quem tem acesso de visualização a Elenco e Equipe também o tem.
+
+**Import CSV** (importar CSV) exige acesso de edição. No celular, é um ícone na barra superior. Escolha o arquivo e **Import Contacts** (importar contatos) conduz você pelas etapas:
+
+1. **Column Mapping** (mapeamento de colunas): escolha o campo de contato que cada coluna do CSV preenche, ou **Skip** (pular). Uma coluna First Name ou Full Name (nome ou nome completo) é obrigatória. Mapeie também a coluna de e-mail, já que os duplicados são encontrados pelo e-mail.
+2. **Review & Resolve** (revisar e resolver): veja quantas pessoas são novas e quantas já estão nos seus contatos, comparadas pelo e-mail. Para cada duplicado, escolha **Skip**, **Replace** (substituir) ou **Merge** (mesclar).
+3. Pressione **Import** (importar).

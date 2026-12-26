@@ -1,6 +1,6 @@
 ---
 title: Modifier les raccourcis clavier
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Ouvre la liste Keyboard Shortcuts, cherche dedans, lance une commande depuis elle, donne à n'importe quel raccourci la touche que tes mains connaissent déjà, et remets les touches par défaut. Tes touches sont enregistrées dans ton compte."
 ---
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -14,13 +14,13 @@ Le tableau complet des touches par défaut se trouve sur la page [Raccourcis cla
 Il y a deux entrées, et les deux montrent la même liste.
 
 - Appuie sur `Cmd / Ctrl + K` sur n'importe quelle page. Une boîte de dialogue appelée **Keyboard Shortcuts** (raccourcis clavier) s'ouvre par-dessus la page. Appuie à nouveau sur `Cmd / Ctrl + K`, sur `Esc` ou sur **Close** (fermer) pour la quitter.
-- Ouvre le menu **More** (l'engrenage en bas de la barre latérale) et choisis **Keyboard Shortcuts**. Cela ouvre la liste comme une page à part.
+- Ouvre le menu **More** (l'engrenage en bas de la barre latérale), choisis **Settings** (paramètres), puis **Keyboard Shortcuts**. Cela affiche la liste comme une section de Settings.
 
-La boîte de dialogue a un interrupteur en haut. **This Page** (cette page) montre les raccourcis de la page sur laquelle tu l'as ouverte, puis ceux de General qui fonctionnent partout. **All Shortcuts** (tous les raccourcis) montre chaque raccourci, regroupé par page. La page Keyboard Shortcuts les montre toujours tous.
+La boîte de dialogue a un interrupteur en haut. **This Page** (cette page) montre les raccourcis de la page sur laquelle tu l'as ouverte, puis ceux de General qui fonctionnent partout. **All Shortcuts** (tous les raccourcis) montre chaque raccourci, regroupé par page. La liste dans Settings les montre toujours tous.
 
 Chaque ligne contient le nom du raccourci, une ligne sur ce qu'il fait, et ses touches à l'extrémité droite. Un raccourci sans touche affiche **None** (aucune). Sur un Mac, les touches sont écrites avec les symboles du Mac : ⌘ pour Cmd, ⇧ pour Shift, ⌥ pour Option et ⌃ pour Control.
 
-![La page Keyboard Shortcuts, avec le nom de chaque raccourci, ce qu'il fait et ses touches.](../../_images/keyboard-shortcuts.jpg)
+![Keyboard Shortcuts dans Settings, avec le nom de chaque raccourci, ce qu'il fait et ses touches.](../../_images/keyboard-shortcuts.jpg)
 
 ## Trouver un raccourci
 
@@ -44,7 +44,7 @@ La boîte de dialogue sert aussi de menu de commandes, ce qui aide quand tu ne t
 
 </Steps>
 
-Une ligne qui ne peut pas s'exécuter sur la page où tu es en ce moment est atténuée, et `Enter` n'y fait rien. Tu peux quand même changer sa touche. Rien ne s'exécute depuis la page Keyboard Shortcuts du menu More, parce qu'il n'y a pas de page en dessous.
+Une ligne qui ne peut pas s'exécuter sur la page où tu es en ce moment est atténuée, et `Enter` n'y fait rien. Tu peux quand même changer sa touche. Rien ne s'exécute depuis la liste dans Settings, parce qu'il n'y a pas de page en dessous.
 
 ## Changer une touche
 
@@ -70,7 +70,7 @@ Certaines touches casseraient la saisie ou les déplacements, donc la ligne les 
 
 - Un modificateur seul, comme `Shift` ou `Cmd`.
 - Une lettre, un chiffre ou une touche de ponctuation seuls, parce qu'ils écrivent.
-- Les flèches, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Home`, `End`, `Page Up` et `Page Down` sans `Cmd / Ctrl` ni `Alt` (ou `Control` sur un Mac).
+- Les flèches, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Insert`, `Home`, `End`, `Page Up` et `Page Down` sans `Cmd / Ctrl` ni `Alt` (ou `Control` sur un Mac).
 - Pour un raccourci qui fonctionne aussi pendant que tu tapes, comme ceux du scénario : `Shift` avec une lettre ou un chiffre, puisque cela écrit une majuscule ou un symbole. Sur un Mac, `Option` avec une lettre est refusé pour ceux-là aussi, parce que cela écrit un caractère.
 
 Les touches de fonction, `F1` à `F12`, conviennent avec ou sans modificateur.
@@ -111,7 +111,7 @@ Les boutons d'élément à côté de la page gardent leur ordre, mais chacun aff
 ## Remettre les touches par défaut
 
 - **Un seul raccourci.** Une ligne dont les touches diffèrent de celles par défaut affiche un deuxième bouton à côté du crayon quand tu la survoles, **Reset to Default** (rétablir la valeur par défaut). Clique dessus et le raccourci retrouve ses touches par défaut.
-- **Tout.** **Reset All to Defaults** (tout rétablir par défaut) se trouve à côté de **Close** en bas de la boîte de dialogue, et à la fin de la page Keyboard Shortcuts. Il demande d'abord ("Reset All Shortcuts?") et dit combien de raccourcis vont changer. Clique sur **Reset All** pour confirmer. Le bouton est grisé tant que chaque touche est déjà celle par défaut.
+- **Tout.** **Reset All to Defaults** (tout rétablir par défaut) se trouve à côté de **Close** en bas de la boîte de dialogue, et à la fin de la liste dans Settings. Il demande d'abord ("Reset All Shortcuts?") et dit combien de raccourcis vont changer. Clique sur **Reset All** pour confirmer. Le bouton est grisé tant que chaque touche est déjà celle par défaut.
 
 <Aside type="tip">
 Si une touche fait quelque chose que tu n'attendais pas, cherche la touche elle-même dans la liste. La ligne qui la tient te dit ce qu'elle fait, et Reset to Default est juste là si tu l'as changée par accident.
@@ -127,7 +127,7 @@ Un seul jeu de touches sert toutes les plateformes. Un raccourci que tu déplace
 
 ## Voir la touche d'un bouton
 
-Tu n'as pas besoin de la liste pour apprendre une touche. Pose la souris sur un bouton qui a un raccourci, comme **Import** dans le Logiciel de Scénario ou **Add row** dans le Script AV, et un petit badge avec sa touche sort du bouton. La même chose se produit quand tu vas sur le bouton avec `Tab`. Les lignes de menu affichent leur touche à l'extrémité droite. Les deux montrent toujours tes touches actuelles, donc un changement apparaît tout de suite.
+Tu n'as pas besoin de la liste pour apprendre une touche. Pose la souris sur un bouton qui a un raccourci, comme **Import** dans le Logiciel de Scénario ou **Add row** dans le Script AV, et un petit badge avec sa touche sort du bouton. La même chose se produit quand tu vas sur le bouton avec `Tab`. Sur les pages des outils, `Tab` passe d'une commande à la suivante, et `Enter` ou `Space` appuie sur celle où tu es. Pendant que tu tapes, et sur le canevas du Pitch Deck, ces touches gardent leur propre rôle. Les lignes de menu affichent leur touche à l'extrémité droite. Les deux montrent toujours tes touches actuelles, donc un changement apparaît tout de suite.
 
 Les badges n'apparaissent pas sur les écrans tactiles, et un bouton désactivé n'en affiche pas.
 

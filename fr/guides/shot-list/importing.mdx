@@ -1,6 +1,6 @@
 ---
 title: Importer un découpage technique
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Amène dans CineLog un découpage technique fait dans un tableur : Excel, CSV, TSV ou JSON. Associe tes colonnes, vérifie comment les scènes et les plans ont été lus, ajoute à ta liste ou remplace-la, et place les feuilles de jour d'un classeur sur leurs jours de tournage."
 ---
 
@@ -44,6 +44,8 @@ Certains fichiers sont refusés, chacun avec un message qui dit quoi faire :
 - **5 Mo** pour un fichier CSV, TSV ou JSON. Un classeur peut être bien plus gros, jusqu'à 200 Mo, parce que les images qu'il contient ne sont jamais lues.
 - **2 000 caractères** dans une cellule. Une valeur plus longue est laissée de côté, et le Summary la compte.
 - **15 nouvelles colonnes** dans un import (plus de détails sur les nouvelles colonnes plus bas).
+- **50 nouvelles options** par colonne dans un import. Les valeurs au-delà sont laissées vides, et le Summary les compte.
+- **80 caractères** dans le nom d'une nouvelle option ou d'une nouvelle colonne. Une valeur plus longue est laissée vide et comptée de la même façon, et un en-tête plus long ne devient pas une nouvelle colonne.
 
 ### La ligne d'en-tête
 
@@ -83,7 +85,7 @@ Si le projet a déjà un découpage technique, un sélecteur se trouve au-dessus
 
 Cette étape montre chaque ligne de ton fichier telle que l'import l'a lue : une scène, un plan ou une ligne laissée de côté. Chaque ligne a un petit menu avec **Scene**, **Shot** et **Leave Out** (laisser de côté), pour que tu puisses changer la façon dont une ligne est lue. Changer une ligne met tout de suite à jour les lignes en dessous.
 
-- **Les lignes de scène** sont les lignes entre les plans qui ouvrent une scène, comme `SCENE 5`, `5. INT. KITCHEN - DAY`, ou un en-tête seul. Une ligne de scène montre son numéro dans un champ que tu peux changer, l'en-tête que la scène recevra (comme "INT. KITCHEN · Day") et une étiquette : **New** pour une scène que l'import crée, **Exists** pour une scène que ton découpage technique a déjà (les plans la rejoignent), ou **No Shots** quand il n'y a rien dessous, donc rien n'est créé.
+- **Les lignes de scène** sont les lignes entre les plans qui ouvrent une scène, comme `SCENE 5`, `5. INT. KITCHEN - DAY`, ou un en-tête seul. Une ligne de scène montre son numéro dans un champ que tu peux changer, l'en-tête que la scène recevra (comme "INT. KITCHEN · Day") et une étiquette : **New** pour une scène que l'import crée, **Exists** pour une scène que ton découpage technique a déjà (les plans la rejoignent), **No Shots** quand il n'y a rien dessous, donc rien n'est créé, ou **Left Out** (laissée de côté) quand le découpage technique ne peut pas prendre son numéro, donc ses plans ne sont pas importés (voir [Ce qui n'est pas importé](#ce-qui-nest-pas-importé)).
 - **Les lignes de plan** montrent le nom que le fichier donne au plan, le début de sa description, et dans un champ le nom qu'il aura dans CineLog, comme `12A`. La lettre d'un plan est gardée (`12C` reste `12C`), un numéro devient la lettre à cette place (`3.2` devient `3B`), et un plan sans nom utilisable reçoit la prochaine lettre libre. Si le nom est déjà pris, la prochaine lettre libre est utilisée et la ligne le dit, par exemple "3A is taken." Tu peux taper n'importe quel nom toi-même.
 - **Les lignes laissées de côté** portent leur raison : Empty, Header again (un en-tête répété par un saut de page), Total, Day break (des lignes comme `LUNCH` ou `COMPANY MOVE`, ou une ligne de planning avec une heure), ou Note. Une ligne laissée de côté peut être transformée en plan ou en scène.
 
@@ -107,11 +109,11 @@ Les lignes de planning de la feuille, comme `CREW CALL` ou `LUNCH`, restent de c
 
 Cette étape n'apparaît que quand certaines valeurs n'ont pas pu être lues, par exemple un type de plan écrit `HERO` ou un mouvement écrit `STATIC / WHIP PAN`. Chaque valeur différente a une ligne, groupée par colonne, avec le nombre de plans qui la portent.
 
-Pour chaque valeur, choisis l'une des options de CineLog, une suggestion, **Skip** (la cellule reste vide, et le plan est quand même importé), ou **Add** (ajouter) pour la créer comme nouvelle option de cette colonne, comme **Add "Tracking-ish"**. **Skip All** (tout ignorer) et **Add All as New** (tout ajouter comme nouveau) répondent à toutes les lignes d'un coup. Les nouvelles options rejoignent la liste de la colonne comme si tu les avais tapées dans une cellule.
+Pour chaque valeur, choisis l'une des options de CineLog, une suggestion, **Skip** (la cellule reste vide, et le plan est quand même importé), ou **Add** (ajouter) pour la créer comme nouvelle option de cette colonne, comme **Add "Tracking-ish"**. **Skip All** (tout ignorer) et **Add All as New** (tout ajouter comme nouveau) répondent à toutes les lignes d'un coup. Une valeur de plus de 80 caractères ne peut pas devenir une option, donc **Add All as New** la saute. Les nouvelles options rejoignent la liste de la colonne comme si tu les avais tapées dans une cellule.
 
 ## Étape 4 : Summary
 
-Le Summary (récapitulatif) dit en lignes simples ce que l'import s'apprête à faire : combien de plans dans combien de scènes, quelles feuilles, quels jours de tournage, les nouvelles options et les nouvelles colonnes, les valeurs laissées vides et les lignes laissées de côté. Avec Replace, la première ligne dit ce qui part.
+Le Summary (récapitulatif) dit en lignes simples ce que l'import s'apprête à faire : combien de plans dans combien de scènes, quelles feuilles, quels jours de tournage, les nouvelles options et les nouvelles colonnes, les valeurs laissées vides, les lignes laissées de côté, et les plans laissés de côté à cause du numéro de leur scène. Avec Replace, la première ligne dit ce qui part.
 
 Clique sur **Import** pour l'écrire. Avec Replace, le bouton indique **Replace and Import** (remplacer et importer), et CineLog demande une fois de plus, **Replace Shot List?**, avant de commencer. Une barre de progression avance pendant que l'import écrit. Quand c'est fini, la boîte de dialogue se ferme, un message dit combien de plans sont arrivés, comme "Imported 124 shots.", et la liste défile jusqu'au premier.
 
@@ -136,6 +138,7 @@ Le forfait gratuit comprend jusqu'à 50 plans et 25 scènes par projet, et l'imp
 - Casting et Équipe et les images PreVis. Ajoute-les ensuite dans le découpage technique.
 - Les noms de plan propres à ton fichier. Les plans reçoivent des noms CineLog, comme montré à l'étape 2.
 - Les fins de journée et les lignes de planning. Elles sont laissées de côté, pas transformées en bannières.
+- Les plans dont le découpage technique ne peut pas prendre le numéro de scène : un numéro avec lettre comme la scène 12A ("the shot list numbers scenes with whole numbers only"), la scène 0, un numéro de plus de 8 caractères ou un numéro au-delà de 999 999. L'étape 2 donne la raison sous le nom de chaque plan, et le Summary les compte.
 
 ## Si ça ne marche pas
 
@@ -148,6 +151,8 @@ Le forfait gratuit comprend jusqu'à 50 plans et 25 scènes par projet, et l'imp
 *Next est grisé dans Match Columns.* Aucune colonne n'est encore associée. Associes-en au moins une, en général Description ou Scene and Shot.
 
 *Next est grisé dans Scenes and Shots.* Un nom de plan doit être corrigé ("2 names need fixing."), ou aucune ligne n'est encore un plan. Utilise le filtre Renamed, puis tape un numéro de scène et une lettre, comme `3B`.
+
+*Certains plans indiquent "Left out" sous leur nom.* Le découpage technique ne peut pas prendre le numéro de leur scène, et la ligne dit pourquoi. Tape un nom avec un numéro de scène entier, comme `13A`, ou change le numéro sur la ligne de scène.
 
 *Tout est arrivé dans la scène 1.* Ton fichier ne dit jamais dans quelle scène se trouve un plan. Règle **Scene for Shots With No Scene**, marque les lignes de scène comme Scene, ou, si le fichier a des décors, active **New Scene When Location Changes**.
 

@@ -1,7 +1,7 @@
 ---
 title: Escrita e formatação de roteiros
-lastUpdated: 2026-12-08
-description: "Escreva em páginas US Letter reais com formatação Fountain ao vivo: a página de título, como a tecla Return leva você pelos elementos, as teclas de elemento, negrito, itálico e sublinhado, busca de texto, Undo, quebras de página com (MORE) e (CONT'D), zoom, estatísticas e exportação."
+lastUpdated: 2026-12-26
+description: "Escreva em páginas US Letter reais com formatação Fountain ao vivo: a página de título, como a tecla Return leva você pelos elementos, as teclas de elemento, negrito, itálico e sublinhado, busca de texto, Go to Scene, Undo, quebras de página com (MORE) e (CONT'D), zoom, estatísticas e exportação."
 ---
 
 Este guia pressupõe [O básico](/pt/guides/introduction). A importação ganhou a própria tela de revisão e o próprio guia: [Importar roteiros](/pt/guides/importing-scripts). Bloqueio e revisões ficam em [Bloqueio e revisões](/pt/guides/script-lock-and-revisions).
@@ -25,9 +25,12 @@ O CineLog usa as convenções do **Fountain** por baixo dos panos, mas você nã
 A tecla Return faz a maior parte da passagem entre elementos:
 
 - Depois de um cabeçalho de cena, Return dá ação.
-- Depois de um nome de personagem, Return dá diálogo.
+- Depois de ação, Return dá mais ação.
+- Depois de um nome de personagem ou de uma rubrica, Return dá diálogo.
 - Depois de diálogo, Return dá **mais diálogo**, então uma fala cresce parágrafo por parágrafo. Para encerrar a fala, pressione Return de novo na linha vazia, e ela vira ação ali mesmo. Então a saída de uma fala é Return, Return.
 - Depois de uma transição, Return dá um cabeçalho de cena.
+- Depois de uma letra de música, Return dá outra letra de música. Depois de texto centralizado, dá ação.
+- No meio de um elemento, Return o divide em dois, e as duas metades mantêm o tipo.
 - `Shift + Return` quebra a linha dentro do mesmo elemento.
 
 ### Elementos do Fountain
@@ -47,7 +50,7 @@ Ainda não suportados no editor: diálogo duplo (`^`), boneyards (`/* */`), seç
 
 ### Definir o elemento você mesmo
 
-Quando a detecção erra o palpite, defina você mesmo o tipo de elemento. No computador ou no tablet, uma coluna de botões fica à esquerda da página. Coloque o cursor na linha e clique em **Scene Heading** (cabeçalho de cena), **Action** (ação), **Character** (personagem), **Parenthetical** (rubrica), **Dialogue** (diálogo), **Transition** (transição), **Lyrics** (letra de música) ou **Centered** (centralizado). Em uma janela estreita, os botões usam nomes mais curtos.
+Quando a detecção erra o palpite, defina você mesmo o tipo de elemento. No computador ou no tablet, uma coluna de botões fica à esquerda da página. Coloque o cursor na linha e clique em **Scene Heading** (cabeçalho de cena), **Action** (ação), **Character** (personagem), **Parenthetical** (rubrica), **Dialogue** (diálogo), **Transition** (transição), **Lyrics** (letra de música) ou **Centered** (centralizado). Em uma janela estreita, os botões usam nomes mais curtos, e em uma tão estreita quanto um celular eles ficam ocultos.
 
 Cada botão tem uma tecla, com `Cmd / Ctrl` pressionado, numerada na ordem em que os botões descem pela coluna, que é a ordem em que um roteiro corre:
 
@@ -78,13 +81,17 @@ Pressione `Cmd / Ctrl + F` e uma barra de busca abre sobre a página. Digite uma
 
 A busca ignora maiúsculas e minúsculas, acentos, pontuação e as marcas de negrito e itálico do Fountain, então você não precisa digitar uma linha exatamente. Ela pula a página de título e as cenas omitidas. Há mais detalhes na página do [Editor de Roteiro](/pt/scripteditor#buscar-texto).
 
+## Ir para uma cena
+
+Pressione `Cmd / Ctrl + J` para abrir **Go to Scene** (ir para a cena). Digite um número de cena ou algumas palavras de um cabeçalho, depois pressione `Enter` ou clique em uma cena da lista, e o cursor vai direto para o cabeçalho dela. Não há botão para isso, só a tecla e a lista [Keyboard Shortcuts](/pt/guides/keyboard-shortcuts). Há mais detalhes na página do [Editor de Roteiro](/pt/scripteditor#ir-para-uma-cena).
+
 ## Undo e Redo
 
 **Undo** (desfazer) e **Redo** (refazer) são os dois primeiros botões na ponta esquerda da barra de menu superior, e `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fazem o mesmo. Segure a tecla e ela continua avançando. Uma alteração feita no Editor de Roteiro também pode ser desfeita mais tarde em Updates. Veja [Desfazer e Atualizações](/pt/undo).
 
 ## Como as páginas quebram
 
-Uma página comporta 54 linhas, a contagem padrão da indústria. Quando um parágrafo não cabe, ele se divide na última frase que cabe e o resto continua na página seguinte, em vez de o parágrafo inteiro pular para a próxima página. Uma fala que continua depois da quebra imprime **(MORE)** embaixo e repete o nome do personagem com **(CONT'D)** em cima, e o CineLog mantém pelo menos duas linhas de cada lado de uma divisão, para que você nunca fique com uma linha isolada.
+Uma página comporta 54 linhas, a contagem padrão da indústria. Quando um parágrafo de ação ou de diálogo não cabe, ele preenche a página e o resto continua na página seguinte, em vez de o parágrafo inteiro pular para a próxima página. Se uma frase termina na última linha que cabe, a divisão cai ali. Se não, cai no fim dessa linha, no meio da frase. Todos os outros elementos passam inteiros para a próxima página. Uma fala que continua depois da quebra imprime **(MORE)** embaixo e repete o nome do personagem com **(CONT'D)** em cima, e o CineLog mantém pelo menos duas linhas de cada lado de uma divisão, para que você nunca fique com uma linha isolada.
 
 O editor, o contador de páginas e o PDF exportado rodam todos sobre esse único layout, então não podem discordar.
 
@@ -94,7 +101,7 @@ O grupo de zoom fica no meio da barra de menu superior: menos, a porcentagem atu
 
 ## Estatísticas
 
-A barra lateral de estatísticas mantém totais ao vivo enquanto você escreve: a contagem de páginas em oitavos de página (como 12 3/8), cenas, linhas, palavras e caracteres. Selecione um texto e aparecem mais duas linhas, com a contagem de caracteres da seleção e o tamanho dela em oitavos de página. É o jeito mais rápido de responder "que tamanho tem esta cena", porque oitavos de página é a unidade em que o cronograma fala.
+Em uma janela larga, a barra lateral de estatísticas mantém totais ao vivo enquanto você escreve: a contagem de páginas em oitavos de página (como 12 3/8), cenas, linhas, palavras e caracteres. Selecione um texto e aparecem mais duas linhas, com a contagem de caracteres da seleção e o tamanho dela em oitavos de página. É o jeito mais rápido de responder "que tamanho tem esta cena", porque oitavos de página é a unidade em que o cronograma fala.
 
 ## Escrever no celular
 
@@ -105,7 +112,7 @@ O editor do celular é um editor completo, não um visualizador. O roteiro se re
 Clique em **Export** (exportar) perto da ponta esquerda da barra de menu superior, depois de Undo e Redo. O diálogo **Export Script** abre. Escolha um **Format** (formato):
 
 - **PDF Document (.pdf)**: paginado e formatado no padrão da indústria, quebrando exatamente onde o editor quebra.
-- **Fountain Script (.fountain)**: marcação em texto simples para máxima compatibilidade.
+- **Fountain Script (.fountain)**: marcação em texto simples para máxima compatibilidade. Os elementos que você forçou mantêm suas marcas. Em um roteiro com números de cena bloqueados, cada cabeçalho leva o número dele, como `INT. KITCHEN - DAY #12A#`, e uma cena omitida é escrita como `.OMITTED #12#`.
 - O formato `.fdx`, para levar o roteiro a outros softwares de roteiro e de produção.
 - **Plain Text (.txt)**: uma cópia simples para leitura.
 - **JSON Data (.json)**: dados estruturados para integrações e ferramentas próprias.

@@ -1,6 +1,6 @@
 ---
 title: Eine Einstellungsliste importieren
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Hole eine Einstellungsliste aus einer Tabelle in CineLog: Excel, CSV, TSV oder JSON. Ordne deine Spalten zu, prüfe, wie Szenen und Einstellungen gelesen wurden, ergänze deine Liste oder ersetze sie, und lege die Tagesblätter einer Arbeitsmappe auf ihre Drehtage."
 ---
 
@@ -44,6 +44,8 @@ Manche Dateien werden abgelehnt, jede mit einer Meldung, die sagt, was zu tun is
 - **5 MB** für eine CSV-, TSV- oder JSON-Datei. Eine Arbeitsmappe kann viel größer sein, bis zu 200 MB, weil Bilder darin nie gelesen werden.
 - **2.000 Zeichen** in einer Zelle. Ein längerer Wert wird ausgelassen, und die Summary zählt ihn.
 - **15 neue Spalten** in einem Import (mehr zu neuen Spalten weiter unten).
+- **50 neue Optionen** pro Spalte in einem Import. Die Werte darüber hinaus bleiben leer, und die Summary zählt sie.
+- **80 Zeichen** im Namen einer neuen Option oder Spalte. Ein längerer Wert bleibt leer und wird genauso gezählt, und eine längere Überschrift wird nicht zu einer neuen Spalte.
 
 ### Die Kopfzeile
 
@@ -83,11 +85,11 @@ Hat das Projekt schon eine Einstellungsliste, sitzt über den Spalten ein Schalt
 
 Dieser Schritt zeigt jede Zeile deiner Datei so, wie der Import sie gelesen hat: als Szene, als Einstellung oder als ausgelassene Zeile. Jede Zeile hat ein kleines Menü mit **Scene**, **Shot** und **Leave Out** (Auslassen), sodass du ändern kannst, wie eine Zeile gelesen wird. Änderst du eine Zeile, aktualisieren sich die Zeilen darunter sofort.
 
-- **Szenenzeilen** sind die Zeilen zwischen Einstellungen, die eine Szene beginnen, wie `SCENE 5`, `5. INT. KITCHEN - DAY` oder eine alleinstehende Überschrift. Eine Szenenzeile zeigt ihre Nummer in einem Feld, das du ändern kannst, die Überschrift, die die Szene bekommt (wie "INT. KITCHEN · Day"), und eine Marke: **New** für eine Szene, die der Import erstellt, **Exists** für eine Szene, die deine Einstellungsliste schon hat (die Einstellungen kommen dazu), oder **No Shots**, wenn nichts darunter steht, sodass nichts erstellt wird.
+- **Szenenzeilen** sind die Zeilen zwischen Einstellungen, die eine Szene beginnen, wie `SCENE 5`, `5. INT. KITCHEN - DAY` oder eine alleinstehende Überschrift. Eine Szenenzeile zeigt ihre Nummer in einem Feld, das du ändern kannst, die Überschrift, die die Szene bekommt (wie "INT. KITCHEN · Day"), und eine Marke: **New** für eine Szene, die der Import erstellt, **Exists** für eine Szene, die deine Einstellungsliste schon hat (die Einstellungen kommen dazu), **No Shots**, wenn nichts darunter steht, sodass nichts erstellt wird, oder **Left Out** (Ausgelassen), wenn die Einstellungsliste ihre Nummer nicht annehmen kann, sodass ihre Einstellungen nicht importiert werden (siehe [Was nicht importiert wird](#was-nicht-importiert-wird)).
 - **Einstellungszeilen** zeigen den Namen der Einstellung in der Datei, den Anfang ihrer Beschreibung und in einem Feld den Namen, den sie in CineLog haben wird, wie `12A`. Der Buchstabe einer Einstellung bleibt erhalten (`12C` bleibt `12C`), eine Zahl wird zum Buchstaben an dieser Stelle (`3.2` wird `3B`), und eine Einstellung ohne brauchbaren Namen bekommt den nächsten freien Buchstaben. Ist der Name schon vergeben, wird der nächste freie Buchstabe genutzt, und die Zeile sagt das, zum Beispiel "3A is taken." Du kannst jeden Namen selbst eintippen.
 - **Ausgelassene Zeilen** tragen ihren Grund: Empty, Header again (eine wiederholte Kopfzeile nach einem Seitenumbruch), Total, Day break (Zeilen wie `LUNCH` oder `COMPANY MOVE` oder eine Planzeile mit einer Uhrzeit) oder Note. Eine ausgelassene Zeile lässt sich in eine Einstellung oder eine Szene umwandeln.
 
-Über den Zeilen steht eine Zählung wie "118 shots · 12 scenes · 9 rows left out" und ein Filter: **All**, **Unsure** (Unsicher), **Renamed** (Umbenannt), **Left Out** (Ausgelassen). War sich der Import bei manchen Zeilen nicht sicher, öffnet sich der Schritt auf Unsure und sagt dir, wie viele anzusehen sind.
+Über den Zeilen steht eine Zählung wie "118 shots · 12 scenes · 9 rows left out" und ein Filter: **All**, **Unsure** (Unsicher), **Renamed** (Umbenannt), **Left Out**. War sich der Import bei manchen Zeilen nicht sicher, öffnet sich der Schritt auf Unsure und sagt dir, wie viele anzusehen sind.
 
 Einige Einstellungen erscheinen über den Zeilen, wenn deine Datei sie braucht:
 
@@ -107,11 +109,11 @@ Planzeilen im Blatt, wie `CREW CALL` oder `LUNCH`, bleiben ausgelassen. Sie werd
 
 Dieser Schritt erscheint nur, wenn manche Werte nicht gelesen werden konnten, zum Beispiel eine Einstellungsgröße, die als `HERO` geschrieben ist, oder eine Bewegung, die als `STATIC / WHIP PAN` geschrieben ist. Jeder unterschiedliche Wert bekommt eine Zeile, nach Spalte gruppiert, mit der Anzahl der Einstellungen, die ihn tragen.
 
-Wähle für jeden Wert eine von CineLogs Optionen, einen Vorschlag, **Skip** (die Zelle bleibt leer, und die Einstellung wird trotzdem importiert) oder **Add**, um ihn als neue Option dieser Spalte anzulegen, wie **Add "Tracking-ish"**. **Skip All** und **Add All as New** beantworten jede Zeile auf einmal. Neue Optionen kommen in die Liste der Spalte, als hättest du sie in eine Zelle getippt.
+Wähle für jeden Wert eine von CineLogs Optionen, einen Vorschlag, **Skip** (die Zelle bleibt leer, und die Einstellung wird trotzdem importiert) oder **Add**, um ihn als neue Option dieser Spalte anzulegen, wie **Add "Tracking-ish"**. **Skip All** und **Add All as New** beantworten jede Zeile auf einmal. Ein Wert mit mehr als 80 Zeichen kann keine Option werden, deshalb übergeht **Add All as New** ihn. Neue Optionen kommen in die Liste der Spalte, als hättest du sie in eine Zelle getippt.
 
 ## Schritt 4: Summary
 
-Die Summary (Zusammenfassung) sagt in einfachen Zeilen, was der Import tun wird: wie viele Einstellungen in wie viele Szenen, welche Blätter, welche Drehtage, neue Optionen und neue Spalten, leer gelassene Werte und ausgelassene Zeilen. Unter Replace sagt die erste Zeile, was wegfällt.
+Die Summary (Zusammenfassung) sagt in einfachen Zeilen, was der Import tun wird: wie viele Einstellungen in wie viele Szenen, welche Blätter, welche Drehtage, neue Optionen und neue Spalten, leer gelassene Werte, ausgelassene Zeilen und Einstellungen, die wegen der Nummer ihrer Szene ausgelassen werden. Unter Replace sagt die erste Zeile, was wegfällt.
 
 Klicke auf **Import**, um zu schreiben. Unter Replace heißt der Button **Replace and Import**, und CineLog fragt noch einmal, **Replace Shot List?**, bevor es beginnt. Ein Fortschrittsbalken läuft, während der Import schreibt. Ist er fertig, schließt sich der Dialog, eine Meldung sagt, wie viele Einstellungen hereingekommen sind, wie "Imported 124 shots.", und die Liste scrollt zur ersten.
 
@@ -136,6 +138,7 @@ Der kostenlose Tarif umfasst bis zu 50 Einstellungen und 25 Szenen pro Projekt, 
 - Cast & Crew und PreVis-Bilder. Füge sie danach in der Einstellungsliste hinzu.
 - Die eigenen Einstellungsnamen deiner Datei. Einstellungen bekommen CineLog-Namen, wie in Schritt 2 gezeigt.
 - Tagesunterbrechungen und Planzeilen. Sie werden ausgelassen, nicht in Banner verwandelt.
+- Einstellungen, deren Szenennummer die Einstellungsliste nicht annehmen kann: eine Buchstabennummer wie Szene 12A ("the shot list numbers scenes with whole numbers only"), Szene 0, eine Nummer mit mehr als 8 Zeichen oder eine über 999.999. Schritt 2 nennt den Grund unter dem Namen jeder Einstellung, und die Summary zählt sie.
 
 ## Wenn das nicht funktioniert
 
@@ -148,6 +151,8 @@ Der kostenlose Tarif umfasst bis zu 50 Einstellungen und 25 Szenen pro Projekt, 
 *Next ist in Match Columns ausgegraut.* Noch ist keine Spalte zugeordnet. Ordne mindestens eine zu, meist Description oder Scene and Shot.
 
 *Next ist in Scenes and Shots ausgegraut.* Ein Einstellungsname muss korrigiert werden ("2 names need fixing."), oder noch ist keine Zeile eine Einstellung. Nutze den Filter Renamed und tippe dann eine Szenennummer und einen Buchstaben, wie `3B`.
+
+*Bei manchen Einstellungen steht "Left out" unter dem Namen.* Die Einstellungsliste kann die Nummer ihrer Szene nicht annehmen, und die Zeile sagt, warum. Tippe einen Namen mit einer ganzen Szenennummer, wie `13A`, oder ändere die Nummer in der Szenenzeile.
 
 *Alles ist in Szene 1 gelandet.* Deine Datei sagt nie, in welcher Szene eine Einstellung ist. Lege **Scene for Shots With No Scene** fest, markiere die Szenenzeilen als Scene, oder schalte, wenn die Datei Drehorte hat, **New Scene When Location Changes** ein.
 

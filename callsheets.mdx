@@ -1,7 +1,7 @@
 ---
 title: Call Sheets
-lastUpdated: 2026-12-08
-description: "Generate and manage call sheets for cast and crew with scheduling, auto-populated talent, location details, email sending and confirmations."
+lastUpdated: 2026-12-26
+description: "Generate and manage call sheets for cast and crew with scheduling, auto-populated talent, location details, email sending now or later, and confirmations."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -27,7 +27,7 @@ For the full walkthrough, see the [Call sheets guide](/guides/generating-call-sh
 </Card>
 
 <Card title="Send and Confirm">
-  Email the call sheet to the people on it. Before you send, the dialog shows who can be emailed and who has no address yet. Each person confirms by opening their link, and **Confirmations** shows who has.
+  Email the call sheet to the people on it. Before you send, the dialog shows who can be emailed and who has no address yet. Send it now, or pick a time with **Send Later**. Each person confirms by opening their link, and **Confirmations** shows who has.
 </Card>
 
 <Card title="Undo and Redo">
@@ -35,7 +35,7 @@ For the full walkthrough, see the [Call sheets guide](/guides/generating-call-sh
 </Card>
 
 <Card title="On Your Phone">
-  The day's actions sit in the top bar: Undo, Redo, Export and Display Settings, with Send and Confirmations in the ⋯ menu. Double-tap a block to edit it in a sheet that ends in **Cancel** and **Save**, and use the floating day button to jump to another day.
+  The day's actions sit in the top bar: Undo, Redo, Export and Display Settings, with Send and Confirmations in the ⋯ menu. While a send is scheduled, a chip under the bar says when. Double-tap a block to edit it in a sheet that ends in **Cancel** and **Save**, and use the floating day button to jump to another day.
 </Card>
 </CardGrid>
 
@@ -66,14 +66,14 @@ Open the Talent or Crew sections to trim the list down to exactly who is needed 
 
 **PDF Export and Email Sending**
 
-Click **Export** for a PDF with your company's logo, or **Send** to email the sheet. The Send dialog ticks everyone who has a call time and an email, marks anyone without an email, and lets you add a message before **Send to N**.
+Click **Export** for a PDF with your company's logo, or **Send** to email the sheet. The Send dialog ticks everyone who has a call time and an email, marks anyone without an email, and lets you add a message before **Send to N**. **Send Later** sets a date and time instead, on the shoot location's clock, and the sheet goes out as it stands then. See [Send later](/guides/generating-call-sheets#send-later).
 
 </li>
 
 </ol>
 </Steps>
 
-On the free plan, a project can send call sheets three times and have call sheets for up to five days. See [What the free plan includes](/guides/free-plan).
+On the free plan, a project can send call sheets three times and have call sheets for up to five days; sending later is on paid plans. See [What the free plan includes](/guides/free-plan).
 
 ## Integrated Data Ecosystem
 
@@ -82,7 +82,7 @@ The Call Sheets schedule stays in sync with your Production view. Reordering a s
 </Aside>
 
 <Aside type="tip" title="Where the Data Comes From">
--   **Cast and Crew**: Talent names, crew roles, and contact details come from your project's Cast & Crew. A new sheet fills its Talent section from the cast in that day's scheduled scenes, in cast-number order, the far end of the pipeline that starts with tagging cast in the [Script Breakdown](/breakdown). Recurring crew carry forward from the previous day with their call times.
+-   **Cast and Crew**: Talent names, crew roles, and contact details come from your project's Cast & Crew. A new sheet fills its Talent section from the cast in that day's scheduled scenes, in cast-number order, the far end of the pipeline that starts with tagging cast in the [Script Breakdown](/breakdown). Recurring crew carry forward from your earlier call sheets with their call times.
 -   **Schedule warnings**: A start time that overlaps the row before it turns red, and a zero-length estimate turns yellow. A red estimate shows what the scene's shots add up to when that is more time than the schedule leaves before the next pinned start.
 -   **Confirmations**: Anyone receiving a Call Sheet email gets their own confirmation link. Opening it records their confirmation, with no account required and nothing to tap.
 </Aside>

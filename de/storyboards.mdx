@@ -1,6 +1,6 @@
 ---
 title: Storyboards
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Visuelle Planungswerkzeuge, mit denen du Szenen ausarbeitest und deine kreative Vision sichtbar machst."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
@@ -25,7 +25,7 @@ Die Storyboard-Funktion von CineLog ist eine visuelle Erweiterung deiner lineare
 </Card>
 
 <Card title="Anpassbare Darstellung">
-  Über die Display Settings passt du genau an, wie Panels dargestellt werden. Im Grid-Modus stellst du die Spaltenzahl ein (1 bis 10). Im Linear-Modus legst du die exakte Panel-Breite fest. Den Abstand zwischen den Panels kannst du ebenfalls global anpassen.
+  Über die Display Settings passt du genau an, wie Panels dargestellt werden. Im Grid-Modus stellst du die Spaltenzahl ein (1 bis 10). Im Linear-Modus legst du die exakte Panel-Breite fest, von 200 bis 800 px. Den Abstand zwischen den Panels kannst du ebenfalls anpassen.
 </Card>
 </CardGrid>
 
@@ -40,6 +40,8 @@ Tippe auf den Bildbereich eines leeren Panels. CineLog fragt, woher das Bild kom
 - **Choose from Media Library** (Aus der Medienbibliothek wählen) öffnet den PreVis-Dialog der Einstellung auf dem Tab **Library**, mit deiner ganzen Workspace-Bibliothek. Wähle Bilder aus beliebigen Projekten oder Ordnern und drücke **Choose**.
 - **Upload from Computer** (Vom Computer hochladen) öffnet die Dateiauswahl deines Geräts (dort steht Phone, Tablet oder Device, passend zu deinem Gerät). Die Bilder werden zu dieser Einstellung hochgeladen und erscheinen im [Medien-Explorer](/de/mediaexplorer) des Projekts.
 - **Find on /refs** (Auf /refs finden) durchsucht die Bibliothek von Filmbildern auf [/refs](https://therefs.org), und die Frames, die du hinzufügst, werden zu den Bildern der Einstellung. Siehe [Referenzbilder](/de/referenceframes).
+
+Ein Bild als TIFF oder BMP funktioniert auch: CineLog wandelt es vor dem Hochladen auf deinem Gerät in JPEG um, oder in PNG, wenn es Transparenz hat. HEIC-Fotos werden auf iPhone, iPad, Android 9 oder neuer und in Safari genauso in JPEG umgewandelt.
 
 Ein Bild ist eine Datei in deiner Bibliothek, dasselbe Bild kann also auf mehreren Einstellungen und in anderen Projekten liegen, ohne zweiten Upload.
 
@@ -59,11 +61,28 @@ Das erste Bild in der Reihenfolge eines Panels ist das Titelbild, das in der Gri
 
 #### Linear View (Desktop/Tablet)
 
-Eine horizontale Zeitleiste. Du kannst den Zoom so einstellen, dass etwa 2 große oder etwa 4 kleinere Panels auf dem Bildschirm zu sehen sind. Linear ist zum Durchsehen der Abfolge da. Das Umordnen per Ziehen geschieht in der Grid-Ansicht, nicht hier.
+Eine horizontale Zeitleiste. **Size** (Größe) in Display legt fest, wie breit jedes Panel ist. So kannst du den Bildschirm mit ein paar großen Panels füllen oder mehr kleine unterbringen. Linear ist zum Durchsehen der Abfolge da. Das Umordnen per Ziehen geschieht in der Grid-Ansicht, nicht hier.
 
 #### Scene / Grid View
 
 Öffnet ein vertikales Raster (bis zu 10 Spalten) mit den Einstellungen deines ganzen Projekts, nach Szene gruppiert, mit Markierungen zwischen den Szenen. Das gibt einen sehr guten Überblick über deine Auflösung, und hier wird auch umgeordnet: Drücke lange auf eine Karte und ziehe sie, und lass sie im Abschnitt einer anderen Szene fallen, um sie dorthin zu verschieben. Das Umordnen gilt für die zugrunde liegenden Einstellungen, die Einstellungsbuchstaben passen sich also an.
+
+#### Das Drehbuch neben dem Raster
+
+Auf Computer oder Tablet öffnet **Script** in der Leiste der Grid-Ansicht das Drehbuch in einem Panel links neben den Einstellungen. Drücke es erneut, um das Panel zu schließen. Ist **Script Auto-scroll** (Automatisches Scrollen des Drehbuchs) an, folgt das Drehbuch der Szene, zu der du im Raster gescrollt hast. **Script Width** (Drehbuchbreite) legt den Anteil des Panels am Fenster fest, von 30 % bis 50 %. Beide Einstellungen stehen in **Display**.
+
+### Eine Einstellung hinzufügen
+
+**New Shot** (Neue Einstellung) in der Leiste oder `Cmd / Ctrl + N` fügt der Szene, die in der Mitte der Leiste steht, eine Einstellung hinzu. Auf dem Smartphone ist es das Symbol **Add New Shot** (Neue Einstellung hinzufügen) oben. Du brauchst Edit auf der Einstellungsliste, das auch für das Storyboard gilt. Ohne Edit wird New Shot nicht angezeigt.
+
+### Anzeigeeinstellungen
+
+**Display** in der Leiste oder `Shift + D` öffnet die Einstellungen in zwei Gruppen:
+
+- **This Storyboard** (Dieses Storyboard): **Columns** (Spalten, 1 bis 10) in der Grid-Ansicht oder **Size** (200 bis 800 px) in der Linear-Ansicht, **Spacing** (Abstand) und in der Grid-Ansicht **Script Width** und **Script Auto-scroll**.
+- **Across the Project** (Im ganzen Projekt): **PreVis Aspect Ratio** (PreVis-Seitenverhältnis), **Shot Numbers** (Einstellungsnummern) und **Date Format** (Datumsformat). Die [Einstellungsliste](/de/shotlist), das [AV-Skript](/de/avscript) und Exporte nutzen dieselben drei, eine Änderung hier ändert sie also auch dort.
+
+Ein Smartphone hat nur die Einstellungen unter Across the Project, mit den Zeilenfarben und der Spaltensichtbarkeit der Einstellungsliste auf demselben Sheet. Wie New Shot ist Display für Personen mit Edit auf der Einstellungsliste da.
 
 ## Profi-Tipps & Plattform-Besonderheiten
 
@@ -77,8 +96,8 @@ Auf Smartphones brauchen alle antippbaren Felder ein **Doppeltippen** zum Bearbe
 
 ### PreVis-Seitenverhältnisse
 
-Storyboard-Ansichten zeigen deine Bilder automatisch in ihrem tatsächlichen, von dir gewählten Seitenverhältnis, auch hohe vertikale Formate wie 9:16, ohne Beschnitt.
+Storyboard-Ansichten zeigen deine Bilder automatisch in ihrem tatsächlichen, von dir gewählten Seitenverhältnis, auch hohe vertikale Formate wie 9:16, ohne Beschnitt. Das Seitenverhältnis wird einmal für das Projekt festgelegt, nicht pro Storyboard.
 
 ### Professioneller PDF-Export
 
-Erzeuge saubere, produktionsfertige PDF-Bögen direkt aus deinen Storyboard-Ansichten. **Export** in der Leiste oder `Cmd / Ctrl + P` öffnet **Export Storyboard**, mit Einstellungen für Seitenverhältnis, Bildanpassung, Spalten pro Seite, Seitenausrichtung, Szenenbereich und Abstände. Jedes Panel zeigt sein Bild zusammen mit den Metadaten der Einstellung.
+Erzeuge saubere, produktionsfertige PDF-Bögen direkt aus deinen Storyboard-Ansichten. **Export** in der Leiste oder `Cmd / Ctrl + P` öffnet **Export Storyboard**, mit Einstellungen für Seitenverhältnis, Bildanpassung, Spalten pro Seite, Seitenausrichtung, Szenenbereich und Abstände. Jedes Panel zeigt sein Bild zusammen mit den Metadaten der Einstellung. Ein Bild, das sich nicht lesen lässt, wird ausgelassen, und der Rest des Storyboards wird trotzdem exportiert. Im kostenlosen Tarif tragen die Seitenköpfe das CineLog-Logo, in einem bezahlten Tarif nicht.

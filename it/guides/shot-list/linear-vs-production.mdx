@@ -1,6 +1,6 @@
 ---
 title: Vista Lineare vs vista Produzione
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Due viste sulle stesse inquadrature: ordine della sceneggiatura e ordine dei giorni di riprese. Come cambiare vista, la regola di divisione parziale delle scene, la selezione limitata alla scena, i banner, come le due viste si aggiornano a vicenda, come cambia l'eliminazione tra l'una e l'altra, e l'esportazione in PDF."
 ---
 
@@ -26,7 +26,7 @@ Nella vista Produzione riorganizzi le inquadrature per giorno di riprese. Il pi�
 
 È così che il programma mostra "giriamo la prima metà della scena 14 al mattino e il resto dopo pranzo". La prima volta può sembrare un bug, ma non lo è.
 
-Per girare parte di una scena in un altro giorno, assegna a quelle inquadrature l'altro giorno nel campo Day. La scena compare allora in entrambi i giorni, con le inquadrature che ciascun giorno ha.
+Per girare parte di una scena in un altro giorno, assegna a quelle inquadrature l'altro giorno nel campo Day. La scena compare allora in entrambi i giorni, con le inquadrature che ciascun giorno ha. Se in quel giorno la scena è già divisa in parti, le inquadrature si uniscono all'ultima parte.
 
 ## Selezionare nella vista Produzione
 
@@ -51,12 +51,12 @@ Nella vista Produzione, seleziona l'intestazione di scena: così selezioni tutto
 
 I banner sono righe che non sono inquadrature e che segnano pause pasto, spostamenti di location, fine riprese o altri riferimenti del programma. Ogni banner ha un tipo (Lunch, Crew Call, Company Move e altri), un titolo e un colore. Esistono solo nella vista Produzione.
 
-- **Aggiungere un banner.** Su desktop e tablet, clicca su **New Banner** nella barra: il banner arriva a metà delle righe visibili sullo schermo. `Cmd / Ctrl + N` ne aggiunge uno alla fine della giornata. Sul telefono, tocca `+` nella barra dell'app per aprire **New Banner**, imposta tipo, titolo e colore e tocca **Add Banner**: va in cima alla giornata. Puoi anche usare **Add Banner** (`+`) nel programma dell'ordine del giorno, che aggiunge un banner in cima allo stesso giorno di produzione.
+- **Aggiungere un banner.** Su desktop e tablet, clicca su **New Banner** nella barra: il banner arriva a metà delle righe visibili sullo schermo, oppure sopra l'intestazione di scena se quel punto è subito sotto una di esse. `Cmd / Ctrl + N` ne aggiunge uno alla fine della giornata. Sul telefono, tocca `+` nella barra dell'app per aprire **New Banner**, imposta tipo, titolo e colore e tocca **Add Banner**: va in cima alla giornata, e un messaggio lo dice. Puoi anche usare **Add Banner** (`+`) nel programma dell'ordine del giorno, che aggiunge un banner in cima allo stesso giorno di produzione.
 - **Modificare un banner.** Su desktop e tablet, clicca sul banner per cambiarne tipo, titolo e colore. Sul telefono, fai un doppio tocco, oppure scorrilo verso sinistra e tocca la matita. Lo sheet **Banner** termina con **Cancel** e **Save**.
 - **Spostare un banner.** Stessa meccanica di trascinamento delle inquadrature.
 - **Eliminare un banner.** Su desktop, clicca sul banner e usa il pulsante **Delete Banner** nel suo editor. Su desktop e tablet puoi anche selezionarlo e premere `Delete` / `Backspace` (`Delete` / `Fwd Del` su Mac). Sul telefono, scorrilo verso sinistra e tocca il cestino, oppure usa l'icona del cestino in cima al suo sheet **Banner**.
 
-Inserire un banner a metà scena divide la scena circostante in corrispondenza del banner: le inquadrature sopra restano sotto l'intestazione originale, quelle sotto ricevono una nuova intestazione inserita sopra di loro. Eliminare un banner che si trova tra due parti della stessa scena le riunisce in una sola.
+Inserire un banner a metà scena divide la scena circostante in corrispondenza del banner: le inquadrature sopra restano sotto l'intestazione originale, quelle sotto ricevono una nuova intestazione inserita sopra di loro. Quando una modifica lascia due parti di una scena una accanto all'altra, queste si riuniscono in una sola. Succede quando elimini il banner tra di loro, dal suo editor o in una selezione, e quando sposti altrove ciò che le separava.
 
 ## Sincronizzazione tra le viste
 
@@ -71,7 +71,7 @@ Le modifiche compaiono subito in entrambe le viste, ma le due viste si aggiornan
 
 Qui i nuovi utenti inciampano:
 
-- **Eliminare in Lineare** rimuove del tutto l'inquadratura dal progetto. Sparisce anche da ogni giorno di Produzione. La conferma lo dice: "Delete this shot from every list and production day?" (eliminare questa inquadratura da ogni lista e giorno di produzione?).
+- **Eliminare in Lineare** rimuove del tutto l'inquadratura dal progetto. Sparisce anche da ogni giorno di Produzione. La conferma, con un titolo come "Delete Shot 1A?" (eliminare l'inquadratura 1A?), dice che sparisce da ogni lista e giorno di produzione.
 - **Eliminare in Produzione** rimuove l'inquadratura solo dal programma di quel giorno. L'inquadratura esiste ancora in Lineare e può essere ripianificata in seguito.
 
 Quindi "eliminare in Lineare" significa *rimuovere*, mentre "eliminare in Produzione" significa *togliere dal programma*.
@@ -97,4 +97,4 @@ Ogni PDF di lista delle inquadrature, storyboard, Script AV e piano di lavorazio
 
 *"Ho eliminato un'inquadratura in Produzione ma è tornata."* La stai vedendo in Lineare, dove esiste ancora. Eliminare in Produzione significa togliere dal programma, non rimuovere.
 
-*"Quando ho rimosso il mio banner è sparita un'intestazione di scena."* Quando un banner si trova tra due parti della stessa scena e lo elimini, le parti si riuniscono. L'intestazione che vedevi era quella della seconda parte: è previsto.
+*"Quando ho rimosso il mio banner è sparita un'intestazione di scena."* Quando un banner si trova tra due parti della stessa scena e lo rimuovi, le parti si riuniscono. L'intestazione che vedevi era quella della seconda parte: è previsto.

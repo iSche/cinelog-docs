@@ -1,6 +1,6 @@
 ---
 title: Vue Linéaire vs vue Production
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Deux vues sur les mêmes plans : l'ordre du scénario et l'ordre des jours de tournage. Couvre le changement de vue, la règle de division partielle des scènes, la sélection limitée à une scène, les bannières, la façon dont les deux vues se mettent à jour l'une l'autre, la différence de suppression entre elles et l'export PDF."
 ---
 
@@ -26,7 +26,7 @@ Dans la vue Production, tu réorganises les plans par jour de tournage. La plupa
 
 C'est ainsi que le planning montre « on tourne la première moitié de la scène 14 le matin et le reste après le déjeuner ». La première fois, cela peut ressembler à un bug ; ce n'en est pas un.
 
-Pour tourner une partie d'une scène un autre jour, donne l'autre jour à ces plans dans leur champ Day. La scène apparaît alors sur les deux jours, avec les plans que chaque jour contient.
+Pour tourner une partie d'une scène un autre jour, donne l'autre jour à ces plans dans leur champ Day. La scène apparaît alors sur les deux jours, avec les plans que chaque jour contient. Si la scène est déjà en plusieurs parties ce jour-là, les plans rejoignent la dernière partie.
 
 ## Sélectionner dans la vue Production
 
@@ -51,12 +51,12 @@ Dans la vue Production, sélectionne l'en-tête de scène : cela sélectionne to
 
 Les bannières sont des lignes qui ne sont pas des plans et qui marquent les pauses repas, les changements de décor, les fins de journée ou d'autres repères du planning. Chaque bannière a un type (Lunch, Crew Call, Company Move et d'autres), un titre et une couleur. Elles n'existent que dans la vue Production.
 
-- **Ajouter une bannière.** Sur ordinateur et tablette, clique sur **New Banner** (nouvelle bannière) dans la barre : la bannière arrive au milieu des lignes visibles à l'écran. `Cmd / Ctrl + N` en ajoute une à la fin de la journée. Sur téléphone, touche `+` dans la barre de l'application pour ouvrir **New Banner**, règle son type, son titre et sa couleur, puis touche **Add Banner** (ajouter une bannière) ; elle va en haut de la journée. Tu peux aussi utiliser **Add Banner** (`+`) dans le planning de la feuille de service, qui ajoute une bannière en haut du même jour de production.
+- **Ajouter une bannière.** Sur ordinateur et tablette, clique sur **New Banner** (nouvelle bannière) dans la barre : la bannière arrive au milieu des lignes visibles à l'écran, ou au-dessus de l'en-tête de scène si cet endroit se trouve juste en dessous d'un en-tête. `Cmd / Ctrl + N` en ajoute une à la fin de la journée. Sur téléphone, touche `+` dans la barre de l'application pour ouvrir **New Banner**, règle son type, son titre et sa couleur, puis touche **Add Banner** (ajouter une bannière) ; elle va en haut de la journée, et un message le dit. Tu peux aussi utiliser **Add Banner** (`+`) dans le planning de la feuille de service, qui ajoute une bannière en haut du même jour de production.
 - **Modifier une bannière.** Sur ordinateur et tablette, clique dessus pour changer son type, son titre et sa couleur. Sur téléphone, touche-la deux fois, ou fais-la glisser vers la gauche et touche le crayon ; le panneau **Banner** se termine par **Cancel** (annuler) et **Save** (enregistrer).
 - **Déplacer une bannière.** Même mécanique de glissement que pour les plans.
 - **Supprimer une bannière.** Sur ordinateur, clique dessus et utilise le bouton **Delete Banner** (supprimer la bannière) dans son éditeur. Sur ordinateur et tablette, tu peux aussi la sélectionner et appuyer sur `Delete` / `Backspace` (`Delete` / `Fwd Del` sur un Mac). Sur téléphone, fais-la glisser vers la gauche et touche la corbeille, ou utilise l'icône de corbeille en haut de son panneau **Banner**.
 
-Insérer une bannière au milieu d'une scène divise la scène à l'endroit de la bannière : les plans au-dessus restent sous l'en-tête d'origine, les plans en dessous reçoivent un nouvel en-tête inséré au-dessus d'eux. Supprimer une bannière placée entre deux parties d'une même scène les fusionne à nouveau en une seule.
+Insérer une bannière au milieu d'une scène divise la scène à l'endroit de la bannière : les plans au-dessus restent sous l'en-tête d'origine, les plans en dessous reçoivent un nouvel en-tête inséré au-dessus d'eux. Quand une modification laisse deux parties d'une scène l'une à côté de l'autre, elles fusionnent à nouveau en une seule. Cela arrive quand tu supprimes la bannière qui les sépare, depuis son éditeur ou dans une sélection, et quand tu déplaces ailleurs ce qui se trouvait entre elles.
 
 ## Synchronisation entre les vues
 
@@ -71,7 +71,7 @@ Les modifications apparaissent tout de suite dans les deux vues, mais les deux v
 
 C'est un piège pour les nouveaux utilisateurs :
 
-- **Supprimer dans Linéaire** retire entièrement le plan du projet. Il disparaît aussi de tous les jours de Production. La confirmation le dit : "Delete this shot from every list and production day?"
+- **Supprimer dans Linéaire** retire entièrement le plan du projet. Il disparaît aussi de tous les jours de Production. La confirmation, avec un titre comme "Delete Shot 1A?", dit qu'il disparaît de toutes les listes et de tous les jours de production.
 - **Supprimer dans Production** retire le plan du planning de ce jour seulement. Le plan existe toujours dans Linéaire et peut être replanifié plus tard.
 
 Donc « supprimer dans Linéaire » veut dire *retirer* ; « supprimer dans Production » veut dire *déplanifier*.
@@ -97,4 +97,4 @@ Chaque PDF de découpage technique, de storyboard, de Script AV et de plan de tr
 
 *« J'ai supprimé un plan dans Production mais il est revenu. »* Tu le vois dans Linéaire, où il existe toujours. Supprimer dans Production veut dire déplanifier, pas retirer.
 
-*« Ma bannière a supprimé un en-tête de scène quand je l'ai retirée. »* Quand une bannière se trouve entre deux parties d'une même scène et que tu supprimes la bannière, les parties fusionnent à nouveau. L'en-tête que tu voyais était celui de la deuxième partie ; c'est normal.
+*« Ma bannière a supprimé un en-tête de scène quand je l'ai retirée. »* Quand une bannière se trouve entre deux parties d'une même scène et que tu retires la bannière, les parties fusionnent à nouveau. L'en-tête que tu voyais était celui de la deuxième partie ; c'est normal.

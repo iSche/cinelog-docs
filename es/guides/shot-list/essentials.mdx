@@ -1,6 +1,6 @@
 ---
 title: Fundamentos de la lista de planos
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Construye una lista de planos: añade planos a mano, importa una hoja de cálculo o rellénala a partir del guion. Cómo funciona la numeración, cómo reordenar y editar, qué se elimina al quitar un plano o una escena, y Undo."
 ---
 
@@ -12,7 +12,7 @@ Esta guía da por sabidos los [Conceptos básicos](/es/guides/introduction). El 
 
 Un proyecto nuevo te da una lista de planos vacía. Hay tres maneras de rellenarla:
 
-- **A mano, plano a plano.** En la vista Lineal, haz clic en **New Shot** (nuevo plano) a la derecha de la barra superior (escritorio y tablet), o en el `+` (**Add New Shot**) de la barra de la app (teléfono). Los dos abren **Add New Shot**, que pide el **Scene Number** (número de escena), rellenado de entrada con tu número de escena más alto. Escribe un número que todavía no existe para iniciar una escena nueva. Activa **Shift Scenes** (desplazar escenas) para insertar una escena nueva en ese número y renumerar las que van detrás. Luego haz clic en **Add Shot** (añadir plano). El atajo de teclado es `Cmd / Ctrl + N`. En una lista vacía se salta el diálogo y crea el primer plano en la escena 1.
+- **A mano, plano a plano.** En la vista Lineal, haz clic en **New Shot** (nuevo plano) a la derecha de la barra superior (escritorio y tablet), o en el `+` (**Add New Shot**) de la barra de la app (teléfono). Los dos abren **Add New Shot**, que pide el **Scene Number** (número de escena), rellenado de entrada con tu número de escena más alto. Escribe un número que todavía no existe para iniciar una escena nueva. Cuando el número ya es una escena, aparece **Shift Scenes** (desplazar escenas): actívalo para insertar una escena nueva en ese número y renumerar las que van detrás. Luego haz clic en **Add Shot** (añadir plano). Un texto que no es un número de escena se rechaza, con una frase debajo del campo que dice por qué. El atajo de teclado es `Cmd / Ctrl + N`. En una lista vacía se salta el diálogo y crea el primer plano en la escena 1.
 - **Importar una hoja de cálculo.** **Import** (importar), en la misma barra, lee una lista de planos en Excel, CSV, TSV o JSON. Consulta [Importar una lista de planos](/es/guides/shot-list/importing).
 - **Rellenar a partir del guion.** **Populate Shot List** (rellenar la lista de planos), en la página del Desglose, construye una primera versión a partir de las escenas de tu guion: un máster, los planos que el guion pide y la cobertura de los personajes que hablan. Consulta [Relleno automático](/es/guides/shot-list/populate). Su atajo, `Cmd / Ctrl + Shift + P`, funciona en el Editor de Guion.
 
@@ -48,10 +48,12 @@ La vista Producción añade una regla de alcance de escena para las selecciones 
 
 **Escritorio y tablet.** Haz clic en una celda y su editor se abre al lado. El editor se adapta al campo:
 
-- Day y el número de escena son campos numéricos con un botón **Confirm** (confirmar). En el editor de Day, `Return` también confirma, 0 quita el plano de su día y, cuando la escena tiene más de un plano, **Apply to All Shots in Scene** (aplicar a todos los planos de la escena) les da a todos el mismo día.
+- Day y el número de escena son campos con un botón **Confirm** (confirmar). El campo de escena rechaza un texto que no es un número de escena y dice por qué debajo del campo. En el editor de Day, `Return` también confirma, 0 quita el plano de su día y, cuando la escena tiene más de un plano, **Apply to All Shots in Scene** (aplicar a todos los planos de la escena) les da a todos el mismo día.
 - Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate y Aspect Ratio abren una lista en la que puedes buscar. Escribe en **Search or add** (buscar o añadir) para filtrarla, o para añadir lo que has escrito como opción nueva. Tus propias opciones aparecen bajo **Custom** (personalizadas), cada una con un botón de eliminar. Haz clic otra vez en la opción marcada para vaciar la celda.
 - Description, Notes y las columnas personalizadas son texto. En el editor de Description, `Esc` lo cierra y repone el texto con el que se abrió.
-- Cast & Crew muestra a las personas del proyecto como casillas, agrupadas por departamento.
+- Estimated Time recoge los minutos del plano en **Estimate** (estimación). Si se deja vacío, muestra **Auto**.
+- PreVis muestra las imágenes del plano, con **Manage PreVis Files** (gestionar los archivos de PreVis) debajo. Cuando el plano no tiene ninguna, al hacer clic en la celda se te pregunta de dónde sacarlas: tu biblioteca de medios, tu dispositivo o /refs.
+- Cast & Crew muestra a las personas del proyecto como casillas, agrupadas por departamento. Dentro de un departamento, el elenco numerado va primero, en orden de número, como "1 · ANNA" con el nombre del actor debajo.
 - Status, Sound y VFX se activan y se desactivan con un clic.
 
 Los demás editores guardan sobre la marcha, no hay botón Save. En escritorio, debajo de cada editor de celda hay una tira de colores para la celda y un botón de eliminar para el plano.

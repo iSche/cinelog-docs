@@ -1,6 +1,6 @@
 ---
 title: O essencial da decupagem
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Monte uma decupagem: adicione planos à mão, importe uma planilha ou preencha a partir do roteiro. Como a numeração funciona, como reordenar e editar, o que é excluído quando você remove um plano ou uma cena, e o Undo."
 ---
 
@@ -12,7 +12,7 @@ Este guia assume [O básico](/pt/guides/introduction). O vocabulário de clicar,
 
 Um projeto novo traz uma decupagem vazia. Há três formas de preenchê-la:
 
-- **À mão, um plano por vez.** Na visualização Linear, clique em **New Shot** (novo plano) à direita da barra superior (desktop e tablet), ou no `+` (**Add New Shot**) na barra do app (celular). Os dois abrem **Add New Shot**, que pede o **Scene Number** (número da cena), já preenchido com o seu número de cena mais alto. Digite um número que ainda não existe para iniciar uma cena nova. Ligue **Shift Scenes** (deslocar cenas) para inserir uma cena nova naquele número e renumerar as cenas depois dela. Depois clique em **Add Shot** (adicionar plano). O atalho de teclado é `Cmd / Ctrl + N`. Em uma lista vazia, ele pula o diálogo e cria o primeiro plano na cena 1.
+- **À mão, um plano por vez.** Na visualização Linear, clique em **New Shot** (novo plano) à direita da barra superior (desktop e tablet), ou no `+` (**Add New Shot**) na barra do app (celular). Os dois abrem **Add New Shot**, que pede o **Scene Number** (número da cena), já preenchido com o seu número de cena mais alto. Digite um número que ainda não existe para iniciar uma cena nova. Quando o número já é de uma cena, aparece **Shift Scenes** (deslocar cenas): ligue-o para inserir uma cena nova naquele número e renumerar as cenas depois dela. Depois clique em **Add Shot** (adicionar plano). Um texto que não é um número de cena é recusado, com uma frase abaixo do campo que diz por quê. O atalho de teclado é `Cmd / Ctrl + N`. Em uma lista vazia, ele pula o diálogo e cria o primeiro plano na cena 1.
 - **Importar uma planilha.** **Import** (importar), na mesma barra, lê uma decupagem em Excel, CSV, TSV ou JSON. Veja [Importar uma decupagem](/pt/guides/shot-list/importing).
 - **Preencher a partir do roteiro.** **Populate Shot List** (preencher a decupagem), na página de Análise Técnica do Roteiro, monta uma primeira versão a partir das cenas do seu roteiro: um master, os planos que o roteiro pede, a cobertura dos personagens que falam. Veja [Preenchimento automático](/pt/guides/shot-list/populate). O atalho dele, `Cmd / Ctrl + Shift + P`, funciona no Editor de Roteiro.
 
@@ -48,10 +48,12 @@ A visualização Produção acrescenta uma regra de escopo de cena para seleçõ
 
 **Desktop e tablet.** Clique em uma célula e o editor dela abre ao lado. O editor se adapta ao campo:
 
-- Day e o número da cena são campos numéricos com um botão **Confirm** (confirmar). No editor de Day, `Return` também confirma, 0 tira o plano do dia e, quando a cena tem mais de um plano, **Apply to All Shots in Scene** (aplicar a todos os planos da cena) dá a todos o mesmo dia.
+- Day e o número da cena são campos com um botão **Confirm** (confirmar). O campo da cena recusa um texto que não é um número de cena e diz por quê abaixo do campo. No editor de Day, `Return` também confirma, 0 tira o plano do dia e, quando a cena tem mais de um plano, **Apply to All Shots in Scene** (aplicar a todos os planos da cena) dá a todos o mesmo dia.
 - Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate e Aspect Ratio abrem uma lista em que você pode buscar. Digite em **Search or add** (buscar ou adicionar) para filtrá-la, ou para adicionar o que você digitou como uma opção nova. Suas próprias opções aparecem em **Custom** (personalizadas), cada uma com um botão de excluir. Clique de novo na opção marcada para limpar a célula.
 - Description, Notes e as colunas personalizadas são texto. No editor de Description, `Esc` fecha e devolve o texto com que ele abriu.
-- Cast & Crew lista as pessoas do projeto como caixas de seleção, agrupadas por departamento.
+- Estimated Time recebe os minutos do plano em **Estimate** (estimativa). Vazio, mostra **Auto** (automático).
+- PreVis mostra as imagens do plano, com **Manage PreVis Files** (gerenciar arquivos de PreVis) abaixo delas. Quando o plano não tem nenhuma, clicar na célula pergunta de onde trazê-las: da sua biblioteca de mídia, do seu dispositivo ou do /refs.
+- Cast & Crew lista as pessoas do projeto como caixas de seleção, agrupadas por departamento. Dentro de um departamento, o elenco numerado vem primeiro, na ordem dos números, como "1 · ANNA" com o nome do ator ou da atriz abaixo.
 - Status, Sound e VFX ligam e desligam com um clique.
 
 Os outros editores salvam enquanto você trabalha. Não há botão Save. No desktop, abaixo de cada editor de célula há uma faixa de cores para a célula e um botão de excluir para o plano.

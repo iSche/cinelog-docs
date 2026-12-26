@@ -1,7 +1,7 @@
 ---
 title: Script Editor
-lastUpdated: 2026-12-08
-description: "Screenplay editing on true US Letter pages with live Fountain formatting, bold, italic and underline that export, find in the script, Undo and Redo, reviewed imports, script lock and colored revisions, breakdown tagging, live analytics, and shot list population."
+lastUpdated: 2026-12-26
+description: "Screenplay editing on true US Letter pages with live Fountain formatting, bold, italic and underline that export, find in the script, Go to Scene, Undo and Redo, reviewed imports, script lock and colored revisions, breakdown tagging, live analytics, and shot list population."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -28,6 +28,10 @@ CineLog's Script Editor is where the script is written, and everything else in t
 
 <Card title="Find in the Script">
   `Cmd / Ctrl + F` opens a find bar over the page. Type a word and step through every match. It works the same in the [Breakdown](/breakdown).
+</Card>
+
+<Card title="Go to Scene">
+  `Cmd / Ctrl + J` jumps to a scene by its number or by words from its heading.
 </Card>
 
 <Card title="Undo and Redo">
@@ -72,7 +76,7 @@ Scene headings (INT./EXT.), character names, dialogue, action, and transitions a
 
 **Setting the Element Yourself**
 
-On a computer or a tablet, a column of buttons sits to the left of the page: **Scene Heading**, **Action**, **Character**, **Parenthetical**, **Dialogue**, **Transition** and **Lyrics**, then **Bold**, **Italic**, **Underline** and **Centered**. Click an element button to set the line the caret is on, or a format button to format the selected words. Each element has a key, in the same order as the column: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics, and `Cmd / Ctrl + E` Centered. Rest the mouse on a button to see its key.
+On a computer or a tablet, a column of buttons sits to the left of the page: **Scene Heading**, **Action**, **Character**, **Parenthetical**, **Dialogue**, **Transition** and **Lyrics**, then **Bold**, **Italic**, **Underline** and **Centered**. Click an element button to set the line the caret is on, or a format button to format the selected words. Each element has a key, in the same order as the column: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics, and `Cmd / Ctrl + E` Centered. Rest the mouse on a button to see its key. In a window as narrow as a phone the column is hidden.
 
 These keys changed in 2.0.0 to follow the order a script runs in. If you prefer the old ones, you can set them back: see [Changing keyboard shortcuts](/guides/keyboard-shortcuts#setting-the-old-script-keys-back).
 
@@ -105,7 +109,15 @@ As you type, every match is highlighted and the bar counts them, like "3 of 17",
 
 Find is forgiving about the small things: it ignores case, accents, punctuation, extra spaces, curly quotes and the Fountain bold and italic marks, so "dont" finds "DON'T". It won't guess at typos, a match never runs from one line to the next, and it skips the title page and omitted scenes. It only reads the script, so it works on a locked script and for team members who can only view it.
 
-There's no find bar on the phone.
+There's no find bar on the phone, or in a window as narrow as one.
+
+## Going to a Scene
+
+Press `Cmd / Ctrl + J` and the **Go to Scene** dialog opens. It has no button on the page: the key is the way in, or **Go to Scene** in the [Keyboard Shortcuts](/guides/keyboard-shortcuts) list.
+
+The dialog lists every scene, like "12A · INT. KITCHEN - DAY", with a tick on the one your caret is in. Omitted scenes are listed too, marked "Omitted". Type a scene number or a few words of a heading to narrow the list, then click a row, or pick one with the arrow keys and press `Enter`. `Enter` or **Go** also takes you to the scene whose exact number you typed. If there isn't one, the dialog says so, like "No scene 12B."
+
+The caret lands on the scene's heading, at the top of the page. Go to Scene changes nothing in the script, so it works for team members who can only view it.
 
 ## Import & Analytics
 
@@ -137,7 +149,7 @@ Need to bring in writing from another app? Click the **Import** button in the Sc
 
 ### Real-Time Script Analytics
 
-A stats sidebar on the desktop editor updates live as you write. It shows five metrics: Pages, Scenes, Lines, Words, and Characters.
+In a wide window, a stats sidebar beside the page updates live as you write. It hides when the window is too narrow, or the page zoomed in too far, to leave room for it. It shows five metrics: Pages, Scenes, Lines, Words, and Characters.
 
 <CardGrid>
 <Card title="Page Count in Eighths">

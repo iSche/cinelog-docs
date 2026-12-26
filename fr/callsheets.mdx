@@ -1,7 +1,7 @@
 ---
 title: Feuilles de Service
-lastUpdated: 2026-12-08
-description: "Génère et gère les feuilles de service pour le casting et l'équipe, avec planning, comédiens remplis automatiquement, détails des lieux, envoi par e-mail et confirmations."
+lastUpdated: 2026-12-26
+description: "Génère et gère les feuilles de service pour le casting et l'équipe, avec planning, comédiens remplis automatiquement, détails des lieux, envoi par e-mail tout de suite ou plus tard, et confirmations."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -27,7 +27,7 @@ Pour le parcours complet, voir le [guide des feuilles de service](/fr/guides/gen
 </Card>
 
 <Card title="Envoyer et confirmer">
-  Envoie la feuille de service par e-mail aux personnes qui y figurent. Avant l'envoi, la boîte de dialogue montre qui peut recevoir un e-mail et qui n'a pas encore d'adresse. Chaque personne confirme en ouvrant son lien, et **Confirmations** montre qui l'a fait.
+  Envoie la feuille de service par e-mail aux personnes qui y figurent. Avant l'envoi, la boîte de dialogue montre qui peut recevoir un e-mail et qui n'a pas encore d'adresse. Envoie-la tout de suite, ou choisis une heure avec **Send Later** (envoyer plus tard). Chaque personne confirme en ouvrant son lien, et **Confirmations** montre qui l'a fait.
 </Card>
 
 <Card title="Annuler et rétablir">
@@ -35,7 +35,7 @@ Pour le parcours complet, voir le [guide des feuilles de service](/fr/guides/gen
 </Card>
 
 <Card title="Sur ton téléphone">
-  Les actions du jour sont dans la barre supérieure : Undo, Redo, Export et Display Settings, avec Send et Confirmations dans le menu ⋯. Touche deux fois un bloc pour le modifier dans un panneau qui se termine par **Cancel** (annuler) et **Save** (enregistrer), et utilise le bouton flottant du jour pour passer à un autre jour.
+  Les actions du jour sont dans la barre supérieure : Undo, Redo, Export et Display Settings, avec Send et Confirmations dans le menu ⋯. Tant qu'un envoi est programmé, une pastille sous la barre dit pour quand. Touche deux fois un bloc pour le modifier dans un panneau qui se termine par **Cancel** (annuler) et **Save** (enregistrer), et utilise le bouton flottant du jour pour passer à un autre jour.
 </Card>
 </CardGrid>
 
@@ -66,14 +66,14 @@ Ouvre les sections Talent ou Crew pour réduire la liste à exactement qui est n
 
 **Export PDF et envoi par e-mail**
 
-Clique sur **Export** (exporter) pour un PDF avec le logo de ta société, ou sur **Send** (envoyer) pour envoyer la feuille par e-mail. La boîte de dialogue Send coche toutes les personnes qui ont une heure de convocation et un e-mail, signale celles qui n'ont pas d'e-mail, et te laisse ajouter un message avant **Send to N**.
+Clique sur **Export** (exporter) pour un PDF avec le logo de ta société, ou sur **Send** (envoyer) pour envoyer la feuille par e-mail. La boîte de dialogue Send coche toutes les personnes qui ont une heure de convocation et un e-mail, signale celles qui n'ont pas d'e-mail, et te laisse ajouter un message avant **Send to N**. **Send Later** fixe plutôt une date et une heure, à l'heure du lieu de tournage, et la feuille part telle qu'elle est à ce moment-là. Voir [Envoyer plus tard](/fr/guides/generating-call-sheets#envoyer-plus-tard).
 
 </li>
 
 </ol>
 </Steps>
 
-Avec le forfait gratuit, un projet peut envoyer des feuilles de service trois fois et avoir des feuilles de service pour cinq jours au plus. Voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
+Avec le forfait gratuit, un projet peut envoyer des feuilles de service trois fois et avoir des feuilles de service pour cinq jours au plus ; l'envoi programmé est réservé aux forfaits payants. Voir [Ce que comprend le forfait gratuit](/fr/guides/free-plan).
 
 ## Écosystème de données intégré
 
@@ -82,7 +82,7 @@ Le planning des Feuilles de Service reste synchronisé avec ta vue Production. R
 </Aside>
 
 <Aside type="tip" title="D'où viennent les données">
--   **Casting et équipe** : Les noms des comédiens, les fonctions de l'équipe et les coordonnées viennent de la page Casting et Équipe de ton projet. Une nouvelle feuille remplit sa section Talent à partir du casting des scènes planifiées ce jour-là, dans l'ordre des numéros de casting, le bout de la chaîne qui commence par le marquage du casting dans le [Dépouillement du Scénario](/fr/breakdown). L'équipe récurrente est reportée depuis la veille avec ses heures de convocation.
+-   **Casting et équipe** : Les noms des comédiens, les fonctions de l'équipe et les coordonnées viennent de la page Casting et Équipe de ton projet. Une nouvelle feuille remplit sa section Talent à partir du casting des scènes planifiées ce jour-là, dans l'ordre des numéros de casting, le bout de la chaîne qui commence par le marquage du casting dans le [Dépouillement du Scénario](/fr/breakdown). L'équipe récurrente est reportée depuis tes feuilles de service précédentes avec ses heures de convocation.
 -   **Avertissements du planning** : Une heure de début qui chevauche la ligne précédente passe au rouge, et une estimation de durée nulle passe au jaune. Une estimation en rouge affiche le total des plans de la scène quand il dépasse le temps que le planning laisse avant la prochaine heure de début fixée.
 -   **Confirmations** : Toute personne qui reçoit un e-mail de feuille de service reçoit son propre lien de confirmation. L'ouvrir enregistre sa confirmation, sans compte requis et sans rien à toucher.
 </Aside>

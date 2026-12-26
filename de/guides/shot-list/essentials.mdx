@@ -1,6 +1,6 @@
 ---
 title: Grundlagen der Einstellungsliste
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Eine Einstellungsliste aufbauen: Einstellungen von Hand hinzufügen, eine Tabelle importieren oder aus dem Drehbuch befüllen. Wie die Nummerierung funktioniert, wie du umordnest und bearbeitest, was gelöscht wird, wenn du eine Einstellung oder eine Szene entfernst, und Undo."
 ---
 
@@ -12,7 +12,7 @@ Diese Anleitung setzt [Die Grundlagen](/de/guides/introduction) voraus. Das Voka
 
 Ein neues Projekt gibt dir eine leere Einstellungsliste. Es gibt drei Wege, sie zu füllen:
 
-- **Von Hand, eine Einstellung nach der anderen.** Klicke in der linearen Ansicht auf **New Shot** (Neue Einstellung) rechts in der oberen Leiste (Desktop und Tablet) oder auf das `+` (**Add New Shot**) in der App-Leiste (Smartphone). Beides öffnet **Add New Shot**. Der Dialog fragt nach der **Scene Number** (Szenennummer), die zunächst mit deiner höchsten Szenennummer ausgefüllt ist. Tippe eine Nummer, die es noch nicht gibt, um eine neue Szene zu beginnen. Schalte **Shift Scenes** (Szenen verschieben) ein, um eine neue Szene an dieser Nummer einzufügen und die Szenen danach neu zu nummerieren. Klicke dann auf **Add Shot**. Das Tastenkürzel ist `Cmd / Ctrl + N`. In einer leeren Liste überspringt es den Dialog und erstellt die erste Einstellung in Szene 1.
+- **Von Hand, eine Einstellung nach der anderen.** Klicke in der linearen Ansicht auf **New Shot** (Neue Einstellung) rechts in der oberen Leiste (Desktop und Tablet) oder auf das `+` (**Add New Shot**) in der App-Leiste (Smartphone). Beides öffnet **Add New Shot**. Der Dialog fragt nach der **Scene Number** (Szenennummer), die zunächst mit deiner höchsten Szenennummer ausgefüllt ist. Tippe eine Nummer, die es noch nicht gibt, um eine neue Szene zu beginnen. Ist die Nummer schon eine Szene, erscheint **Shift Scenes** (Szenen verschieben): Schalte es ein, um eine neue Szene an dieser Nummer einzufügen und die Szenen danach neu zu nummerieren. Klicke dann auf **Add Shot**. Text, der keine Szenennummer ist, wird abgelehnt, und ein Satz unter dem Feld sagt, warum. Das Tastenkürzel ist `Cmd / Ctrl + N`. In einer leeren Liste überspringt es den Dialog und erstellt die erste Einstellung in Szene 1.
 - **Eine Tabelle importieren.** **Import** in derselben Leiste liest eine Einstellungsliste aus Excel, CSV, TSV oder JSON. Siehe [Eine Einstellungsliste importieren](/de/guides/shot-list/importing).
 - **Aus dem Drehbuch befüllen.** **Populate Shot List** (Einstellungsliste befüllen), auf der Seite Drehbuchauszug, baut einen ersten Entwurf aus den Szenen deines Drehbuchs: einen Master, die Einstellungen, die das Drehbuch verlangt, Coverage für die Figuren, die sprechen. Siehe [Einstellungsliste automatisch befüllen](/de/guides/shot-list/populate). Das Kürzel dafür, `Cmd / Ctrl + Shift + P`, funktioniert im Drehbuch-Editor.
 
@@ -48,10 +48,12 @@ Die Produktionsansicht fügt für Mehrfachauswahlen eine Regel hinzu, die sie au
 
 **Desktop und Tablet.** Klicke in eine Zelle, und ihr Editor öffnet sich daneben. Der Editor passt zum Feld:
 
-- Day und Szenennummer sind Zahlenfelder mit einem Button **Confirm** (Bestätigen). Im Day-Editor bestätigt auch `Return`, 0 nimmt die Einstellung von ihrem Tag, und wenn die Szene mehr als eine Einstellung hat, gibt **Apply to All Shots in Scene** (Auf alle Einstellungen der Szene anwenden) allen denselben Tag.
+- Day und Szenennummer sind Felder mit einem Button **Confirm** (Bestätigen). Das Szenenfeld lehnt Text ab, der keine Szenennummer ist, und sagt unter dem Feld, warum. Im Day-Editor bestätigt auch `Return`, 0 nimmt die Einstellung von ihrem Tag, und wenn die Szene mehr als eine Einstellung hat, gibt **Apply to All Shots in Scene** (Auf alle Einstellungen der Szene anwenden) allen denselben Tag.
 - Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate und Aspect Ratio öffnen eine Liste, die du durchsuchen kannst. Tippe in **Search or add**, um sie zu filtern oder das Getippte als neue Option hinzuzufügen. Deine eigenen Optionen stehen unter **Custom**, jede mit einem Löschen-Button. Klicke erneut auf die angehakte Option, um die Zelle zu leeren.
 - Description, Notes und benutzerdefinierte Spalten sind Text. Im Description-Editor schließt `Esc` ihn und stellt den Text wieder her, mit dem er geöffnet wurde.
-- Cast & Crew listet die Personen des Projekts als Checkboxen, nach Abteilung gruppiert.
+- Estimated Time nimmt die Minuten der Einstellung unter **Estimate** (Schätzung) auf. Bleibt es leer, steht dort **Auto**.
+- PreVis zeigt die Bilder der Einstellung, darunter **Manage PreVis Files** (PreVis-Dateien verwalten). Hat die Einstellung keine, fragt ein Klick in die Zelle, woher sie kommen sollen: aus deiner Medienbibliothek, von deinem Gerät oder aus /refs.
+- Cast & Crew listet die Personen des Projekts als Checkboxen, nach Abteilung gruppiert. Innerhalb einer Abteilung kommt der nummerierte Cast zuerst, in der Reihenfolge der Nummern, etwa "1 · ANNA" mit dem Namen der Darstellerin oder des Darstellers darunter.
 - Status, Sound und VFX schaltest du mit einem Klick ein und aus.
 
 Die anderen Editoren speichern laufend. Es gibt keinen Save-Button. Auf dem Desktop liegen unter jedem Zellen-Editor ein Streifen mit Farben für die Zelle und ein Löschen-Button für die Einstellung.

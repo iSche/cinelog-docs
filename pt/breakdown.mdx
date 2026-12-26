@@ -1,6 +1,6 @@
 ---
 title: Análise Técnica do Roteiro
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Marque elenco, objetos de cena, figurino e todos os outros elementos de produção diretamente no roteiro. Os elementos se agrupam por categoria, fluem para Elenco e Equipe e para as ordens do dia, e são exportados como folhas de análise técnica."
 ---
 import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
@@ -27,7 +27,7 @@ Uma análise técnica é uma lista de tudo o que o roteiro pede que você leve a
 
 ## Abrir a análise técnica
 
-A Análise Técnica fica dentro do Editor de Roteiro. No computador, clique em **Breakdown** na barra de menu superior do editor. Ela também aparece na barra lateral como uma subentrada de **Script Editor** enquanto você está no editor. No celular, toque no ícone Breakdown na barra superior do Editor de Roteiro, ou abra o sheet **More**, onde **Breakdown** fica logo abaixo de **Script Editor**. Para voltar ao roteiro, pressione **Editor** na barra da análise técnica.
+A Análise Técnica fica dentro do Editor de Roteiro. No computador, clique em **Breakdown** na barra de menu superior do editor. Ela também aparece na barra lateral como uma subentrada de **Script Editor** enquanto você está no editor. No celular, toque no ícone Breakdown na barra superior do Editor de Roteiro, ou em **Breakdown** na barra inferior, logo depois de **Script Editor**. Deslize a barra para o lado se você não o vir. Para voltar ao roteiro, pressione **Editor** na barra da análise técnica.
 
 Na primeira vez que você abre, o CineLog pede para bloquear os seus números de cena. Não é burocracia. Uma análise técnica prende elementos a números de cena, então esses números precisam parar de se mexer, porque uma análise técnica que diz "o revólver está na cena 12" não vale nada no dia em que a cena 12 vira cena 13. A partir do bloqueio, cenas novas ganham números com letra, como 78A, e cenas removidas viram OMITTED (omitidas) em vez de desaparecer. As páginas continuam fluindo livremente, e você pode seguir escrevendo. A história completa está em [Bloqueio e revisões](/pt/guides/script-lock-and-revisions).
 
@@ -83,13 +83,19 @@ Pressione `Cmd / Ctrl + F` para abrir a mesma barra de busca do Editor de Roteir
 
 **Undo** (desfazer) e **Redo** (refazer) são os dois primeiros botões da barra da análise técnica, ou os dois primeiros ícones da barra superior no celular. `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fazem o mesmo. Marcar, desmarcar e as ações de elemento descritas abaixo são desfeitas em um passo cada. As exceções são os passos que também alteram Elenco e Equipe: marcar um personagem novo, mesclar ou excluir um personagem e vincular um personagem a uma vaga de elenco. O Undo não consegue desfazê-los nem voltar para antes deles. Veja [Desfazer e Atualizações](/pt/undo).
 
+## Zoom e exibição
+
+No computador, o meio da barra da análise técnica traz o zoom: diminuir, a porcentagem atual e aumentar. Clique na porcentagem para voltar ao tamanho padrão, que ajusta a página à coluna e nunca passa de 100%. Quando a barra está estreita, só a porcentagem fica, e ela abre um menu com **Zoom In** (aumentar zoom), **Zoom Out** (diminuir zoom) e **Reset Zoom** (redefinir zoom).
+
+**Display** (exibição), na ponta direita da barra, traz **Date Format** (formato de data), a mesma configuração que as outras ferramentas compartilham.
+
 ## O painel de elementos
 
-O painel da direita (a página **Tags** nos celulares) é a lista de elementos do projeto, agrupada por categoria. Quando a janela está estreita, o painel se esconde e **Elements** (elementos) na barra o traz de volta. Cada linha mostra o elemento, a quantidade quando é maior que 1, em quantas cenas ele aparece e, no computador, setas para percorrer as ocorrências. Clicar em uma linha leva o roteiro à próxima ocorrência. Passar o mouse sobre uma linha destaca o texto dela no roteiro, e passar o mouse sobre um texto marcado destaca a linha dele.
+O painel da direita (a página **Tags** nos celulares) é a lista de elementos do projeto, agrupada por categoria. Quando a janela está estreita, o painel se esconde e **Elements** (elementos) na barra o traz de volta. O cabeçalho de cada categoria conta os elementos em uso e depois os que nenhuma cena usa, como "4 · 1 unused" (1 sem uso). Cada linha mostra o elemento, o máximo de que uma única cena precisa quando passa de 1 ("Up to 3 in a scene", até 3 em uma cena), em quantas cenas ele aparece e, no computador, setas para percorrer as ocorrências. Clicar em uma linha leva o roteiro à próxima ocorrência. Passar o mouse sobre uma linha destaca o texto dela no roteiro, e passar o mouse sobre um texto marcado destaca a linha dele.
 
 As linhas podem levar três avisos, cada um explicado na dica de ferramenta: marcações aguardando revisão (elenco encontrado automaticamente, veja abaixo), marcações em uma cena que não existe mais e texto marcado que não pôde mais ser encontrado depois de edições.
 
-Toda seção de categoria termina com uma linha **Add** (adicionar) com o nome da categoria, como **Add Props**. Ela marca uma cena inteira sem marcar nenhum texto. É para as coisas que o roteiro sugere mas nunca escreve, como o equipamento de chuva de que uma cena EXT. STREET - NIGHT precisa. Escolha a cena e digite o elemento, ou escolha um dos elementos existentes listados abaixo do campo.
+Toda seção de categoria termina com uma linha **Add** (adicionar) com o nome da categoria, como **Add Props**. Ela marca uma cena inteira sem marcar nenhum texto. É para as coisas que o roteiro sugere mas nunca escreve, como o equipamento de chuva de que uma cena EXT. STREET - NIGHT precisa. Ela abre um diálogo, como **Add New Props**. Ali, escolha a cena em **Scene** (cena) e digite o elemento em **Element**, ou escolha um dos elementos existentes listados abaixo do campo. A linha **Add** fica acinzentada enquanto o roteiro não tem nenhuma cena bloqueada à qual adicionar.
 
 O menu `⋯` de cada elemento oferece **Edit** (editar), **Find Similar**, **Merge Into** (mesclar em), **Archive** (arquivar) e **Delete** (excluir). Mesclar move todas as marcações para o elemento que você escolher e exclui o que foi mesclado. Arquivar tira um elemento de todas as cenas mas o guarda, que é a escolha mais segura quando você não tem certeza. Os elementos de elenco acrescentam **Link to Cast Slot** (vincular a uma vaga de elenco), que vira **Change Cast Slot** (trocar a vaga de elenco) depois de vinculado, para você conectar um personagem a uma Talent slot à mão.
 
@@ -107,7 +113,7 @@ Cada personagem detectado também ganha uma **Talent slot** vaga em [Elenco e Eq
 
 ## Para onde o elenco vai depois
 
-O elenco marcado na análise técnica cai na própria cena, e tudo o que vem depois lê a partir da cena. **Populate Shot List** (preencher a decupagem) na barra da análise técnica semeia cenas e planos com o elenco deles. Quando uma ordem do dia é gerada para um dia de filmagem, a seção Talent dela é preenchida com o elenco daquele dia em ordem de número de elenco. Marque uma vez, e aparece em todo lugar. Veja [Ordens do Dia](/pt/callsheets) para a outra ponta desse caminho.
+O elenco marcado na análise técnica cai na própria cena, e tudo o que vem depois lê a partir da cena. **Populate Shot List** (preencher a decupagem) na barra da análise técnica semeia cenas e planos com o elenco deles. As cenas do roteiro com número com letra, como 78A, ficam de fora por enquanto, e o diálogo avisa disso. Veja [Preenchimento automático](/pt/guides/shot-list/populate). Quando uma ordem do dia é gerada para um dia de filmagem, a seção Talent dela é preenchida com o elenco daquele dia em ordem de número de elenco. Marque uma vez, e aparece em todo lugar. Veja [Ordens do Dia](/pt/callsheets) para a outra ponta desse caminho.
 
 ## Exportar as folhas de análise técnica
 

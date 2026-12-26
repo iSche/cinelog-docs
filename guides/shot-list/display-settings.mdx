@@ -1,6 +1,6 @@
 ---
 title: Display Settings
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Row size, columns layout, column visibility and order, custom columns, shot numbering format, PreVis aspect ratio, script pane width, date format and scene row colors: everything that controls how the shot list looks on screen."
 ---
 
@@ -8,18 +8,22 @@ Display Settings controls how the shot list looks: which columns are visible and
 
 ## Opening Display Settings
 
-On desktop and tablet, click **Display** at the right end of the shot list's bar, or press `Shift + D`. It opens a panel with three groups side by side: the general settings, **PreVis Aspect Ratio** and **Column Visibility**. Click outside it, press `Esc` or press `Shift + D` again to close it.
+On desktop and tablet, click **Display** at the right end of the shot list's bar, or press `Shift + D`. It opens a panel with two groups, **This List** above **Across the Project**, and **Column Visibility** beside them. In a narrow window they stack. Click outside it, press `Esc` or press `Shift + D` again to close it.
 
-![The shot list's Display panel, with the general settings, PreVis Aspect Ratio and Column Visibility side by side.](../../_images/shot-list-display.jpg)
+![The shot list's Display panel, with This List above Across the Project, and Column Visibility beside them.](../../_images/shot-list-display.jpg)
 
 On the phone, tap the Display Settings icon (the sliders) in the app bar. A **Display** sheet opens with the settings that make sense on a phone; see [On the phone](#on-the-phone) below.
 
 Display Settings is there for people who can edit the shot list. See [Roles and access](/guides/roles-and-access).
 
-## Row size and columns layout
+## This List
 
-- **Size** sets the row height, from 30 to 200 px.
+These settings change only the shot list:
+
+- **Row Size** sets the row height, from 30 to 200 px.
 - **Columns Layout** chooses between **Fit**, which fits the columns into the window, and **Scroll**, which keeps each column at its width and lets you scroll sideways for more. `Shift + L` switches between the two without opening Display Settings.
+- **Script Width**: how much of the window the script pane takes when it's open, from 30% to 50%. The pane opens with **Script** on the Linear view's bar or `Shift + S`.
+- **Script Auto-scroll**: whether the script pane follows along as you move through the list.
 
 `Shift + M` switches the rows between compact and expanded. It has no button in the panel.
 
@@ -41,7 +45,15 @@ Custom columns hold free text. Once added, the column appears in the desktop lis
 
 To delete a custom column, long-press its row in Column Visibility and confirm **Delete Column?**.
 
-## Shot numbering format
+## Across the Project
+
+The settings in this group are shared: the Storyboard, the AV Script and exports use them too.
+
+### PreVis aspect ratio
+
+**PreVis Aspect Ratio** sets the frame shape for the PreVis column: **Flexible**, or one of the fixed ratios such as `16:9`.
+
+### Shot numbering format
 
 Three formats are supported under **Shot Numbers**, each shown with a sample:
 
@@ -51,23 +63,13 @@ Three formats are supported under **Shot Numbers**, each shown with a sample:
 
 These are the same three formats the AV Script and Storyboard display settings offer, under the same names. The format is a display preference: it changes how numbers are shown without altering the underlying shots, so you can switch between formats freely and switch back at any time.
 
-## PreVis aspect ratio
+### Date format
 
-**PreVis Aspect Ratio** sets the frame shape for the PreVis column: **Flexible**, or one of the fixed ratios such as `16:9`. The Storyboard and the AV Script use the same setting.
+**Date Format** is `M/D/Y`, `D/M/Y`, or `Y-M-D`. This one is app-wide: the same setting appears in the Display menus across CineLog, and changing it anywhere changes it everywhere, including exported PDFs that print dates.
 
-## Script pane, auto-scroll, and dates
+### Scene rows color
 
-Three more rows live in the panel:
-
-- **Script Width**: how much of the window the script pane takes when it's open, from 30% to 50%. The pane opens with **Script** on the Linear view's bar or `Shift + S`.
-- **Script Auto-scroll**: whether the script pane follows along as you move through the list.
-- **Date Format**: `M/D/Y`, `D/M/Y`, or `Y-M-D`. This one is app-wide: the same setting appears in the Display menus across CineLog, and changing it anywhere changes it everywhere, including exported PDFs that print dates.
-
-## Row colors
-
-**Scene Rows**, under **Row Colors**, sets the color the shot list paints scene headers with, and a scene that carries its own color from the list keeps that one instead.
-
-### Color strengths
+**Scene Rows Color** sets the color the shot list paints scene headers with, and a scene that carries its own color from the list keeps that one instead.
 
 Every color in the picker comes in three strengths, stacked in a column: a vivid one on top, the base in the middle, a soft one underneath. Tapping straight down a column gets you the same color with the intensity taken out, so a row you want to shout and a row you want to whisper can be the same color rather than two different ones.
 
@@ -75,7 +77,7 @@ There are twelve columns, one per hue. The Charcoal neutral you see on the Sched
 
 ## On the phone
 
-The phone's **Display** sheet has **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format**, **Row Colors** and **Column Visibility**. Each custom column's row reads "Custom Column - Long press to delete", and a long press deletes it after you confirm. Row size, columns layout and the script pane are desktop and tablet settings, and new custom columns are added from the desktop or tablet panel.
+The phone's **Display** sheet has **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format** and **Scene Rows Color** under **Across the Project**, then **Column Visibility**. Each custom column's row reads "Custom Column - Long press to delete", and a long press deletes it after you confirm. Row size, columns layout and the script pane are desktop and tablet settings, and new custom columns are added from the desktop or tablet panel.
 
 ## Sync across devices
 

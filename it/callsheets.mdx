@@ -1,7 +1,7 @@
 ---
 title: Ordini del Giorno
-lastUpdated: 2026-12-08
-description: "Genera e gestisci ordini del giorno per cast e troupe con programma della giornata, talent compilati automaticamente, dettagli delle location, invio via email e conferme."
+lastUpdated: 2026-12-26
+description: "Genera e gestisci ordini del giorno per cast e troupe con programma della giornata, talent compilati automaticamente, dettagli delle location, invio via email subito o più tardi, e conferme."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -27,7 +27,7 @@ Per la guida completa, vedi la [guida agli Ordini del Giorno](/it/guides/generat
 </Card>
 
 <Card title="Invio e conferme">
-  Invia l'ordine del giorno via email alle persone che vi compaiono. Prima dell'invio, la finestra di dialogo mostra chi può ricevere l'email e chi non ha ancora un indirizzo. Ogni persona conferma aprendo il proprio link, e **Confirmations** (conferme) mostra chi lo ha fatto.
+  Invia l'ordine del giorno via email alle persone che vi compaiono. Prima dell'invio, la finestra di dialogo mostra chi può ricevere l'email e chi non ha ancora un indirizzo. Invialo subito, oppure scegli un orario con **Send Later** (invia più tardi). Ogni persona conferma aprendo il proprio link, e **Confirmations** (conferme) mostra chi lo ha fatto.
 </Card>
 
 <Card title="Annulla e ripeti">
@@ -35,7 +35,7 @@ Per la guida completa, vedi la [guida agli Ordini del Giorno](/it/guides/generat
 </Card>
 
 <Card title="Sul tuo telefono">
-  Le azioni della giornata stanno nella barra superiore: Undo, Redo, Export e Display Settings, con Send e Confirmations nel menu ⋯. Fai un doppio tocco su un blocco per modificarlo in uno sheet che termina con **Cancel** e **Save**, e usa il pulsante flottante del giorno per passare a un altro giorno.
+  Le azioni della giornata stanno nella barra superiore: Undo, Redo, Export e Display Settings, con Send e Confirmations nel menu ⋯. Mentre un invio è programmato, un'etichetta sotto la barra dice per quando. Fai un doppio tocco su un blocco per modificarlo in uno sheet che termina con **Cancel** e **Save**, e usa il pulsante flottante del giorno per passare a un altro giorno.
 </Card>
 </CardGrid>
 
@@ -66,14 +66,14 @@ Apri le sezioni Talent o Crew per ridurre l'elenco esattamente a chi serve quel 
 
 **Esportazione in PDF e invio via email**
 
-Clicca su **Export** per un PDF con il logo della tua società, oppure su **Send** (invia) per mandare il foglio via email. La finestra Send spunta tutti quelli che hanno un orario di convocazione e un'email, segnala chi non ha un'email e ti lascia aggiungere un messaggio prima di **Send to N**.
+Clicca su **Export** per un PDF con il logo della tua società, oppure su **Send** (invia) per mandare il foglio via email. La finestra Send spunta tutti quelli che hanno un orario di convocazione e un'email, segnala chi non ha un'email e ti lascia aggiungere un messaggio prima di **Send to N**. **Send Later** imposta invece una data e un'ora, secondo l'orologio della location di ripresa, e il foglio parte così com'è in quel momento. Vedi [Invio programmato](/it/guides/generating-call-sheets#invio-programmato).
 
 </li>
 
 </ol>
 </Steps>
 
-Nel piano gratuito, un progetto può inviare ordini del giorno tre volte e avere ordini del giorno per un massimo di cinque giorni. Vedi [Cosa include il piano gratuito](/it/guides/free-plan).
+Nel piano gratuito, un progetto può inviare ordini del giorno tre volte e avere ordini del giorno per un massimo di cinque giorni. L'invio programmato è nei piani a pagamento. Vedi [Cosa include il piano gratuito](/it/guides/free-plan).
 
 ## Ecosistema di dati integrato
 
@@ -82,7 +82,7 @@ Il programma degli Ordini del Giorno resta sincronizzato con la tua vista Produz
 </Aside>
 
 <Aside type="tip" title="Da dove vengono i dati">
--   **Cast e troupe**: i nomi dei talent, i ruoli della troupe e i contatti vengono da Cast & Troupe del tuo progetto. Un nuovo foglio compila la sua sezione Talent con il cast delle scene pianificate quel giorno, in ordine di numero di cast: è il punto di arrivo del percorso che comincia con l'assegnazione del cast nello [Spoglio della Sceneggiatura](/it/breakdown). La troupe ricorrente viene riportata dal giorno precedente con i suoi orari di convocazione.
+-   **Cast e troupe**: i nomi dei talent, i ruoli della troupe e i contatti vengono da Cast & Troupe del tuo progetto. Un nuovo foglio compila la sua sezione Talent con il cast delle scene pianificate quel giorno, in ordine di numero di cast: è il punto di arrivo del percorso che comincia con l'assegnazione del cast nello [Spoglio della Sceneggiatura](/it/breakdown). La troupe ricorrente viene riportata dai tuoi ordini del giorno precedenti con i suoi orari di convocazione.
 -   **Avvisi del programma**: un orario di inizio che si sovrappone alla riga precedente diventa rosso, e una stima di durata zero diventa gialla. Una stima rossa mostra la somma delle inquadrature della scena quando questa supera il tempo che il programma lascia prima del successivo inizio fissato.
 -   **Conferme**: chiunque riceva un'email con l'ordine del giorno ha un proprio link di conferma. Aprirlo registra la conferma, senza bisogno di un account e senza nulla da toccare.
 </Aside>

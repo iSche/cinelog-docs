@@ -1,7 +1,7 @@
 ---
 title: Órdenes de Rodaje
-lastUpdated: 2026-12-08
-description: "Órdenes de rodaje diarias en CineLog: encabezado y hora de convocatoria, localizaciones, horario con cascada de horas, clima, elenco rellenado automáticamente con estados, envío con un mensaje, seguimiento de confirmaciones y exportación a PDF."
+lastUpdated: 2026-12-26
+description: "Órdenes de rodaje diarias en CineLog: encabezado y hora de convocatoria, localizaciones, horario con cascada de horas, clima, elenco rellenado automáticamente con estados, envío con un mensaje en el momento o a una hora fijada, seguimiento de confirmaciones y exportación a PDF."
 ---
 
 Una orden de rodaje en CineLog es el plan de producción de cada día: el horario, la localización, las personas, el clima y el mensaje que sale con el correo. Está estrechamente ligada al resto del proyecto. El horario son los mismos datos que la vista Producción de ese día, y las personas vienen directamente de Elenco y Equipo.
@@ -14,12 +14,14 @@ Las órdenes de rodaje van por día: una por día de producción. Cada día con 
 
 La página **Call Sheets** muestra una tarjeta por día. Un día de producción de la Lista de Planos que todavía no tiene orden de rodaje muestra una tarjeta **+ Create** (crear). **New Call Sheet** (nueva orden de rodaje), en la barra de la página, pide un **Production Day Number** (número de día de producción). En el teléfono, el + de la barra superior lista los días que todavía no tienen orden de rodaje, más el siguiente día nuevo.
 
-Cuando creas una orden de rodaje nueva, CineLog la prepara a partir de tus días anteriores en lugar de empezar en blanco:
+Cuando creas una orden de rodaje nueva, CineLog la rellena en lugar de empezar en blanco. El elenco y los nombres de las localizaciones vienen de las escenas programadas ese día. El resto viene de las órdenes de rodaje que ya tienes:
 
-- Si un día anterior usó **la misma localización**, tu nueva orden de rodaje empieza con el equipo y las direcciones de esa localización ya rellenados.
-- Si no, si tienes **tres o más órdenes de rodaje anteriores** que comparten el mismo equipo, esas asignaciones de equipo se trasladan.
-- Si no, la orden de rodaje **se clona del día inmediatamente anterior**.
-- Si no se aplica nada de lo anterior (primer día del proyecto), obtienes una orden de rodaje en blanco.
+- Si las escenas de otro día comparten **la misma localización** y ese día tiene orden de rodaje, la nueva copia sus localizaciones, con sus direcciones, aparcamiento y hospital, y su equipo.
+- Si no, si tienes **tres o más órdenes de rodaje**, se traslada el equipo que figura en la mayoría de ellas.
+- Si no, el equipo viene de **tu orden de rodaje más reciente**, la que tiene el número de día más alto.
+- La **primera orden de rodaje** de un proyecto no tiene nada que copiar, así que empieza con una hora general de convocatoria a las 8:00 AM y con las personas de tus departamentos de Production como Key Crew (equipo clave). La sección Crew la rellenas tú.
+
+El equipo que se traslada conserva sus horas de convocatoria. La hora general de convocatoria se copia de tu orden de rodaje más reciente, y la fecha se fija en el día siguiente a la fecha de esa hoja. Si las escenas del día todavía no tienen elenco, el elenco también se traslada, de la misma hoja que el equipo.
 
 Puedes cambiar cualquier cosa que se haya rellenado. Es solo un punto de partida.
 
@@ -29,9 +31,9 @@ En el plan gratuito, un proyecto puede tener órdenes de rodaje para un máximo 
 
 En escritorio, la barra de encima de una orden de rodaje tiene **Undo** (deshacer) y **Redo** (rehacer), luego **Export** (exportar), **Send** (enviar) y **Confirmations** (confirmaciones), con **Display** (visualización) en el extremo derecho.
 
-En el teléfono, la barra superior dice "Day 3" con una flecha de volver, y luego **Undo**, **Redo**, **Export** y **Display Settings** como iconos. El menú ⋯ contiene **Send** y **Confirmations**. Un pequeño botón flotante cerca del pie de la pantalla nombra el día en el que estás. Tócalo para elegir otro día.
+En el teléfono, la barra superior dice "Day 3" con una flecha de volver, y luego **Undo**, **Redo**, **Export** y **Display Settings** como iconos. El menú ⋯ contiene **Send** y **Confirmations**. Mientras hay un envío programado, la entrada del menú dice lo mismo que el botón de escritorio ("Scheduled at 6:00 PM", programado a las 6:00 PM), y una etiqueta con las mismas palabras aparece bajo la barra superior. Tócala para abrir los envíos programados. Un pequeño botón flotante cerca del pie de la pantalla nombra el día en el que estás. Tócalo para elegir otro día.
 
-**Send**, **Display** y los botones de Undo solo aparecen si tu rol te deja editar las órdenes de rodaje. Con acceso de lectura puedes abrir una orden de rodaje, exportarla y ver Confirmations.
+**Send**, **Display** y los botones de Undo solo aparecen si tu rol te deja editar las órdenes de rodaje. Con acceso de lectura puedes abrir una orden de rodaje, exportarla y ver Confirmations. Mientras un envío está programado, está saliendo o acaba de fallar, ves también el botón Send, que abre la lista de [envíos programados](#enviar-más-tarde) para leerla, no para cambiarla.
 
 ### Deshacer
 
@@ -136,13 +138,13 @@ Cinco secciones distintas, cada una con su función y su disposición. Las perso
 
 ### Key Crew (fila del encabezado)
 
-Una lista de consulta rápida en la segunda fila del encabezado que muestra los roles clave del día (Director, DP, 1st AD, Producer, etc.) con nombres y teléfonos. Hasta unos seis puestos. Haz clic en el botón de editar para elegir qué roles aparecen.
+Una lista de consulta rápida en la segunda fila del encabezado que muestra los roles clave del día (Director, DP, 1st AD, Producer, etc.) con nombres y teléfonos. En escritorio, haz clic en la lista para activar o desactivar personas.
 
 ### Talent
 
-Tabla de tres columnas: **NAME**, **ROLE**, **CALL**. Una orden de rodaje nueva rellena esta sección por ti: lee qué miembros del elenco están en las escenas programadas ese día, en orden de número de elenco. Ese es el extremo final del recorrido que empieza en el [Desglose del Guion](/es/breakdown): etiqueta el elenco una vez, y la hoja de cada día convoca exactamente a las personas que sus escenas necesitan. Saca a alguien de una escena y sale de la hoja de ese día.
+Tabla de tres columnas: **NAME**, **ROLE**, **CALL**. Una orden de rodaje nueva rellena esta sección por ti: lee qué miembros del elenco están en las escenas programadas ese día, en orden de número de elenco. Ese es el extremo final del recorrido que empieza en el [Desglose del Guion](/es/breakdown): etiqueta el elenco una vez, y la hoja de cada día convoca exactamente a las personas que sus escenas necesitan. La lista se lee cuando se crea la hoja. Un cambio posterior en el elenco de una escena no cambia una hoja que ya tienes.
 
-Los números de elenco vienen de la plaza en [Elenco y Equipo](/es/castandcrew) y se leen en vivo, así que renumerar el elenco actualiza todas las hojas. Una plaza sin actor contratado todavía imprime **TBD**, con el personaje al que corresponde escrito en el rol, como "PRINCIPAL - JOHN".
+Los números de elenco vienen de la plaza en [Elenco y Equipo](/es/castandcrew) y se leen en vivo, así que renumerar el elenco actualiza todas las hojas. Una plaza sin actor contratado todavía imprime **TBD** (por determinar) como nombre y su personaje como rol, como "JOHN". Si la plaza tampoco tiene personaje, el rol es su nivel, como "PRINCIPAL". En el diálogo Send, la misma plaza dice "TBD (JOHN)".
 
 Sigues pudiendo añadir personas a mano, y una vez que una hoja existe su orden es tuyo. CineLog prepara las hojas nuevas en orden de número de elenco, pero nunca reordena una hoja que has tocado. Haz clic en cualquier fila para añadir notas, fijar una hora de convocatoria o fijar un estado. Mantén pulsada una fila para reordenar.
 
@@ -176,6 +178,8 @@ Cada persona controla su propia foto de perfil desde su pantalla Account. El pro
 
 En tu propia pantalla Account, tocar tu avatar te da **Change photo** (cambiar foto), **Reposition** (reencuadrar) y **Remove** (quitar). Reposition vuelve a abrir el recortador sobre la foto original que subiste y no sobre la versión pequeña que dibuja la app, así que puedes reencuadrar la misma foto tantas veces como quieras sin que pierda nitidez en cada pasada.
 
+Además de JPEG y PNG, una foto de perfil o el logo de una empresa puede ser un archivo TIFF, BMP o HEIC: CineLog lo convierte en tu dispositivo antes de subirlo. HEIC funciona en iPhone, iPad, Mac y Android, y en Safari. En cualquier otro sitio, expórtalo antes como JPEG o PNG.
+
 Para los contactos que todavía no se han unido a CineLog (los has añadido a Elenco y Equipo pero no han aceptado la invitación), el avatar de iniciales es la única opción. Una vez que inician sesión y suben su propia foto, se muestra en todos los sitios donde aparecen, incluidas las órdenes de rodaje anteriores en las que estaban.
 
 Desactiva **Profile Pictures** en Display si quieres avatares de iniciales para todos en cualquier caso.
@@ -197,11 +201,29 @@ Cuando la orden de rodaje está lista, **Send** en la barra (en el menú ⋯ en 
 1. **Recipients** (destinatarios). Una lista agrupada en Talent, Crew, Extras y Clients & Agency, ordenada por departamento y rol. Cada fila muestra el rol de la persona y su hora, como "Call 7:00 AM", o "General Call" para quien viene a la hora general de convocatoria. La hora sigue tu ajuste 12h / 24h. De entrada están marcados todos los que tienen a la vez una hora de convocatoria en la hoja y un correo. Encima de la lista, "N of M selected" con **Select All** (seleccionar todo) y **Unselect All** (deseleccionar todo), y una casilla en el encabezado de cada sección marca la sección entera.
 
    Antes de enviar, el diálogo te dice a quién se le puede escribir. Alguien sin correo en Elenco y Equipo aparece atenuado con "No email" y no se puede marcar, y una línea bajo el recuento dice a cuántos se les puede escribir, como "2 of 3 can be emailed." Si nadie de la hoja tiene correo, el diálogo dice "Add an email in Cast & Crew to send them the call sheet." (añade un correo en Cast & Crew para enviarles la orden de rodaje) con un enlace a Elenco y Equipo. **Next** (siguiente) permanece desactivado hasta que hay marcada al menos una persona con correo.
-2. **Add a Message** (añadir un mensaje). Un mensaje opcional para este envío, con **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** y **Clear Formatting**. Text Color ofrece ocho muestras: White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage y Parchment. Insert Image admite una imagen de hasta 1 MB, que se muestra en el cuerpo del correo. **Back** (atrás) vuelve a la lista, y **Send to N** envía.
+2. **Add a Message** (añadir un mensaje). Un mensaje opcional para este envío, con **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** y **Clear Formatting**. Text Color ofrece ocho muestras: White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage y Parchment. Insert Image admite una imagen de hasta 1 MB, que se muestra en el cuerpo del correo. **Back** (atrás) vuelve a la lista, **Send to N** envía ahora, y **Send Later** (enviar más tarde) le fija una hora (consulta [Enviar más tarde](#enviar-más-tarde)).
 
 El mensaje es el mismo para todos los destinatarios. Para instrucciones individuales usa las notas por persona de más arriba.
 
 En el plan gratuito, un proyecto puede enviar órdenes de rodaje tres veces. Cada pulsación de **Send to N** cuenta una vez. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
+
+### Enviar más tarde
+
+Una orden de rodaje puede salir sola a la hora que elijas, como la tarde anterior al rodaje. Enviar más tarde está en los planes de pago, y la hoja necesita una fecha de producción.
+
+En el segundo paso del diálogo Send, pulsa **Send Later** en lugar de **Send to N**. La página **Send Later** pide:
+
+- **When** (cuándo): una fecha en **Date** y una hora en **Time**, al menos 15 minutos después de ahora y no más tarde del final de la fecha de producción. Sugiere las 6:00 PM del día anterior al rodaje mientras ese momento no haya pasado.
+- **Time Zone** (zona horaria): el reloj que sigue esa hora. Se rellena a partir de la localización de rodaje cuando elegiste su dirección entre las sugerencias, y si no a partir de tu dispositivo. Tócala para buscar otra por ciudad o región. Si tu propio reloj marca otra cosa, una línea bajo la hora lo dice, como "6:00 PM in Los Angeles is 3:00 AM on Dec 19 for you." (las 6:00 PM en Los Ángeles son para ti las 3:00 AM del 19 de diciembre).
+- **Send To** (enviar a): **The N people you picked** (las N personas que elegiste, las que sigan en la orden de rodaje en ese momento), o **Everyone on the call sheet** (todos los de la orden de rodaje, quienes figuren en ella cuando salga, incluidas las personas añadidas hasta entonces).
+
+Pulsa **Schedule Send** (programar envío) para fijarlo. La orden de rodaje sale tal como esté a esa hora, así que las ediciones que hagas antes se incluyen. El mensaje sale tal como lo escribiste. Cuando sale, o si no puede salir, CineLog avisa por correo a la persona que lo programó.
+
+Mientras un envío está en espera, el botón **Send** dice cuándo: "Scheduled at 6:00 PM" para hoy, "Scheduled Dec 26, 6:00 PM" para otro día, con "+2" al final si hay dos más en espera. Dice "Sending now" (enviando ahora) mientras salen los correos, y "Send failed" (el envío falló) si alguno no salió, hasta que lo abres.
+
+Al pulsar el botón se abre entonces **Scheduled Sends** (envíos programados), la lista de lo que está en espera y de lo que salió o falló en el último día. Cada envío en espera tiene **Change Time** (cambiar la hora), **Send Now** (enviar ahora) y **Cancel Send** (cancelar el envío), y **Show Message** (mostrar el mensaje) si escribiste uno (**Hide Message** lo cierra). **New Send** (nuevo envío) te lleva a los pasos habituales. Una orden de rodaje puede tener hasta 10 envíos en espera a la vez.
+
+Fijar, cambiar o cancelar un envío programado necesita conexión. Una vez fijado, tu dispositivo no tiene que estar encendido. Si el espacio de trabajo está en el plan gratuito cuando llega la hora, el envío no sale.
 
 ### Qué reciben los destinatarios
 
@@ -214,7 +236,7 @@ Cada destinatario recibe:
 
 ### Página Confirmations
 
-**Confirmations** en la barra (en el menú ⋯ en el teléfono) abre la lista de a quién se le ha enviado la orden de rodaje. Los destinatarios se agrupan por **lote de envío**: cada envío crea un lote nuevo, así que reenviar después de editar conserva todo el historial. El encabezado de cada lote muestra un recuento "N / M confirmed".
+**Confirmations** en la barra (en el menú ⋯ en el teléfono) abre la lista de a quién se le ha enviado la orden de rodaje. Los destinatarios se agrupan por **lote de envío**: cada envío crea un lote nuevo, así que reenviar después de editar conserva todo el historial. El encabezado de cada lote muestra un recuento "N / M confirmed", y un lote de un envío programado lleva la etiqueta **Scheduled** (programado).
 
 Cada fila de destinatario muestra:
 
@@ -251,15 +273,15 @@ Los sistemas de escritura internacionales (árabe, hebreo, devanagari, CJK, tail
 
 ## Permisos
 
-Lo que puedes hacer con las órdenes de rodaje depende de tu rol en el proyecto. Con acceso de lectura puedes abrir órdenes de rodaje, exportarlas y ver Confirmations. Con acceso de edición puedes además cambiar el horario, las personas y las localizaciones, cambiar Display y enviar. Elegir una empresa forma parte de la edición. Crear o editar una empresa es cosa del propietario. Consulta [Roles y acceso](/es/guides/roles-and-access).
+Lo que puedes hacer con las órdenes de rodaje depende de tu rol en el proyecto. Con acceso de lectura puedes abrir órdenes de rodaje, exportarlas, ver Confirmations y leer la lista de envíos programados. Con acceso de edición puedes además cambiar el horario, las personas y las localizaciones, cambiar Display y enviar. Elegir una empresa forma parte de la edición. Crear o editar una empresa es cosa del propietario. Consulta [Roles y acceso](/es/guides/roles-and-access).
 
 ## Comportamiento sin conexión
 
-La edición de las órdenes de rodaje funciona sin conexión. Los cambios se guardan en el dispositivo y se sincronizan cuando vuelves a conectarte, como todo lo demás en CineLog. **Enviar** necesita conexión (es un correo saliente). **Export** funciona sin conexión.
+La edición de las órdenes de rodaje funciona sin conexión. Los cambios se guardan en el dispositivo y se sincronizan cuando vuelves a conectarte, como todo lo demás en CineLog. **Enviar** necesita conexión (es un correo saliente), y también fijar o cambiar un envío programado. **Export** funciona sin conexión.
 
 ## Si esto no funciona
 
-*"Mi nueva orden de rodaje se rellenó sola con cosas que no pedí."* Es la preparación automática. CineLog copia de una orden de rodaje anterior que coincida (misma localización → mismo equipo + localizaciones, y si no el día inmediatamente anterior) para que no empieces cada día con una hoja en blanco. Edita o vacía lo que no quieras, o pulsa **Undo**.
+*"Mi nueva orden de rodaje se rellenó sola con cosas que no pedí."* Es la preparación automática. CineLog toma el elenco de las escenas del día y copia el equipo de tus órdenes de rodaje anteriores (un día en la misma localización, si lo hay), para que no empieces cada día con una hoja en blanco. Edita o vacía lo que no quieras, o pulsa **Undo**.
 
 *"No puedo añadir un sexto día."* El plan gratuito permite órdenes de rodaje para cinco días por proyecto. Consulta [Qué incluye el plan gratuito](/es/guides/free-plan).
 
@@ -273,10 +295,14 @@ La edición de las órdenes de rodaje funciona sin conexión. Los cambios se gua
 
 *"Alguien no está marcado en Send Call Sheet."* Las personas empiezan marcadas solo si tienen una hora de convocatoria en la hoja y un correo. Una fila atenuada con "No email" no tiene dirección en Elenco y Equipo. Añade una allí y abre Send otra vez.
 
+*"No puedo programar un envío."* La página o el botón **Schedule Send** dice por qué. La hoja necesita una fecha de producción que no haya pasado, y la hora debe ser al menos 15 minutos después de ahora y no más tarde del final de esa fecha. Con 10 envíos ya en espera, cancela uno antes. Send Later está en los planes de pago. En el plan gratuito abre la ventana para mejorar el plan.
+
+*"El botón Send dice Send failed."* Púlsalo: la entrada en **Scheduled Sends** dice por qué. Los motivos habituales son que la fecha de producción se quitó o se movió a antes del envío, que el espacio de trabajo está en el plan gratuito, que la persona que lo programó ya no puede editar las órdenes de rodaje, o que ninguna de las personas para las que se programó sigue en la hoja con un correo. Corrígelo y envía de nuevo con **New Send**.
+
 *"Un miembro del equipo dice que no recibió la orden de rodaje."* Abre Confirmations de ese día y busca su fila. **Delivered** u **Opened** significa que salió de CineLog y que su proveedor de correo lo aceptó. El problema está en su lado (carpeta de spam, reglas del buzón, borrado por accidente). **Spam** significa que esa persona o su app de correo lo marcó como spam. **Bounced** o **Failed** significa que el correo nunca le llegó. Comprueba la dirección en Elenco y Equipo y reenvía. **Queued** significa que todavía está en camino. Dale un minuto.
 
 *"El recuento de confirmados no sube."* La confirmación necesita que el destinatario abra el enlace del correo. La entrega por sí sola no basta.
 
 *"La imagen de mi mensaje no se subió."* La imagen debe pesar 1 MB o menos.
 
-*"Display no está en la barra de mi orden de rodaje."* Display, Send y Undo solo se muestran a quienes pueden editar las órdenes de rodaje.
+*"Display no está en la barra de mi orden de rodaje."* Display, Send y Undo solo se muestran a quienes pueden editar las órdenes de rodaje. Con acceso de lectura ves el botón Send solo mientras tiene un envío programado del que informar.

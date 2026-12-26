@@ -1,6 +1,6 @@
 ---
 title: Alterar atalhos de teclado
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Abra a lista Keyboard Shortcuts, pesquise nela, execute um comando a partir dela, dê a qualquer atalho a tecla que suas mãos já conhecem e devolva as teclas ao padrão. Suas teclas são salvas na sua conta."
 ---
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -14,13 +14,13 @@ A tabela completa das teclas padrão está na página [Atalhos de teclado](/pt/k
 Há dois caminhos, e os dois mostram a mesma lista.
 
 - Pressione `Cmd / Ctrl + K` em qualquer página. Um diálogo chamado **Keyboard Shortcuts** (atalhos de teclado) abre sobre a página. Pressione `Cmd / Ctrl + K` de novo, `Esc`, ou **Close** (fechar) para sair dele.
-- Abra o menu **More** (mais, a engrenagem no final da barra lateral) e escolha **Keyboard Shortcuts**. Isso abre a lista como uma página própria.
+- Abra o menu **More** (mais, a engrenagem no final da barra lateral), escolha **Settings** (configurações), depois **Keyboard Shortcuts**. Isso mostra a lista como uma seção de Settings.
 
-O diálogo tem uma chave no topo. **This Page** (esta página) mostra os atalhos da página em que você o abriu, depois os de General, que funcionam em todo lugar. **All Shortcuts** (todos os atalhos) mostra todos os atalhos, agrupados por página. A página Keyboard Shortcuts sempre mostra todos.
+O diálogo tem uma chave no topo. **This Page** (esta página) mostra os atalhos da página em que você o abriu, depois os de General, que funcionam em todo lugar. **All Shortcuts** (todos os atalhos) mostra todos os atalhos, agrupados por página. A lista em Settings sempre mostra todos.
 
 Cada linha tem o nome do atalho, uma linha sobre o que ele faz, e as teclas na ponta direita. Um atalho sem tecla mostra **None**. No Mac, as teclas são escritas com os símbolos do Mac: ⌘ para Cmd, ⇧ para Shift, ⌥ para Option e ⌃ para Control.
 
-![A página Keyboard Shortcuts, com o nome de cada atalho, o que ele faz e as teclas dele.](../../_images/keyboard-shortcuts.jpg)
+![Keyboard Shortcuts em Settings, com o nome de cada atalho, o que ele faz e as teclas dele.](../../_images/keyboard-shortcuts.jpg)
 
 ## Encontrar um atalho
 
@@ -44,7 +44,7 @@ O diálogo também funciona como um menu de comandos, o que ajuda quando você n
 
 </Steps>
 
-Uma linha que não pode ser executada na página em que você está agora fica esmaecida, e `Enter` não faz nada nela. Você ainda pode alterar a tecla dela. Nada é executado a partir da página Keyboard Shortcuts do menu More, porque não há página embaixo dela.
+Uma linha que não pode ser executada na página em que você está agora fica esmaecida, e `Enter` não faz nada nela. Você ainda pode alterar a tecla dela. Nada é executado a partir da lista em Settings, porque não há página embaixo dela.
 
 ## Alterar uma tecla
 
@@ -70,7 +70,7 @@ Algumas teclas quebrariam a digitação ou a navegação, então a linha as recu
 
 - Um modificador sozinho, como `Shift` ou `Cmd`.
 - Uma letra, um dígito ou uma tecla de pontuação sozinha, porque ela digita.
-- As setas, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Home`, `End`, `Page Up` e `Page Down` sem `Cmd / Ctrl` ou `Alt` (ou `Control` no Mac).
+- As setas, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Insert`, `Home`, `End`, `Page Up` e `Page Down` sem `Cmd / Ctrl` ou `Alt` (ou `Control` no Mac).
 - Para um atalho que também funciona enquanto você digita, como os do roteiro: `Shift` com uma letra ou um dígito, já que isso digita uma maiúscula ou um símbolo. No Mac, `Option` com uma letra também é recusado para esses, porque digita um caractere.
 
 As teclas de função, de `F1` a `F12`, servem com ou sem modificador.
@@ -111,7 +111,7 @@ Os botões de elemento ao lado da página mantêm a ordem, mas cada um mostra a 
 ## Devolver as teclas ao padrão
 
 - **Um atalho.** Uma linha cujas teclas são diferentes do padrão mostra um segundo botão ao lado do lápis quando você passa o mouse sobre ela, **Reset to Default** (redefinir para o padrão). Clique nele e o atalho tem suas teclas padrão de novo.
-- **Tudo.** **Reset All to Defaults** (redefinir tudo para o padrão) fica ao lado de **Close** na parte de baixo do diálogo, e no final da página Keyboard Shortcuts. Ele pergunta antes ("Reset All Shortcuts?") e diz quantos atalhos vão mudar. Clique em **Reset All** para confirmar. O botão fica acinzentado enquanto todas as teclas já são as padrão.
+- **Tudo.** **Reset All to Defaults** (redefinir tudo para o padrão) fica ao lado de **Close** na parte de baixo do diálogo, e no final da lista em Settings. Ele pergunta antes ("Reset All Shortcuts?") e diz quantos atalhos vão mudar. Clique em **Reset All** para confirmar. O botão fica acinzentado enquanto todas as teclas já são as padrão.
 
 <Aside type="tip">
 Se uma tecla faz algo que você não esperava, busque na lista pela própria tecla. A linha que a tem conta o que ela faz, e Reset to Default está logo ali se você a alterou sem querer.
@@ -127,7 +127,7 @@ Um só conjunto de teclas serve para todas as plataformas. Um atalho que você m
 
 ## Ver a tecla de um botão
 
-Você não precisa da lista para aprender uma tecla. Passe o mouse sobre um botão que tem um atalho, como **Import** no Editor de Roteiro ou **Add row** no Roteiro AV, e um pequeno selo com a tecla dele cresce a partir do botão. O mesmo acontece quando você vai até o botão com `Tab`. As linhas de menu mostram a tecla na ponta direita. Os dois sempre mostram suas teclas atuais, então uma alteração aparece na hora.
+Você não precisa da lista para aprender uma tecla. Passe o mouse sobre um botão que tem um atalho, como **Import** no Editor de Roteiro ou **Add row** no Roteiro AV, e um pequeno selo com a tecla dele cresce a partir do botão. O mesmo acontece quando você vai até o botão com `Tab`. Nas páginas das ferramentas, `Tab` passa de um controle para o próximo, e `Enter` ou `Space` pressiona aquele em que você está. Enquanto você digita, e no canvas do Pitch Deck, essas teclas mantêm suas próprias funções. As linhas de menu mostram a tecla na ponta direita. Os dois sempre mostram suas teclas atuais, então uma alteração aparece na hora.
 
 Os selos não aparecem em telas de toque, e um botão desativado não mostra nenhum.
 

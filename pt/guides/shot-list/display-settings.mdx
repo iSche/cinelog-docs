@@ -1,6 +1,6 @@
 ---
 title: Configurações de exibição
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Tamanho das linhas, layout das colunas, visibilidade e ordem das colunas, colunas personalizadas, formato de numeração dos planos, proporção do PreVis, largura do painel do roteiro, formato de data e cores das linhas de cena: tudo o que controla a aparência da decupagem na tela."
 ---
 
@@ -8,18 +8,22 @@ Display Settings (configurações de exibição) controla a aparência da decupa
 
 ## Abrir Display Settings
 
-No desktop e no tablet, clique em **Display** (exibição) na ponta direita da barra da decupagem, ou pressione `Shift + D`. Isso abre um painel com três grupos lado a lado: as configurações gerais, **PreVis Aspect Ratio** (proporção do PreVis) e **Column Visibility** (visibilidade das colunas). Clique fora dele, pressione `Esc` ou pressione `Shift + D` de novo para fechá-lo.
+No desktop e no tablet, clique em **Display** (exibição) na ponta direita da barra da decupagem, ou pressione `Shift + D`. Isso abre um painel com dois grupos, **This List** (esta lista) acima de **Across the Project** (em todo o projeto), e **Column Visibility** (visibilidade das colunas) ao lado deles. Em uma janela estreita, eles ficam empilhados. Clique fora dele, pressione `Esc` ou pressione `Shift + D` de novo para fechá-lo.
 
-![O painel Display da Shot List, com as configurações gerais, PreVis Aspect Ratio e Column Visibility lado a lado.](../../../_images/shot-list-display.jpg)
+![O painel Display da Shot List, com This List acima de Across the Project e Column Visibility ao lado deles.](../../../_images/shot-list-display.jpg)
 
 No celular, toque no ícone de Display Settings (os controles deslizantes) na barra do app. Um sheet **Display** abre com as configurações que fazem sentido em um celular. Veja [No celular](#no-celular) abaixo.
 
 Display Settings aparece para quem pode editar a decupagem. Veja [Funções e acesso](/pt/guides/roles-and-access).
 
-## Tamanho das linhas e layout das colunas
+## Esta lista
 
-- **Size** (tamanho) define a altura das linhas, de 30 a 200 px.
+Estas configurações mudam apenas a decupagem:
+
+- **Row Size** (tamanho das linhas) define a altura das linhas, de 30 a 200 px.
 - **Columns Layout** (layout das colunas) escolhe entre **Fit**, que encaixa as colunas na janela, e **Scroll**, que mantém cada coluna em sua largura e deixa você rolar para os lados para ver mais. `Shift + L` alterna entre os dois sem abrir Display Settings.
+- **Script Width** (largura do roteiro): quanto da janela o painel do roteiro ocupa quando está aberto, de 30% a 50%. O painel abre com **Script** na barra da visualização Linear ou com `Shift + S`.
+- **Script Auto-scroll** (rolagem automática do roteiro): se o painel do roteiro acompanha você conforme você percorre a lista.
 
 `Shift + M` alterna as linhas entre compactas e expandidas. Não há botão para isso no painel.
 
@@ -41,7 +45,15 @@ As colunas personalizadas guardam texto livre. Depois de adicionada, a coluna ap
 
 Para excluir uma coluna personalizada, pressione e segure a linha dela em Column Visibility e confirme **Delete Column?** (excluir coluna?).
 
-## Formato de numeração dos planos
+## Em todo o projeto
+
+As configurações deste grupo são compartilhadas: o Storyboard, o Roteiro AV e as exportações também as usam.
+
+### Proporção do PreVis
+
+**PreVis Aspect Ratio** (proporção do PreVis) define o formato do quadro da coluna PreVis: **Flexible** (flexível), ou uma das proporções fixas, como `16:9`.
+
+### Formato de numeração dos planos
 
 Há três formatos em **Shot Numbers** (números dos planos), cada um mostrado com um exemplo:
 
@@ -51,23 +63,13 @@ Há três formatos em **Shot Numbers** (números dos planos), cada um mostrado c
 
 São os mesmos três formatos que as configurações de exibição do Roteiro AV e do Storyboard oferecem, com os mesmos nomes. O formato é uma preferência de exibição: ele muda como os números são mostrados sem alterar os planos em si, então você pode trocar de formato à vontade e voltar a qualquer momento.
 
-## Proporção do PreVis
+### Formato de data
 
-**PreVis Aspect Ratio** define o formato do quadro da coluna PreVis: **Flexible** (flexível), ou uma das proporções fixas, como `16:9`. O Storyboard e o Roteiro AV usam a mesma configuração.
+**Date Format** (formato de data) é `M/D/Y`, `D/M/Y` ou `Y-M-D`. Esta vale para o app inteiro: a mesma configuração aparece nos menus Display de todo o CineLog, e mudá-la em um lugar a muda em todos, inclusive nos PDFs exportados que imprimem datas.
 
-## Painel do roteiro, rolagem automática e datas
+### Cor das linhas de cena
 
-Mais três linhas ficam no painel:
-
-- **Script Width** (largura do roteiro): quanto da janela o painel do roteiro ocupa quando está aberto, de 30% a 50%. O painel abre com **Script** na barra da visualização Linear ou com `Shift + S`.
-- **Script Auto-scroll** (rolagem automática do roteiro): se o painel do roteiro acompanha você conforme você percorre a lista.
-- **Date Format** (formato de data): `M/D/Y`, `D/M/Y` ou `Y-M-D`. Esta vale para o app inteiro: a mesma configuração aparece nos menus Display de todo o CineLog, e mudá-la em um lugar a muda em todos, inclusive nos PDFs exportados que imprimem datas.
-
-## Cores das linhas
-
-**Scene Rows** (linhas de cena), em **Row Colors** (cores das linhas), define a cor com que a decupagem pinta os cabeçalhos de cena. Uma cena que tem sua própria cor, definida na lista, mantém essa cor.
-
-### Intensidades de cor
+**Scene Rows Color** (cor das linhas de cena) define a cor com que a decupagem pinta os cabeçalhos de cena. Uma cena que tem sua própria cor, definida na lista, mantém essa cor.
 
 Cada cor do seletor vem em três intensidades, empilhadas em uma coluna: uma viva em cima, a base no meio, uma suave embaixo. Tocar descendo por uma coluna dá a mesma cor com menos intensidade, então uma linha que você quer que grite e uma que você quer que sussurre podem ter a mesma cor em vez de duas cores diferentes.
 
@@ -75,7 +77,7 @@ São doze colunas, uma por matiz. O neutro Charcoal que você vê no Cronograma 
 
 ## No celular
 
-O sheet **Display** do celular tem **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format**, **Row Colors** e **Column Visibility**. A linha de cada coluna personalizada diz "Custom Column - Long press to delete" (coluna personalizada, pressione e segure para excluir), e pressionar e segurar a exclui depois que você confirma. Tamanho das linhas, layout das colunas e painel do roteiro são configurações de desktop e tablet, e novas colunas personalizadas são adicionadas pelo painel do desktop ou do tablet.
+O sheet **Display** do celular tem **PreVis Aspect Ratio**, **Shot Numbers**, **Date Format** e **Scene Rows Color** em **Across the Project**, e depois **Column Visibility**. A linha de cada coluna personalizada diz "Custom Column - Long press to delete" (coluna personalizada, pressione e segure para excluir), e pressionar e segurar a exclui depois que você confirma. Tamanho das linhas, layout das colunas e painel do roteiro são configurações de desktop e tablet, e novas colunas personalizadas são adicionadas pelo painel do desktop ou do tablet.
 
 ## Sincronização entre dispositivos
 

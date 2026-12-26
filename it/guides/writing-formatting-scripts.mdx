@@ -1,7 +1,7 @@
 ---
 title: Scrittura e formattazione sceneggiature
-lastUpdated: 2026-12-08
-description: "Scrivi su vere pagine US Letter con formattazione Fountain in tempo reale: la pagina del titolo, come il tasto Invio ti sposta tra gli elementi, i tasti degli elementi, grassetto, corsivo e sottolineato, la ricerca nel testo, Undo, le interruzioni di pagina con (MORE) e (CONT'D), zoom, statistiche ed esportazione."
+lastUpdated: 2026-12-26
+description: "Scrivi su vere pagine US Letter con formattazione Fountain in tempo reale: la pagina del titolo, come il tasto Invio ti sposta tra gli elementi, i tasti degli elementi, grassetto, corsivo e sottolineato, la ricerca nel testo, Go to Scene, Undo, le interruzioni di pagina con (MORE) e (CONT'D), zoom, statistiche ed esportazione."
 ---
 
 Questa guida presuppone [Le basi](/it/guides/introduction). L'importazione ha ormai una sua schermata di revisione e una sua guida: [Importare sceneggiature](/it/guides/importing-scripts). Blocco e revisioni si trovano in [Blocco e revisioni](/it/guides/script-lock-and-revisions).
@@ -25,9 +25,12 @@ CineLog usa internamente le convenzioni **Fountain**, ma non devi conoscere Foun
 Il tasto Invio fa gran parte degli spostamenti tra gli elementi:
 
 - Dopo un'intestazione di scena, Invio ti dà azione.
-- Dopo un nome di personaggio, Invio ti dà dialogo.
+- Dopo un'azione, Invio ti dà altra azione.
+- Dopo un nome di personaggio o una parentetica, Invio ti dà dialogo.
 - Dopo un dialogo, Invio ti dà **altro dialogo**, così una battuta cresce paragrafo per paragrafo. Per chiudere la battuta, premi di nuovo Invio sulla riga vuota, e quella diventa azione sul posto. Quindi per uscire da una battuta si preme Invio, Invio.
 - Dopo una transizione, Invio ti dà un'intestazione di scena.
+- Dopo un verso, Invio ti dà un altro verso. Dopo un testo centrato, ti dà azione.
+- A metà di un elemento, Invio lo divide in due ed entrambe le metà mantengono il loro tipo.
 - `Shift + Return` spezza una riga all'interno dello stesso elemento.
 
 ### Elementi Fountain
@@ -47,7 +50,7 @@ Non ancora supportati nell'editor: dialogo doppio (`^`), boneyard (`/* */`), sez
 
 ### Impostare tu l'elemento
 
-Quando il rilevamento sbaglia, imposta tu il tipo di elemento. Su computer o tablet, a sinistra della pagina c'è una colonna di pulsanti. Metti il cursore sulla riga e clicca **Scene Heading** (intestazione di scena), **Action** (azione), **Character** (personaggio), **Parenthetical** (parentetica), **Dialogue** (dialogo), **Transition** (transizione), **Lyrics** (versi) o **Centered** (centrato). In una finestra stretta i pulsanti usano nomi più corti.
+Quando il rilevamento sbaglia, imposta tu il tipo di elemento. Su computer o tablet, a sinistra della pagina c'è una colonna di pulsanti. Metti il cursore sulla riga e clicca **Scene Heading** (intestazione di scena), **Action** (azione), **Character** (personaggio), **Parenthetical** (parentetica), **Dialogue** (dialogo), **Transition** (transizione), **Lyrics** (versi) o **Centered** (centrato). In una finestra stretta i pulsanti usano nomi più corti, e in una stretta quanto un telefono sono nascosti.
 
 Ogni pulsante ha un tasto, da premere tenendo `Cmd / Ctrl`, numerato nell'ordine in cui i pulsanti scendono lungo la colonna, che è l'ordine in cui scorre una sceneggiatura:
 
@@ -78,13 +81,17 @@ Premi `Cmd / Ctrl + F` e sopra la pagina si apre una barra di ricerca. Scrivi un
 
 La ricerca ignora maiuscole e minuscole, accenti, punteggiatura e i segni Fountain di grassetto e corsivo, quindi non devi scrivere una riga in modo esatto. Salta la pagina del titolo e le scene omesse. Trovi più dettagli nella pagina [Editor di Sceneggiatura](/it/scripteditor#cercare-nel-testo).
 
+## Andare a una scena
+
+Premi `Cmd / Ctrl + J` per aprire **Go to Scene** (vai alla scena). Scrivi un numero di scena o alcune parole di un'intestazione, poi premi `Enter` o clicca una scena nell'elenco, e il cursore salta alla sua intestazione. Non c'è un pulsante per farlo, solo il tasto e l'elenco [Keyboard Shortcuts](/it/guides/keyboard-shortcuts). Trovi più dettagli nella pagina [Editor di Sceneggiatura](/it/scripteditor#andare-a-una-scena).
+
 ## Undo e Redo
 
 **Undo** (annulla) e **Redo** (ripeti) sono i primi due pulsanti all'estremità sinistra della barra del menu in alto, e `Cmd / Ctrl + Z` e `Cmd / Ctrl + Shift + Z` fanno la stessa cosa. Tieni premuto il tasto e continua un passo dopo l'altro. Una modifica fatta nell'Editor di Sceneggiatura si può annullare anche più tardi da Updates (aggiornamenti). Vedi [Annulla e Aggiornamenti](/it/undo).
 
 ## Come si spezzano le pagine
 
-Una pagina contiene 54 righe, il conteggio standard del settore. Quando un paragrafo non ci sta, si divide all'ultima frase che ci sta e il resto continua sulla pagina successiva, invece di far saltare l'intero paragrafo alla pagina dopo. Una battuta che prosegue oltre l'interruzione stampa **(MORE)** in fondo e ripete il nome del personaggio con **(CONT'D)** in cima, e CineLog tiene almeno due righe su ciascun lato di una divisione, così non resta mai una riga isolata.
+Una pagina contiene 54 righe, il conteggio standard del settore. Quando un paragrafo di azione o di dialogo non ci sta, riempie la pagina e il resto continua sulla pagina successiva, invece di far saltare l'intero paragrafo alla pagina dopo. Se nell'ultima riga che ci sta finisce una frase, la divisione cade lì. Altrimenti cade alla fine di quella riga, a metà frase. Ogni altro elemento passa intero alla pagina successiva. Una battuta che prosegue oltre l'interruzione stampa **(MORE)** in fondo e ripete il nome del personaggio con **(CONT'D)** in cima, e CineLog tiene almeno due righe su ciascun lato di una divisione, così non resta mai una riga isolata.
 
 L'editor, il contatore di pagine e il PDF esportato usano tutti questo unico layout, quindi non possono essere in disaccordo.
 
@@ -94,7 +101,7 @@ Il gruppo dello zoom sta al centro della barra del menu in alto: meno, la percen
 
 ## Statistiche
 
-La barra laterale delle statistiche tiene i totali aggiornati mentre scrivi: il conteggio pagine in ottavi di sceneggiatura (come 12 3/8), scene, righe, parole e caratteri. Seleziona del testo e compaiono altre due righe, con il conteggio caratteri della selezione e la sua dimensione in ottavi di pagina. È il modo più rapido per rispondere a "quanto è lunga questa scena", perché l'ottavo di pagina è l'unità in cui parla il piano di lavorazione.
+In una finestra larga, la barra laterale delle statistiche tiene i totali aggiornati mentre scrivi: il conteggio pagine in ottavi di sceneggiatura (come 12 3/8), scene, righe, parole e caratteri. Seleziona del testo e compaiono altre due righe, con il conteggio caratteri della selezione e la sua dimensione in ottavi di pagina. È il modo più rapido per rispondere a "quanto è lunga questa scena", perché l'ottavo di pagina è l'unità in cui parla il piano di lavorazione.
 
 ## Scrivere su telefono
 
@@ -105,7 +112,7 @@ L'editor su telefono è un editor completo, non un visualizzatore. La sceneggiat
 Clicca **Export** (esporta) verso l'estremità sinistra della barra del menu in alto, dopo Undo e Redo. Si apre la finestra di dialogo **Export Script**. Scegli un **Format** (formato):
 
 - **PDF Document (.pdf)**: impaginato e formattato secondo lo standard del settore, con le interruzioni esattamente dove le mette l'editor.
-- **Fountain Script (.fountain)**: markup in testo semplice per la massima compatibilità.
+- **Fountain Script (.fountain)**: markup in testo semplice per la massima compatibilità. Gli elementi che hai forzato mantengono i loro segni. In una sceneggiatura con i numeri di scena bloccati, ogni intestazione porta il suo numero, come `INT. KITCHEN - DAY #12A#`, e una scena omessa viene scritta come `.OMITTED #12#`.
 - Il formato `.fdx`, per portare la sceneggiatura in altri software di scrittura e di produzione cinematografica.
 - **Plain Text (.txt)**: una semplice copia di lettura.
 - **JSON Data (.json)**: dati strutturati per integrazioni e strumenti personalizzati.

@@ -1,7 +1,7 @@
 ---
 title: Ordens do Dia
-lastUpdated: 2026-12-08
-description: "Gere e gerencie ordens do dia para elenco e equipe com cronograma, elenco preenchido automaticamente, detalhes de locação, envio por e-mail e confirmações."
+lastUpdated: 2026-12-26
+description: "Gere e gerencie ordens do dia para elenco e equipe com cronograma, elenco preenchido automaticamente, detalhes de locação, envio por e-mail na hora ou mais tarde, e confirmações."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -27,7 +27,7 @@ Para o passo a passo completo, veja o [guia de Ordens do Dia](/pt/guides/generat
 </Card>
 
 <Card title="Enviar e confirmar">
-  Envie a ordem do dia por e-mail para as pessoas que estão nela. Antes de enviar, o diálogo mostra quem pode receber e-mail e quem ainda não tem endereço. Cada pessoa confirma abrindo o próprio link, e **Confirmations** (confirmações) mostra quem já confirmou.
+  Envie a ordem do dia por e-mail para as pessoas que estão nela. Antes de enviar, o diálogo mostra quem pode receber e-mail e quem ainda não tem endereço. Envie na hora, ou escolha um horário com **Send Later** (enviar mais tarde). Cada pessoa confirma abrindo o próprio link, e **Confirmations** (confirmações) mostra quem já confirmou.
 </Card>
 
 <Card title="Desfazer e refazer">
@@ -35,7 +35,7 @@ Para o passo a passo completo, veja o [guia de Ordens do Dia](/pt/guides/generat
 </Card>
 
 <Card title="No seu celular">
-  As ações do dia ficam na barra superior: Undo, Redo, Export e Display Settings, com Send e Confirmations no menu ⋯. Dê um toque duplo em um bloco para editá-lo em um sheet que termina em **Cancel** (cancelar) e **Save** (salvar), e use o botão flutuante do dia para pular para outro dia.
+  As ações do dia ficam na barra superior: Undo, Redo, Export e Display Settings, com Send e Confirmations no menu ⋯. Enquanto um envio está agendado, uma etiqueta abaixo da barra diz para quando. Dê um toque duplo em um bloco para editá-lo em um sheet que termina em **Cancel** (cancelar) e **Save** (salvar), e use o botão flutuante do dia para pular para outro dia.
 </Card>
 </CardGrid>
 
@@ -66,14 +66,14 @@ Abra as seções Talent ou Crew para reduzir a lista a exatamente quem é necess
 
 **Exportação em PDF e envio por e-mail**
 
-Clique em **Export** (exportar) para um PDF com o logo da sua produtora, ou em **Send** (enviar) para mandar a folha por e-mail. O diálogo Send marca todo mundo que tem uma hora de apresentação e um e-mail, sinaliza quem está sem e-mail e deixa você adicionar uma mensagem antes de **Send to N**.
+Clique em **Export** (exportar) para um PDF com o logo da sua produtora, ou em **Send** (enviar) para mandar a folha por e-mail. O diálogo Send marca todo mundo que tem uma hora de apresentação e um e-mail, sinaliza quem está sem e-mail e deixa você adicionar uma mensagem antes de **Send to N**. **Send Later** define, em vez disso, uma data e uma hora, no relógio da locação de filmagem, e a folha sai como estiver naquele momento. Veja [Enviar mais tarde](/pt/guides/generating-call-sheets#enviar-mais-tarde).
 
 </li>
 
 </ol>
 </Steps>
 
-No plano gratuito, um projeto pode enviar ordens do dia três vezes e ter ordens do dia para até cinco dias. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
+No plano gratuito, um projeto pode enviar ordens do dia três vezes e ter ordens do dia para até cinco dias. O envio agendado faz parte dos planos pagos. Veja [O que o plano gratuito inclui](/pt/guides/free-plan).
 
 ## Ecossistema de dados integrado
 
@@ -82,7 +82,7 @@ O cronograma das Ordens do Dia fica em sincronia com a sua visualização Produ�
 </Aside>
 
 <Aside type="tip" title="De onde vêm os dados">
--   **Elenco e Equipe**: os nomes do elenco, as funções da equipe e os dados de contato vêm de Elenco e Equipe do seu projeto. Uma folha nova preenche sua seção Talent com o elenco das cenas agendadas para aquele dia, em ordem de número de elenco, a ponta final do processo que começa quando você marca o elenco na [Análise Técnica do Roteiro](/pt/breakdown). A equipe recorrente segue do dia anterior com suas horas de apresentação.
+-   **Elenco e Equipe**: os nomes do elenco, as funções da equipe e os dados de contato vêm de Elenco e Equipe do seu projeto. Uma folha nova preenche sua seção Talent com o elenco das cenas agendadas para aquele dia, em ordem de número de elenco, a ponta final do processo que começa quando você marca o elenco na [Análise Técnica do Roteiro](/pt/breakdown). A equipe recorrente segue das suas ordens do dia anteriores com suas horas de apresentação.
 -   **Avisos do cronograma**: um horário de início que se sobrepõe à linha anterior fica vermelho, e uma estimativa de duração zero fica amarela. Uma estimativa vermelha mostra quanto os planos da cena somam quando isso é mais tempo do que o cronograma deixa antes do próximo horário de início fixado.
 -   **Confirmações**: quem recebe um e-mail de ordem do dia ganha seu próprio link de confirmação. Abri-lo registra a confirmação, sem precisar de conta e sem nada para tocar.
 </Aside>

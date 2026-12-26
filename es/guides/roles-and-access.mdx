@@ -1,6 +1,6 @@
 ---
 title: Roles y acceso
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Quién puede abrir un proyecto y qué puede cambiar: acceso a la app por persona, la cuadrícula de View y Edit por rol, lo que ve un miembro con solo lectura, Change Role, la página Workspace Access y cómo se cuentan las licencias."
 ---
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -91,13 +91,13 @@ La plaza conserva a la persona que está en ella, su número de elenco y su vín
 
 ## Workspace Access
 
-El propietario del espacio de trabajo tiene una página que lista a todas las personas con acceso a la app, en todos los proyectos del espacio de trabajo. Ábrela desde **More** → **Workspace Access**, o con **Access** en la barra de Cast & Crew. En un teléfono está en el panel More, y **Access** es un icono en la barra de la app de Cast & Crew. Quien no es el propietario del espacio de trabajo lee allí "Only the workspace owner can manage access".
+El propietario del espacio de trabajo tiene una página que lista a todas las personas con acceso a la app, en todos los proyectos del espacio de trabajo. Ábrela desde **More** (más) → **Settings** (ajustes) → **Workspace Access**, o con **Access** en la barra de Cast & Crew. En un teléfono, **Access** es un icono en la barra de la app de Cast & Crew. Quien no es el propietario del espacio de trabajo lee allí "Only the workspace owner can manage access".
 
 La parte superior de la página cuenta las licencias en uso, por ejemplo "2 of 2 seats used", con la regla debajo: "One person takes one seat, in any number of projects. The owner takes none." Cuando todas las licencias están ocupadas, aparece **Upgrade** (mejorar el plan).
 
 Debajo, cada proyecto en el que alguien tiene acceso tiene una sección, con el proyecto abierto primero. Cada persona muestra su correo, sus roles y una línea de estado. Alguien que trabaja en varios proyectos lleva "Same seat in" y el otro proyecto, porque sigue ocupando una sola licencia. Los proyectos en los que nadie tiene acceso se omiten.
 
-Cada persona tiene un interruptor por proyecto. Desactivarlo le quita el acceso en ese proyecto, para todos sus roles allí a la vez, y libera su licencia si no tiene ninguna en otro sitio. La fila se queda en la página, atenuada y marcada "Access removed", hasta que sales, para que puedas volver a activarla. Volver a activar a una persona que ya había aceptado le da acceso otra vez sin un nuevo correo de invitación.
+Cada persona tiene un interruptor por proyecto. Desactivarlo le quita el acceso en ese proyecto, para todos sus roles allí a la vez, y libera su licencia si no tiene ninguna en otro sitio. La fila se queda en la página, atenuada y marcada "Access removed", hasta que sales, para que puedas volver a activarla. Si la persona todavía tiene acceso en otro proyecto, la línea añade "Still holds a seat in" y ese proyecto. Volver a activar a una persona que ya había aceptado le da acceso otra vez sin un nuevo correo de invitación.
 
 ### Cómo se cuentan las licencias
 

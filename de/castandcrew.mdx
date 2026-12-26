@@ -1,6 +1,6 @@
 ---
 title: "Cast & Crew"
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Verwalte das Team deiner Filmproduktion mit Rollen, Abteilungen, eigenen Rollen, Cast-Nummern, Figuren-Verknüpfungen, Workspace-Kontakten und Ansichts- und Bearbeitungszugriff pro Rolle. Direkt mit den Dispositionen verbunden."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
@@ -46,7 +46,7 @@ Richte deine Rollen und Kontakte einmal ein, und der Rest von CineLog nutzt sie:
 
 Du brauchst keinen einzigen Kontakt in deinem Rolodex, um mit der Besetzung zu beginnen. Füge branchenübliche Rollen hinzu (z. B. "Key Grip"), um einen **Vacant Slot** anzulegen. Sobald du jemanden engagierst, klicke auf den Slot und weise einen bestehenden oder neuen Kontakt zu. Die zugewiesene Rolle wird dann für künftige Projekte an diesem Kontakt gemerkt.
 
-Steht die Rolle, die du brauchst, nicht in der Liste, tippe sie ins Rollensuchfeld und wähle **Create "Unit Medic" as a custom role** (Mit deinem eigenen Namen in den Anführungszeichen). Eigene Rollen gehören zu deinem Workspace, jedes Projekt darin kann sie also nutzen, und sie sammeln sich in einer eigenen Abteilung **Custom** am Ende des Boards. Die Einzelheiten stehen in [Cast & Crew verwalten](/de/guides/managing-cast-crew).
+Steht die Rolle, die du brauchst, nicht in der Liste, tippe sie ins Rollensuchfeld und wähle **Create "Unit Medic"** (Mit deinem eigenen Namen in den Anführungszeichen). Eigene Rollen gehören zu deinem Workspace, jedes Projekt darin kann sie also nutzen. Du wählst die Crew-Abteilung, in die eine neue kommt. **Other** (Sonstige) am Ende des Boards ist der Standard. Die Einzelheiten stehen in [Cast & Crew verwalten](/de/guides/managing-cast-crew).
 
 Fügst du einen Kontakt mit einer E-Mail-Adresse hinzu, die dein Workspace schon hat, bietet CineLog den bestehenden Kontakt an, statt einen zweiten anzulegen.
 
@@ -70,6 +70,15 @@ Talent-Slots tragen eine **Cast-Nummer**, die Nummer, die die Disposition und de
 **Zwei Ansichten der Kontakte**
 
 Die Ansicht **Cast & Crew** zeigt deine Abteilungen als Spalten von Rollen-Slots, gruppiert, wie Produktionen sie gruppieren (z. B. Grip & Electric → Grip → Key Grip). **Display** schaltet ihr **Layout** zwischen **Horizontal** (Spalten) und **Vertical** (einer Tabelle) um. Auf dem Smartphone laufen die Abteilungen in einer Liste nach unten, und das Menü **⋯** jeder Karte enthält **Change Role** und **Remove Role** (Rolle entfernen). Die Ansicht **Contacts** ist eine flache Liste deiner Kontakte über deinen ganzen Workspace. Auf Computer oder Tablet sitzt sie in der Seitenleiste unter Cast & Crew. Auf dem Smartphone wechselst du mit dem Umschalter **Cast & Crew** | **Contacts** am unteren Bildschirmrand.
+
+**Undo** (Rückgängig) und **Redo** (Wiederholen) sind die ersten beiden Buttons in der Leiste von Cast & Crew. Was sie abdecken, steht in [Rückgängig, Wiederholen und Updates](/de/undo).
+
+</li>
+<li>
+
+**Exportieren**
+
+Auf Computer oder Tablet speichert **Export** in der Leiste von Cast & Crew die Teamliste des Projekts als PDF oder CSV, mit den Spalten, die du anhakst. In Contacts speichert **Export CSV** (CSV exportieren) dein ganzes Adressbuch, und **Import CSV** (CSV importieren) fügt Personen aus einer Tabelle hinzu. Siehe [Exportieren & Importieren](/de/guides/managing-cast-crew#4-exportieren--importieren).
 
 </li>
 <li>

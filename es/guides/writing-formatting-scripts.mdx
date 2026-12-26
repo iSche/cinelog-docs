@@ -1,7 +1,7 @@
 ---
 title: Escritura y formato de guiones
-lastUpdated: 2026-12-08
-description: "Escribe sobre páginas reales US Letter con formato Fountain en vivo: la portada, cómo la tecla Return te mueve entre elementos, las teclas de elemento, negrita, cursiva y subrayado, la búsqueda de texto, Deshacer, los saltos de página con (MORE) y (CONT'D), el zoom, las analíticas y la exportación."
+lastUpdated: 2026-12-26
+description: "Escribe sobre páginas reales US Letter con formato Fountain en vivo: la portada, cómo la tecla Return te mueve entre elementos, las teclas de elemento, negrita, cursiva y subrayado, la búsqueda de texto, Go to Scene, Deshacer, los saltos de página con (MORE) y (CONT'D), el zoom, las analíticas y la exportación."
 ---
 
 Esta guía da por supuesto [Conceptos básicos](/es/guides/introduction). La importación tiene ya su propia pantalla de revisión y su propia guía: [Importar guiones](/es/guides/importing-scripts). El bloqueo y las revisiones están en [Bloqueo y revisiones](/es/guides/script-lock-and-revisions).
@@ -25,9 +25,12 @@ CineLog usa las convenciones de **Fountain** por debajo, pero no necesitas saber
 La tecla Return se ocupa de casi todo el movimiento entre elementos:
 
 - Después de un encabezado de escena, Return te da acción.
-- Después de un nombre de personaje, Return te da diálogo.
+- Después de acción, Return te da más acción.
+- Después de un nombre de personaje o de una acotación, Return te da diálogo.
 - Después de diálogo, Return te da **más diálogo**, así que una intervención crece párrafo a párrafo. Para terminar la intervención, pulsa Return otra vez sobre la línea vacía y esa línea se convierte en acción ahí mismo. Así que la salida de una intervención es Return, Return.
 - Después de una transición, Return te da un encabezado de escena.
+- Después de una letra de canción, Return te da otra letra de canción. Después de un texto centrado, te da acción.
+- En medio de un elemento, Return lo parte en dos y las dos mitades conservan su tipo.
 - `Shift + Return` parte una línea dentro del mismo elemento.
 
 ### Elementos de Fountain
@@ -47,7 +50,7 @@ Todavía no compatibles con el editor: el diálogo dual (`^`), los boneyards (`/
 
 ### Fijar el elemento a mano
 
-Cuando la detección se equivoca, fija tú el tipo de elemento. En un ordenador o una tablet, hay una columna de botones a la izquierda de la página. Pon el cursor en la línea y haz clic en **Scene Heading** (encabezado de escena), **Action** (acción), **Character** (personaje), **Parenthetical** (acotación), **Dialogue** (diálogo), **Transition** (transición), **Lyrics** (letra de canción) o **Centered** (centrado). En una ventana estrecha los botones usan nombres más cortos.
+Cuando la detección se equivoca, fija tú el tipo de elemento. En un ordenador o una tablet, hay una columna de botones a la izquierda de la página. Pon el cursor en la línea y haz clic en **Scene Heading** (encabezado de escena), **Action** (acción), **Character** (personaje), **Parenthetical** (acotación), **Dialogue** (diálogo), **Transition** (transición), **Lyrics** (letra de canción) o **Centered** (centrado). En una ventana estrecha los botones usan nombres más cortos, y en una tan estrecha como un teléfono se ocultan.
 
 Cada botón tiene una tecla, con `Cmd / Ctrl` pulsado, numerada en el orden en que los botones bajan por la columna, que es el orden en que avanza un guion:
 
@@ -78,13 +81,17 @@ Pulsa `Cmd / Ctrl + F` y se abre una barra de búsqueda sobre la página. Escrib
 
 La búsqueda ignora mayúsculas, acentos, puntuación y las marcas de negrita y cursiva de Fountain, así que no necesitas escribir una línea con exactitud. Se salta la portada y las escenas omitidas. Hay más detalle en la página del [Editor de Guion](/es/scripteditor#buscar-texto).
 
+## Ir a una escena
+
+Pulsa `Cmd / Ctrl + J` para abrir **Go to Scene** (ir a la escena). Escribe un número de escena o unas palabras de un encabezado, luego pulsa `Enter` o haz clic en una escena de la lista, y el cursor salta a su encabezado. No tiene botón, solo la tecla y la lista [Keyboard Shortcuts](/es/guides/keyboard-shortcuts). Hay más detalle en la página del [Editor de Guion](/es/scripteditor#ir-a-una-escena).
+
 ## Deshacer y Rehacer
 
 **Undo** (deshacer) y **Redo** (rehacer) son los dos primeros botones del extremo izquierdo de la barra de menú superior, y `Cmd / Ctrl + Z` y `Cmd / Ctrl + Shift + Z` hacen lo mismo. Mantén la tecla pulsada y sigue avanzando paso a paso. Un cambio hecho en el Editor de Guion también se puede revertir más tarde desde Updates (actualizaciones). Consulta [Deshacer y Actualizaciones](/es/undo).
 
 ## Cómo se cortan las páginas
 
-Una página tiene 54 líneas, la cuenta estándar de la industria. Cuando un párrafo no cabe, se parte en la última frase que cabe y el resto continúa en la página siguiente, en lugar de que el párrafo entero salte a la página siguiente. Una intervención que continúa al otro lado del salto imprime **(MORE)** abajo y repite el nombre del personaje con **(CONT'D)** arriba, y CineLog mantiene al menos dos líneas a cada lado de un corte para que nunca te quede una línea suelta.
+Una página tiene 54 líneas, la cuenta estándar de la industria. Cuando un párrafo de acción o de diálogo no cabe, llena la página y el resto continúa en la siguiente, en lugar de que el párrafo entero salte a la página siguiente. Si una frase termina en la última línea que cabe, el corte cae ahí. Si no, cae al final de esa línea, a mitad de frase. Todos los demás elementos pasan enteros a la página siguiente. Una intervención que continúa al otro lado del salto imprime **(MORE)** abajo y repite el nombre del personaje con **(CONT'D)** arriba, y CineLog mantiene al menos dos líneas a cada lado de un corte para que nunca te quede una línea suelta.
 
 El editor, el contador de páginas y el PDF exportado funcionan con esta única maquetación, así que no pueden discrepar.
 
@@ -94,7 +101,7 @@ El grupo de zoom está en el centro de la barra de menú superior: menos, el por
 
 ## Analíticas
 
-La barra lateral de analíticas mantiene totales en vivo mientras escribes: el número de páginas en octavos de guion (como 12 3/8), escenas, líneas, palabras y caracteres. Selecciona algo de texto y aparecen dos filas más, que muestran el número de caracteres de la selección y su tamaño en octavos de página. Es la forma más rápida de responder a "cuánto dura esta escena", porque los octavos de página son la unidad que usa el plan de rodaje.
+En una ventana ancha, la barra lateral de analíticas mantiene totales en vivo mientras escribes: el número de páginas en octavos de guion (como 12 3/8), escenas, líneas, palabras y caracteres. Selecciona algo de texto y aparecen dos filas más, que muestran el número de caracteres de la selección y su tamaño en octavos de página. Es la forma más rápida de responder a "cuánto dura esta escena", porque los octavos de página son la unidad que usa el plan de rodaje.
 
 ## Escribir en un teléfono
 
@@ -105,7 +112,7 @@ El editor del teléfono es un editor completo, no un visor. El guion se redistri
 Haz clic en **Export** (exportar) cerca del extremo izquierdo de la barra de menú superior, después de Undo y Redo. Se abre el diálogo **Export Script**. Elige un **Format** (formato):
 
 - **PDF Document (.pdf)**: paginado y con formato de la industria, cortando exactamente donde corta el editor.
-- **Fountain Script (.fountain)**: marcado de texto plano para la máxima compatibilidad.
+- **Fountain Script (.fountain)**: marcado de texto plano para la máxima compatibilidad. Los elementos que forzaste conservan sus marcas. En un guion con los números de escena bloqueados, cada encabezado lleva su número, como `INT. KITCHEN - DAY #12A#`, y una escena omitida se escribe como `.OMITTED #12#`.
 - El formato `.fdx`, para llevar el guion a otro software de guion y de producción.
 - **Plain Text (.txt)**: una copia de lectura sencilla.
 - **JSON Data (.json)**: datos estructurados para integraciones y herramientas propias.

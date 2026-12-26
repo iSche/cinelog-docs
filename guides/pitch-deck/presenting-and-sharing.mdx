@@ -1,6 +1,6 @@
 ---
 title: Presenting and sharing a deck
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Show a pitch deck full screen with Present, export it as a PDF with working links, send a link that opens in any browser with comments and an access code, answer comments, and hide slides from all three."
 ---
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -48,51 +48,59 @@ There are no slide transitions. Hidden slides are skipped (see [Hiding a slide](
 6. **Save the file.** It's named after the deck. On a computer you choose where to save it, on a phone the share sheet opens, and in the browser it downloads.
 </Steps>
 
+When the slides you're exporting hold a frame from [/refs](/referenceframes), the dialog also shows a notice: the frames are for reference, research, study and education only, so share the deck privately with your crew, client or agency, never anywhere public.
+
 What's in the PDF:
 
 - One page per slide, in the deck's own shape. Text stays real text that can be selected and copied.
 - **Links work.** Linked words and linked pictures open their links from a PDF viewer, and a video is its poster with a play button that opens the video.
 - Fonts come out as on the slide, with a few exceptions the dialog warns you about before you export: colour fonts lose their colours, and scripts such as Arabic, Hebrew, the Indic scripts and Thai aren't shaped correctly in a PDF.
+- **Reference frames.** If the exported slides hold frames from /refs, the PDF ends with an extra **Reference frames** page. It says the frames belong to their rights holders and aren't to be published or redistributed, then credits each one: the slide it's on, the title and year, the director and the cinematographer, as far as /refs has them.
 
 If a picture couldn't be loaded, it's left as a grey box and a message after the export tells you how many.
 
 ## Sharing a link
 
-A shared link opens the deck in any browser. The people you send it to don't need a CineLog account.
+A shared link opens the deck in any browser. The people you send it to need the link and its code, but not a CineLog account.
 
-![The Share Deck dialog with the deck's link, Allow Comments, Require a Code and Revoke Link.](../../_images/deck-share.jpg)
+![The Share Deck dialog with the deck's link and Copy Link, its code and Copy Code, Allow Comments and Revoke Link.](../../_images/deck-share.jpg)
 
 <Steps>
 1. **Press Share.** It's the share icon on the bar, after Export (on a phone, **⋯**, then **Share**). The **Share Deck** dialog opens.
 2. **Press Create Link.** The link appears with **Copy Link** beside it. On iPhone, iPad and Android there's also a share button for your messaging apps.
 3. **Decide on comments.** **Allow Comments** starts on. With it on, people with the link can read the deck's comments, your team's included, and add their own. Turn it off for a link that only shows the slides.
-4. **Decide on a code.** Turn on **Require a Code** and the link asks for a short code before it opens the deck. **Copy Code** copies it.
+4. **Copy the code.** Every link has a short code, shown under **Code**, and asks for it before it opens the deck. **Copy Code** copies it.
 5. **Send the link.** Send the code separately, in another message or another app, so the link alone isn't enough.
 6. **Press Done.** Every change saves as you make it.
 </Steps>
 
-Changing Allow Comments or Require a Code later keeps the same link, so a link you've already sent keeps working with the new settings. The dialog also shows how often the link has been opened ("Opened 4 times", with the last date), or "Not opened yet".
+Changing Allow Comments later keeps the same link and code, so a link you've already sent keeps working with the new setting. The dialog also shows how often the link has been opened ("Opened 4 times", with the last date), or "Not opened yet".
 
-**The code** changes 24 hours after it's first used. A browser remembers a code it has accepted for about an hour, so reloading the page doesn't ask again. When someone needs the new code, open **Share Deck** again: the dialog shows the current one, ready to copy.
+**The code** changes 7 days after it's first used. A browser remembers a code it has accepted for about an hour, so reloading the page doesn't ask again. When someone needs the new code, open **Share Deck** again: the dialog shows the current one, ready to copy.
 
-**Revoking.** **Revoke Link** asks first, then stops the link working for everyone who has it, straight away. That can't be undone: **Create Link** afterwards makes a new link with a different address, which you'd need to send again.
+**Revoking.** **Revoke Link** asks first, then stops the link working for everyone who has it, straight away. That can't be undone: **Create Link** afterwards makes a new link with a different address and a new code, which you'd need to send again.
 
 **Edits after sharing.** The link always opens the deck as it is now. Changes you make after sending it show up the next time the page is opened or reloaded.
+
+**Frames from /refs.** When the slides on the link hold a frame from [/refs](/referenceframes), the dialog shows the same notice as Export PDF: share the deck privately, never anywhere public.
 
 Creating and changing the link needs a connection. Offline, the dialog says "Sharing needs a connection." with **Try Again**.
 
 ### What people with the link see
 
-The page shows the project's name and the deck's title at the top, with the slide count, **Present**, and **Comments** when the link allows comments. Under that are the slide with previous and next buttons, and a strip of thumbnails.
+The link opens on a code screen. It says "This is a private page." and, under that, "This deck was shared with a specific person. If the link and code were not sent to you, please do not enter the code and close this page." The people you sent it to type the code and press **Open deck**.
+
+The deck's page shows the project's name and the deck's title at the top, with the slide count, **Present**, and **Comments** when the link allows comments. Under that are the slide with previous and next buttons, and a strip of thumbnails.
 
 - **Paging through:** the buttons, the thumbnails, or the arrow keys, `Page Up`, `Page Down`, `Home` and `End`. Adding `#3` to the end of the link opens it on slide 3.
 - **Presenting:** **Present**, or `F`, shows the deck full screen with the same keys as in the app. On a phone held upright, it suggests turning the phone sideways.
 - **Videos** play right on the page when clicked. **Links** open in a new tab.
 - **Comments,** when allowed: the people with the link read the comments on each slide and on the deck as a whole, write a new comment on the slide they're looking at, and reply to any comment. They can't resolve or delete comments, and they can't start a comment on the whole deck. Your team members show by name.
+- **Reference frames,** when the slides hold frames from /refs: the code screen adds "This deck contains reference frames. Do not publish or redistribute.", and a **Reference frames** section under the deck credits each frame, as the PDF's last page does.
 
 People with the link can't change anything, and there's no download: if they need a file, send them the PDF.
 
-If the link needs a code, they first see "Enter the access code you were given to view this deck." A wrong code says "That code was not accepted. Check it and try again." An expired one says "This code has expired. Ask the sender for a new one." A revoked link says "This link is not available."
+On the code screen, a wrong code says "That code was not accepted. Check it and try again." An expired code says "This code has expired. Ask the sender for a new one." A revoked link says "This link is not available."
 
 ## Reading and answering comments
 
@@ -122,7 +130,7 @@ Hide Slide keeps a slide in the deck while leaving it out of everything you show
 
 - Press **Slide Settings** (the round button above the slide's top right corner) and turn on **Hide Slide**. The line under it reads "Left out of the shared link, Present and PDF export".
 - Right-click the slide in the slide list (press **Slides** to open it) and choose **Hide Slide**. With several slides selected, it hides them all.
-- On a phone, open **All Slides** from the slide strip, then the slide's **⋯**, then **Hide Slide**.
+- On a phone, open **All Slides** from the slide strip, then the slide's **⋯**, then **Hide Slide**. It's one slide at a time there: **Select** in All Slides offers only **Duplicate** and **Delete**.
 
 **What a hidden slide is left out of:**
 
@@ -140,7 +148,7 @@ Hide Slide keeps a slide in the deck while leaving it out of everything you show
 
 *"My viewer can't comment."* **Allow Comments** is off for the link, or the comment was on a slide you've since hidden.
 
-*"The code doesn't work any more."* It changes 24 hours after its first use. Open Share Deck and copy the current one.
+*"The code doesn't work any more."* It changes 7 days after its first use. Open Share Deck and copy the current one.
 
 *"A slide is missing from my PDF."* It's hidden. Tick **Include hidden slides**, or show the slide again.
 

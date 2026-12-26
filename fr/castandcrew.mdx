@@ -1,6 +1,6 @@
 ---
 title: "Casting et Équipe"
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Gère ton équipe de production avec rôles, départements, rôles personnalisés, numéros de casting, liens vers les personnages, contacts de l'espace de travail et accès View et Edit par rôle. S'intègre directement aux feuilles de service."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
@@ -46,7 +46,7 @@ Mets en place tes rôles et tes contacts une fois et le reste de CineLog s'en se
 
 Tu n'as pas besoin d'un seul contact dans ton carnet d'adresses pour commencer à constituer l'équipe. Ajoute des rôles standard de la profession (par exemple "Key Grip") pour créer un **Vacant Slot**. Une fois que tu as engagé quelqu'un, clique sur l'emplacement et attribue-lui un contact existant ou nouveau. Le rôle attribué est ensuite mémorisé sur ce contact pour les projets futurs.
 
-Si le rôle dont tu as besoin n'est pas dans la liste, tape-le dans le champ de recherche de rôle et choisis **Create "Unit Medic" as a custom role** (avec ton propre nom entre les guillemets). Les rôles personnalisés appartiennent à ton espace de travail, donc tous ses projets peuvent les utiliser, et ils se regroupent dans leur propre département **Custom** à la fin du tableau. Voir [Gérer casting et équipe](/fr/guides/managing-cast-crew) pour les détails.
+Si le rôle dont tu as besoin n'est pas dans la liste, tape-le dans le champ de recherche de rôle et choisis **Create "Unit Medic"** (avec ton propre nom entre les guillemets). Les rôles personnalisés appartiennent à ton espace de travail, donc tous ses projets peuvent les utiliser. Tu choisis le département d'équipe où va un nouveau rôle ; **Other** (autre), à la fin du tableau, est la valeur par défaut. Voir [Gérer casting et équipe](/fr/guides/managing-cast-crew) pour les détails.
 
 Si tu ajoutes un contact avec une adresse e-mail que ton espace de travail a déjà, CineLog propose le contact existant au lieu d'en créer un second.
 
@@ -70,6 +70,15 @@ Les emplacements Talent portent un **numéro de casting**, le numéro qu'utilise
 **Deux vues des contacts**
 
 La vue **Cast & Crew** montre tes départements sous forme de colonnes d'emplacements de rôle, groupés comme le font les productions (par exemple Grip & Electric → Grip → Key Grip). **Display** (affichage) fait passer son **Layout** (disposition) des colonnes **Horizontal** à un tableau **Vertical**. Sur téléphone, les départements se suivent dans une seule liste, et le menu **⋯** de chaque carte contient **Change Role** et **Remove Role** (retirer le rôle). La vue **Contacts** est une liste à plat de tes contacts dans tout ton espace de travail. Sur ordinateur ou tablette, elle se trouve sous Cast & Crew dans la barre latérale ; sur téléphone, bascule avec le sélecteur **Cast & Crew** | **Contacts** en bas de l'écran.
+
+**Undo** (annuler) et **Redo** (rétablir) sont les deux premiers boutons de la barre de Cast & Crew. Voir [Annuler et Mises à jour](/fr/undo) pour ce qu'ils couvrent.
+
+</li>
+<li>
+
+**Exporter**
+
+Sur ordinateur ou tablette, **Export** (exporter) dans la barre de Cast & Crew enregistre la liste d'équipe du projet en PDF ou en CSV, avec les colonnes que tu coches. Dans Contacts, **Export CSV** (exporter en CSV) enregistre tout ton carnet d'adresses, et **Import CSV** (importer un CSV) ajoute des personnes depuis un tableur. Voir [Exporter et importer](/fr/guides/managing-cast-crew#4-exporter-et-importer).
 
 </li>
 <li>

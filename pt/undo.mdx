@@ -1,6 +1,6 @@
 ---
 title: Desfazer e Atualizações
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Undo e Redo em todas as páginas de produção, o que um passo desfaz, e a página Updates, onde você pode reverter uma única alteração mais antiga, restaurá-la ou recuperar um arquivo excluído."
 ---
 import { Card, CardGrid } from '@astrojs/starlight/components';
@@ -74,9 +74,9 @@ Os passos têm o nome que a página dá às coisas, como "Move Shot 3B", "Delete
 
 Se um colaborador mudou algo depois do seu passo, Undo mantém a alteração dele e devolve o resto. Um passo que move, renumera, adiciona ou exclui linhas é a exceção: ele volta inteiro ou não volta.
 
-A maioria dos Undos acontece na hora e não diz nada, porque a mudança na tela é a resposta. Quando parte de um passo fica, uma mensagem avisa, por exemplo "Undid Move Shot 3B, except 2 fields changed later". Quando nada pode voltar, a mensagem diz "Couldn't undo Move Shot 3B because it was changed again".
+A maioria dos Undos acontece na hora e não diz nada, porque a mudança na tela é a resposta. Quando parte de um passo fica, uma mensagem avisa, por exemplo "Undid Edit Banner, except 2 fields changed later". Quando nada pode voltar, a mensagem diz "Couldn't undo Change Lens because it was changed again". Para um passo que volta inteiro ou não volta, ela conta o que ficou no caminho: "Couldn't undo Insert Scene 12 because 1 item in it was changed again".
 
-Um passo grande, ou um em que algo mudou depois, pergunta antes. O diálogo leva o nome do passo, como **Undo Move Shot 3B?**. Em **Will Change** (vai mudar) ele lista o que o Undo vai fazer, e em **Kept** (mantido) lista o que fica como está agora. Se o seu passo criou algo que outros editaram depois, uma nota **Edited Since** (editado depois) avisa, porque desfazer remove isso junto com as edições deles. Pressione **Undo** para seguir, ou **Cancel** (cancelar) para deixar tudo como está.
+Um passo grande, ou um em que algo mudou depois, pergunta antes. O diálogo leva o nome do passo, como **Undo Move Shot 3B?**. Em **Will Change** (vai mudar) ele lista o que o Undo vai fazer, e em **Kept** (mantido) lista o que fica como está agora. Se o seu passo criou algo que outros editaram depois, uma nota **Edited Since** (editado depois) avisa, porque desfazer remove isso junto com as edições deles. Pressione **Undo** para seguir, ou **Cancel** (cancelar) para deixar tudo como está. Se nada pode voltar, o diálogo diz por quê, por exemplo "Can't undo this change because 1 item in it was changed again".
 
 ### O que o Undo não cobre
 
@@ -96,7 +96,7 @@ As configurações de exibição, como o formato de hora ou as cores das tiras, 
 
 **Updates** é a primeira entrada da barra lateral. No celular fica no sheet **More** (mais). O proprietário do projeto e todos que entraram no projeto podem abri-la.
 
-Ela lista o que as pessoas fizeram no projeto, do mais novo para o mais antigo, sob títulos de dia. Cada linha mostra quem fez, o que fez e quando. Quando uma pessoa faz o mesmo tipo de alteração várias vezes seguidas, as alterações se juntam em uma linha com uma contagem ao lado da hora, como x3. Os chips **All Time** (todo o período) e **All Users** (todos os usuários) no topo restringem a lista a um intervalo de datas ou a uma pessoa.
+Ela lista o que as pessoas fizeram no projeto, do mais novo para o mais antigo, sob títulos de dia. Cada linha mostra quem fez, o que fez e quando, como uma frase curta do tipo "Moved scene 72 to day 2 (2 shots)". Uma ação costuma ser uma única linha mesmo quando mudou várias coisas pelo caminho, e o Revert (reverter) dela desfaz todas elas de uma vez. Quando uma pessoa faz o mesmo tipo de alteração várias vezes seguidas, as alterações se juntam em uma linha com uma contagem ao lado da hora, como x3, e o Revert nessa linha volta a sequência inteira. Os chips **All Time** (todo o período) e **All Users** (todos os usuários) no topo restringem a lista a um intervalo de datas ou a uma pessoa.
 
 ![A página Updates, com as mudanças do projeto sob títulos de dia, das mais novas para as mais antigas, e os chips All Time e All Users no topo.](../_images/updates.jpg)
 
@@ -121,7 +121,7 @@ Reverter volta uma única alteração de qualquer ponto do histórico do projeto
 ![O menu More aberto no fim de uma linha da página Updates, com Revert.](../_images/updates-revert.jpg)
 
 1. Abra **Updates** e encontre a alteração.
-2. Abra o botão **More** no final da linha dela e escolha **Revert** (reverter).
+2. Abra o botão **More** no final da linha dela e escolha **Revert**.
 3. O diálogo **Revert Change?** abre (no celular, como um sheet que sobe da parte de baixo). Ele mostra a alteração, depois:
    - **Will Change**: o que a reversão vai fazer, como "12 shots restored", "1 scene removed" ou "3 fields set back".
    - **Kept**: o que vai ficar como está agora porque alguém mudou ou excluiu depois, com quem fez e quando.
@@ -132,7 +132,7 @@ Reverter volta essa única alteração e nada mais. Um campo que alguém mudou d
 
 Uma mensagem confirma o resultado: "Change reverted", ou "Change reverted, except 2 fields changed later" quando parte dela foi mantida. A lista então recarrega. A linha que você reverteu ganha uma etiqueta **Reverted** abaixo dela, ou **Partly Reverted** (revertida em parte) se algo foi mantido; passe o mouse sobre a etiqueta para ver quem reverteu e quando. A reversão em si é uma nova linha no topo da lista, começando com "Reverted:".
 
-Quando tudo em uma alteração foi mudado de novo depois, não sobra nada para voltar, e o diálogo diz "Everything in this change was changed again later, so there is nothing to revert".
+Quando nada de uma alteração pode voltar, o diálogo avisa e conta o que foi mudado depois: "Can't revert this change because 2 fields in it were changed again". Se ele não consegue dizer o que foi mudado, diz "Everything in this change was changed again later, so there is nothing to revert".
 
 ### Restaurar
 

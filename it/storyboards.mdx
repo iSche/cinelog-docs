@@ -1,6 +1,6 @@
 ---
 title: Storyboard
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Strumenti di pianificazione visiva per aiutarti a mappare le scene e a visualizzare la tua idea creativa."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
@@ -25,7 +25,7 @@ La funzionalità Storyboard di CineLog è un'estensione visiva della tua Lista d
 </Card>
 
 <Card title="Presentazione personalizzabile">
-  Con le Display Settings (impostazioni di visualizzazione) personalizzi a fondo il modo in cui vengono mostrati i pannelli. In modalità Grid, regoli esplicitamente il numero di colonne (da 1 a 10). In modalità Linear, definisci la larghezza esatta del pannello. Puoi anche regolare globalmente la spaziatura tra i pannelli.
+  Con le Display Settings (impostazioni di visualizzazione) personalizzi a fondo il modo in cui vengono mostrati i pannelli. In modalità Grid, regoli esplicitamente il numero di colonne (da 1 a 10). In modalità Linear, definisci la larghezza esatta del pannello, da 200 a 800 px. Puoi anche regolare la spaziatura tra i pannelli.
 </Card>
 </CardGrid>
 
@@ -40,6 +40,8 @@ Tocca l'area immagine di un pannello vuoto. CineLog chiede da dove viene l'immag
 - **Choose from Media Library** (scegli dalla libreria media) apre la finestra di dialogo PreVis dell'inquadratura sulla scheda **Library**, con l'intera libreria del tuo workspace. Scegli immagini da qualsiasi progetto o cartella e premi **Choose**.
 - **Upload from Computer** (carica dal computer) apre il selettore del tuo dispositivo (dice Phone, Tablet o Device in base a ciò che stai usando). Le immagini vengono caricate su quell'inquadratura e compaiono in [Esplora Media](/it/mediaexplorer) del progetto.
 - **Find on /refs** (trova su /refs) cerca nella libreria di fotogrammi di film [/refs](https://therefs.org), e i fotogrammi che aggiungi diventano le immagini dell'inquadratura. Vedi [Frame di Riferimento](/it/referenceframes).
+
+Funziona anche un'immagine TIFF o BMP: CineLog la converte sul tuo dispositivo in JPEG, o in PNG se ha trasparenze, prima di caricarla. Le foto HEIC vengono convertite in JPEG allo stesso modo su iPhone, iPad, Android 9 o successivo, e in Safari.
 
 Un'immagine è un solo file nella tua libreria, quindi la stessa può stare su più inquadrature, e in altri progetti, senza un secondo caricamento.
 
@@ -59,11 +61,28 @@ La prima immagine nell'ordine di un pannello è la copertina mostrata nella vist
 
 #### Vista Lineare (Desktop/Tablet)
 
-Una timeline orizzontale. Puoi regolare lo zoom per vedere a schermo ~2 pannelli grandi o ~4 pannelli più piccoli. La vista Lineare serve a rivedere la sequenza. Il riordino con trascinamento si fa nella vista Griglia, non qui.
+Una timeline orizzontale. **Size** (dimensione) in Display imposta la larghezza di ogni pannello, così puoi riempire lo schermo con un paio di pannelli grandi o farne stare di più, più piccoli. La vista Lineare serve a rivedere la sequenza. Il riordino con trascinamento si fa nella vista Griglia, non qui.
 
 #### Vista Scena / Griglia
 
 Apre una griglia verticale (fino a 10 colonne) con le inquadrature di tutto il progetto, raggruppate per scena con marcatori tra una scena e l'altra. Offre un'ottima panoramica d'insieme della tua copertura, ed è qui che avviene il riordino: tieni premuta una scheda e trascinala, rilasciandola nella sezione di un'altra scena per spostarla lì. Il riordino si applica alle inquadrature sottostanti, quindi le lettere delle inquadrature si aggiornano di conseguenza.
+
+#### La sceneggiatura accanto alla griglia
+
+Su computer o tablet, **Script** (sceneggiatura) sulla barra della vista Griglia apre la sceneggiatura in un pannello a sinistra delle inquadrature. Premilo di nuovo per chiudere il pannello. Con **Script Auto-scroll** (scorrimento automatico della sceneggiatura) attivo, la sceneggiatura segue la scena a cui sei arrivato scorrendo la griglia. **Script Width** (larghezza della sceneggiatura) imposta quanta parte della finestra occupa il pannello, dal 30% al 50%. Entrambe le impostazioni sono in **Display**.
+
+### Aggiungere un'inquadratura
+
+**New Shot** (nuova inquadratura) sulla barra, o `Cmd / Ctrl + N`, aggiunge un'inquadratura alla scena indicata al centro della barra. Su telefono è l'icona **Add New Shot** in alto. Ti serve Edit sulla Lista delle Inquadrature, che lo Storyboard condivide. Senza, New Shot non viene mostrato.
+
+### Impostazioni di visualizzazione
+
+**Display** sulla barra, o `Shift + D`, apre le impostazioni in due gruppi:
+
+- **This Storyboard** (questo storyboard): **Columns** (colonne, da 1 a 10) nella vista Griglia o **Size** (da 200 a 800 px) nella vista Lineare, **Spacing** (spaziatura), e nella vista Griglia **Script Width** e **Script Auto-scroll**.
+- **Across the Project** (in tutto il progetto): **PreVis Aspect Ratio** (proporzioni del PreVis), **Shot Numbers** (numeri delle inquadrature) e **Date Format** (formato data). La [Lista delle Inquadrature](/it/shotlist), lo [Script AV](/it/avscript) e le esportazioni usano le stesse tre, quindi una modifica qui le cambia anche lì.
+
+Un telefono ha solo le impostazioni di Across the Project, con i colori delle righe e la visibilità delle colonne della Lista delle Inquadrature nello stesso sheet. Come New Shot, Display è per chi ha Edit sulla Lista delle Inquadrature.
 
 ## Consigli e specifiche di piattaforma
 
@@ -77,8 +96,8 @@ Sui telefoni, tutti i campi toccabili richiedono un **doppio tocco** per la modi
 
 ### Formati del PreVis
 
-Le viste dello storyboard mostrano automaticamente le tue immagini nel formato reale scelto da te, compresi i formati verticali alti come il 9:16, senza ritagli.
+Le viste dello storyboard mostrano automaticamente le tue immagini nel formato reale scelto da te, compresi i formati verticali alti come il 9:16, senza ritagli. Il formato si imposta una volta per il progetto, non per ogni storyboard.
 
 ### Esportazione PDF professionale
 
-Genera fogli PDF puliti e pronti per la produzione direttamente dalle viste dello storyboard. **Export** (esporta) sulla barra, o `Cmd / Ctrl + P`, apre **Export Storyboard**, con controlli per formato, adattamento dell'immagine, colonne per pagina, orientamento della pagina, intervallo di scene e spaziatura. Ogni pannello mostra la sua immagine insieme ai metadati dell'inquadratura.
+Genera fogli PDF puliti e pronti per la produzione direttamente dalle viste dello storyboard. **Export** (esporta) sulla barra, o `Cmd / Ctrl + P`, apre **Export Storyboard**, con controlli per formato, adattamento dell'immagine, colonne per pagina, orientamento della pagina, intervallo di scene e spaziatura. Ogni pannello mostra la sua immagine insieme ai metadati dell'inquadratura. Un'immagine che non si riesce a leggere viene lasciata fuori, e il resto dello storyboard si esporta comunque. Nel piano gratuito, le intestazioni di pagina riportano il logo di CineLog. In un piano a pagamento no.

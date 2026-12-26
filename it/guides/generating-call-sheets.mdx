@@ -1,7 +1,7 @@
 ---
 title: Ordini del Giorno
-lastUpdated: 2026-12-08
-description: "Gli ordini del giorno in CineLog: intestazione e orario di convocazione, location, programma con orari a cascata, meteo, talent compilati automaticamente con i loro stati, invio con un messaggio, tracciamento delle conferme, esportazione in PDF."
+lastUpdated: 2026-12-26
+description: "Gli ordini del giorno in CineLog: intestazione e orario di convocazione, location, programma con orari a cascata, meteo, talent compilati automaticamente con i loro stati, invio con un messaggio subito o a un'ora stabilita, tracciamento delle conferme, esportazione in PDF."
 ---
 
 Un ordine del giorno (OdG) in CineLog è il piano di produzione della singola giornata: il programma, la location, le persone, il meteo e il messaggio che parte con l'email. È strettamente legato al resto del progetto. Il programma è lo stesso dato della vista Produzione per quel giorno, e le persone vengono direttamente da Cast & Troupe.
@@ -14,12 +14,14 @@ Gli ordini del giorno sono basati sui giorni: uno per giorno di produzione. Ogni
 
 La pagina **Call Sheets** mostra una scheda per giorno. Un giorno di produzione della Lista delle Inquadrature che non ha ancora un ordine del giorno mostra una scheda **+ Create**. **New Call Sheet** (nuovo ordine del giorno) nella barra della pagina chiede un **Production Day Number** (numero del giorno di produzione). Sul telefono, il + nella barra superiore elenca i giorni che non hanno ancora un ordine del giorno, più il prossimo giorno nuovo.
 
-Quando crei un nuovo ordine del giorno, CineLog lo precompila dai tuoi giorni precedenti invece di partire da zero:
+Quando crei un nuovo ordine del giorno, CineLog lo precompila invece di partire da zero. Il cast e i nomi delle location vengono dalle scene pianificate quel giorno. Il resto viene dagli ordini del giorno che hai già:
 
-- Se un giorno precedente ha usato **la stessa location**, il tuo nuovo ordine del giorno parte con la troupe e gli indirizzi di quella location già compilati.
-- Altrimenti, se hai **tre o più ordini del giorno precedenti** che condividono la stessa troupe, quelle assegnazioni della troupe vengono riportate.
-- Altrimenti, l'ordine del giorno **viene clonato dal giorno immediatamente precedente**.
-- Se nessuno di questi casi si applica (primo giorno del progetto), ottieni un ordine del giorno vuoto.
+- Se le scene di un altro giorno condividono **la stessa location** e quel giorno ha un ordine del giorno, quello nuovo ne copia le location, con indirizzi, parcheggio e ospedale, e la troupe.
+- Altrimenti, se hai **tre o più ordini del giorno**, vengono riportate le persone della troupe presenti nella maggior parte di essi.
+- Altrimenti, la troupe viene dal **tuo ordine del giorno più recente**, quello con il numero di giorno più alto.
+- Il **primo ordine del giorno** di un progetto non ha nulla da copiare, quindi parte con una convocazione generale alle 8:00 e le persone dei tuoi reparti Production come Key Crew (troupe chiave). La sezione Crew la compili tu.
+
+Le persone della troupe riportate mantengono i loro orari di convocazione. L'orario di convocazione generale viene copiato dal tuo ordine del giorno più recente, e la data viene impostata sul giorno dopo la data di quel foglio. Se le scene della giornata non hanno ancora un cast, vengono riportati anche i talent, dallo stesso foglio della troupe.
 
 Puoi cambiare tutto ciò che è stato precompilato: è solo un punto di partenza.
 
@@ -29,9 +31,9 @@ Nel piano gratuito, un progetto può avere ordini del giorno per un massimo di c
 
 Su desktop, la barra sopra un ordine del giorno contiene **Undo** (annulla) e **Redo** (ripeti), poi **Export**, **Send** (invia) e **Confirmations** (conferme), con **Display** all'estremità destra.
 
-Sul telefono, la barra superiore riporta "Day 3" con una freccia indietro, poi **Undo**, **Redo**, **Export** e **Display Settings** come icone. Il menu ⋯ contiene **Send** e **Confirmations**. Un piccolo pulsante flottante vicino al fondo dello schermo indica il giorno in cui ti trovi. Toccalo per scegliere un altro giorno.
+Sul telefono, la barra superiore riporta "Day 3" con una freccia indietro, poi **Undo**, **Redo**, **Export** e **Display Settings** come icone. Il menu ⋯ contiene **Send** e **Confirmations**. Mentre un invio è programmato, la voce del menu riporta lo stesso testo del pulsante su desktop ("Scheduled at 6:00 PM"), e un'etichetta con le stesse parole compare sotto la barra superiore. Toccala per aprire gli invii programmati. Un piccolo pulsante flottante vicino al fondo dello schermo indica il giorno in cui ti trovi. Toccalo per scegliere un altro giorno.
 
-**Send**, **Display** e i pulsanti Undo compaiono solo se il tuo ruolo ti permette di modificare gli ordini del giorno. Con l'accesso in visualizzazione puoi aprire un ordine del giorno, esportarlo e vedere Confirmations.
+**Send**, **Display** e i pulsanti Undo compaiono solo se il tuo ruolo ti permette di modificare gli ordini del giorno. Con l'accesso in visualizzazione puoi aprire un ordine del giorno, esportarlo e vedere Confirmations. Mentre un invio è programmato, è in corso o è appena fallito, vedi anche il pulsante Send, che apre l'elenco degli [invii programmati](#invio-programmato) da leggere, non da modificare.
 
 ### Annulla
 
@@ -136,13 +138,13 @@ Cinque sezioni distinte, ciascuna con il proprio ruolo e layout. Le persone veng
 
 ### Key Crew (riga dell'intestazione)
 
-Un elenco di consultazione rapida nella seconda riga dell'intestazione che mostra i ruoli chiave della giornata (Director, DP, 1st AD, Producer e così via) con nomi e numeri di telefono. Fino a circa sei slot. Clicca sul pulsante di modifica per scegliere quali ruoli compaiono.
+Un elenco di consultazione rapida nella seconda riga dell'intestazione che mostra i ruoli chiave della giornata (Director, DP, 1st AD, Producer e così via) con nomi e numeri di telefono. Su desktop, clicca sull'elenco per attivare o disattivare le persone.
 
 ### Talent
 
-Tabella a tre colonne: **NAME**, **ROLE**, **CALL**. Un nuovo ordine del giorno compila questa sezione per te: legge quali membri del cast sono nelle scene pianificate quel giorno, in ordine di numero di cast. È il punto di arrivo del percorso che comincia nello [Spoglio della Sceneggiatura](/it/breakdown): assegna il cast una volta, e il foglio di ogni giorno convoca esattamente le persone che servono alle sue scene. Togli qualcuno da una scena ed esce dal foglio di quel giorno.
+Tabella a tre colonne: **NAME**, **ROLE**, **CALL**. Un nuovo ordine del giorno compila questa sezione per te: legge quali membri del cast sono nelle scene pianificate quel giorno, in ordine di numero di cast. È il punto di arrivo del percorso che comincia nello [Spoglio della Sceneggiatura](/it/breakdown): assegna il cast una volta, e il foglio di ogni giorno convoca esattamente le persone che servono alle sue scene. L'elenco viene letto quando il foglio viene creato. Una modifica successiva al cast di una scena non cambia un foglio che hai già.
 
-I numeri di cast vengono dallo slot in [Cast & Troupe](/it/castandcrew) e sono letti in tempo reale, quindi rinumerare il cast aggiorna ogni foglio. Uno slot senza un attore ancora scritturato stampa **TBD**, con il personaggio che rappresenta riportato sul ruolo, come "PRINCIPAL - JOHN".
+I numeri di cast vengono dallo slot in [Cast & Troupe](/it/castandcrew) e sono letti in tempo reale, quindi rinumerare il cast aggiorna ogni foglio. Uno slot senza un attore ancora scritturato stampa **TBD** come nome e il suo personaggio come ruolo, come "JOHN". Se lo slot non ha nemmeno un personaggio, il ruolo è il suo livello, come "PRINCIPAL". Nella finestra Send lo stesso slot riporta "TBD (JOHN)".
 
 Puoi comunque aggiungere persone a mano, e una volta che un foglio esiste il suo ordine è tuo. CineLog precompila i nuovi fogli in ordine di numero di cast ma non riordina mai un foglio che hai toccato. Clicca su una riga per aggiungere note, impostare un orario di convocazione o uno stato. Tieni premuta una riga per riordinare.
 
@@ -176,6 +178,8 @@ Ogni persona gestisce la propria foto del profilo dalla schermata Account. Il pr
 
 Nella tua schermata Account, toccando il tuo avatar ottieni **Change photo**, **Reposition** e **Remove**. Reposition riapre lo strumento di ritaglio sulla foto originale che hai caricato e non sulla versione piccola che l'app disegna, così puoi reinquadrare la stessa immagine tutte le volte che vuoi senza che diventi meno nitida a ogni passaggio.
 
+Oltre a JPEG e PNG, una foto del profilo o un logo della società può essere un file TIFF, BMP o HEIC: CineLog lo converte sul tuo dispositivo prima di caricarlo. HEIC funziona su iPhone, iPad, Mac e Android, e in Safari. Altrove, esportalo prima come JPEG o PNG.
+
 Per i contatti che non sono ancora entrati in CineLog (li hai aggiunti a Cast & Troupe ma non hanno accettato l'invito), l'avatar con le iniziali è l'unica opzione. Quando accedono e caricano la propria foto, questa compare ovunque siano citati, compresi gli ordini del giorno passati in cui erano presenti.
 
 Disattiva **Profile Pictures** in Display se vuoi comunque avatar con le sole iniziali.
@@ -197,11 +201,29 @@ Quando l'ordine del giorno è pronto, **Send** nella barra (nel menu ⋯ sul tel
 1. **Recipients.** Un elenco raggruppato in Talent, Crew, Extras e Clients & Agency, ordinato per reparto e ruolo. Ogni riga mostra il ruolo della persona e il suo orario, come "Call 7:00 AM", oppure "General Call" per chi arriva all'orario di convocazione generale. L'orario segue la tua impostazione 12h / 24h. Tutti quelli che hanno sia un orario di convocazione sul foglio sia un'email sono spuntati in partenza. Sopra l'elenco, "N of M selected" con **Select All** e **Unselect All**, e una casella di spunta sull'intestazione di ogni sezione agisce su tutta la sezione.
 
    Prima dell'invio, la finestra ti dice chi può ricevere l'email. Chi non ha un'email in Cast & Troupe è elencato in grigio con "No email" e non può essere spuntato, e una riga sotto il conteggio dice quanti possono ricevere l'email, come "2 of 3 can be emailed." Se nessuno sul foglio ha un'email, la finestra dice "Add an email in Cast & Crew to send them the call sheet." con un link a Cast & Troupe. **Next** resta disattivato finché non è spuntata almeno una persona con un'email.
-2. **Add a Message.** Un messaggio facoltativo per questo invio, con **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** e **Clear Formatting**. Text Color offre otto campioni: White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage e Parchment. Insert Image accetta un'immagine fino a 1 MB, che compare nel corpo dell'email. **Back** torna all'elenco, e **Send to N** invia.
+2. **Add a Message.** Un messaggio facoltativo per questo invio, con **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** e **Clear Formatting**. Text Color offre otto campioni: White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage e Parchment. Insert Image accetta un'immagine fino a 1 MB, che compare nel corpo dell'email. **Back** torna all'elenco, **Send to N** invia subito, e **Send Later** (invia più tardi) imposta un orario per l'invio (vedi [Invio programmato](#invio-programmato)).
 
 Il messaggio è lo stesso per ogni destinatario. Per le istruzioni individuali usa le note per persona descritte sopra.
 
 Nel piano gratuito, un progetto può inviare ordini del giorno tre volte. Ogni pressione di **Send to N** conta una volta. Vedi [Cosa include il piano gratuito](/it/guides/free-plan).
+
+### Invio programmato
+
+Un ordine del giorno può partire da solo a un orario che scegli, per esempio la sera prima delle riprese. L'invio programmato è nei piani a pagamento, e il foglio ha bisogno di una data di produzione.
+
+Nel secondo passo della finestra Send, premi **Send Later** invece di **Send to N**. La pagina **Send Later** chiede:
+
+- **When** (quando): una data in **Date** e un'ora in **Time**, almeno 15 minuti da adesso e non oltre la fine della data di produzione. Suggerisce le 18:00 del giorno prima delle riprese, finché quell'ora deve ancora arrivare.
+- **Time Zone** (fuso orario): l'orologio a cui si riferisce quell'orario. Viene compilato dalla location di ripresa quando ne hai scelto l'indirizzo tra i suggerimenti, altrimenti dal tuo dispositivo. Toccalo per cercarne un altro per città o regione. Se il tuo orologio segna un'ora diversa, una riga sotto l'orario lo dice, come "6:00 PM in Los Angeles is 3:00 AM on Dec 19 for you."
+- **Send To** (invia a): **The N people you picked** (le N persone che hai scelto, quelle che a quel punto sono ancora sull'ordine del giorno) oppure **Everyone on the call sheet** (tutti quelli sull'ordine del giorno: chiunque vi compaia quando parte, comprese le persone aggiunte nel frattempo).
+
+Premi **Schedule Send** (programma invio) per impostarlo. L'ordine del giorno parte così com'è in quel momento, quindi le modifiche che fai prima di allora sono incluse. Il messaggio parte come lo hai scritto. Quando l'invio parte, o se non può partire, CineLog manda un'email alla persona che lo ha impostato.
+
+Mentre un invio è in attesa, il pulsante **Send** dice per quando: "Scheduled at 6:00 PM" per oggi, "Scheduled Dec 26, 6:00 PM" per un altro giorno, con "+2" alla fine se ce ne sono altri due in attesa. Riporta "Sending now" mentre le email partono, e "Send failed" se un invio è fallito, finché non lo apri.
+
+A quel punto premere il pulsante apre **Scheduled Sends** (invii programmati), l'elenco di ciò che è in attesa e di ciò che è partito o fallito nell'ultimo giorno. Ogni invio in attesa ha **Change Time** (cambia orario), **Send Now** (invia ora) e **Cancel Send** (annulla invio), e **Show Message** (mostra messaggio) se ne hai scritto uno (**Hide Message** lo chiude). **New Send** (nuovo invio) ti porta ai passi abituali. Un ordine del giorno può avere fino a 10 invii in attesa contemporaneamente.
+
+Impostare, cambiare o annullare un invio programmato richiede una connessione. Una volta impostato, il tuo dispositivo non deve restare acceso. Se il workspace è nel piano gratuito quando arriva il momento, l'invio non parte.
 
 ### Cosa ricevono i destinatari
 
@@ -214,7 +236,7 @@ Ogni destinatario riceve:
 
 ### La pagina Confirmations
 
-**Confirmations** nella barra (nel menu ⋯ sul telefono) apre l'elenco di chi ha ricevuto l'ordine del giorno. I destinatari sono raggruppati per **lotto di invio**: ogni invio crea un nuovo lotto, quindi reinviare dopo le modifiche conserva tutta la cronologia. L'intestazione di ogni lotto mostra un conteggio "N / M confirmed".
+**Confirmations** nella barra (nel menu ⋯ sul telefono) apre l'elenco di chi ha ricevuto l'ordine del giorno. I destinatari sono raggruppati per **lotto di invio**: ogni invio crea un nuovo lotto, quindi reinviare dopo le modifiche conserva tutta la cronologia. L'intestazione di ogni lotto mostra un conteggio "N / M confirmed", e un lotto che viene da un invio programmato porta un'etichetta **Scheduled** (programmato).
 
 Ogni riga di destinatario mostra:
 
@@ -251,15 +273,15 @@ Le scritture internazionali (arabo, ebraico, devanagari, CJK, thai) vengono rese
 
 ## Permessi
 
-Quello che puoi fare con gli ordini del giorno dipende dal tuo ruolo nel progetto. Con l'accesso in visualizzazione puoi aprire gli ordini del giorno, esportarli e vedere Confirmations. Con l'accesso in modifica puoi anche cambiare il programma, le persone e le location, cambiare Display e inviare. Scegliere una società fa parte della modifica. Creare o modificare una società spetta al proprietario. Vedi [Ruoli e accesso](/it/guides/roles-and-access).
+Quello che puoi fare con gli ordini del giorno dipende dal tuo ruolo nel progetto. Con l'accesso in visualizzazione puoi aprire gli ordini del giorno, esportarli, vedere Confirmations e leggere l'elenco degli invii programmati. Con l'accesso in modifica puoi anche cambiare il programma, le persone e le location, cambiare Display e inviare. Scegliere una società fa parte della modifica. Creare o modificare una società spetta al proprietario. Vedi [Ruoli e accesso](/it/guides/roles-and-access).
 
 ## Comportamento offline
 
-La modifica degli ordini del giorno funziona offline. Le modifiche si salvano sul dispositivo e si sincronizzano quando ti riconnetti, come tutto il resto in CineLog. L'**invio** richiede una connessione (è un'email in uscita). **Export** funziona offline.
+La modifica degli ordini del giorno funziona offline. Le modifiche si salvano sul dispositivo e si sincronizzano quando ti riconnetti, come tutto il resto in CineLog. L'**invio** richiede una connessione (è un'email in uscita), e così anche impostare o cambiare un invio programmato. **Export** funziona offline.
 
 ## Se qualcosa non funziona
 
-*"Il mio nuovo ordine del giorno si è precompilato con cose che non avevo chiesto."* È la precompilazione. CineLog copia da un ordine del giorno precedente corrispondente (stessa location → stessa troupe + location, altrimenti il giorno immediatamente precedente) così non parti da un foglio vuoto ogni giorno. Modifica o svuota ciò che non vuoi, oppure premi **Undo**.
+*"Il mio nuovo ordine del giorno si è precompilato con cose che non avevo chiesto."* È la precompilazione. CineLog prende il cast dalle scene della giornata e copia la troupe dai tuoi ordini del giorno precedenti (un giorno nella stessa location, se c'è), così non parti da un foglio vuoto ogni giorno. Modifica o svuota ciò che non vuoi, oppure premi **Undo**.
 
 *"Non riesco ad aggiungere un sesto giorno."* Il piano gratuito consente ordini del giorno per cinque giorni per progetto. Vedi [Cosa include il piano gratuito](/it/guides/free-plan).
 
@@ -273,10 +295,14 @@ La modifica degli ordini del giorno funziona offline. Le modifiche si salvano su
 
 *"Qualcuno non è spuntato in Send Call Sheet."* Le persone partono spuntate solo se hanno un orario di convocazione sul foglio e un'email. Una riga in grigio con "No email" non ha un indirizzo in Cast & Troupe: aggiungilo lì e apri di nuovo Send.
 
+*"Non riesco a programmare un invio."* La pagina o il pulsante **Schedule Send** dice perché. Il foglio ha bisogno di una data di produzione che non sia passata, e l'orario deve essere ad almeno 15 minuti da adesso e non oltre la fine di quella data. Con 10 invii già in attesa, annullane prima uno. Send Later è nei piani a pagamento. Nel piano gratuito apre la finestra di upgrade.
+
+*"Il pulsante Send dice Send failed."* Premilo: la voce in **Scheduled Sends** dice perché. I motivi abituali sono che la data di produzione è stata rimossa o spostata a prima dell'invio, che il workspace è nel piano gratuito, che la persona che lo ha impostato non può più modificare gli ordini del giorno, o che nessuna delle persone per cui era impostato è ancora sul foglio con un'email. Risolvi il problema, poi invia di nuovo con **New Send**.
+
 *"Un membro della troupe dice di non aver ricevuto l'ordine del giorno."* Apri Confirmations per quel giorno e trova la sua riga. **Delivered** o **Opened** significa che è partito da CineLog ed è stato accettato dal suo provider di posta: il problema è dalla sua parte (cartella spam, regole della casella, eliminato per sbaglio). **Spam** significa che lui o la sua app di posta lo ha contrassegnato come spam. **Bounced** o **Failed** significa che l'email non gli è mai arrivata: controlla l'indirizzo in Cast & Troupe e reinvia. **Queued** significa che è ancora in viaggio: dagli un minuto.
 
 *"Il conteggio delle conferme non sale."* La conferma richiede che il destinatario apra il link nell'email. La sola consegna non basta.
 
 *"L'immagine del mio messaggio non si è caricata."* L'immagine deve essere di 1 MB o meno.
 
-*"Display non c'è nella barra del mio ordine del giorno."* Display, Send e Undo compaiono solo a chi può modificare gli ordini del giorno.
+*"Display non c'è nella barra del mio ordine del giorno."* Display, Send e Undo compaiono solo a chi può modificare gli ordini del giorno. Con l'accesso in visualizzazione vedi il pulsante Send solo mentre ha un invio programmato da segnalare.

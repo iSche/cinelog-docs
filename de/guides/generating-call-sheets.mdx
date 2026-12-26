@@ -1,7 +1,7 @@
 ---
 title: Dispositionen
-lastUpdated: 2026-12-08
-description: "Tagesdispositionen in CineLog: Header und Call-Time, Drehorte, Zeitplan mit Zeit-Kaskade, Wetter, automatisch befülltes Talent mit Status, Versand mit Nachricht, Bestätigungs-Tracking, PDF-Export."
+lastUpdated: 2026-12-26
+description: "Tagesdispositionen in CineLog: Header und Call-Time, Drehorte, Zeitplan mit Zeit-Kaskade, Wetter, automatisch befülltes Talent mit Status, Versand mit Nachricht sofort oder zu einem festgelegten Zeitpunkt, Bestätigungs-Tracking, PDF-Export."
 ---
 
 Eine Disposition in CineLog ist der Produktionsplan pro Tag: der Zeitplan, der Drehort, die Personen, das Wetter und die Nachricht, die mit der E-Mail hinausgeht. Sie ist eng mit dem Rest des Projekts verbunden. Der Zeitplan sind dieselben Daten wie die Produktionsansicht dieses Tages, und die Personen kommen direkt aus Cast & Crew.
@@ -14,12 +14,14 @@ Dispositionen sind tagesbasiert: eine pro Drehtag. Jeder Tag mit einer Dispositi
 
 Die Seite **Call Sheets** zeigt eine Karte pro Tag. Ein Drehtag aus der Einstellungsliste, der noch keine Disposition hat, zeigt eine Karte **+ Create**. **New Call Sheet** (Neue Disposition) in der Leiste der Seite fragt nach einer **Production Day Number** (Nummer des Drehtags). Auf dem Smartphone listet das + in der oberen Leiste die Tage auf, die noch keine Disposition haben, plus den nächsten neuen Tag.
 
-Wenn du eine neue Disposition erstellst, befüllt CineLog sie aus deinen vorherigen Tagen, statt leer zu beginnen:
+Wenn du eine neue Disposition erstellst, befüllt CineLog sie, statt leer zu beginnen. Der Cast und die Namen der Drehorte kommen aus den Szenen, die an diesem Tag geplant sind. Der Rest kommt aus den Dispositionen, die du schon hast:
 
-- Hat ein vorheriger Tag **denselben Drehort** genutzt, beginnt deine neue Disposition mit der Crew und den Adressen dieses Drehorts bereits ausgefüllt.
-- Andernfalls, wenn du **drei oder mehr vorherige Dispositionen** mit derselben Crew hast, werden diese Crew-Zuweisungen übernommen.
-- Andernfalls **klont** die Disposition **den unmittelbar vorhergehenden Tag**.
-- Trifft nichts davon zu (erster Tag des Projekts), bekommst du eine leere Disposition.
+- Haben die Szenen eines anderen Tages **denselben Drehort** und hat dieser Tag eine Disposition, übernimmt die neue seine Drehorte mit Adressen, Parken und Krankenhaus und seine Crew.
+- Andernfalls, wenn du **drei oder mehr Dispositionen** hast, wird die Crew übernommen, die auf den meisten davon steht.
+- Andernfalls kommt die Crew aus **deiner neuesten Disposition**, der mit der höchsten Tagesnummer.
+- Die **erste Disposition** eines Projekts hat nichts, was sie übernehmen könnte. Sie beginnt also mit einer allgemeinen Call-Time um 8:00 AM und den Personen aus deinen Production-Abteilungen als Key Crew. Die Sektion Crew füllst du selbst.
+
+Übernommene Crew behält ihre Call-Times. Die allgemeine Call-Time wird aus deiner neuesten Disposition kopiert, und das Datum wird auf den Tag nach dem Datum dieses Blatts gesetzt. Haben die Szenen des Tages noch keinen Cast, wird auch das Talent übernommen, vom selben Blatt wie die Crew.
 
 Du kannst alles ändern, was vorbefüllt wurde. Es ist nur ein Ausgangspunkt.
 
@@ -29,9 +31,9 @@ Im kostenlosen Tarif kann ein Projekt Dispositionen für bis zu fünf Tage haben
 
 Auf dem Desktop enthält die Leiste über einer Disposition **Undo** (Rückgängig) und **Redo** (Wiederholen), dann **Export**, **Send** (Senden) und **Confirmations** (Bestätigungen), mit **Display** am rechten Ende.
 
-Auf dem Smartphone steht in der oberen Leiste "Day 3" mit einem Zurück-Pfeil, dann folgen **Undo**, **Redo**, **Export** und **Display Settings** als Symbole. Das Menü ⋯ enthält **Send** und **Confirmations**. Ein kleiner schwebender Button am unteren Bildschirmrand nennt den Tag, auf dem du bist. Tippe darauf, um einen anderen Tag zu wählen.
+Auf dem Smartphone steht in der oberen Leiste "Day 3" mit einem Zurück-Pfeil, dann folgen **Undo**, **Redo**, **Export** und **Display Settings** als Symbole. Das Menü ⋯ enthält **Send** und **Confirmations**. Solange ein Versand geplant ist, lautet der Menüeintrag wie der Desktop-Button ("Scheduled at 6:00 PM"), und ein Chip mit denselben Worten sitzt unter der oberen Leiste. Tippe darauf, um die geplanten Sendungen zu öffnen. Ein kleiner schwebender Button am unteren Bildschirmrand nennt den Tag, auf dem du bist. Tippe darauf, um einen anderen Tag zu wählen.
 
-**Send**, **Display** und die Undo-Buttons erscheinen nur, wenn deine Rolle dich Dispositionen bearbeiten lässt. Mit Ansichtszugriff kannst du eine Disposition öffnen, sie exportieren und Confirmations sehen.
+**Send**, **Display** und die Undo-Buttons erscheinen nur, wenn deine Rolle dich Dispositionen bearbeiten lässt. Mit Ansichtszugriff kannst du eine Disposition öffnen, sie exportieren und Confirmations sehen. Solange ein Versand geplant ist, gerade läuft oder eben fehlgeschlagen ist, siehst du auch den Send-Button. Er öffnet die Liste der [geplanten Sendungen](#später-senden) zum Lesen, nicht zum Ändern.
 
 ### Rückgängig
 
@@ -136,13 +138,13 @@ Fünf getrennte Sektionen, jede mit eigener Aufgabe und eigenem Layout. Die Pers
 
 ### Key Crew (Header-Zeile)
 
-Eine Schnellübersicht in der zweiten Zeile des Headers, die die Schlüsselrollen des Tages (Director, DP, 1st AD, Producer usw.) mit Namen und Telefonnummern zeigt. Bis zu etwa sechs Slots. Klicke auf den Bearbeiten-Button, um zu wählen, welche Rollen erscheinen.
+Eine Schnellübersicht in der zweiten Zeile des Headers, die die Schlüsselrollen des Tages (Director, DP, 1st AD, Producer usw.) mit Namen und Telefonnummern zeigt. Auf dem Desktop klickst du auf die Liste, um Personen ein- oder auszuschalten.
 
 ### Talent
 
-Tabelle mit drei Spalten: **NAME**, **ROLE**, **CALL**. Eine neue Disposition füllt diese Sektion für dich: Sie liest, welcher Cast in den Szenen ist, die an diesem Tag geplant sind, in der Reihenfolge der Cast-Nummern. Das ist das hintere Ende der Pipeline, die im [Drehbuchauszug](/de/breakdown) beginnt: Tagge den Cast einmal, und das Blatt jedes Tages ruft genau die Personen, die seine Szenen brauchen. Nimm jemanden aus einer Szene, und die Person verschwindet vom Blatt dieses Tages.
+Tabelle mit drei Spalten: **NAME**, **ROLE**, **CALL**. Eine neue Disposition füllt diese Sektion für dich: Sie liest, welcher Cast in den Szenen ist, die an diesem Tag geplant sind, in der Reihenfolge der Cast-Nummern. Das ist das hintere Ende der Pipeline, die im [Drehbuchauszug](/de/breakdown) beginnt: Tagge den Cast einmal, und das Blatt jedes Tages ruft genau die Personen, die seine Szenen brauchen. Die Liste wird gelesen, wenn das Blatt erstellt wird. Eine spätere Änderung am Cast einer Szene ändert ein Blatt, das du schon hast, nicht.
 
-Cast-Nummern kommen vom Slot in [Cast & Crew](/de/castandcrew) und werden live gelesen. Den Cast neu zu nummerieren aktualisiert also jedes Blatt. Ein Slot, für den noch kein Schauspieler gebucht ist, druckt **TBD**, wobei die Figur, für die er steht, in der Rolle mitgeführt wird, wie "PRINCIPAL - JOHN".
+Cast-Nummern kommen vom Slot in [Cast & Crew](/de/castandcrew) und werden live gelesen. Den Cast neu zu nummerieren aktualisiert also jedes Blatt. Ein Slot, für den noch kein Schauspieler gebucht ist, druckt **TBD** als Namen und seine Figur als Rolle, wie "JOHN". Hat der Slot auch keine Figur, ist die Rolle seine Stufe, wie "PRINCIPAL". Im Send-Dialog steht derselbe Slot als "TBD (JOHN)".
 
 Du kannst weiterhin Personen von Hand hinzufügen, und sobald ein Blatt existiert, gehört seine Reihenfolge dir. CineLog legt neue Blätter in der Reihenfolge der Cast-Nummern an, ordnet aber nie ein Blatt um, das du angefasst hast. Klicke auf eine beliebige Zeile, um Notizen hinzuzufügen, eine Call-Time zu setzen oder einen Status zu setzen. Drücke lange auf eine Zeile, um sie umzuordnen.
 
@@ -176,6 +178,8 @@ Jede Person steuert ihr eigenes Profilbild über ihren Konto-Bildschirm. Der Pro
 
 Auf deinem eigenen Konto-Bildschirm gibt dir ein Tipp auf deinen Avatar **Change photo** (Foto ändern), **Reposition** (Neu ausrichten) und **Remove** (Entfernen). Reposition öffnet den Zuschnitt wieder auf dem Originalfoto, das du hochgeladen hast, statt auf der kleinen Version, die die App zeichnet. Du kannst dasselbe Bild also beliebig oft neu ausrichten, ohne dass es mit jedem Durchgang unschärfer wird.
 
+Neben JPEG und PNG kann ein Profilbild oder Firmenlogo auch eine TIFF-, BMP- oder HEIC-Datei sein: CineLog wandelt sie vor dem Hochladen auf deinem Gerät um. HEIC funktioniert auf iPhone, iPad, Mac und Android und in Safari. Überall sonst exportiere das Bild vorher als JPEG oder PNG.
+
 Für Kontakte, die CineLog noch nicht beigetreten sind (du hast sie zu Cast & Crew hinzugefügt, aber sie haben die Einladung noch nicht angenommen), ist der Initialen-Avatar die einzige Möglichkeit. Sobald sie sich anmelden und ein eigenes Bild hochladen, erscheint es überall, wo sie referenziert sind, auch auf vergangenen Dispositionen, auf denen sie standen.
 
 Schalte **Profile Pictures** in Display aus, wenn du in jedem Fall nur Initialen-Avatare willst.
@@ -197,11 +201,29 @@ Ist die Disposition fertig, öffnet **Send** in der Leiste (im Menü ⋯ auf dem
 1. **Recipients** (Empfänger). Eine Liste, gruppiert in Talent, Crew, Extras und Clients & Agency, sortiert nach Abteilung und Rolle. Jede Zeile zeigt die Rolle der Person und ihre Zeit, wie "Call 7:00 AM", oder "General Call" für jemanden, der zur allgemeinen Call-Time kommt. Die Zeit folgt deiner Einstellung 12h / 24h. Alle, die sowohl eine Call-Time auf dem Blatt als auch eine E-Mail haben, sind zu Beginn angehakt. Über der Liste steht "N of M selected" mit **Select All** (Alle auswählen) und **Unselect All** (Auswahl aufheben), und ein Kästchen an jedem Sektions-Header erledigt die ganze Sektion.
 
    Bevor du sendest, sagt dir der Dialog, wer eine E-Mail bekommen kann. Jemand ohne E-Mail in Cast & Crew steht ausgegraut mit "No email" in der Liste und lässt sich nicht anhaken, und eine Zeile unter der Zählung sagt, wie viele eine E-Mail bekommen können, wie "2 of 3 can be emailed." Hat niemand auf dem Blatt eine E-Mail, sagt der Dialog "Add an email in Cast & Crew to send them the call sheet." mit einem Link zu Cast & Crew. **Next** (Weiter) bleibt aus, bis mindestens eine Person mit E-Mail angehakt ist.
-2. **Add a Message** (Nachricht hinzufügen). Eine optionale Nachricht für diesen Versand, mit **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** und **Clear Formatting**. Text Color bietet acht Farbfelder: White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage und Parchment. Insert Image nimmt ein Bild bis 1 MB, das im Text der E-Mail erscheint. **Back** kehrt zur Liste zurück, und **Send to N** sendet.
+2. **Add a Message** (Nachricht hinzufügen). Eine optionale Nachricht für diesen Versand, mit **Bold**, **Italic**, **Underline**, **Text Color**, **Insert Image** und **Clear Formatting**. Text Color bietet acht Farbfelder: White, Aged Gold, Copper, Dusty Rose, Lavender, Sea Glass, Sage und Parchment. Insert Image nimmt ein Bild bis 1 MB, das im Text der E-Mail erscheint. **Back** kehrt zur Liste zurück, **Send to N** sendet sofort, und **Send Later** (Später senden) legt einen Zeitpunkt dafür fest (siehe [Später senden](#später-senden)).
 
 Die Nachricht ist für jeden Empfänger dieselbe. Für individuelle Anweisungen nutze die Notizen pro Person oben.
 
 Im kostenlosen Tarif kann ein Projekt dreimal Dispositionen senden. Jeder Druck auf **Send to N** zählt einmal. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
+
+### Später senden
+
+Eine Disposition kann von selbst zu einem Zeitpunkt hinausgehen, den du wählst, etwa am Abend vor dem Dreh. Später zu senden gibt es in den bezahlten Tarifen, und das Blatt braucht ein Produktionsdatum.
+
+Drücke im zweiten Schritt des Send-Dialogs **Send Later** statt **Send to N**. Die Seite **Send Later** fragt nach:
+
+- **When** (Wann): ein Datum (**Date**) und eine Uhrzeit (**Time**), mindestens 15 Minuten ab jetzt und spätestens am Ende des Produktionsdatums. Vorgeschlagen wird 6:00 PM am Tag vor dem Dreh, solange das noch in der Zukunft liegt.
+- **Time Zone** (Zeitzone): die Uhr, nach der diese Uhrzeit gilt. Sie kommt vom Drehort, wenn du dessen Adresse aus den Vorschlägen gewählt hast, und sonst von deinem Gerät. Tippe darauf, um nach Stadt oder Region eine andere zu suchen. Zeigt deine eigene Uhr etwas anderes, sagt das eine Zeile unter der Uhrzeit, wie "6:00 PM in Los Angeles is 3:00 AM on Dec 19 for you."
+- **Send To** (Senden an): **The N people you picked** (die gewählten Personen, soweit sie dann noch auf der Disposition stehen) oder **Everyone on the call sheet** (alle, die beim Versand darauf stehen, auch wer bis dahin hinzugekommen ist).
+
+Drücke **Schedule Send** (Versand planen), um ihn festzulegen. Die Disposition geht so hinaus, wie sie zu diesem Zeitpunkt aussieht. Änderungen, die du vorher machst, sind also dabei. Die Nachricht geht so hinaus, wie du sie geschrieben hast. Wenn die Disposition hinausgeht oder nicht hinausgehen kann, schickt CineLog der Person, die den Versand geplant hat, eine E-Mail.
+
+Solange ein Versand wartet, sagt der **Send**-Button, wann: "Scheduled at 6:00 PM" für heute, "Scheduled Dec 26, 6:00 PM" für einen anderen Tag, mit "+2" am Ende, wenn zwei weitere warten. Während die E-Mails hinausgehen, steht dort "Sending now", und "Send failed", wenn ein Versand fehlgeschlagen ist, bis du ihn öffnest.
+
+Ein Druck auf den Button öffnet dann **Scheduled Sends** (Geplante Sendungen), die Liste dessen, was wartet und was am letzten Tag hinausging oder fehlschlug. Jeder wartende Versand hat **Change Time** (Zeit ändern), **Send Now** (Jetzt senden) und **Cancel Send** (Versand abbrechen), dazu **Show Message** (Nachricht anzeigen), wenn du eine geschrieben hast (**Hide Message** schließt sie). **New Send** (Neuer Versand) bringt dich zu den üblichen Schritten. Eine Disposition kann bis zu 10 wartende Sendungen gleichzeitig haben.
+
+Einen geplanten Versand festzulegen, zu ändern oder abzubrechen braucht eine Verbindung. Ist er festgelegt, muss dein Gerät nicht eingeschaltet sein. Ist der Workspace zum gewählten Zeitpunkt im kostenlosen Tarif, geht der Versand nicht hinaus.
 
 ### Was Empfänger erhalten
 
@@ -214,7 +236,7 @@ Jeder Empfänger bekommt:
 
 ### Die Seite Confirmations
 
-**Confirmations** in der Leiste (im Menü ⋯ auf dem Smartphone) öffnet die Liste derer, denen die Disposition geschickt wurde. Die Empfänger sind nach **Versand-Batch** gruppiert: Jeder Versand erzeugt einen neuen Batch, sodass ein erneuter Versand nach Änderungen den ganzen Verlauf behält. Jeder Batch-Header zeigt eine Zählung "N / M confirmed".
+**Confirmations** in der Leiste (im Menü ⋯ auf dem Smartphone) öffnet die Liste derer, denen die Disposition geschickt wurde. Die Empfänger sind nach **Versand-Batch** gruppiert: Jeder Versand erzeugt einen neuen Batch, sodass ein erneuter Versand nach Änderungen den ganzen Verlauf behält. Jeder Batch-Header zeigt eine Zählung "N / M confirmed", und ein Batch aus einem geplanten Versand trägt ein Tag **Scheduled** (Geplant).
 
 Jede Empfängerzeile zeigt:
 
@@ -251,15 +273,15 @@ Internationale Schriften (Arabisch, Hebräisch, Devanagari, CJK, Thai) werden ü
 
 ## Berechtigungen
 
-Was du mit Dispositionen tun kannst, folgt deiner Rolle im Projekt. Mit Ansichtszugriff kannst du Dispositionen öffnen, sie exportieren und Confirmations sehen. Mit Bearbeitungszugriff kannst du außerdem den Zeitplan, die Personen und die Drehorte ändern, Display ändern und senden. Eine Firma auszuwählen gehört zum Bearbeiten. Eine Firma anzulegen oder zu bearbeiten ist Sache des Inhabers. Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
+Was du mit Dispositionen tun kannst, folgt deiner Rolle im Projekt. Mit Ansichtszugriff kannst du Dispositionen öffnen, sie exportieren, Confirmations sehen und die Liste der geplanten Sendungen lesen. Mit Bearbeitungszugriff kannst du außerdem den Zeitplan, die Personen und die Drehorte ändern, Display ändern und senden. Eine Firma auszuwählen gehört zum Bearbeiten. Eine Firma anzulegen oder zu bearbeiten ist Sache des Inhabers. Siehe [Rollen & Zugriff](/de/guides/roles-and-access).
 
 ## Offline-Verhalten
 
-Das Bearbeiten von Dispositionen funktioniert offline. Änderungen werden auf dem Gerät gespeichert und synchronisiert, wenn du wieder verbunden bist, wie alles andere in CineLog. **Senden** braucht eine Verbindung (es ist eine ausgehende E-Mail). **Export** funktioniert offline.
+Das Bearbeiten von Dispositionen funktioniert offline. Änderungen werden auf dem Gerät gespeichert und synchronisiert, wenn du wieder verbunden bist, wie alles andere in CineLog. **Senden** braucht eine Verbindung (es ist eine ausgehende E-Mail), ebenso das Festlegen oder Ändern eines geplanten Versands. **Export** funktioniert offline.
 
 ## Wenn das nicht funktioniert
 
-*"Meine neue Disposition hat sich mit Dingen vorbefüllt, um die ich nicht gebeten habe."* Das ist die Vorbefüllung. CineLog kopiert aus einer passenden vorherigen Disposition (derselbe Drehort → dieselbe Crew + Drehorte, sonst der unmittelbar vorhergehende Tag), damit du nicht jeden Tag mit einem leeren Blatt beginnst. Bearbeite oder leere, was du nicht willst, oder drücke **Undo**.
+*"Meine neue Disposition hat sich mit Dingen vorbefüllt, um die ich nicht gebeten habe."* Das ist die Vorbefüllung. CineLog nimmt den Cast aus den Szenen des Tages und kopiert die Crew aus deinen früheren Dispositionen (von einem Tag am selben Drehort, wenn es einen gibt), damit du nicht jeden Tag mit einem leeren Blatt beginnst. Bearbeite oder leere, was du nicht willst, oder drücke **Undo**.
 
 *"Ich kann keinen sechsten Tag hinzufügen."* Der kostenlose Tarif erlaubt Dispositionen für fünf Tage pro Projekt. Siehe [Was der kostenlose Tarif umfasst](/de/guides/free-plan).
 
@@ -273,10 +295,14 @@ Das Bearbeiten von Dispositionen funktioniert offline. Änderungen werden auf de
 
 *"Jemand ist in Send Call Sheet nicht angehakt."* Personen sind nur dann zu Beginn angehakt, wenn sie eine Call-Time auf dem Blatt und eine E-Mail haben. Eine ausgegraute Zeile mit "No email" hat keine Adresse in Cast & Crew. Trage dort eine ein und öffne Send erneut.
 
+*"Ich kann keinen Versand planen."* Die Seite oder der Button **Schedule Send** sagt, warum. Das Blatt braucht ein Produktionsdatum, das noch nicht vorbei ist, und der Zeitpunkt muss mindestens 15 Minuten entfernt sein und spätestens am Ende dieses Datums liegen. Warten schon 10 Sendungen, brich zuerst eine ab. Send Later gibt es in den bezahlten Tarifen. Im kostenlosen Tarif öffnet es das Upgrade-Fenster.
+
+*"Auf dem Send-Button steht Send failed."* Drücke darauf: Der Eintrag in **Scheduled Sends** sagt, warum. Die üblichen Gründe: Das Produktionsdatum wurde entfernt oder vor den Versand verschoben, der Workspace ist im kostenlosen Tarif, die Person, die den Versand geplant hat, darf keine Dispositionen mehr bearbeiten, oder niemand, für den er gedacht war, steht noch mit einer E-Mail auf dem Blatt. Behebe das und sende dann mit **New Send** erneut.
+
 *"Ein Crew-Mitglied sagt, es habe die Disposition nicht bekommen."* Öffne Confirmations für diesen Tag und suche seine Zeile. **Delivered** oder **Opened** bedeutet, dass sie CineLog verlassen hat und von seinem Mail-Anbieter angenommen wurde. Das Problem liegt auf seiner Seite (Spam-Ordner, Postfachregeln, versehentlich gelöscht). **Spam** bedeutet, dass die Person oder ihre Mail-App sie als Spam markiert hat. **Bounced** oder **Failed** bedeutet, dass die E-Mail sie nie erreicht hat. Prüfe die Adresse in Cast & Crew und sende erneut. **Queued** bedeutet, dass sie noch unterwegs ist. Gib ihr eine Minute.
 
 *"Die Zahl der Bestätigungen steigt nicht."* Für die Bestätigung muss der Empfänger den Link in der E-Mail öffnen. Zustellung allein reicht nicht.
 
 *"Das Bild in meiner Nachricht wurde nicht hochgeladen."* Das Bild darf höchstens 1 MB groß sein.
 
-*"Display steht nicht in der Leiste meiner Disposition."* Display, Send und Undo sehen nur Personen, die Dispositionen bearbeiten dürfen.
+*"Display steht nicht in der Leiste meiner Disposition."* Display, Send und Undo sehen nur Personen, die Dispositionen bearbeiten dürfen. Mit Ansichtszugriff siehst du den Send-Button nur, solange er einen geplanten Versand zu melden hat.

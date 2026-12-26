@@ -1,6 +1,6 @@
 ---
 title: Importing a shot list
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Bring a shot list from a spreadsheet into CineLog: Excel, CSV, TSV or JSON. Match your columns, check how scenes and shots were read, add to your list or replace it, and put a workbook's day sheets on their shooting days."
 ---
 
@@ -44,6 +44,8 @@ Some files are refused, each with a message that says what to do:
 - **5 MB** for a CSV, TSV or JSON file. A workbook can be much larger, up to 200 MB, because pictures inside it are never read.
 - **2,000 characters** in one cell. A longer value is left out, and the Summary counts it.
 - **15 new columns** in one import (more on new columns below).
+- **50 new options** per column in one import. The values past that are left empty, and the Summary counts them.
+- **80 characters** in the name of a new option or column. A longer value is left empty and counted the same way, and a longer header doesn't become a new column.
 
 ### The header row
 
@@ -83,7 +85,7 @@ If the project already has a shot list, a switch sits above the columns: **Add t
 
 This step shows every row of your file as the import read it: a scene, a shot, or a row left out. Each row has a small menu with **Scene**, **Shot** and **Leave Out**, so you can change how any row is read. Changing one row updates the rows under it straight away.
 
-- **Scene rows** are the lines between shots that start a scene, like `SCENE 5`, `5. INT. KITCHEN - DAY`, or a heading on its own. A scene row shows its number in a field you can change, the heading the scene will get (like "INT. KITCHEN · Day"), and a tag: **New** for a scene the import creates, **Exists** for a scene your shot list already has (the shots join it), or **No Shots** when nothing is under it, so nothing is created.
+- **Scene rows** are the lines between shots that start a scene, like `SCENE 5`, `5. INT. KITCHEN - DAY`, or a heading on its own. A scene row shows its number in a field you can change, the heading the scene will get (like "INT. KITCHEN · Day"), and a tag: **New** for a scene the import creates, **Exists** for a scene your shot list already has (the shots join it), **No Shots** when nothing is under it, so nothing is created, or **Left Out** when the shot list can't take its number, so its shots aren't imported (see [What isn't imported](#what-isnt-imported)).
 - **Shot rows** show the file's name for the shot, the start of its description, and the name it will have in CineLog in a field, like `12A`. A shot's letter is kept (`12C` stays `12C`), a number becomes the letter in that place (`3.2` becomes `3B`), and a shot with no usable name gets the next free letter. If the name is already taken, the next free letter is used and the row says so, for example "3A is taken." You can type any name yourself.
 - **Rows left out** carry their reason: Empty, Header again (a repeated header from a page break), Total, Day break (lines like `LUNCH` or `COMPANY MOVE`, or a schedule line with a time), or Note. A left-out row can be turned into a shot or a scene.
 
@@ -107,11 +109,11 @@ Schedule lines in the sheet, like `CREW CALL` or `LUNCH`, stay left out. They do
 
 This step appears only when some values couldn't be read, for example a shot type written as `HERO` or a movement written as `STATIC / WHIP PAN`. Each different value gets one row, grouped by column, with how many shots carry it.
 
-For each value, pick one of CineLog's options, a suggestion, **Skip** (the cell stays empty, and the shot is still imported), or **Add** to create it as a new option of that column, like **Add "Tracking-ish"**. **Skip All** and **Add All as New** answer every row at once. New options join the column's list as if you'd typed them into a cell.
+For each value, pick one of CineLog's options, a suggestion, **Skip** (the cell stays empty, and the shot is still imported), or **Add** to create it as a new option of that column, like **Add "Tracking-ish"**. **Skip All** and **Add All as New** answer every row at once. A value longer than 80 characters can't become an option, so **Add All as New** passes it by. New options join the column's list as if you'd typed them into a cell.
 
 ## Step 4: Summary
 
-The Summary says in plain lines what the import is about to do: how many shots into how many scenes, which sheets, which shooting days, new options and new columns, values left empty and rows left out. Under Replace, the first line says what goes.
+The Summary says in plain lines what the import is about to do: how many shots into how many scenes, which sheets, which shooting days, new options and new columns, values left empty, rows left out, and shots left out because of their scene's number. Under Replace, the first line says what goes.
 
 Click **Import** to write it. Under Replace the button reads **Replace and Import**, and CineLog asks once more, **Replace Shot List?**, before it starts. A progress bar runs while the import writes. When it's done, the dialog closes, a message says how many shots came in, like "Imported 124 shots.", and the list scrolls to the first one.
 
@@ -136,6 +138,7 @@ The free plan includes up to 50 shots and 25 scenes per project, and the import 
 - Cast & Crew and PreVis pictures. Add them on the shot list afterwards.
 - Your file's own shot names. Shots get CineLog names, as shown in Step 2.
 - Day breaks and schedule lines. They're left out, not turned into banners.
+- Shots whose scene number the shot list can't take: a letter number like scene 12A ("the shot list numbers scenes with whole numbers only"), scene 0, a number longer than 8 characters, or one past 999,999. Step 2 gives the reason under each shot's name, and the Summary counts them.
 
 ## If this isn't working
 
@@ -148,6 +151,8 @@ The free plan includes up to 50 shots and 25 scenes per project, and the import 
 *Next is greyed out on Match Columns.* No column is matched yet. Match at least one, usually Description or Scene and Shot.
 
 *Next is greyed out on Scenes and Shots.* A shot name needs fixing ("2 names need fixing."), or no row is a shot yet. Use the Renamed filter, then type a scene number and a letter, like `3B`.
+
+*Some shots say "Left out" under their name.* The shot list can't take their scene's number, and the line says why. Type a name with a whole scene number, like `13A`, or change the number on the scene row.
 
 *Everything landed in scene 1.* Your file never says which scene a shot is in. Set **Scene for Shots With No Scene**, mark the scene rows as Scene, or, if the file has locations, turn on **New Scene When Location Changes**.
 

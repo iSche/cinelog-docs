@@ -1,6 +1,6 @@
 ---
 title: Presentare e condividere
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Mostra un pitch deck a schermo intero con Present, esportalo in PDF con i link funzionanti, invia un link che si apre in qualsiasi browser con commenti e un codice di accesso, rispondi ai commenti e nascondi le slide da tutti e tre."
 ---
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -48,51 +48,59 @@ Non ci sono transizioni tra le slide. Le slide nascoste vengono saltate (vedi [N
 6. **Salva il file.** Prende il nome dal deck. Su un computer scegli dove salvarlo, su telefono si apre il foglio di condivisione, e nel browser viene scaricato.
 </Steps>
 
+Quando le slide che esporti contengono un fotogramma di [/refs](/it/referenceframes), la finestra mostra anche un avviso: i fotogrammi servono solo per riferimento, ricerca, studio e formazione, quindi condividi il deck in privato con la tua troupe, il cliente o l'agenzia, mai in un luogo pubblico.
+
 Cosa c'è nel PDF:
 
 - Una pagina per slide, nella forma propria del deck. Il testo resta testo vero che si può selezionare e copiare.
 - **I link funzionano.** Le parole con link e le immagini con link aprono i loro link da un visualizzatore PDF, e un video è la sua locandina con un pulsante di riproduzione che apre il video.
 - I font escono come sulla slide, con alcune eccezioni di cui la finestra ti avvisa prima dell'esportazione: i font a colori perdono i colori, e scritture come l'arabo, l'ebraico, le scritture indiane e il thai non vengono composte correttamente in un PDF.
+- **Reference frames** (frame di riferimento). Se le slide esportate contengono fotogrammi di /refs, il PDF termina con una pagina in più, **Reference frames**. Dice che i fotogrammi appartengono ai titolari dei diritti e non vanno pubblicati né ridistribuiti, poi riporta i crediti di ognuno: la slide in cui si trova, il titolo e l'anno, il regista e il direttore della fotografia, per quanto /refs ne disponga.
 
 Se un'immagine non è stata caricata, resta un riquadro grigio e un messaggio dopo l'esportazione ti dice quante sono.
 
 ## Condividere un link
 
-Un link condiviso apre il deck in qualsiasi browser. Le persone a cui lo invii non hanno bisogno di un account CineLog.
+Un link condiviso apre il deck in qualsiasi browser. Alle persone a cui lo invii servono il link e il suo codice, ma non un account CineLog.
 
-![La finestra Share Deck con il link del deck, Allow Comments, Require a Code e Revoke Link.](../../../_images/deck-share.jpg)
+![La finestra Share Deck con il link del deck e Copy Link, il suo codice e Copy Code, Allow Comments e Revoke Link.](../../../_images/deck-share.jpg)
 
 <Steps>
 1. **Premi Share.** È l'icona di condivisione sulla barra, dopo Export (su telefono, **⋯**, poi **Share**). Si apre la finestra **Share Deck**.
 2. **Premi Create Link.** Il link compare con **Copy Link** (copia link) accanto. Su iPhone, iPad e Android c'è anche un pulsante di condivisione per le tue app di messaggistica.
 3. **Decidi sui commenti.** **Allow Comments** (consenti commenti) parte attivo. Quando è attivo, le persone con il link possono leggere i commenti del deck, compresi quelli del tuo team, e aggiungere i propri. Disattivalo per un link che mostra solo le slide.
-4. **Decidi su un codice.** Attiva **Require a Code** (richiedi un codice) e il link chiede un breve codice prima di aprire il deck. **Copy Code** lo copia.
+4. **Copia il codice.** Ogni link ha un breve codice, mostrato sotto **Code** (codice), e lo chiede prima di aprire il deck. **Copy Code** (copia codice) lo copia.
 5. **Invia il link.** Invia il codice separatamente, in un altro messaggio o in un'altra app, così il link da solo non basta.
 6. **Premi Done.** Ogni modifica si salva mentre la fai.
 </Steps>
 
-Cambiare più tardi Allow Comments o Require a Code mantiene lo stesso link, quindi un link che hai già inviato continua a funzionare con le nuove impostazioni. La finestra mostra anche quante volte il link è stato aperto ("Opened 4 times", con l'ultima data), oppure "Not opened yet".
+Cambiare più tardi Allow Comments mantiene lo stesso link e lo stesso codice, quindi un link che hai già inviato continua a funzionare con la nuova impostazione. La finestra mostra anche quante volte il link è stato aperto ("Opened 4 times", con l'ultima data), oppure "Not opened yet".
 
-**Il codice** cambia 24 ore dopo il primo utilizzo. Un browser ricorda per circa un'ora un codice che ha accettato, quindi ricaricare la pagina non lo chiede di nuovo. Quando a qualcuno serve il nuovo codice, apri di nuovo **Share Deck**: la finestra mostra quello corrente, pronto da copiare.
+**Il codice** cambia 7 giorni dopo il primo utilizzo. Un browser ricorda per circa un'ora un codice che ha accettato, quindi ricaricare la pagina non lo chiede di nuovo. Quando a qualcuno serve il nuovo codice, apri di nuovo **Share Deck**: la finestra mostra quello corrente, pronto da copiare.
 
-**Revocare.** **Revoke Link** (revoca link) chiede prima conferma, poi fa smettere di funzionare il link per chiunque lo abbia, subito. Non si può annullare: **Create Link** in seguito crea un nuovo link con un indirizzo diverso, che dovresti inviare di nuovo.
+**Revocare.** **Revoke Link** (revoca link) chiede prima conferma, poi fa smettere di funzionare il link per chiunque lo abbia, subito. Non si può annullare: **Create Link** in seguito crea un nuovo link con un indirizzo diverso e un nuovo codice, che dovresti inviare di nuovo.
 
 **Modifiche dopo la condivisione.** Il link apre sempre il deck com'è adesso. Le modifiche che fai dopo averlo inviato compaiono la prossima volta che la pagina viene aperta o ricaricata.
+
+**Fotogrammi di /refs.** Quando le slide sul link contengono un fotogramma di [/refs](/it/referenceframes), la finestra mostra lo stesso avviso di Export PDF: condividi il deck in privato, mai in un luogo pubblico.
 
 Creare e modificare il link richiede una connessione. Offline, la finestra dice "Sharing needs a connection." con **Try Again** (riprova).
 
 ### Cosa vedono le persone con il link
 
-La pagina mostra in alto il nome del progetto e il titolo del deck, con il conteggio delle slide, **Present** e, quando il link consente i commenti, **Comments**. Sotto ci sono la slide con i pulsanti precedente e successiva, e una striscia di miniature.
+Il link si apre su una schermata del codice. Dice "This is a private page." (questa è una pagina privata) e, sotto, "This deck was shared with a specific person. If the link and code were not sent to you, please do not enter the code and close this page." (questo deck è stato condiviso con una persona precisa, quindi se il link e il codice non sono stati inviati a te, non inserire il codice e chiudi la pagina). Le persone a cui l'hai inviato digitano il codice e premono **Open deck** (apri il deck).
+
+La pagina del deck mostra in alto il nome del progetto e il titolo del deck, con il conteggio delle slide, **Present** e, quando il link consente i commenti, **Comments**. Sotto ci sono la slide con i pulsanti precedente e successiva, e una striscia di miniature.
 
 - **Sfogliare:** i pulsanti, le miniature o i tasti freccia, `Page Up`, `Page Down`, `Home` e `End`. Aggiungere `#3` alla fine del link lo apre sulla slide 3.
 - **Presentare:** **Present**, o `F`, mostra il deck a schermo intero con gli stessi tasti dell'app. Su un telefono tenuto in verticale, suggerisce di girare il telefono in orizzontale.
 - **I video** vengono riprodotti direttamente nella pagina al clic. **I link** si aprono in una nuova scheda.
 - **I commenti,** quando consentiti: le persone con il link leggono i commenti su ogni slide e sul deck nel suo insieme, scrivono un nuovo commento sulla slide che stanno guardando e rispondono a qualsiasi commento. Non possono risolvere o eliminare commenti, e non possono iniziare un commento sull'intero deck. I membri del tuo team compaiono con il nome.
+- **Reference frames,** quando le slide contengono fotogrammi di /refs: la schermata del codice aggiunge "This deck contains reference frames. Do not publish or redistribute." (questo deck contiene frame di riferimento, non pubblicarli né ridistribuirli), e una sezione **Reference frames** sotto il deck riporta i crediti di ogni fotogramma, come fa l'ultima pagina del PDF.
 
 Le persone con il link non possono cambiare nulla, e non c'è download: se serve loro un file, invia il PDF.
 
-Se il link richiede un codice, vedono prima "Enter the access code you were given to view this deck." Un codice sbagliato dice "That code was not accepted. Check it and try again." Uno scaduto dice "This code has expired. Ask the sender for a new one." Un link revocato dice "This link is not available."
+Nella schermata del codice, un codice sbagliato dice "That code was not accepted. Check it and try again." Un codice scaduto dice "This code has expired. Ask the sender for a new one." Un link revocato dice "This link is not available."
 
 ## Leggere i commenti e rispondere
 
@@ -122,7 +130,7 @@ Hide Slide tiene una slide nel deck escludendola da tutto ciò che mostri. È ad
 
 - Premi **Slide Settings** (il pulsante rotondo sopra l'angolo in alto a destra della slide) e attiva **Hide Slide**. La riga sotto dice "Left out of the shared link, Present and PDF export".
 - Clicca con il tasto destro sulla slide nell'elenco delle slide (premi **Slides** per aprirlo) e scegli **Hide Slide**. Con più slide selezionate, le nasconde tutte.
-- Su telefono, apri **All Slides** dalla striscia delle slide, poi il **⋯** della slide, poi **Hide Slide**.
+- Su telefono, apri **All Slides** dalla striscia delle slide, poi il **⋯** della slide, poi **Hide Slide**. Lì si nasconde una slide alla volta: **Select** (seleziona) in All Slides offre solo **Duplicate** e **Delete**.
 
 **Da cosa viene esclusa una slide nascosta:**
 
@@ -140,7 +148,7 @@ Hide Slide tiene una slide nel deck escludendola da tutto ciò che mostri. È ad
 
 *"Il mio visitatore non riesce a commentare."* **Allow Comments** è disattivato per il link, oppure il commento era su una slide che nel frattempo hai nascosto.
 
-*"Il codice non funziona più."* Cambia 24 ore dopo il primo utilizzo. Apri Share Deck e copia quello corrente.
+*"Il codice non funziona più."* Cambia 7 giorni dopo il primo utilizzo. Apri Share Deck e copia quello corrente.
 
 *"Manca una slide nel mio PDF."* È nascosta. Spunta **Include hidden slides**, oppure mostra di nuovo la slide.
 

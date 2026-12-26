@@ -1,6 +1,6 @@
 ---
 title: Storyboards
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Visuelle Planung für dein ganzes Projekt, nach Szene gruppiert: PreVis-Frames pro Einstellung, lineares oder Raster-Layout, Export als PDF. Wer ein Storyboard umordnet, ordnet die zugrunde liegenden Einstellungen um."
 ---
 
@@ -21,6 +21,14 @@ Zwei Anzeigemodi:
 
 Auf dem Desktop wechselst du über den Storyboard-Eintrag in der Seitenleiste (Linear ist der Standard, wähle "Grid View", um zu wechseln). Auf dem Smartphone nutzt du die Pille Linear/Grid am unteren Bildschirmrand.
 
+## Das Drehbuch neben dem Raster lesen
+
+Im Grid-Layout auf Desktop und Tablet drückst du **Script** in der Leiste, um das Drehbuch in einem Panel links neben den Einstellungen zu öffnen, und drückst erneut, um es zu schließen. Zwei Einstellungen in **Display** steuern das Panel: **Script Width** (Drehbuchbreite, 30 % bis 50 % des Fensters) und **Script Auto-scroll** (Automatisches Scrollen des Drehbuchs), das das Drehbuch auf der Szene hält, zu der du gescrollt hast.
+
+## Eine Einstellung hinzufügen
+
+Drücke **New Shot** (Neue Einstellung) in der Leiste oder `Cmd / Ctrl + N`. Die Einstellung kommt in die Szene, die in der Mitte der Leiste steht. Auf dem Smartphone tippst du oben auf das Symbol **Add New Shot** (Neue Einstellung hinzufügen). New Shot sehen nur Personen mit Edit auf der Einstellungsliste.
+
 ## PreVis-Frames hinzufügen
 
 Tippe auf eine leere PreVis-Zelle einer Einstellung. CineLog fragt, woher das Bild kommt:
@@ -29,19 +37,26 @@ Tippe auf eine leere PreVis-Zelle einer Einstellung. CineLog fragt, woher das Bi
 - **Upload from Computer** (Vom Computer hochladen, dort steht Phone, Tablet oder Device, passend zu deinem Gerät) öffnet die Dateiauswahl deines Geräts. Die Bilder werden zu dieser Einstellung hochgeladen und erscheinen im [Medien-Explorer](/de/mediaexplorer) des Projekts.
 - **Find on /refs** (Auf /refs finden) durchsucht die Bibliothek von Filmbildern auf [/refs](https://therefs.org), und die Frames, die du hinzufügst, werden zum PreVis der Einstellung. Siehe [Referenzbilder](/de/referenceframes).
 
+Ein Bild als TIFF oder BMP funktioniert auch: CineLog wandelt es vor dem Hochladen auf deinem Gerät in JPEG um, oder in PNG, wenn es Transparenz hat. HEIC-Fotos werden auf iPhone, iPad, Android 9 oder neuer und in Safari genauso in JPEG umgewandelt.
+
 Ein Frame ist eine Datei in deiner Bibliothek, angehängt an die Einstellungen, die ihn nutzen. Dasselbe Bild kann auf zwei Einstellungen oder in zwei Projekten liegen, ohne zweiten Upload, und wenn du es von einer Einstellung nimmst, bleibt es auf den anderen. Um bei einer Einstellung, die schon PreVis hat, Frames hinzuzufügen, umzuordnen oder abzunehmen, öffne ihren PreVis-Dialog: **Manage PreVis Files** im PreVis-Overlay der Einstellungsliste oder **Manage PreVis** in der erweiterten Ansicht des Storyboards. Dort nimmt **Unassign Selected (N)** Frames von der Einstellung und behält sie in der Bibliothek. **Delete Selected (N)** fragt, ob die Dateien aus dem Projekt entfernt oder überall gelöscht werden sollen.
 
 ## Frames umordnen
 
 Im Grid-Layout ziehst du Einstellungen, um sie umzuordnen. Linear und das Smartphone-Karussell unterstützen kein Umordnen per Ziehen. Das Umordnen gilt für die zugrunde liegenden Einstellungen. Es gibt keine eigene "Storyboard-Reihenfolge", die von der Reihenfolge der Einstellungen abweicht. Die Einstellungsbuchstaben passen sich entsprechend an.
 
-## Anzeigeeinstellungen (pro Storyboard)
+## Anzeigeeinstellungen
 
-Rasterspalten, Abstände, Seitenverhältnis (standardmäßig Flexible, also die eigenen Proportionen jedes Frames, oder ein festes Verhältnis wie 16:9, 4:3 oder 2.35:1). Du stellst sie über die Werkzeugleiste ein.
+Drücke **Display** in der Leiste oder `Shift + D`. Die Einstellungen stehen in zwei Gruppen:
+
+- **This Storyboard** (Dieses Storyboard): **Columns** (Spalten, 1 bis 10) in Grid oder **Size** (Größe, 200 bis 800 px) in Linear, **Spacing** (Abstand) und in Grid die beiden Drehbuch-Einstellungen von oben.
+- **Across the Project** (Im ganzen Projekt): **PreVis Aspect Ratio** (PreVis-Seitenverhältnis: standardmäßig Flexible, also die eigenen Proportionen jedes Frames, oder ein festes Verhältnis wie 16:9, 4:3 oder 2.35:1), **Shot Numbers** (Einstellungsnummern) und **Date Format** (Datumsformat). Sie sind mit der Einstellungsliste, dem AV-Skript und Exporten gemeinsam, eine Änderung hier ändert sie also auch dort.
+
+Smartphones haben nur die Einstellungen unter Across the Project, auf einem Sheet, das sie sich mit der Einstellungsliste teilen. Display braucht wie New Shot Edit auf der Einstellungsliste.
 
 ## Export
 
-**Export** in der Leiste öffnet **Export Storyboard**, das das Storyboard als PDF speichert, das auf deinem Gerät erzeugt wird. `Cmd / Ctrl + P` öffnet es ebenfalls.
+**Export** in der Leiste öffnet **Export Storyboard**, das das Storyboard als PDF speichert, das auf deinem Gerät erzeugt wird. `Cmd / Ctrl + P` öffnet es ebenfalls. Ein PreVis-Bild, das sich nicht lesen lässt, wird ausgelassen, und der Rest des Storyboards wird trotzdem exportiert. Das CineLog-Logo wird nur im kostenlosen Tarif in die Seitenköpfe gedruckt.
 
 ## Wenn das nicht funktioniert
 

@@ -1,6 +1,6 @@
 ---
 title: Les essentiels du Découpage Technique
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Construis un découpage technique : ajoute des plans à la main, importe un tableur ou remplis la liste depuis le scénario ; comment fonctionne la numérotation, comment réorganiser et modifier, ce qui est supprimé quand tu enlèves un plan ou une scène, et Undo."
 ---
 
@@ -12,7 +12,7 @@ Ce guide suppose que tu as lu [Les bases](/fr/guides/introduction). Le vocabulai
 
 Un nouveau projet te donne un découpage technique vide. Il y a trois façons de le remplir :
 
-- **À la main, un plan à la fois.** Dans la vue Linéaire, clique sur **New Shot** (nouveau plan) à droite de la barre supérieure (ordinateur et tablette), ou sur le `+` (**Add New Shot**) dans la barre de l'application (téléphone). Les deux ouvrent **Add New Shot** (ajouter un nouveau plan), qui demande le **Scene Number** (numéro de scène), prérempli avec ton numéro de scène le plus élevé. Tape un numéro qui n'existe pas encore pour créer une nouvelle scène. Active **Shift Scenes** (décaler les scènes) pour insérer une nouvelle scène à ce numéro et renuméroter les scènes suivantes. Clique ensuite sur **Add Shot** (ajouter le plan). Le raccourci clavier est `Cmd / Ctrl + N`. Sur une liste vide, il saute la boîte de dialogue et crée le premier plan dans la scène 1.
+- **À la main, un plan à la fois.** Dans la vue Linéaire, clique sur **New Shot** (nouveau plan) à droite de la barre supérieure (ordinateur et tablette), ou sur le `+` (**Add New Shot**) dans la barre de l'application (téléphone). Les deux ouvrent **Add New Shot** (ajouter un nouveau plan), qui demande le **Scene Number** (numéro de scène), prérempli avec ton numéro de scène le plus élevé. Tape un numéro qui n'existe pas encore pour créer une nouvelle scène. Quand le numéro est déjà celui d'une scène, **Shift Scenes** (décaler les scènes) apparaît : active-le pour insérer une nouvelle scène à ce numéro et renuméroter les scènes suivantes. Clique ensuite sur **Add Shot** (ajouter le plan). Un texte qui n'est pas un numéro de scène est refusé, avec une phrase sous le champ qui dit pourquoi. Le raccourci clavier est `Cmd / Ctrl + N`. Sur une liste vide, il saute la boîte de dialogue et crée le premier plan dans la scène 1.
 - **Importer un tableur.** **Import** (importer), dans la même barre, lit un découpage technique au format Excel, CSV, TSV ou JSON. Voir [Importer un découpage technique](/fr/guides/shot-list/importing).
 - **Remplir depuis le scénario.** **Populate Shot List** (remplir le découpage technique), sur la page Dépouillement, construit une première passe à partir des scènes de ton scénario : un plan maître, les plans que le scénario demande, la couverture des personnages qui parlent. Voir [Remplissage automatique](/fr/guides/shot-list/populate). Son raccourci, `Cmd / Ctrl + Shift + P`, fonctionne dans le Logiciel de Scénario.
 
@@ -48,10 +48,12 @@ La vue Production ajoute une règle de périmètre de scène pour les sélection
 
 **Ordinateur et tablette.** Clique sur une cellule et son éditeur s'ouvre à côté. L'éditeur s'adapte au champ :
 
-- Le jour et le numéro de scène sont des champs numériques avec un bouton **Confirm** (confirmer). Dans l'éditeur Day, `Return` confirme aussi, 0 retire le plan de son jour, et quand la scène compte plus d'un plan, **Apply to All Shots in Scene** (appliquer à tous les plans de la scène) leur donne à tous le même jour.
+- Le jour et le numéro de scène sont des champs avec un bouton **Confirm** (confirmer). Le champ de scène refuse un texte qui n'est pas un numéro de scène et dit pourquoi sous le champ. Dans l'éditeur Day, `Return` confirme aussi, 0 retire le plan de son jour, et quand la scène compte plus d'un plan, **Apply to All Shots in Scene** (appliquer à tous les plans de la scène) leur donne à tous le même jour.
 - Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate et Aspect Ratio ouvrent une liste dans laquelle tu peux chercher. Tape dans **Search or add** (chercher ou ajouter) pour la filtrer, ou pour ajouter ce que tu as tapé comme nouvelle option. Tes propres options sont listées sous **Custom**, chacune avec un bouton de suppression. Clique à nouveau sur l'option cochée pour vider la cellule.
 - Description, Notes et les colonnes personnalisées sont du texte. Dans l'éditeur Description, `Esc` le ferme et remet le texte avec lequel il s'est ouvert.
-- Cast & Crew liste les personnes du projet sous forme de cases à cocher, regroupées par département.
+- Estimated Time prend les minutes du plan sous **Estimate** (estimation). Laissé vide, il indique **Auto**.
+- PreVis montre les images du plan, avec **Manage PreVis Files** (gérer les fichiers PreVis) en dessous. Quand le plan n'en a aucune, cliquer sur la cellule demande où les prendre : ta bibliothèque de médias, ton appareil ou /refs.
+- Cast & Crew liste les personnes du projet sous forme de cases à cocher, regroupées par département. Dans un département, les comédiens numérotés viennent d'abord, dans l'ordre des numéros, comme "1 · ANNA" avec le nom du comédien en dessous.
 - Status, Sound et VFX s'activent et se désactivent d'un clic.
 
 Les autres éditeurs enregistrent au fur et à mesure ; il n'y a pas de bouton Save. Sur ordinateur, sous chaque éditeur de cellule, il y a une bande de couleurs pour la cellule et un bouton de suppression pour le plan.

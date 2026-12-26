@@ -1,6 +1,6 @@
 ---
 title: Cambiar los atajos de teclado
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Abre la lista Keyboard Shortcuts, busca en ella, ejecuta un comando desde ella, dale a cualquier atajo la tecla que tus manos ya conocen, y devuelve las teclas a sus valores por defecto. Tus teclas se guardan en tu cuenta."
 ---
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -14,13 +14,13 @@ La tabla completa de teclas por defecto está en la página [Atajos de teclado](
 Hay dos maneras de entrar, y las dos muestran la misma lista.
 
 - Pulsa `Cmd / Ctrl + K` en cualquier página. Un diálogo llamado **Keyboard Shortcuts** (atajos de teclado) se abre sobre la página. Pulsa `Cmd / Ctrl + K` otra vez, `Esc` o **Close** (cerrar) para salir.
-- Abre el menú **More** (más; el engranaje de la parte inferior de la barra lateral) y elige **Keyboard Shortcuts**. Esto abre la lista como una página propia.
+- Abre el menú **More** (más; el engranaje de la parte inferior de la barra lateral), elige **Settings** (ajustes) y después **Keyboard Shortcuts**. Esto muestra la lista como una sección de Settings.
 
-El diálogo tiene un interruptor arriba. **This Page** (esta página) muestra los atajos de la página en la que lo abriste, y después los de General, que funcionan en todas partes. **All Shortcuts** (todos los atajos) muestra todos los atajos, agrupados por página. La página Keyboard Shortcuts siempre los muestra todos.
+El diálogo tiene un interruptor arriba. **This Page** (esta página) muestra los atajos de la página en la que lo abriste, y después los de General, que funcionan en todas partes. **All Shortcuts** (todos los atajos) muestra todos los atajos, agrupados por página. La lista de Settings siempre los muestra todos.
 
 Cada fila tiene el nombre del atajo, una línea sobre lo que hace y sus teclas en el extremo derecho. Un atajo sin tecla muestra **None** (ninguna). En un Mac, las teclas se escriben con los símbolos de Mac: ⌘ para Cmd, ⇧ para Shift, ⌥ para Option y ⌃ para Control.
 
-![La página Keyboard Shortcuts, con el nombre de cada atajo, lo que hace y sus teclas.](../../_images/keyboard-shortcuts.jpg)
+![Keyboard Shortcuts en Settings, con el nombre de cada atajo, lo que hace y sus teclas.](../../_images/keyboard-shortcuts.jpg)
 
 ## Encontrar un atajo
 
@@ -44,7 +44,7 @@ El diálogo también funciona como un menú de comandos, lo que ayuda cuando no 
 
 </Steps>
 
-Una fila que no se puede ejecutar ahora mismo en la página en la que estás aparece atenuada, y `Enter` no hace nada en ella. Aun así puedes cambiar su tecla. Nada se ejecuta desde la página Keyboard Shortcuts del menú More, porque no hay ninguna página debajo.
+Una fila que no se puede ejecutar ahora mismo en la página en la que estás aparece atenuada, y `Enter` no hace nada en ella. Aun así puedes cambiar su tecla. Nada se ejecuta desde la lista de Settings, porque no hay ninguna página debajo.
 
 ## Cambiar una tecla
 
@@ -70,7 +70,7 @@ Algunas teclas romperían la escritura o el movimiento por la app, así que la f
 
 - Un modificador solo, como `Shift` o `Cmd`.
 - Una letra, un dígito o una tecla de puntuación solos, porque escriben.
-- Las flechas, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Home`, `End`, `Page Up` y `Page Down` sin `Cmd / Ctrl` ni `Alt` (ni `Control` en un Mac).
+- Las flechas, `Tab`, `Enter`, `Esc`, `Space`, `Backspace`, `Delete`, `Insert`, `Home`, `End`, `Page Up` y `Page Down` sin `Cmd / Ctrl` ni `Alt` (ni `Control` en un Mac).
 - Para un atajo que también funciona mientras escribes, como los del guion: `Shift` con una letra o un dígito, ya que eso escribe una mayúscula o un símbolo. En un Mac, `Option` con una letra también se rechaza para estos, porque escribe un carácter.
 
 Las teclas de función, de `F1` a `F12`, valen con o sin modificador.
@@ -111,7 +111,7 @@ Los botones de elemento que hay junto a la página conservan su orden, pero cada
 ## Devolver las teclas a su valor por defecto
 
 - **Un atajo.** Una fila cuyas teclas difieren de las de por defecto muestra un segundo botón junto al lápiz cuando pasas el cursor sobre ella, **Reset to Default** (restablecer el valor por defecto). Haz clic en él y el atajo vuelve a tener sus teclas por defecto.
-- **Todo.** **Reset All to Defaults** (restablecer todos los valores por defecto) está junto a **Close** en la parte inferior del diálogo, y al final de la página Keyboard Shortcuts. Pregunta primero ("Reset All Shortcuts?") y dice cuántos atajos cambiarán. Haz clic en **Reset All** para confirmar. El botón aparece atenuado mientras todas las teclas son ya las de por defecto.
+- **Todo.** **Reset All to Defaults** (restablecer todos los valores por defecto) está junto a **Close** en la parte inferior del diálogo, y al final de la lista de Settings. Pregunta primero ("Reset All Shortcuts?") y dice cuántos atajos cambiarán. Haz clic en **Reset All** para confirmar. El botón aparece atenuado mientras todas las teclas son ya las de por defecto.
 
 <Aside type="tip">
 Si una tecla hace algo que no esperabas, busca en la lista la propia tecla. La fila que la tiene te dice qué hace, y Reset to Default está ahí mismo si la cambiaste por accidente.
@@ -127,7 +127,7 @@ Un solo juego de teclas sirve para todas las plataformas. Un atajo que pasas a `
 
 ## Ver la tecla de un botón
 
-No necesitas la lista para aprender una tecla. Deja el ratón sobre un botón que tiene atajo, como **Import** en el Editor de Guion o **Add row** en el Guion AV, y una pequeña insignia con su tecla sale del botón. Lo mismo ocurre cuando llegas al botón con `Tab`. Las filas de los menús muestran su tecla en el extremo derecho. Ambas muestran siempre tus teclas actuales, así que un cambio se ve al instante.
+No necesitas la lista para aprender una tecla. Deja el ratón sobre un botón que tiene atajo, como **Import** en el Editor de Guion o **Add row** en el Guion AV, y una pequeña insignia con su tecla sale del botón. Lo mismo ocurre cuando llegas al botón con `Tab`. En las páginas de herramientas, `Tab` pasa de un control al siguiente, y `Enter` o `Space` pulsa el control en el que estás. Mientras escribes, y en el lienzo del Pitch Deck, esas teclas conservan su propia función. Las filas de los menús muestran su tecla en el extremo derecho. Tanto las insignias como los menús muestran siempre tus teclas actuales, así que un cambio se ve al instante.
 
 Las insignias no aparecen en pantallas táctiles, y un botón desactivado no muestra ninguna.
 

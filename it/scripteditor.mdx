@@ -1,7 +1,7 @@
 ---
 title: Editor di Sceneggiatura
-lastUpdated: 2026-12-08
-description: "Scrittura di sceneggiature su vere pagine US Letter con formattazione Fountain in tempo reale, grassetto, corsivo e sottolineato che restano nell'esportazione, ricerca nella sceneggiatura, Undo e Redo, importazioni con revisione, blocco della sceneggiatura e revisioni a colori, tag di spoglio, statistiche in tempo reale e popolamento della lista delle inquadrature."
+lastUpdated: 2026-12-26
+description: "Scrittura di sceneggiature su vere pagine US Letter con formattazione Fountain in tempo reale, grassetto, corsivo e sottolineato che restano nell'esportazione, ricerca nella sceneggiatura, Go to Scene, Undo e Redo, importazioni con revisione, blocco della sceneggiatura e revisioni a colori, tag di spoglio, statistiche in tempo reale e popolamento della lista delle inquadrature."
 ---
 import { Card, CardGrid, Steps, Aside } from '@astrojs/starlight/components';
 
@@ -28,6 +28,10 @@ L'Editor di Sceneggiatura di CineLog è il posto in cui si scrive la sceneggiatu
 
 <Card title="Ricerca nella sceneggiatura">
   `Cmd / Ctrl + F` apre una barra di ricerca sopra la pagina. Scrivi una parola e passa da una corrispondenza all'altra. Funziona allo stesso modo nello [Spoglio](/it/breakdown).
+</Card>
+
+<Card title="Go to Scene">
+  `Cmd / Ctrl + J` salta a una scena in base al suo numero o ad alcune parole della sua intestazione.
 </Card>
 
 <Card title="Undo e Redo">
@@ -72,7 +76,7 @@ Intestazioni di scena (INT./EXT.), nomi dei personaggi, dialoghi, azioni e trans
 
 **Impostare tu l'elemento**
 
-Su computer o tablet, a sinistra della pagina c'è una colonna di pulsanti: **Scene Heading** (intestazione di scena), **Action** (azione), **Character** (personaggio), **Parenthetical** (parentetica), **Dialogue** (dialogo), **Transition** (transizione) e **Lyrics** (versi), poi **Bold** (grassetto), **Italic** (corsivo), **Underline** (sottolineato) e **Centered** (centrato). Clicca un pulsante di elemento per impostare la riga su cui si trova il cursore, o un pulsante di formato per formattare le parole selezionate. Ogni elemento ha un tasto, nello stesso ordine della colonna: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics, e `Cmd / Ctrl + E` Centered. Tieni fermo il mouse su un pulsante per vedere il suo tasto.
+Su computer o tablet, a sinistra della pagina c'è una colonna di pulsanti: **Scene Heading** (intestazione di scena), **Action** (azione), **Character** (personaggio), **Parenthetical** (parentetica), **Dialogue** (dialogo), **Transition** (transizione) e **Lyrics** (versi), poi **Bold** (grassetto), **Italic** (corsivo), **Underline** (sottolineato) e **Centered** (centrato). Clicca un pulsante di elemento per impostare la riga su cui si trova il cursore, o un pulsante di formato per formattare le parole selezionate. Ogni elemento ha un tasto, nello stesso ordine della colonna: `Cmd / Ctrl + 1` Scene Heading, `2` Action, `3` Character, `4` Parenthetical, `5` Dialogue, `6` Transition, `7` Lyrics, e `Cmd / Ctrl + E` Centered. Tieni fermo il mouse su un pulsante per vedere il suo tasto. In una finestra stretta quanto un telefono la colonna è nascosta.
 
 Questi tasti sono cambiati nella 2.0.0 per seguire l'ordine in cui scorre una sceneggiatura. Se preferisci quelli vecchi, puoi ripristinarli: vedi [Modificare le scorciatoie da tastiera](/it/guides/keyboard-shortcuts#rimettere-i-vecchi-tasti-della-sceneggiatura).
 
@@ -105,7 +109,15 @@ Mentre scrivi, ogni corrispondenza viene evidenziata e la barra le conta, per es
 
 La ricerca è tollerante sulle piccole cose: ignora maiuscole e minuscole, accenti, punteggiatura, spazi in più, virgolette curve e i segni Fountain di grassetto e corsivo, quindi "dont" trova "DON'T". Non prova a indovinare gli errori di battitura, una corrispondenza non passa mai da una riga alla successiva, e salta la pagina del titolo e le scene omesse. Legge soltanto la sceneggiatura, quindi funziona su una sceneggiatura bloccata e per i membri del team che possono solo visualizzarla.
 
-Sul telefono non c'è la barra di ricerca.
+La barra di ricerca non c'è sul telefono, né in una finestra altrettanto stretta.
+
+## Andare a una scena
+
+Premi `Cmd / Ctrl + J` e si apre la finestra di dialogo **Go to Scene** (vai alla scena). Non ha un pulsante sulla pagina: ci arrivi con il tasto, oppure con **Go to Scene** nell'elenco [Keyboard Shortcuts](/it/guides/keyboard-shortcuts) (scorciatoie da tastiera).
+
+La finestra elenca ogni scena, come "12A · INT. KITCHEN - DAY", con una spunta su quella in cui si trova il cursore. Sono elencate anche le scene omesse, con la dicitura "Omitted" (omessa). Scrivi un numero di scena o alcune parole di un'intestazione per restringere l'elenco, poi clicca una riga, oppure scegline una con i tasti freccia e premi `Enter`. `Enter` o **Go** (vai) ti portano anche alla scena di cui hai scritto il numero esatto. Se non esiste, la finestra lo dice, per esempio "No scene 12B." (nessuna scena 12B).
+
+Il cursore arriva sull'intestazione della scena, in cima alla pagina. Go to Scene non cambia nulla nella sceneggiatura, quindi funziona anche per i membri del team che possono solo visualizzarla.
 
 ## Importazione e statistiche
 
@@ -137,7 +149,7 @@ Devi portare dentro un testo scritto in un'altra app? Clicca il pulsante **Impor
 
 ### Statistiche della sceneggiatura in tempo reale
 
-Una barra laterale di statistiche nell'editor desktop si aggiorna in tempo reale mentre scrivi. Mostra cinque metriche: Pages, Scenes, Lines, Words e Characters (pagine, scene, righe, parole e caratteri).
+In una finestra larga, una barra laterale di statistiche accanto alla pagina si aggiorna in tempo reale mentre scrivi. Si nasconde quando la finestra è troppo stretta, o la pagina troppo ingrandita, per lasciarle spazio. Mostra cinque metriche: Pages, Scenes, Lines, Words e Characters (pagine, scene, righe, parole e caratteri).
 
 <CardGrid>
 <Card title="Conteggio pagine in ottavi">

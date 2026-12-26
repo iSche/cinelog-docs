@@ -1,6 +1,6 @@
 ---
 title: Storyboards
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Visual planning for your whole project, grouped by scene — PreVis frames per shot, linear or grid layout, export to PDF. Reordering a storyboard reorders the underlying shots."
 ---
 
@@ -21,6 +21,14 @@ Two display modes:
 
 Switch from the Storyboard entry in the sidebar on desktop (Linear is the default; pick "Grid View" to switch). On phone, use the Linear/Grid pill at the bottom of the screen.
 
+## Reading the script next to the grid
+
+In Grid layout on desktop and tablet, press **Script** on the bar to open the script in a panel to the left of the shots, and press it again to close it. Two settings in **Display** control the panel: **Script Width** (30% to 50% of the window) and **Script Auto-scroll**, which keeps the script on the scene you've scrolled to.
+
+## Adding a shot
+
+Press **New Shot** on the bar, or `Cmd / Ctrl + N`. The shot goes into the scene named in the middle of the bar. On phone, tap the **Add New Shot** icon at the top. New Shot shows only for people with Edit on the Shot List.
+
 ## Adding PreVis frames
 
 Tap an empty PreVis cell on a shot. CineLog asks where the picture comes from:
@@ -29,19 +37,26 @@ Tap an empty PreVis cell on a shot. CineLog asks where the picture comes from:
 - **Upload from Computer** (it says Phone, Tablet or Device to match what you're on) opens your device's picker. The pictures upload to that shot and appear in the project's [Media Explorer](/mediaexplorer).
 - **Find on /refs** searches the [/refs](https://therefs.org) library of film frames, and the frames you add become the shot's PreVis. See [Reference frames](/referenceframes).
 
+A TIFF or BMP picture works too: CineLog converts it on your device to JPEG, or to PNG if it has transparency, before it uploads. HEIC photos are converted to JPEG the same way on iPhone, iPad, Android 9 or later, and in Safari.
+
 A frame is one file in your library, attached to the shots that use it. The same picture can be on two shots, or in two projects, without a second upload, and taking it off one shot leaves it on the others. To add, reorder, or take frames off a shot that already has PreVis, open its PreVis dialog: **Manage PreVis Files** in the shot list's PreVis overlay, or **Manage PreVis** in the storyboard's expanded view. There, **Unassign Selected (N)** takes frames off the shot and keeps them in the library; **Delete Selected (N)** asks whether to remove the files from the project or delete them everywhere.
 
 ## Reordering frames
 
 In Grid layout, drag shots to reorder — Linear and the phone carousel don't support drag reordering. The reorder applies to the underlying shots — there is no separate "storyboard order" that diverges from shot order. Shot letters update accordingly.
 
-## Display settings (per storyboard)
+## Display settings
 
-Grid columns, spacing, aspect ratio (Flexible by default — each frame's native proportions — or a fixed ratio like 16:9, 4:3, or 2.35:1). Adjust from the toolbar.
+Press **Display** on the bar, or `Shift + D`. The settings come in two groups:
+
+- **This Storyboard** — **Columns** (1 to 10) in Grid or **Size** (200 to 800 px) in Linear, **Spacing**, and in Grid the two script settings above.
+- **Across the Project** — **PreVis Aspect Ratio** (Flexible by default, each frame's native proportions, or a fixed ratio like 16:9, 4:3, or 2.35:1), **Shot Numbers** and **Date Format**. These are shared with the Shot List, the AV Script and exports, so a change here changes them there too.
+
+Phones have the Across the Project settings only, on a sheet shared with the Shot List. Display, like New Shot, needs Edit on the Shot List.
 
 ## Export
 
-**Export** on the bar opens **Export Storyboard**, which saves the storyboard as a PDF made on your device. `Cmd / Ctrl + P` opens it too.
+**Export** on the bar opens **Export Storyboard**, which saves the storyboard as a PDF made on your device. `Cmd / Ctrl + P` opens it too. A PreVis picture that can't be read is left out, and the rest of the storyboard still exports. The CineLog logo prints in the page headers on the Free plan only.
 
 ## If this isn't working
 

@@ -1,6 +1,6 @@
 ---
 title: Fondamenti della lista delle inquadrature
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-26
 description: "Costruisci una lista delle inquadrature: aggiungi inquadrature a mano, importa un foglio di calcolo o popola dalla sceneggiatura. Come funziona la numerazione, come riordinare e modificare, cosa viene eliminato quando rimuovi un'inquadratura o una scena, e Undo."
 ---
 
@@ -12,7 +12,7 @@ Questa guida presuppone [Le basi](/it/guides/introduction). Il vocabolario clic,
 
 Un nuovo progetto ti dà una lista delle inquadrature vuota. Ci sono tre modi per riempirla:
 
-- **A mano, un'inquadratura alla volta.** Nella vista Lineare, clicca su **New Shot** (nuova inquadratura) a destra della barra superiore (desktop e tablet), oppure sul `+` (**Add New Shot**) nella barra dell'app (telefono). Entrambi aprono **Add New Shot**, che chiede lo **Scene Number** (numero di scena), precompilato con il tuo numero di scena più alto. Digita un numero che non esiste ancora per avviare una nuova scena. Attiva **Shift Scenes** (sposta le scene) per inserire una nuova scena a quel numero e rinumerare le scene successive. Poi clicca su **Add Shot**. La scorciatoia da tastiera è `Cmd / Ctrl + N`. Su una lista vuota salta la finestra di dialogo e crea la prima inquadratura nella scena 1.
+- **A mano, un'inquadratura alla volta.** Nella vista Lineare, clicca su **New Shot** (nuova inquadratura) a destra della barra superiore (desktop e tablet), oppure sul `+` (**Add New Shot**) nella barra dell'app (telefono). Entrambi aprono **Add New Shot**, che chiede lo **Scene Number** (numero di scena), precompilato con il tuo numero di scena più alto. Digita un numero che non esiste ancora per avviare una nuova scena. Quando il numero è già quello di una scena, compare **Shift Scenes** (sposta le scene): attivalo per inserire una nuova scena a quel numero e rinumerare le scene successive. Poi clicca su **Add Shot**. Un testo che non è un numero di scena viene rifiutato, con una frase sotto il campo che dice perché. La scorciatoia da tastiera è `Cmd / Ctrl + N`. Su una lista vuota salta la finestra di dialogo e crea la prima inquadratura nella scena 1.
 - **Importa un foglio di calcolo.** **Import** nella stessa barra legge una lista delle inquadrature in Excel, CSV, TSV o JSON. Vedi [Importare una lista delle inquadrature](/it/guides/shot-list/importing).
 - **Popola dalla sceneggiatura.** **Populate Shot List**, nella pagina dello Spoglio, costruisce una prima stesura dalle scene della tua sceneggiatura: un master, le inquadrature che la sceneggiatura richiede, la copertura per i personaggi che parlano. Vedi [Popolamento automatico](/it/guides/shot-list/populate). La sua scorciatoia, `Cmd / Ctrl + Shift + P`, funziona nell'Editor di Sceneggiatura.
 
@@ -48,10 +48,12 @@ La vista Produzione aggiunge una regola di ambito di scena per le selezioni mult
 
 **Desktop e tablet.** Clicca su una cella e il suo editor si apre accanto. L'editor si adatta al campo:
 
-- Day (giorno) e il numero di scena sono campi numerici con un pulsante **Confirm**. Nell'editor di Day, anche `Return` conferma, 0 toglie l'inquadratura dal suo giorno e, quando la scena ha più di un'inquadratura, **Apply to All Shots in Scene** (applica a tutte le inquadrature della scena) dà a tutte lo stesso giorno.
+- Day (giorno) e il numero di scena sono campi con un pulsante **Confirm**. Il campo della scena rifiuta un testo che non è un numero di scena e dice perché sotto il campo. Nell'editor di Day, anche `Return` conferma, 0 toglie l'inquadratura dal suo giorno e, quando la scena ha più di un'inquadratura, **Apply to All Shots in Scene** (applica a tutte le inquadrature della scena) dà a tutte lo stesso giorno.
 - Shot Type, Camera Angle, Movement, Equipment, Lens, Frame Rate e Aspect Ratio aprono un elenco in cui puoi cercare. Digita in **Search or add** (cerca o aggiungi) per filtrarlo, o per aggiungere quello che hai digitato come nuova opzione. Le tue opzioni sono elencate sotto **Custom**, ciascuna con un pulsante di eliminazione. Fai di nuovo clic sull'opzione selezionata per svuotare la cella.
 - Description, Notes e le colonne personalizzate sono testo. Nell'editor di Description, `Esc` lo chiude e rimette il testo con cui si era aperto.
-- Cast & Crew elenca le persone del progetto come caselle di controllo, raggruppate per reparto.
+- Estimated Time (tempo stimato) prende i minuti dell'inquadratura sotto **Estimate** (stima). Se lo lasci vuoto, riporta **Auto**.
+- PreVis mostra le immagini dell'inquadratura, con **Manage PreVis Files** (gestisci i file PreVis) sotto. Quando l'inquadratura non ne ha, un clic sulla cella chiede da dove prenderle: dalla tua libreria media, dal tuo dispositivo o da /refs.
+- Cast & Crew elenca le persone del progetto come caselle di controllo, raggruppate per reparto. Dentro un reparto viene prima il cast numerato, in ordine di numero, come "1 · ANNA" con il nome dell'attore sotto.
 - Status, Sound e VFX si attivano e disattivano con un clic.
 
 Gli altri editor salvano mentre lavori: non c'è un pulsante Save. Su desktop, sotto ogni editor di cella c'è una striscia di colori per la cella e un pulsante di eliminazione per l'inquadratura.
